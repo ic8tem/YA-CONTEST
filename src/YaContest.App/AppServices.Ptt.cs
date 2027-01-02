@@ -27,6 +27,8 @@ public sealed partial class AppServices
         if (_catPtt is { } c && !ReferenceEquals(c, _ptt)) yield return c.Retry;
         if (_cw?.Retry is { } k) yield return k;
         if (_tciOff is { } t) yield return t;
+        foreach (var p in Ptts2()) yield return p.Retry;
+        if (_radio2?.Cw is { Retry: { } k2 } c2 && !ReferenceEquals(c2, _cw)) yield return k2;
     }
 
     /// <summary>Dopo la scelta del PTT, a ogni avvio della radio.</summary>

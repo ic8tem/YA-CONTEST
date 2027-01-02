@@ -50,17 +50,17 @@ public sealed partial class MainWindow : Window
     readonly TextBlock _radioInfo = Ui.Text("", 12, false, "YaMuted");
     readonly StackPanel _bandPanel = new() { Orientation = Orientation.Horizontal };
     readonly DataGrid _grid = new() { IsReadOnly = true, CanUserSortColumns = false, GridLinesVisibility = DataGridGridLinesVisibility.Horizontal, HeadersVisibility = DataGridHeadersVisibility.Column, FontFamily = Ui.Mono, SelectionMode = DataGridSelectionMode.Single };
-    readonly TextBox _call = new() { FontFamily = Ui.Mono, FontSize = 22, FontWeight = FontWeight.Bold, Width = 210, Height = 38, Watermark = "Nominativo" };
-    readonly StackPanel _exchPanel = new() { Orientation = Orientation.Horizontal, Spacing = 8 };
+    TextBox _call = NewCallBox();
+    StackPanel _exchPanel = new() { Orientation = Orientation.Horizontal, Spacing = 8 };
     // parte inviata della riga di inserimento: RST tx (si può cambiare), poi in grassetto progressivo e altri dati inviati
-    readonly TextBox _sentRstBox = new() { Width = 64, Height = 38, FontSize = 20, Tag = "rsttx", IsTabStop = false };
-    readonly StackPanel _sentInfo = new() { Orientation = Orientation.Horizontal, Spacing = 8 };
+    TextBox _sentRstBox = NewSentRstBox();
+    StackPanel _sentInfo = new() { Orientation = Orientation.Horizontal, Spacing = 8 };
     string SentRstDefault => _mode is Mode.SSB or Mode.FM or Mode.AM ? "59" : "599";
-    readonly List<TextBox> _exch = new();
-    readonly TextBlock _info1 = Ui.Text("", 12, true);
-    readonly TextBlock _info2 = Ui.Text("", 12, false, "YaNew");
-    readonly TextBlock _info3 = Ui.Text("", 12, false);   // QRZ.com
-    readonly TextBlock _infoDec = Ui.Text("", 12, true, "YaNew");   // nominativo dal decodificatore CW (clic = nel campo)
+    List<TextBox> _exch = new();
+    TextBlock _info1 = Ui.Text("", 12, true);
+    TextBlock _info2 = Ui.Text("", 12, false, "YaNew");
+    TextBlock _info3 = Ui.Text("", 12, false);   // QRZ.com
+    TextBlock _infoDec = Ui.Text("", 12, true, "YaNew");   // nominativo dal decodificatore CW (clic = nel campo)
     string _decCall = "";
     bool _decUnsure;   // nominativo dal decodificatore incerto (decodifica guidata): «?» e più tenue
     CancellationTokenSource? _qrzCts;
@@ -178,15 +178,15 @@ public sealed partial class MainWindow : Window
     public ContestSession? Session => _session;
     public CtyDat? Cty => _cty;
     /// <summary>Frequenza e modo della radio; la riga ha i suoi col modo carta acceso.</summary>
-    public double FreqKHz => PaperOn ? _rigNow.KHz : _freqKHz;
-    public Mode CurrentMode => PaperOn ? _rigNow.Mode : _mode;
+    public double FreqKHz => PaperHere ? _rigNow.KHz : Elsewhere is { } s ? s.KHz : _freqKHz;
+    public Mode CurrentMode => PaperHere ? _rigNow.Mode : Elsewhere is { } s ? s.Mode : _mode;
     /// <summary>Vero in Run, falso in S&amp;P (RadioInfo UDP: IsRunning).</summary>
     public bool IsRunMode => _run;
     /// <summary>Ultimo tasto funzione usato, es. "F1" (RadioInfo UDP: FunctionKeyCaption).</summary>
     public string LastFKeyCaption { get; private set; } = "";
     string _lastBand = "20";
     /// <summary>Banda della frequenza attuale; fuori da tutte la più vicina o l'ultima buona (e prima di registrare si avvisa).</summary>
-    public string CurrentBand => _lastBand = EntryLine.BandFor(_freqKHz, _lastBand);
+    public string CurrentBand => Elsewhere is { } s ? s.Band : (_lastBand = EntryLine.BandFor(_freqKHz, _lastBand));
 
     void LoadData()
     {
@@ -534,8 +534,9 @@ public sealed partial class MainWindow : Window
         _info2.TextWrapping = TextWrapping.Wrap; _info2.MaxLines = 2;   // avvisi e QTC insieme: su una finestra stretta vanno su due righe
         _infoDec.IsVisible = false; _infoDec.Cursor = new Cursor(StandardCursorType.Hand);
         ToolTip.SetTip(_infoDec, "Nominativo riconosciuto dal decodificatore CW: clic = nel campo nominativo");
-        _infoDec.PointerPressed += (_, _) => { if (_decCall.Length > 0) PutText(_decCall); };
+        _infoDec.PointerPressed += (_, _) => InLine(1, () => { if (_decCall.Length > 0) PutText(_decCall); });
         left.Children.Add(info);
+        left.Children.Insert(0, _tag1); left.Children.Add(_row2);   // SO2R: nascosti con una radio sola
         PanelFontScope.SetKey(left, "entry");   // nominativo, scambio e informazioni (le macro F1–F12 no)
         box.Children.Add(left);
         for (int i = 0; i < 12; i++)
@@ -549,8 +550,7 @@ public sealed partial class MainWindow : Window
         }
         Grid.SetColumn(_fkeys, 1); _fkeys.Margin = new Thickness(12, 0, 0, 0);
         box.Children.Add(_fkeys);
-        _call.TextChanged += (_, _) => { if (!LineSeen()) OnCallChanged(); ShowEsm(); };
-        _call.LostFocus += (_, _) => Services?.Lookup(CallText);
+        HookLine();
         StyleInput(_call, true);
         return new Border { Child = box, BorderThickness = new Thickness(0, 1, 0, 0) }.Res(Border.BackgroundProperty, "YaStrip").Res(Border.BorderBrushProperty, "YaBorder");
     }
@@ -965,6 +965,7 @@ public sealed partial class MainWindow : Window
         // gli spot si rivalutano (doppio / molt. / nuovo) quando il log cambia
         _session.Changed += () => Dispatcher.UIThread.Post(() => _spots.Render(CurrentBand));
         BuildExchangeFields(CallText); PrefillRst();   // campi uguali a quelli del contest di prima: il rapporto può essere dell'altro modo
+        NewLogForOther();
         _layout = ""; ApplyLayout(Bounds.Width > 0 ? Bounds.Width : Width);
         RefreshAll();
         Services?.OnContestChanged();
@@ -1314,6 +1315,7 @@ public sealed partial class MainWindow : Window
         // cambio di banda: doppio/molt. del nominativo in corso e bandmap valgono per la banda nuova
         if (CurrentBand != oldBand) { OnCallChanged(); _spots.Render(CurrentBand); TimesTick(); }
         else _spots.RigMoved();
+        if (_line == 2) return;     // panadapter e modulo VHF sono della prima radio
         Services?.PanFollowRig();   // IC-7610: il centro dell'I/Q è la frequenza della radio
         _panWin?.RigMoved();
         Services?.SendVhfRig();     // panadapter nel modulo VHF: linea della radio subito al posto giusto
@@ -1331,6 +1333,7 @@ public sealed partial class MainWindow : Window
         // chi aspettava sentiva questa frequenza, in questo modo: altrove la coda non vale più
         if (!PaperOn && Stack.Check(_freqKHz, _mode, _run) is { } gone) { ShowStack(); Toast(gone + ": tolti i nominativi in attesa"); }
         CheckCqMove(); CheckStationMove();
+        if (_visiting) return;      // da qui in giù è la finestra, che mostra la radio col fuoco
         Services?.RadioMoved();
         _freq.Text = PaperOn ? PaperFreqText : _freqKHz.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
         ShowCat();
@@ -1361,7 +1364,7 @@ public sealed partial class MainWindow : Window
         _radioInfo.Text = cut > 0 ? rs[..cut] + "\n" + rs[(cut + 3)..] : rs;
         ShowFKeys();
         SetBandStatus(_lastEv);
-        ShowEsm(); ShowRule();
+        ShowEsm(); ShowRule(); ShowOther();
     }
 
     static string Short(string? s) => string.IsNullOrEmpty(s) ? "" : s.Length > 14 ? s[..14] + "…" : s;
@@ -1678,10 +1681,11 @@ public sealed partial class MainWindow : Window
         if (_session == null) return;
         var fields = _session.Engine.FieldsFor(call.Length >= 2 ? call : "XX0XX", _exch.Select(t => t.Text ?? "").ToArray());
         if (_exch.Count == fields.Count && _exch.Select(t => t.Tag as string).SequenceEqual(fields.Select(f => f.Id))) return;
+        int line = _line;
         var old = _exch.Select(t => t.Text).ToList();
         _exchPanel.Children.Clear(); _exch.Clear();
         // prima quello che invio: RST tx, numero e altri dati (in grassetto), poi quello che ricevo
-        if (_sentRstBox.FontFamily != Ui.Mono) { _sentRstBox.FontFamily = Ui.Mono; StyleInput(_sentRstBox); _sentRstBox.GotFocus += (_, _) => LeaveLine(); ToolTip.SetTip(_sentRstBox, "Rapporto che trasmetti: si può cambiare (es. QSO misto CW/SSB)"); }
+        if (_sentRstBox.FontFamily != Ui.Mono) { _sentRstBox.FontFamily = Ui.Mono; StyleInput(_sentRstBox); _sentRstBox.GotFocus += (_, _) => { if (Reach(line)) InLine(line, LeaveLine); }; ToolTip.SetTip(_sentRstBox, "Rapporto che trasmetti: si può cambiare (es. QSO misto CW/SSB)"); }
         // l'RST tx resta lo stesso controllo: va staccato dal riquadro di prima (DL → SP nello SP DX RTTY cambia i campi)
         if (_sentRstBox.Parent is Panel oldParent) oldParent.Children.Remove(_sentRstBox);
         _exchPanel.Children.Add(Labeled("RST tx", _sentRstBox));
@@ -1692,16 +1696,16 @@ public sealed partial class MainWindow : Window
             var tb = new TextBox { FontFamily = Ui.Mono, FontSize = 20, Height = 38, Width = f.Kind switch { "rst" => 64, "serial" => 76, "locator" => 112, "iota" => 100, "ituzone" when f.Hq => 88, "cqzone" or "ituzone" => 64, _ => 96 }, Tag = f.Id };
             StyleInput(tb);
             if (f.Kind == "serial")
-                tb.TextChanged += (_, _) =>
+                tb.TextChanged += (_, _) => InLine(line, () =>
                 {
                     // numeri abbreviati mentre si scrive: «ttn» → «009» (N = 9, T/O = 0, A = 1)
                     var t = tb.Text ?? "";
                     if (t.Length == 0 || t.All(char.IsDigit)) return;
                     var n = EntryLine.SerialTyped(t, _s.CutNumbers, _txWait);
                     if (n != t) { int caret = tb.CaretIndex; tb.Text = n; tb.CaretIndex = Math.Min(caret, n.Length); }
-                };
-            tb.TextChanged += (_, _) => { MarkProposed(tb); OnExchangeChanged(); ShowEsm(); };
-            tb.GotFocus += (_, _) => { LeaveLine(); ShowEsm(); };
+                });
+            tb.TextChanged += (_, _) => InLine(line, () => { MarkProposed(tb); OnExchangeChanged(); ShowEsm(); });
+            tb.GotFocus += (_, _) => { if (Reach(line)) InLine(line, () => { LeaveLine(); ShowEsm(); }); };
             if (f.Kind is "locator" or "locator4") tb.TextChanged += (_, _) => _check.UpdateLocator(tb.Text ?? "");
             _exch.Add(tb);
             var lab = f.Label.Length > 0 ? f.Label : f.Id;
@@ -1757,10 +1761,9 @@ public sealed partial class MainWindow : Window
         ShowDecodedHint(); CallTyped(call); Services?.AutoTyped(call);
         if (_session == null) return;
         BuildExchangeFields(call);
-        _check.Update(call);
-        if (_qtc.Active) _qtc.Refresh();
+        if (!_visiting) { _check.Update(call); if (_qtc.Active) _qtc.Refresh(); }
         _qrzCts?.Cancel(); _qrzCts = null; _info3.Text = "";
-        if (call.Length < 3) { _info1.Text = ""; _info2.Text = ""; _lastEv = null; SetBandStatus(null); _map.SetCurrent(0, 0); _call.Res(TextBox.ForegroundProperty, "YaText"); return; }
+        if (call.Length < 3) { _info1.Text = ""; _info2.Text = ""; _lastEv = null; if (!_visiting) { SetBandStatus(null); _map.SetCurrent(0, 0); } _call.Res(TextBox.ForegroundProperty, "YaText"); return; }
         PrefillZones(call);
         var ev = _session.Engine.Evaluate(Candidate(), _session.Log);
         var parts = new List<string>();
@@ -1774,7 +1777,8 @@ public sealed partial class MainWindow : Window
         ShowEvaluation(ev);
         _lastEv = ev;
         // rotazione automatica (Impostazioni › Rotori d'antenna): dopo 1,2 s senza scrivere, verso il locatore noto
-        if (_taken != null) _autoRotTimer?.Stop();   // ripresa dai «Da finire»: l'antenna si gira solo dal tasto destro
+        if (_visiting) { }
+        else if (_taken != null) _autoRotTimer?.Stop();   // ripresa dai «Da finire»: l'antenna si gira solo dal tasto destro
         else if (ev.Azimuth is int azNow && Services?.AutoRotateWanted(azNow) == true)
         {
             _autoRotTimer?.Stop();
@@ -1782,8 +1786,7 @@ public sealed partial class MainWindow : Window
             _autoRotTimer.Tick += (_, _) => { _autoRotTimer?.Stop(); if (_lastEv?.Azimuth is int a) Services?.AutoRotate(a); };
             _autoRotTimer.Start();
         }
-        SetBandStatus(ev);
-        _map.SetCurrent(ev.CqZone, ev.ItuZone);
+        if (!_visiting) { SetBandStatus(ev); _map.SetCurrent(ev.CqZone, ev.ItuZone); }
         PrefillKnown(call);
         PrefillLocator(call);
         PrefillIota(call);
@@ -1791,7 +1794,7 @@ public sealed partial class MainWindow : Window
         if (Services != null && _s.QrzLookup && call.Length >= 3)
         {
             // dopo una pausa di scrittura, per non chiedere a QRZ ogni lettera
-            var cts = _qrzCts = new CancellationTokenSource();
+            var cts = _qrzCts = new CancellationTokenSource(); int line = _line;
             var svc = Services;
             _ = Task.Run(async () =>
             {
@@ -1799,7 +1802,7 @@ public sealed partial class MainWindow : Window
                 {
                     await Task.Delay(800, cts.Token);
                     var txt = await svc.QrzInfoAsync(call, cts.Token);
-                    Dispatcher.UIThread.Post(() => { if (!cts.IsCancellationRequested && CallText.Trim().ToUpperInvariant() == call) _info3.Text = txt; });
+                    Dispatcher.UIThread.Post(() => InLine(line, () => { if (!cts.IsCancellationRequested && CallText.Trim().ToUpperInvariant() == call) _info3.Text = txt; }));
                 }
                 catch { }
             });
@@ -1965,7 +1968,7 @@ public sealed partial class MainWindow : Window
         if (_session == null || ready == null && CallText.Trim().Length < 3 || Refused()) return;
         if (PaperOn) { PaperLog(taken); return; }
         var q = _session.Add(ready ?? Candidate());
-        _lastLogged = (_session, q.Id);
+        _lastLogged = (_session, q.Id); if (_other != null) TwoSerials.Logged(_line, q.SentNr);
         if (!AskCatBand(q)) Services?.OnQsoLogged(q);   // CAT perso: prima la banda giusta, poi il QSO va in rete
         QtcReminder(q);
         if (_session.Log.Count % 10 == 0) BackupLog();
@@ -1978,7 +1981,7 @@ public sealed partial class MainWindow : Window
 
     // ------------------------------------------------------------------ nominativi in attesa (call stacking)
     /// <summary>Stazioni che hanno risposto mentre se ne lavorava un'altra: Alt+A, o Ctrl+clic nel testo ricevuto, le mette in attesa.</summary>
-    public YaContest.Core.Contest.CallStack Stack { get; } = new();
+    public YaContest.Core.Contest.CallStack Stack { get; private set; } = new();
 
     /// <summary>Valutazione di un nominativo adesso, su questa banda e in questo modo (null se non si può).</summary>
     Evaluation? EvaluateNow(string call)
@@ -2028,6 +2031,7 @@ public sealed partial class MainWindow : Window
             StopCqLoop();
             var exch = Macro(2);
             if (!exch.Contains('!') && !exch.Contains("{CALL}")) exch = Macro(5) + " " + exch;
+            if (_other != null) nr ??= TwoSerials.Following(_line, CurrentBand);
             return SendExpanded(Expand($"{done} TU NOW {exch.Replace("{CR}", " ").Trim()}", next, nr ?? mine + 1, SentRstDefault));
         }, force, () =>
         {
@@ -2081,9 +2085,13 @@ public sealed partial class MainWindow : Window
         foreach (var t in _exch) t.Text = "";
         _sentRstBox.Text = SentRstDefault;
         _autoZone.Clear(); _exchFor.Clear(); _esmCall = ""; _lineCall = _lineSeen = ""; _taken = null;
-        if (!PaperOn) _resNr = 0;   // il numero prenotato è nel log, o resta un buco se il QSO è saltato; col modo carta aspetta il QSO vero
+        if (!PaperHere)   // col modo carta il numero prenotato aspetta il QSO vero
+        {
+            _resNr = 0;   // il numero prenotato è nel log, o resta un buco se il QSO è saltato
+            if (!_txWait) _serials2?.Back(_line);   // SO2R: torna libero per il QSO seguente, su una riga o sull'altra
+        }
         PrefillRst();
-        _map.SetCurrent(0, 0);
+        if (!_visiting) _map.SetCurrent(0, 0);
         _call.Focus();
     }
 
@@ -2094,6 +2102,7 @@ public sealed partial class MainWindow : Window
     /// </summary>
     public void OfferDecodedCall(string call, string why, bool uncertain = false, bool allowAuto = true)
     {
+        if (_other != null && _line == 2) { InLine(1, () => OfferDecodedCall(call, why, uncertain, allowAuto)); return; }   // il decodificatore ascolta la prima radio
         _decCall = call;
         _decUnsure = uncertain;
         _check.SetDecoded(call + (uncertain ? "?" : ""), why);
@@ -2214,7 +2223,7 @@ public sealed partial class MainWindow : Window
         if (e.Key == Key.Escape && e.KeyModifiers == KeyModifiers.None && SearchEsc()) { e.Handled = true; return; }
         // ESC ferma la trasmissione ovunque sia il fuoco (log, spot, testo ricevuto…); solo dalla casella «Cerca nel log» il primo Esc chiude la ricerca
         if (e.Key == Key.Escape && e.KeyModifiers == KeyModifiers.None) { _pauseGuard.Stay(); StopCqLoop(); Services?.AbortTx(); e.Handled = true; if (FocusManager?.GetFocusedElement() is not TextBox) _call.Focus(); return; }
-        if (GlobalKey(e)) { e.Handled = true; return; }
+        if (GlobalKey(e) || LineKey(e)) { e.Handled = true; return; }
         if (FocusManager?.GetFocusedElement() is not TextBox tb || (tb != _call && tb != _sentRstBox && !_exch.Contains(tb))) return;
         if (e.Key is Key.Enter or Key.Space or Key.Tab && RstDone(tb)) { e.Handled = true; return; }
         if (e.Key is Key.Enter or Key.Space or Key.Tab) ConfirmProposed(tb);
@@ -2367,11 +2376,11 @@ public sealed partial class MainWindow : Window
     DispatcherTimer? _rptTimer;
 
     double _cqKHz;
-    double TxKHz => Services?.SplitTxKHz ?? _freqKHz;
+    double TxKHz => SplitTx ?? _freqKHz;
     /// <summary>La radio si è spostata dalla frequenza del CQ automatico (in split conta quella di trasmissione); in trasmissione si guarda alla fine.</summary>
     bool CqMoved() => _cqLoop && Services?.Transmitting != true && CqMove.Moved(_cqKHz, TxKHz, _mode);
 
-    void StopCqLoop() { _cqLoop = false; _rptTimer?.Stop(); ShowCqWait(""); }
+    void StopCqLoop() { _cqLoop = false; if (_visiting) return; _rptTimer?.Stop(); ShowCqWait(""); }
 
     string _cqWhy = "";
     /// <summary>La riga della trasmissione dice perché il CQ automatico non parte; un avviso passeggero le resta davanti, poi torna. Vuoto = non aspetta più.</summary>

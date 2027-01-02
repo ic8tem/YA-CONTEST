@@ -21,8 +21,6 @@ public partial class MainWindow
     {
         _esmBtn.Click += (_, _) => { ToggleEsm(); _call.Focus(); };
         ToolTip.SetTip(_esmBtn, "ESM: Invio manda il messaggio giusto per il punto del QSO e alla fine registra. Spento: Invio registra soltanto");
-        _call.GotFocus += (_, _) => ShowEsm();
-        _call.LostFocus += (_, _) => CheckCall();
         ShowEsm();
     }
 
@@ -55,7 +53,7 @@ public partial class MainWindow
 
     // ------------------------------------------------------------------ di chi è lo scambio nei campi
     /// <summary>Nominativo per cui l'operatore ha scritto (o confermato) ogni campo.</summary>
-    readonly Dictionary<TextBox, string> _exchFor = new();
+    Dictionary<TextBox, string> _exchFor = new();
 
     bool IsStale(TextBox t, string call) => !string.IsNullOrWhiteSpace(t.Text) && _exchFor.TryGetValue(t, out var c) && c.Length > 0 && !EntryLine.SameStation(c, call);
 
@@ -156,6 +154,7 @@ public partial class MainWindow
         _esmBtn.Classes.Set("lit", EsmOn);
         bool active = EsmOn && !PaperOn && _session is { Def.IsStationLog: false };
         if (CallText.Trim().Length == 0) _esmCall = "";
+        if (_visiting) return;   // i tasti F mostrano la riga col fuoco
         var step = active ? EsmFlow.Next(EsmNow(_lastEv?.IsDupe == true)) : EsmStep.Nothing;
         for (int i = 0; i < _fk.Length; i++) _fk[i]?.Classes.Set("next", step.Keys.Contains(i + 1));
     }

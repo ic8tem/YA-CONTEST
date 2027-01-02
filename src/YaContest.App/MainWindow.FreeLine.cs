@@ -13,7 +13,7 @@ public partial class MainWindow
 {
     const double CallWidth = 210, LineWidth = 340;
     const string LineHint = "Scrivi in qualsiasi ordine, per esempio: IK1ABC JN45OM 52R 014";
-    readonly TextBlock _lineInfo = new() { IsVisible = false, FontFamily = Ui.Mono, FontSize = 13, TextTrimming = TextTrimming.CharacterEllipsis };
+    TextBlock _lineInfo = NewLineInfo();
     LineReading? _reading;
     string _readingKey = "";
     string _lineSeen = "", _lineToast = "";

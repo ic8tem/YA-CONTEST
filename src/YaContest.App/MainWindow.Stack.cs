@@ -11,14 +11,14 @@ namespace YaContest.App;
 public partial class MainWindow
 {
     /// <summary>Riga «In attesa» sotto i campi, in CW e fonia; in RTTY c'è quella del Testo ricevuto.</summary>
-    readonly WrapPanel _waitBar = new() { IsVisible = false };
+    WrapPanel _waitBar = new() { IsVisible = false };
 
     /// <summary>Un messaggio solo chiude il QSO e chiama il prossimo: in RTTY sempre, in CW se lo si è scelto, mai in fonia.</summary>
     bool TuNow => _mode == Mode.RTTY || _mode == Mode.CW && _s.CwTuNow;
 
     void ShowStack()
     {
-        _digital.ShowStack();
+        if (!_visiting) _digital.ShowStack();
         FillStack(_waitBar, _mode != Mode.RTTY);
     }
 

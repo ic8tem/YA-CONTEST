@@ -305,7 +305,7 @@ public sealed partial class AppServices
     /// <summary>La radio è in AM solo per dare 10 kHz di IF: per il programma il modo resta CW (o RTTY).</summary>
     public bool If12Active => _if12 != null;
 
-    IcomRadioProfile? If12Radio => _s.RigType == "hamlib" && IcomRadioProfiles.ByHamlib(_s.HamlibModel) is { } p && IcomIfOutput.Has(p) ? p : null;
+    IcomRadioProfile? If12Radio => So2rFocusRadio == 1 && _s.RigType == "hamlib" && IcomRadioProfiles.ByHamlib(_s.HamlibModel) is { } p && IcomIfOutput.Has(p) ? p : null;
 
     bool OpenIf12Panadapter()
     {

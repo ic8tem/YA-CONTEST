@@ -9,8 +9,8 @@ namespace YaContest.App;
 
 public partial class MainWindow
 {
-    readonly CqMemory _cq = new();
-    readonly LeaveGuard _leave = new();
+    CqMemory _cq = new();
+    LeaveGuard _leave = new();
     string _cqContest = "";
     DateTime _cqBackUtc;
     bool _esmRun = true;     // RUN o S&P dell'ultimo bordo disegnato sui tasti F
@@ -67,7 +67,7 @@ public partial class MainWindow
     }
 
     // ------------------------------------------------------------------ S&P: il nominativo di una stazione che non si sente più
-    readonly EntryPlace _place = new();
+    EntryPlace _place = new();
     bool _placeTimer;
 
     /// <summary>
@@ -77,13 +77,13 @@ public partial class MainWindow
     void CheckStationMove()
     {
         if (PaperOn || !_s.ClearOnQsy || _run || _txWait || _freqKHz >= 30000 || _qtc.Active || _session is null or { Def.IsStationLog: true }) return;
-        if (Services?.SplitTxKHz != null || Services?.Transmitting == true) return;
+        if (SplitTx != null || Services?.Transmitting == true) return;
         if (!_place.Left(_freqKHz, CurrentBand, _mode, Services?.If12Active == true) || ExchangeTyped()) return;
         if (_place.Wait(DateTime.UtcNow) is var wait && wait > TimeSpan.Zero)
         {
             if (_placeTimer) return;
-            _placeTimer = true;
-            DispatcherTimer.RunOnce(() => { _placeTimer = false; CheckStationMove(); }, wait + TimeSpan.FromMilliseconds(50));
+            _placeTimer = true; int line = _line;
+            DispatcherTimer.RunOnce(() => InLine(line, () => { _placeTimer = false; CheckStationMove(); }), wait + TimeSpan.FromMilliseconds(50));
             return;
         }
         var call = _place.Call; var khz = _place.KHz;

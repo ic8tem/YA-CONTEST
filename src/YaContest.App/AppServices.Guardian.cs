@@ -59,7 +59,7 @@ public sealed partial class AppServices
     }
 
     /// <summary>In aria, o non si sa ancora se la radio ha smesso. Senza attese: lo chiede il battito.</summary>
-    bool OnAir => _txOn || _cwKbd || Tuning || _ptt?.OnAir == true || _catPtt?.OnAir == true || _cw?.IsSending == true || _fsk?.IsSending == true || Releases().Any(r => r.Pending);
+    bool OnAir => _txOn || _cwKbd || Tuning || _ptt?.OnAir == true || _catPtt?.OnAir == true || _cw?.IsSending == true || _fsk?.IsSending == true || Ptts2().Any(p => p.OnAir) || Releases().Any(r => r.Pending);
 
     /// <summary>A ogni avvio della radio: da quali apparati togliere la trasmissione. Con IP-TRX-CTRL nessuno: caduto il collegamento, la toglie il server.</summary>
     void TellGuard()
@@ -85,6 +85,7 @@ public sealed partial class AppServices
             if (_s.PttMethod is "dtr" or "rts") Port("linea", PttPortName);
             if (_s.RttyTx.StartsWith("fsk", StringComparison.Ordinal)) Port("linea", _s.RttyFskPort.Length > 0 ? _s.RttyFskPort : PttPortName);
             if (_s.TxAudioTci) l.Add(new("tci", _s.TciAddress.Trim()));
+            GuardRadio2(l, Port);
         }
         GuardSay(TxGuard.Line(l));
     }
@@ -101,7 +102,7 @@ public sealed partial class AppServices
     Task ReleaseAll()
     {
         var all = new List<Task> { Task.Run(() => Safe(AbortTx)) };
-        foreach (var p in new[] { _ptt, _catPtt }.Distinct()) if (p != null && (p.OnAir || p.Retry.Pending)) all.Add(p.ForceOffAsync());
+        foreach (var p in new[] { _ptt, _catPtt }.Concat(Ptts2()).Distinct()) if (p != null && (p.OnAir || p.Retry.Pending)) all.Add(p.ForceOffAsync());
         return Task.WhenAll(all);
     }
 

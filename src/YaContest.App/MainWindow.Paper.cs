@@ -27,8 +27,10 @@ public sealed partial class MainWindow
     MenuItem? _paperItem;
 
     public bool PaperOn => _paper.On;
+    /// <summary>La riga che si legge adesso è quella della carta: con SO2R sta sempre sulla radio 1, e la riga dell'altra radio (InLine) resta com'era.</summary>
+    bool PaperHere => PaperOn && (!_visiting || !Avalonia.Threading.Dispatcher.UIThread.CheckAccess());
     /// <summary>La banda della radio, anche col modo carta acceso.</summary>
-    public string RadioBand => PaperOn ? Band.FromKHz(_rigNow.KHz)?.Name ?? CurrentBand : CurrentBand;
+    public string RadioBand => PaperHere ? Band.FromKHz(_rigNow.KHz)?.Name ?? CurrentBand : CurrentBand;
 
     /// <summary>Comando che col modo carta acceso non ha senso: lo dice. Vero = fermarsi.</summary>
     public bool PaperBlocks()
@@ -91,6 +93,7 @@ public sealed partial class MainWindow
         if (Refused() || PaperLineBusy()) return;
         if (_qtc.Active) { Toast("Chiudi prima i QTC, poi accendi il modo carta"); return; }
         StopSending();
+        if (_line == 2 && !FocusLine(1)) return;   // SO2R: la carta sta nella prima riga
         _rigNow = (_freqKHz, _mode); _paperFile = s.FilePath; _paperTold = "";
         _paper.Start(s.Log.Count == 0 ? null : s.Log.Max(q => q.TimeUtc));
         _paperTime.Text = ""; _paperNr.Text = "";

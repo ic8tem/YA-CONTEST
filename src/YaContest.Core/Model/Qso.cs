@@ -40,6 +40,10 @@ public sealed class Qso
     public string RcvdRst { get; set; } = "";
     /// <summary>Scambio ricevuto, campo per campo (es. ["15"] per CQ WW, ["JN70FQ"] per VHF).</summary>
     public string[] RcvdExch { get; set; } = Array.Empty<string>();
+    /// <summary>La sigla che conta al posto di quella ricevuta, scelta dall'operatore dove una sola può voler dire due moltiplicatori («NL» dal
+    /// Labrador: LB o NF, vedi <see cref="Contest.CodeQuestion"/>). In <see cref="RcvdExch"/> resta quella ricevuta. Null = non scelta o non serve.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string? RcvdAs { get; set; }
     public int SentNr { get; set; }
     public string Operator { get; set; } = "";
     public int Radio { get; set; } = 1;

@@ -224,6 +224,12 @@ public sealed class ExchangeField
     /// <summary>Sigle che in questo contest sono lo stesso moltiplicatore: sigla scritta → sigla che conta (ARRL DX: NL → NF).
     /// Nel log resta quella scritta. Sta qui e non nell'elenco perché in altri contest le stesse sigle sono separate.</summary>
     public Dictionary<string, string>? Same { get; set; }
+    /// <summary>Sigle che da certi nominativi possono voler dire due moltiplicatori: si chiede all'operatore (CQ 160, ARRL DX: «NL» da un VO2).
+    /// Vince su <see cref="Same"/>, che resta per chi ha un programma più vecchio.</summary>
+    public List<AskRule>? Ask { get; set; }
+    /// <summary>Nel Cabrillo va la sigla dell'elenco ufficiale e non quella ricevuta, se il regolamento lo chiede (Sweepstakes, regola 4.5: «send and
+    /// log the abbreviations in the ARRL Contest Multipliers List»): NT → TER. Nel log resta quella ricevuta.</summary>
+    public bool CabrilloListCode { get; set; }
     /// <summary>Campo "ituzone" in cui le stazioni delle associazioni mandano la loro sigla invece della zona (IARU HF: DARC, AC, R1).</summary>
     public bool Hq { get; set; }
 

@@ -413,7 +413,7 @@ public sealed partial class RadioDialog : FormDialog
     readonly ComboBox _incomplete;
     static readonly Dictionary<string, string> EnterModes = new() { ["esm"] = "ESM (come N1MM)", ["ct"] = "Stile CT/QARTest" };
     readonly CheckBox _nrOn; readonly ComboBox _nrOut; readonly NumericUpDown _nrMix, _nrBuf, _recBef, _recAft, _recGb; readonly CheckBox _recOn, _heardOn;
-    readonly CheckBox _autoRun, _clearQsy, _tuNow, _spaceSkips, _freeEntry, _workDupes, _askMissing, _ruleBanner, _lateZero, _todo, _opBar, _markLoc, _locCty, _unkCty, _variant, _bridge, _cwDec, _cwDeep, _cutNr, _swRender, _cwAutoCall, _askOn, _callRes, _catWarn;
+    readonly CheckBox _autoRun, _clearQsy, _tuNow, _spaceSkips, _freeEntry, _workDupes, _askMissing, _codeAsk, _ruleBanner, _lateZero, _todo, _opBar, _markLoc, _locCty, _unkCty, _variant, _bridge, _cwDec, _cwDeep, _cutNr, _swRender, _cwAutoCall, _askOn, _callRes, _catWarn;
     readonly NumericUpDown _askCh, _askSnr;
     readonly TextBox _rigctld, _hamlibPath;
     readonly CheckBox _sdrOn, _sdrDiv, _sdrAgc, _sdrXvtr, _sdrXvtrInv, _sdrSameXvtr, _sdrLoLock, _txBeacons;
@@ -474,6 +474,8 @@ public sealed partial class RadioDialog : FormDialog
         _variant = Row("Con e senza /P", new CheckBox { IsChecked = s.CallVariantWarn, Content = "Avvisa se la stazione è già a log con o senza /P, /QRP, /M, /A" });
         _askMissing = Row("Manca un pezzo", new CheckBox { IsChecked = s.EsmAskMissing, Content = "Con ESM Invio chiede solo quello: LOC? o NR?" },
             "In RUN, nei contest col locatore. Spento, o se mancano tutt'e due: AGN. I testi si cambiano in Messaggi.");
+        _codeAsk = Row("NL dal Labrador", new CheckBox { IsChecked = s.CodeAsk, Content = "Chiede sotto i campi se vale Labrador (Alt+1) o Terranova (Alt+2)" },
+            "Nei contest che li contano separati (CQ 160, ARRL DX, ARRL 10, ARRL RTTY, CQ WW RTTY). Spento: avvisa soltanto, e il QSO resta senza moltiplicatore finché non scegli con Ctrl+tasto destro sul QSO.");
         _workDupes = Row("Doppi in RUN", new CheckBox { IsChecked = s.WorkDupes, Content = "Lavora i doppi in RUN" },
             "Con ESM Invio fa il giro normale anche con un doppio: spesso chi richiama non ti ha nel suo log. Spento: Invio manda il tasto con «QSO B4» (di serie F7).");
         _ruleBanner = Row("Modo o banda non ammessi", new CheckBox { IsChecked = s.RuleBanner, Content = "Avviso sotto i campi, guardando la banda in uso" }, "Solo un avviso: il QSO si registra lo stesso.");
@@ -784,7 +786,7 @@ public sealed partial class RadioDialog : FormDialog
         _s.AutoRunSp = _autoRun.IsChecked == true; _s.ClearOnQsy = _clearQsy.IsChecked == true; _s.CwTuNow = _tuNow.IsChecked == true; _s.WorkDupes = _workDupes.IsChecked == true; _s.CatLostWarn = _catWarn.IsChecked == true;
         _s.TxMaxSeconds = (int)(_txMax.Value ?? 120);
         _s.RigDataMeans = DataMeans.FirstOrDefault(a => a.Label == _dataMeans.SelectedItem as string).Key ?? "contest";
-        _s.EsmAskMissing = _askMissing.IsChecked == true; _s.RuleBanner = _ruleBanner.IsChecked == true; _s.LateZero = _lateZero.IsChecked == true;
+        _s.EsmAskMissing = _askMissing.IsChecked == true; _s.CodeAsk = _codeAsk.IsChecked == true; _s.RuleBanner = _ruleBanner.IsChecked == true; _s.LateZero = _lateZero.IsChecked == true;
         _s.UnfinishedList = _todo.IsChecked == true; _s.OperatorBar = _opBar.IsChecked == true; _s.MarkUnconfirmedLoc = _markLoc.IsChecked == true; _s.LocatorCountryWarn = _locCty.IsChecked == true;
         _s.UnknownCountryWarn = _unkCty.IsChecked == true; _s.CallVariantWarn = _variant.IsChecked == true;
         if (_rigs.FirstOrDefault(r => r.Label == _modelCb.SelectedItem as string) is { } rig) _s.HamlibModel = rig.Model;
@@ -1462,7 +1464,7 @@ public sealed class QsoEditDialog : FormDialog
     readonly List<(TextBox Box, string Kind)> _rcvd = new();
     readonly TextBox? _rcvdExtra, _myRefs;
     readonly ComboBox _mode;
-    readonly ComboBox? _tx;
+    readonly ComboBox? _tx, _as;
     readonly CheckBox _xqso; readonly CheckBox? _noCat, _locUnc;
     public QsoEditDialog(Qso q, ContestSession s) : base("Modifica QSO", 600, 470)
     {
@@ -1491,6 +1493,11 @@ public sealed class QsoEditDialog : FormDialog
         if (q.RcvdExch.Length > fields.Count || fields.Count == 0)
             _rcvdExtra = Row("Ricevuto: altro (separato da spazi)", Tb(string.Join(" ", q.RcvdExch.Skip(fields.Count)), true));
         if (Activation.Is(s.Def)) _myRefs = Row("Le mie referenze", Tb(q.MyRefs ?? s.Header?.MyRefs, true), "Dove ero in questo QSO; più d'una separate da virgola.");
+        if (s.Engine.QuestionFor(q) is { } ask)
+        {
+            var names = ask.Choices.Select(c => c.Name).Prepend("da decidere").ToArray();
+            _as = Row($"{ask.Rule.Value} vale", Combo(names, names[1 + ask.Choices.ToList().FindIndex(c => c.Code == ask.Answer)]), "Quale moltiplicatore conta. Lo scambio ricevuto resta quello scritto sopra.");
+        }
         if (q.LocUnconfirmed) _locUnc = Row("Locatore non confermato", new CheckBox { IsChecked = true, Content = "Viene da una banca dati, non sentito" }, "Togli il segno se l'hai sentito davvero; cambiando il locatore si toglie da solo.");
         _sentRst = Row("RST inviato", Tb(q.SentRst));
         _sentNr = Row("Progressivo inviato", Tb(q.SentNr.ToString()));
@@ -1544,6 +1551,7 @@ public sealed class QsoEditDialog : FormDialog
         while (rc.Count > 0 && rc[^1].Length == 0) rc.RemoveAt(rc.Count - 1);
         _q.RcvdExch = rc.ToArray();
         if (_myRefs != null && Activation.Clean(_myRefs.Text) is var mr && mr != (_orig.MyRefs ?? _s.Header?.MyRefs ?? "")) _q.MyRefs = mr;
+        if (_as != null) _q.RcvdAs = _s.Engine.QuestionFor(_q)?.Choices.ElementAtOrDefault(_as.SelectedIndex - 1)?.Code;   // nominativo o sigla corretti: non serve più
         int li = _rcvd.FindIndex(r => r.Kind is "locator" or "locator4");
         _q.LocUnconfirmed = _locUnc?.IsChecked == true && li >= 0 && _q.Exch(li) == _orig.Exch(li).ToUpperInvariant();
         int ri = _rcvd.FindIndex(r => r.Kind == "rst");
@@ -1597,6 +1605,7 @@ public sealed class HelpDialog : Window
         ("", "da 50 MHz in su, se gli hai già risposto: fra i QSO «Da finire», col numero di nuovo libero; un clic rimette tutto"),
         ("Alt+D", "in gruppo (IAC), con «Copia dal log precedente» aperto: la prima stazione da rifare va nei campi"),
         ("Alt+V / Alt+Maiusc+V", "rapporto ricevuto / inviato: scrivi la seconda cifra (2 → 52); Invio o Spazio torna dov'eri"),
+        ("Alt+1 / Alt+2", "con la domanda «NL da VO2…» sotto i campi: Labrador / Terranova"),
         ("Ctrl+Maiusc+Z", "annulla l'ultima modifica al log"),
         ("", "TRASMISSIONE"),
         ("F1–F12", "macro (CW, RTTY) o messaggi vocali (SSB)"),

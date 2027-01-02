@@ -4,7 +4,7 @@
  "cabrillo": "NCCC-SPRINT-CW",
  "sponsor": "NCCC - Northern California Contest Club",
  "rulesUrl": "https://ncccsprint.com/rules.html",
- "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20 (nome Cabrillo non indicato dal regolamento: DA VERIFICARE)",
+ "rulesVersion": "2026 · verificato sul regolamento ufficiale il 2026-12-20, paesi riletti il 2027-01-02 (nome Cabrillo non indicato dal regolamento: DA VERIFICARE)",
  "when": "ogni venerdì 02:30–03:00 UTC (giovedì sera in Nord America, ora legale ignorata)",
  "modes": [
   "CW"
@@ -23,7 +23,11 @@
     "NA"
    ],
    "countries": [
-    "KH6"
+    "KH6",
+    "9Y",
+    "P4",
+    "PJ2",
+    "PJ4"
    ]
   },
   "W/VE": {
@@ -63,7 +67,7 @@
     "id": "qth",
     "kind": "qth",
     "label": "Stato/Prov./Paese",
-    "list": "naqp_mults",
+    "list": "nccc_mults",
     "listWarnOnly": true,
     "same": {
      "NF": "NL",
@@ -71,7 +75,14 @@
      "PQ": "QC",
      "QUE": "QC",
      "PEI": "PE",
-     "NWT": "NT"
+     "NWT": "NT",
+     "9Z": "9Y",
+     "PJ": "PJ2",
+     "PJ0": "PJ2",
+     "PJ1": "PJ2",
+     "PJ3": "PJ2",
+     "PJ4": "PJ2",
+     "PJ9": "PJ2"
     }
    }
   ]
@@ -109,20 +120,20 @@
   },
   {
    "id": "paese",
-   "label": "Paese NA",
+   "label": "Paese",
    "source": "rcvd:qth",
    "per": "band",
    "when": {
     "his": "NA&!W/VE"
    },
-   "regex": "^(4U1U|6Y|8P|C6|CM|CY9|CY0|FG|FJ|FM|FO|FP|FS|HH|HI|HK0|HP|HR|J3|J6|J7|J8|KG4|KP1|KP2|KP4|KP5|OX|PJ5|PJ7|TG|TI|TI9|V2|V3|V4|VP2E|VP2M|VP2V|VP5|VP9|XE|XF4|YN|YS|YV0|ZF|HI3)$"
+   "regex": "^(4U1U|6Y|8P|C6|CM|CY9|CY0|FG|FJ|FM|FO|FP|FS|HH|HI|HK0|HP|HR|J3|J6|J7|J8|KG4|KP1|KP2|KP4|KP5|OX|PJ5|PJ7|TG|TI|TI9|V2|V3|V4|VP2E|VP2M|VP2V|VP5|VP9|XE|XF4|YN|YS|YV0|ZF|HI3|9Y|P4|PJ2)$"
   }
  ],
  "score": "pointsTimesMults",
  "logFormat": "cabrillo",
- "notes": "Sprint settimanale di 30 minuti (regole del NA CW Sprint con modifiche): 1810–1820, 3540–3545, 7040–7045, 14040–14045, 21040–21045 kHz. Scambio: progressivo, nome e località (stato/provincia; fuori dal Nord America \"DX\"). Valido solo un QSO con almeno una stazione nordamericana. Moltiplicatori come nel NAQP più DC (e 9Y/9Z, P4, PJ0-4/PJ9), contati per banda. Punteggio = QSO × somma dei moltiplicatori di ogni banda. Potenza massima 100 W; skimmer e cluster vietati; regola del QSY di 1 kHz per chi chiama e per chi risponde (il programma non la controlla); non si può rispondere a un CQ dopo le 03:00:00. Le regole possono cambiare di settimana in settimana (vedi la pagina \"Next NS\"). Niente log Cabrillo: il punteggio si pubblica su 3830scores.com entro 48 ore.",
+ "notes": "Sprint settimanale di 30 minuti (regole del NA CW Sprint con modifiche): 1810–1820, 3540–3545, 7040–7045, 14040–14045, 21040–21045 kHz. Scambio: progressivo, nome e località (stato/provincia; fuori dal Nord America \"DX\"). Valido solo un QSO con almeno una stazione nordamericana. Moltiplicatori come nel NAQP più DC, contati per banda. Solo in questo contest contano come Nord America anche Trinidad e Tobago (9Y, 9Z), Aruba (P4) e le vecchie Antille Olandesi (PJ0-4 e PJ9: Curaçao e Bonaire), che nel regolamento sono un moltiplicatore solo: qui PJ2. Punteggio = QSO × somma dei moltiplicatori di ogni banda. Potenza massima 100 W; skimmer e cluster vietati; regola del QSY di 1 kHz per chi chiama e per chi risponde (il programma non la controlla); non si può rispondere a un CQ dopo le 03:00:00. Le regole possono cambiare di settimana in settimana (vedi la pagina \"Next NS\"). Niente log Cabrillo: il punteggio si pubblica su 3830scores.com entro 48 ore.",
  "rules": {
-  "source": "https://ncccsprint.com/rules.html (NS - CW Rules, regole \"nominali\" in vigore, che possono cambiare di settimana in settimana) + regole NCJ NA CW Sprint 2027 a cui rimandano, verificato il 2026-12-20",
+  "source": "https://ncccsprint.com/rules.html (NS - CW Rules, regole \"nominali\" in vigore, che possono cambiare di settimana in settimana) + regole NCJ NA CW Sprint 2027 a cui rimandano, verificato il 2027-01-02",
   "forbidden": [
    {
     "when": {

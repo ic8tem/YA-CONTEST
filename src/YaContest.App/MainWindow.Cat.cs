@@ -66,6 +66,7 @@ public partial class MainWindow
         }
         sv.OnQsoLogged(q);
         _call.Focus();
+        AskCode(q);
     }
 }
 

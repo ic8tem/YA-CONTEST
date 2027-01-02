@@ -54,12 +54,16 @@
     "label": "Sezione",
     "list": "arrl_sections",
     "listWarnOnly": true,
+    "cabrilloListCode": true,
     "same": {
      "NF": "NL",
      "LB": "NL",
      "PQ": "QC",
      "QUE": "QC",
-     "PEI": "PE"
+     "PEI": "PE",
+     "NT": "TER",
+     "NU": "TER",
+     "YT": "TER"
     }
    }
   ],

@@ -285,8 +285,30 @@ public sealed class ScoringEngine
     {
         for (int i = 0; i < x.Fields.Count; i++)
             if (x.Fields[i].Id == id || x.Fields[i].Kind == id)
-                return i < x.Q.RcvdExch.Length ? x.Fields[i].Canonical(x.Q.RcvdExch[i]) : "";
+                return i < x.Q.RcvdExch.Length ? Counted(x.Fields[i], x.Q, i) : "";
         return "";
+    }
+
+    /// <summary>Il valore che conta per punti e moltiplicatori; "" se la sigla va chiesta all'operatore e non ha ancora risposto.</summary>
+    static string Counted(ExchangeField f, Qso q, int i) =>
+        AskOf(f, q, i) is { } a ? a.Choices.FirstOrDefault(c => c.Code.Equals(q.RcvdAs, StringComparison.OrdinalIgnoreCase))?.Code ?? "" : f.Canonical(q.RcvdExch[i]);
+
+    static AskRule? AskOf(ExchangeField f, Qso q, int i)
+    {
+        if (f.Ask == null || i >= q.RcvdExch.Length) return null;
+        var v = (q.RcvdExch[i] ?? "").Trim();
+        return f.Ask.FirstOrDefault(a => a.Value.Equals(v, StringComparison.OrdinalIgnoreCase) && Rx(a.Call).IsMatch(CtyDat.EffectiveCall(q.Call.Trim().ToUpperInvariant())));
+    }
+
+    /// <summary>La domanda da fare all'operatore su questo QSO (<see cref="ExchangeField.Ask"/>), con la risposta se c'è già; null = niente da chiedere.</summary>
+    public CodeQuestion? QuestionFor(Qso q)
+    {
+        if (!Def.Rcvd.Values.Any(l => l.Any(f => f.Ask != null))) return null;
+        var fs = FieldsFor(q.Call, q.RcvdExch);
+        for (int i = 0; i < fs.Count; i++)
+            if (AskOf(fs[i], q, i) is { } a)
+                return new CodeQuestion(q.Call.Trim().ToUpperInvariant(), a, Counted(fs[i], q, i) is { Length: > 0 } code ? code : null);
+        return null;
     }
 
     /// <summary>Riferimento IOTA nella forma ufficiale "EU-031": "EU031", "eu 31" e simili sono lo stesso
@@ -678,10 +700,10 @@ public sealed class ScoringEngine
     /// <summary>Punteggio di un operatore dopo l'ultimo calcolo; di tutto il log dove non si opera ognuno col suo nominativo.</summary>
     public ScoreResult ScoreOf(string op) => _state is { } st ? Finish(Part(st, op), null) : new ScoreResult();
 
-    readonly record struct QsoPrint(Qso Q, string Call, string Band, Mode Mode, string[] Rcvd, DateTime Time, bool XQso)
+    readonly record struct QsoPrint(Qso Q, string Call, string Band, Mode Mode, string[] Rcvd, string? As, DateTime Time, bool XQso)
     {
-        public static QsoPrint Of(Qso q) => new(q, q.Call, q.Band, q.Mode, q.RcvdExch, q.TimeUtc, q.XQso);
-        public bool Same(Qso q) => ReferenceEquals(q, Q) && ReferenceEquals(q.Call, Call) && ReferenceEquals(q.Band, Band) && q.Mode == Mode && ReferenceEquals(q.RcvdExch, Rcvd) && q.TimeUtc == Time && q.XQso == XQso;
+        public static QsoPrint Of(Qso q) => new(q, q.Call, q.Band, q.Mode, q.RcvdExch, q.RcvdAs, q.TimeUtc, q.XQso);
+        public bool Same(Qso q) => ReferenceEquals(q, Q) && ReferenceEquals(q.Call, Call) && ReferenceEquals(q.Band, Band) && q.Mode == Mode && ReferenceEquals(q.RcvdExch, Rcvd) && q.RcvdAs == As && q.TimeUtc == Time && q.XQso == XQso;
     }
 
     readonly record struct StationPrint(string Call, string Country, string Continent, int Cq, int Itu, string Locator, string Iota, string Province, double Power, string Member, string State, string Section)
@@ -1302,12 +1324,14 @@ public sealed class ScoringEngine
     /// <summary>Progressivo a 3 cifre: gli zeri mancanti si aggiungono davanti ("7" → "007"), mai dietro ("102" resta "102").</summary>
     public static string PadSerial(string v) => v.Length is > 0 and < 3 && v.All(char.IsDigit) ? v.PadLeft(3, '0') : v;
 
-    /// <summary>Scambio ricevuto con i progressivi a 3 cifre, per il Cabrillo.</summary>
+    /// <summary>Scambio ricevuto come va nel Cabrillo: progressivi a 3 cifre e, dove il regolamento la chiede, la sigla dell'elenco ufficiale
+    /// (<see cref="ExchangeField.CabrilloListCode"/>).</summary>
     public string[] RcvdWithPaddedSerials(Qso q)
     {
         var f = FieldsFor(q.Call, q.RcvdExch);
         var r = (string[])q.RcvdExch.Clone();
-        for (int i = 0; i < r.Length && i < f.Count; i++) if (f[i].Kind == "serial" && r[i] != null) r[i] = PadSerial(r[i]);
+        for (int i = 0; i < r.Length && i < f.Count; i++)
+            if (r[i] != null) r[i] = f[i].Kind == "serial" ? PadSerial(r[i]) : f[i].CabrilloListCode ? f[i].Canonical(r[i]) : r[i];
         return r;
     }
 

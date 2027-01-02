@@ -533,7 +533,7 @@ public sealed partial class MainWindow : Window
         row.Children.Add(_exchPanel);
         // pulsanti QTC (solo WAE): accanto ai campi, o sotto se la finestra è stretta
         var wrap = new WrapPanel(); row.Margin = new Thickness(0, 0, 14, 0); wrap.Children.Add(row); wrap.Children.Add(QtcButtons());
-        left.Children.Add(wrap); left.Children.Add(_lineInfo); left.Children.Add(RuleBar());
+        left.Children.Add(wrap); left.Children.Add(_lineInfo); left.Children.Add(RuleBar()); left.Children.Add(CodeBar());
         var info = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, Spacing = 2, Margin = new Thickness(2, 0, 0, 0) };
         info.Children.Add(_info1); info.Children.Add(_info2); info.Children.Add(_info3); info.Children.Add(_infoDec); info.Children.Add(_waitBar); info.Children.Add(_todoBar); info.Children.Add(_groupBar);
         _info2.TextWrapping = TextWrapping.Wrap; _info2.MaxLines = 2;   // avvisi e QTC insieme: su una finestra stretta vanno su due righe
@@ -1369,7 +1369,7 @@ public sealed partial class MainWindow : Window
         _radioInfo.Text = cut > 0 ? rs[..cut] + "\n" + rs[(cut + 3)..] : rs;
         ShowFKeys();
         SetBandStatus(_lastEv);
-        ShowEsm(); ShowRule(); ShowOther();
+        ShowEsm(); ShowRule(); ShowCode(); ShowOther();
     }
 
     static string Short(string? s) => string.IsNullOrEmpty(s) ? "" : s.Length > 14 ? s[..14] + "…" : s;
@@ -1602,6 +1602,7 @@ public sealed partial class MainWindow : Window
         {
             var lc = new MenuItem { Header = "Locatore confermato" }; lc.Click += (_, _) => ConfirmLocator(lq); menu.Items.Add(lc);
         }
+        if (!isQtc && (_grid.SelectedItem as LogRow)?.Q is { } nq && CodeItem(nq) is { } ci) menu.Items.Add(ci);
         if (!isQtc && (_grid.SelectedItem as LogRow)?.Q is { } cq) foreach (var mi in CallExceptionItems(cq.Call)) menu.Items.Add(mi);
         if (!isQtc && (_grid.SelectedItem as LogRow)?.Q is { } rq && Services is { } sv)
         {
@@ -1974,7 +1975,7 @@ public sealed partial class MainWindow : Window
         if (PaperOn) { PaperLog(taken); return; }
         var q = _session.Add(ready ?? Candidate());
         _lastLogged = (_session, q.Id); if (_other != null) TwoSerials.Logged(_line, q.SentNr);
-        if (!AskCatBand(q)) Services?.OnQsoLogged(q);   // CAT perso: prima la banda giusta, poi il QSO va in rete
+        if (!AskCatBand(q)) { Services?.OnQsoLogged(q); AskCode(q); }   // CAT perso: prima la banda giusta, poi il QSO va in rete
         QtcReminder(q);
         if (_session.Log.Count % 10 == 0) BackupLog();
         if (!keep) Wipe(); else { _resNr = 0; UpdateSentInfo(); }

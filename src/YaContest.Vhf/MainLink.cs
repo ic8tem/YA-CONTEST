@@ -33,6 +33,8 @@ public sealed class MainLink : IDisposable
     public bool Connected => _tcp?.Connected == true;
     public event Action? Changed;
     public event Action? Lost;
+    /// <summary>YA-CONTEST si aggiorna e chiede di chiudersi al modulo che ha aperto lui.</summary>
+    public event Action? Quit;
     /// <summary>QSO registrato nel principale (nominativo, banda): chiude gli sked con quella stazione.</summary>
     public event Action<string, string>? QsoLogged;
 
@@ -105,6 +107,7 @@ public sealed class MainLink : IDisposable
             case "rotaz" when e.TryGetProperty("az", out var az) && az.TryGetDouble(out var a): RotorAz = a; RotorChanged?.Invoke(a); return;
             case "rotaznone": RotorAz = null; RotorChanged?.Invoke(double.NaN); return;
             case "rotorhand": RotorHand?.Invoke(); return;
+            case "quit": Quit?.Invoke(); return;
             case "moon": MoonOn = e.TryGetProperty("on", out var mo) && mo.ValueKind == JsonValueKind.True; MoonWaiting = e.TryGetProperty("waiting", out var mw) && mw.ValueKind == JsonValueKind.True; MoonChanged?.Invoke(); return;
             case "spot":
                 var sp = new LinkSpot(S("call").ToUpperInvariant(), S("loc").ToUpperInvariant(), e.TryGetProperty("freqKHz", out var fk) && fk.TryGetDouble(out var f) ? f : 0,

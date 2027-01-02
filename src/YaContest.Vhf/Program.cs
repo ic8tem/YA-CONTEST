@@ -12,9 +12,13 @@ namespace YaContest.Vhf;
 
 internal static class Program
 {
+    /// <summary>Aperto da YA-CONTEST e non dall'utente: non prende la tastiera e si chiude insieme a lui, senza avvisi.</summary>
+    public static bool Auto { get; private set; }
+
     [STAThread]
     public static void Main(string[] args)
     {
+        Auto = args.Contains(YaContest.Core.Model.StationBands.ModuleAutoArg);
         VhfLog.Begin(args);
         AppBuilder.Configure<VhfApp>().UsePlatformDetect().StartWithClassicDesktopLifetime(args);
     }
@@ -52,7 +56,8 @@ public sealed class VhfApp : Application
             d.ShutdownMode = ShutdownMode.OnMainWindowClose;
             var running = Task.Run(() => MainLink.MainRunningAsync()).GetAwaiter().GetResult();   // fuori dal thread dell'interfaccia: niente stallo
             VhfLog.Write(YaContest.Core.Diag.LogTopic.Contest, "Avvio", running ? "programma principale trovato" : "programma principale NON trovato");
-            d.MainWindow = running ? new VhfWindow() : NotRunning();
+            if (!running && Program.Auto) Environment.Exit(0);   // chiuso intanto
+            d.MainWindow = running ? new VhfWindow { ShowActivated = !Program.Auto } : NotRunning();
         }
         base.OnFrameworkInitializationCompleted();
     }

@@ -1,5 +1,6 @@
 // YA-CONTEST — GPL-3.0-or-later
 // Verifica guidata delle impostazioni: apertura all'avvio in una nuova installazione, voci di menu, un avviso alla volta.
+// Prima della guida viene «Bande di questa postazione», la prima volta su ogni PC (MainWindow.StationBands.cs).
 using Avalonia.Controls;
 using Avalonia.Threading;
 using YaContest.Core.Contest;
@@ -22,13 +23,17 @@ public sealed partial class MainWindow
     /// <summary>L'avviso che si vede adesso nella barra in basso («» = nessuno).</summary>
     public string ToastNow => _toastTimer?.IsEnabled == true ? _toastShown : "";
 
-    /// <summary>All'avvio: vero se la guida si apre (e prende il posto della finestra «Stazione»). Aspetta gli avvisi già aperti.</summary>
-    bool GuideAtStart()
+    /// <summary>All'avvio: vero se si aprono le bande della postazione o la guida, una dopo l'altra. Aspetta gli avvisi già aperti.
+    /// <paramref name="station"/>: la finestra «Stazione», se manca il nominativo e la guida non c'è.</summary>
+    bool GuideAtStart(Action station)
     {
-        if (!SetupGuide.ShowAtStart(_s.Guide, _s.GuideOn, SetupGuide.OpenedWithFile(Environment.GetCommandLineArgs().Skip(1)), ContestRunningNow())) return false;
+        bool file = SetupGuide.OpenedWithFile(Environment.GetCommandLineArgs().Skip(1)), running = ContestRunningNow();
+        bool guide = SetupGuide.ShowAtStart(_s.Guide, _s.GuideOn, file, running), bands = StationBands.AskAtStart(_s.StationBandsOn, SavedBands, file, running);
+        if (!guide && !bands) return false;
         _guideWaiting = true;
+        Action next = guide ? OpenGuide : () => { GuideEnded(); station(); };
         var t = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(300) };
-        t.Tick += (_, _) => { if (OwnedWindows.Any(w => w.IsVisible)) return; t.Stop(); OpenGuide(); };
+        t.Tick += (_, _) => { if (_bandsOpen || OwnedWindows.Any(w => w.IsVisible)) return; t.Stop(); if (bands && SavedBands == null) OpenStationBands(true, next); else next(); };
         t.Start();
         return true;
     }
@@ -47,11 +52,16 @@ public sealed partial class MainWindow
         _guide = new SetupGuideWindow(this, _s);
         _ = _guide.ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() =>
         {
-            _guide = null; _guideWaiting = false;
-            var next = _afterGuide.ToList(); _afterGuide.Clear();
-            foreach (var a in next) try { a(); } catch (Exception ex) { Diagnostics.Write("Avviso d'avvio", ex); }
+            GuideEnded();
             _call.Focus();
         }));
+    }
+
+    void GuideEnded()
+    {
+        _guide = null; _guideWaiting = false;
+        var next = _afterGuide.ToList(); _afterGuide.Clear();
+        foreach (var a in next) try { a(); } catch (Exception ex) { Diagnostics.Write("Avviso d'avvio", ex); }
     }
 
     /// <summary>Dopo «Stazione» e «Macro» aperte dalla guida: come dal menu Impostazioni.</summary>

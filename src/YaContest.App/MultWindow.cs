@@ -132,7 +132,7 @@ public sealed class MultWindow : Window
         var s = _w.Session;
         if (s == null) { _body.Children.Add(Ui.Text("Nessun contest aperto", 13)); return; }
         if (s.Def.Mults.Count == 0) { _body.Children.Add(Ui.Text("Questo contest non ha moltiplicatori.", 13)); return; }
-        var bands = s.Def.Bands.Count > 0 ? s.Def.Bands.ToList() : s.Log.Select(q => q.Band).Distinct().ToList();
+        var bands = s.Def.Bands.Count > 0 ? _w.ShownBands(s.Def.Bands) : s.Log.Select(q => q.Band).Distinct().ToList();
         static string DefMode(string x) => x.ToUpperInvariant() switch { "CW" => "CW", "SSB" or "PH" or "FM" or "AM" => "SSB", _ => "DIG" };
         var modes = (s.Def.Modes.Count > 0 ? s.Def.Modes.Select(DefMode) : s.Log.Select(q => ModeCol(q.Mode))).Distinct()
             .OrderBy(m => m == "CW" ? 0 : m == "SSB" ? 1 : 2).ToList();

@@ -233,9 +233,9 @@ public partial class MainWindow
     /// <summary>Tasto vocale della serie in uso.</summary>
     int Vk(int k) => _s.VoiceKey(k, _run);
 
-    /// <summary>Testo (o etichetta) del tasto nella sua versione S&amp;P; "" se non c'è.</summary>
-    string SpText(int k) => MacroGroup() != "SSB" ? _s.Macros.GetValueOrDefault($"{MacroSeries.Sp}{MacroGroup()}.F{k}") ?? ""
-        : _s.VoiceFor(k + MacroSeries.SpVoice) is { IsEmpty: false } v ? (v.Label + " " + v.Text + " " + v.WavPath).Trim() : "";
+    /// <summary>Testo (o etichetta) del tasto nella sua versione S&amp;P; "" se in S&amp;P parte un messaggio di RUN.</summary>
+    string SpText(int k) => MacroGroup() != "SSB" ? _s.Pick(MacroGroup(), k, false) is { IsSp: true } p ? p.Text : ""
+        : _s.VoiceKey(k, false) is var vk && vk != k && _s.VoiceFor(vk) is { } v ? (v.Label + " " + v.Text + " " + v.WavPath).Trim() : "";
 
     /// <summary>Pulsanti F con la serie in uso; in corsivo quelli che in S&amp;P hanno un messaggio loro.</summary>
     void ShowFKeys()
@@ -246,7 +246,8 @@ public partial class MainWindow
             var label = MacroGroup() != "SSB" ? Macro(k) : _s.VoiceFor(Vk(k))?.Label is { Length: > 0 } l ? l : _s.VoiceFor(k)?.Label;
             _fk[k - 1].Content = $"F{k} {Short(label)}";
             _fk[k - 1].FontStyle = sp ? FontStyle.Italic : FontStyle.Normal;
-            ToolTip.SetTip(_fk[k - 1], sp ? "Messaggio di S&P. Tasto destro: modifica o togli la versione S&P" : "Tasto destro: modifica la macro");
+            var from = SourceOf(k, _run);
+            ToolTip.SetTip(_fk[k - 1], from != MessageSource.General ? $"Messaggio {_s.SourceName(from)}{(sp ? ", per S&P" : "")}. Tasto destro: modifica" : sp ? "Messaggio di S&P. Tasto destro: modifica o togli la versione S&P" : "Tasto destro: modifica la macro");
         }
     }
 }

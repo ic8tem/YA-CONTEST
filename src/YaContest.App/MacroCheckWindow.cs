@@ -17,6 +17,11 @@ public sealed class MacroCheckWindow : Window
     readonly Func<Mode, string, string> _expand;
     readonly Func<Mode, string> _exchange;
     readonly Dictionary<string, TextBox> _t = new();
+    readonly Dictionary<string, MessagePick> _was = new();   // com'era ogni messaggio, e da quale serie viene
+    readonly CheckBox _only = new() { Content = "Le correzioni valgono solo per questo contest" };
+
+    /// <summary>La serie da aprire in «Tutte le macro…».</summary>
+    public MessageSource Target => _only.IsChecked == true ? MessageSource.Contest : MessageSource.General;
     readonly List<(string Group, Func<MacroProblem> Look)> _checks = new();
     readonly List<TabItem> _tabs = new();
     readonly TextBlock _sum = Ui.Text("", 13, true);
@@ -36,6 +41,10 @@ public sealed class MacroCheckWindow : Window
         head.Children.Add(Ui.Text(contest, 16, true));
         var hint = Ui.Text("A destra il messaggio come andrà in onda, con DL1ABC come esempio. Qui non si trasmette niente.", 12, false, "YaMuted"); hint.TextWrapping = TextWrapping.Wrap;
         head.Children.Add(hint); _sum.TextWrapping = TextWrapping.Wrap; head.Children.Add(_sum);
+        // acceso da solo se il contest ha già messaggi suoi
+        _only.IsVisible = s.InUse.Contest.Length > 0 && s.Messages.ContestsOn; _only.IsChecked = s.Messages.Contest(s.InUse.Contest) != null;
+        ToolTip.SetTip(_only, "Spento: si corregge il messaggio dov'è scritto, e vale anche negli altri contest");
+        head.Children.Add(_only);
 
         var tabs = new TabControl { Margin = new Thickness(8, 0) };
         foreach (var g in modes)
@@ -105,11 +114,13 @@ public sealed class MacroCheckWindow : Window
         foreach (var (i, row) in Keys())
         {
             int key = i; var id = $"{group}.F{i}";
-            var tb = _t[id] = new TextBox { Text = _s.Macros.GetValueOrDefault(id) ?? "", FontFamily = Ui.Mono };
+            var was = _was[id] = _s.Pick(group, i, true);
+            var tb = _t[id] = new TextBox { Text = was.Text, FontFamily = Ui.Mono };
+            if (was.From != MessageSource.General) ToolTip.SetTip(tb, $"Messaggio {_s.SourceName(was.From)}");
             var air = Ui.Text("", 14); air.FontFamily = Ui.Mono; air.TextWrapping = TextWrapping.Wrap;
             var why = Ui.Text("", 12, true, "YaMult1"); why.TextWrapping = TextWrapping.Wrap;
             var cell = new StackPanel(); cell.Children.Add(air); cell.Children.Add(why);
-            Put(g, row, 0, KeyName(i)); Put(g, row, 1, Ui.Text(group == "RTTY" && i == 10 ? "QTC" : _s.Voice.GetValueOrDefault($"F{i}")?.Label ?? "", 12, false, "YaMuted"));
+            Put(g, row, 0, KeyName(i)); Put(g, row, 1, Ui.Text(group == "RTTY" && i == 10 ? "QTC" : _s.VoiceFor(i)?.Label ?? "", 12, false, "YaMuted"));
             Put(g, row, 2, tb); Put(g, row, 3, cell);
             MacroProblem Look()
             {
@@ -123,7 +134,7 @@ public sealed class MacroCheckWindow : Window
             _checks.Add((group, Look)); tb.TextChanged += (_, _) => Recheck();
         }
         var sp = new StackPanel(); sp.Children.Add(g);
-        int own = Enumerable.Range(1, 12).Count(i => !string.IsNullOrWhiteSpace(_s.Macros.GetValueOrDefault($"{MacroSeries.Sp}{group}.F{i}")));
+        int own = Enumerable.Range(1, 12).Count(i => _s.Pick(group, i, false).IsSp);
         var note = Ui.Text("* = mio nominativo · ! = suo nominativo · # = progressivo · {EXCH} = scambio · {LOG} = registra il QSO", 11, false, "YaMuted");
         note.Margin = new Thickness(16, 2); note.TextWrapping = TextWrapping.Wrap; sp.Children.Add(note);
         if (own > 0) { var n = Ui.Text($"In S&P hai {own} messaggi diversi da questi: li vedi in «Tutte le macro…».", 12); n.Margin = new Thickness(16, 2); n.TextWrapping = TextWrapping.Wrap; sp.Children.Add(n); }
@@ -137,8 +148,8 @@ public sealed class MacroCheckWindow : Window
         int none = 0;
         foreach (var (i, row) in Keys())
         {
-            var v = _s.Voice.GetValueOrDefault($"F{i}") ?? new VoiceMessage();
-            var file = v.WavPath.Trim();
+            var v = _s.VoiceFor(i) ?? new VoiceMessage();
+            var file = _s.VoicePath(i);   // con la voce di chi opera, se c'è
             Put(g, row, 0, KeyName(i)); Put(g, row, 1, Ui.Text(v.Label, 12));
             var name = Ui.Text(file.Length > 0 ? Path.GetFileName(file) : v.Composed ? "voce composta" : i == EsmFlow.LocKey ? "— (lo chiedi tu a voce)" : "—", 13, false, file.Length > 0 || v.Composed ? "YaText" : "YaMuted");
             name.TextTrimming = TextTrimming.CharacterEllipsis; Put(g, row, 2, name);
@@ -175,7 +186,7 @@ public sealed class MacroCheckWindow : Window
     void Save()
     {
         bool changed = false;
-        foreach (var (k, t) in _t) { var v = t.Text ?? ""; if (v != (_s.Macros.GetValueOrDefault(k) ?? "")) { _s.Macros[k] = v; changed = true; } }
+        foreach (var (k, t) in _t) { var v = t.Text ?? ""; if (v != _was[k].Text) { _s.SetText(_only.IsChecked == true ? MessageSource.Contest : _was[k].From, k, v); changed = true; } }
         if (changed) _s.Save();
     }
 }

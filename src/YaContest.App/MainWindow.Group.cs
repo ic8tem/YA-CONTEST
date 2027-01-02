@@ -127,7 +127,7 @@ public partial class MainWindow
         // quello che era nei campi l'aveva sentito l'altro operatore
         var typed = CallText; ClearSerialReservation(); ClearForNewStation(); _call.Text = typed;
         s.Rescore(); RefreshAll(); ShowTodo(); UpdateSentInfo(); _call.Focus();
-        Toast($"Opera {s.Me.Call}: {s.Score.Qsos} QSO, {s.Score.Score:N0} punti" + (s.Me.Locator.Length > 0 ? $", da {s.Me.Locator}" : ""));
+        Toast($"Opera {s.Me.Call}: {s.Score.Qsos} QSO, {s.Score.Score:N0} punti" + (s.Me.Locator.Length > 0 ? $", da {s.Me.Locator}" : "") + ProfileNote());
     }
 
     /// <summary>Gli operatori di questo log, ognuno coi suoi dati per il file EDI.</summary>

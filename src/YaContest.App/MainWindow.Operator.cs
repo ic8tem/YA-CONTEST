@@ -165,7 +165,7 @@ public sealed partial class MainWindow
             if (m.Trim().Length == 0) { if (key == QtcMsg.Roger) m = "R"; else { Toast("Messaggio vuoto: tasto destro sul pulsante per scriverlo"); return; } }
             SendMacro(m); return;
         }
-        if (_s.Voice.GetValueOrDefault($"F{key}") is { WavPath.Length: > 0 }) { Services?.PlayVoice(key, ""); _txLine.Text = "▶ " + QtcMsg.Name(key); }
+        if (Services?.HasVoice(key, "") == true) { Services.PlayVoice(key, ""); _txLine.Text = "▶ " + QtcMsg.Name(key); }
         else if (_qtcTold.Add(key)) Toast(key == QtcMsg.Roger ? "Roger in fonia: dillo a voce, o scegli un file WAV col tasto destro su «Roger»" : "In fonia dillo a voce, o scegli un file WAV col tasto destro sul pulsante");
     }
     readonly HashSet<int> _qtcTold = new();

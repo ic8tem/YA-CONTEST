@@ -767,7 +767,7 @@ public sealed partial class AppServices : IDisposable
         try
         {
             // radio remota: macro e testo CW vanno al server come testo; lì escono col metodo impostato sul server
-            if (RemoteActive && _itcRig != null) { _cw = new YaContest.Radio.IpTrx.IpTrxCwKeyer(_itcRig); _cw.SetSpeed(_s.CwWpm); }
+            if (RemoteActive && _itcRig != null) { _cw = new YaContest.Radio.IpTrx.IpTrxCwKeyer(_itcRig); _cw.SetSpeed(_s.WpmNow); }
             else switch (_s.CwKeyer)
             {
                 case "winkeyer" when _s.CwPort.Length > 0:
@@ -781,7 +781,7 @@ public sealed partial class AppServices : IDisposable
                         {
                             if (n > 0) { await Task.Delay(5000).ConfigureAwait(false); if (startGen != Volatile.Read(ref _startGen)) return; }
                             var wk = await WinkeyerKeyer.OpenAsync(port).ConfigureAwait(false);
-                            wk.SetSpeed(_s.CwWpm);
+                            wk.SetSpeed(_s.WpmNow);
                             var times = PttTimes; wk.SetPttTiming(times.Lead, times.Tail);
                             wk.SetWeight(_s.CwWeight);
                             // nel frattempo le impostazioni sono cambiate (Restart): questo WinKeyer non serve più
@@ -799,15 +799,15 @@ public sealed partial class AppServices : IDisposable
                         // se il PTT usa la stessa linea del keyer non serve un PTT separato
                         var pttForCw = _ptt?.Method == (_s.CwKeyer == "dtr" ? PttMethod.Dtr : PttMethod.Rts) ? null : _ptt;
                         _cw = new SerialLineCwKeyer(kp, _s.CwKeyer == "dtr" ? PortLine.Dtr : PortLine.Rts, pttForCw) { Weight = Math.Clamp(_s.CwWeight, 25, 75) };
-                        _cw.SetSpeed(_s.CwWpm);
+                        _cw.SetSpeed(_s.WpmNow);
                     }
                     break;
                 case "cat" when _rig != null:
                     _cw = new RigCwKeyer(_rig, _s.CwCatPacing switch { "letters" => RigCwPacing.Letters, "words" => RigCwPacing.Words, _ => RigCwPacing.Auto }) { Trace = Diagnostics.Tap(LogTopic.Audio, "CW via CAT", false) };
                     Diagnostics.Trace(LogTopic.Audio, "CW via CAT", $"{_cw.Name}: testo {(((RigCwKeyer)_cw).ByWords ? "a parole" : "lettera per lettera")}");
-                    _cw.SetSpeed(_s.CwWpm); break;
+                    _cw.SetSpeed(_s.WpmNow); break;
                 case "audio":
-                    _cw = new AudioCwKeyer((a, rate) => RttyEngine.Play(a, rate, _s.AudioOutDevice), () => RttyEngine.IsPlaying, RttyEngine.StopPlaying, _ptt) { Weight = Math.Clamp(_s.CwWeight, 25, 75) }; _cw.SetSpeed(_s.CwWpm); break;
+                    _cw = new AudioCwKeyer((a, rate) => RttyEngine.Play(a, rate, _s.AudioOutDevice), () => RttyEngine.IsPlaying, RttyEngine.StopPlaying, _ptt) { Weight = Math.Clamp(_s.CwWeight, 25, 75) }; _cw.SetSpeed(_s.WpmNow); break;
             }
         }
         catch (Exception ex) { Diagnostics.Write("Keyer CW", ex); _w.Toast("Keyer CW: " + ErrorText.Of(ex)); }
@@ -887,7 +887,7 @@ public sealed partial class AppServices : IDisposable
             }
             if (_ritHz != 0) parts.Add($"RIT {_ritHz:+0;-0} Hz");
             if (_ptt != null && _ptt.Method is PttMethod.Dtr or PttMethod.Rts) parts.Add(_ptt.Name);
-            if (_cw != null) parts.Add($"{_cw.Name} {_s.CwWpm} wpm");
+            if (_cw != null) parts.Add($"{_cw.Name} {_s.WpmNow} wpm");
             if (RotorNow?.Azimuth is double az) parts.Add($"rotore {az:0}°");
             if (_rttyError.Length > 0) parts.Add(_rttyError);
             return string.Join(" · ", parts);
@@ -1023,12 +1023,15 @@ public sealed partial class AppServices : IDisposable
     /// <summary>Velocità del CW (PagSu/PagGiù, ±2 WPM): subito sul keyer, anche a metà messaggio se il keyer lo permette.</summary>
     public void ChangeCwSpeed(int delta)
     {
-        _s.CwWpm = Math.Clamp(_s.CwWpm + delta, 10, 60);
-        try { _cw?.SetSpeed(CwSpeedSteps.Wpm(_s.CwWpm, _cwDelta)); } catch (Exception ex) { Diagnostics.Write("Velocità CW", ex); }
-        _w.Toast($"CW {_s.CwWpm} WPM");
+        _s.WpmNow = Math.Clamp(_s.WpmNow + delta, 10, 60);
+        ApplyCwSpeed();
+        _w.Toast($"CW {_s.WpmNow} WPM");
         _w.RefreshAll();
         _s.Save();
     }
+
+    /// <summary>La velocità in uso al keyer: dopo PagSu/PagGiù, o quando cambia l'operatore.</summary>
+    public void ApplyCwSpeed() { try { _cw?.SetSpeed(CwSpeedSteps.Wpm(_s.WpmNow, _cwDelta)); } catch (Exception ex) { Diagnostics.Write("Velocità CW", ex); } }
 
     /// <summary>Differenza del tratto fra «&lt;» e «&gt;» in trasmissione: cambiando velocità a metà del tratto resta.</summary>
     volatile int _cwDelta;
@@ -1161,12 +1164,12 @@ public sealed partial class AppServices : IDisposable
                     foreach (var (seg, delta) in CwSpeedSteps.Split(text + " "))
                     {
                         _cwDelta = delta;
-                        _cw!.SetSpeed(CwSpeedSteps.Wpm(_s.CwWpm, delta));
+                        _cw!.SetSpeed(CwSpeedSteps.Wpm(_s.WpmNow, delta));
                         if (!await tx.Follow(_cw.SendAsync(seg)).ConfigureAwait(false)) return;
                     }
                     sentOk = true;
                 }
-                finally { _cwDelta = 0; _cw?.SetSpeed(_s.CwWpm); }
+                finally { _cwDelta = 0; _cw?.SetSpeed(_s.WpmNow); }
                 return;
             }
             sentOk = await tx.Follow(_cw!.SendAsync(text + " ")).ConfigureAwait(false);
@@ -1521,9 +1524,14 @@ public sealed partial class AppServices : IDisposable
 
     public TxAttempt PlayVoice(int k, string call) => PlayVoice(new[] { k }, call);
 
-    static string LetterFile(char c) => Path.Combine(VoiceDir, (c == '/' ? "stroke" : c.ToString().ToLowerInvariant()) + ".wav");
+    /// <summary>File di ogni lettera e cifra del testo: con la voce dell'operatore, se le ha registrate tutte.</summary>
+    List<string> LetterFiles(string text)
+    {
+        var dir = OperatorVoice.LettersDir(text, _s.VoiceFolderNow, VoiceDir, File.Exists);
+        return text.Select(c => c == ' ' ? "" : Path.Combine(dir, OperatorVoice.Letter(c))).ToList();
+    }
     /// <summary>Ci sono i file registrati di tutte le lettere e le cifre del testo (intestazioni e righe QTC in fonia).</summary>
-    public bool CanSpell(string text) => text.Where(c => c != ' ').Distinct().All(c => File.Exists(LetterFile(c)));
+    public bool CanSpell(string text) => LetterFiles(text).Where(f => f.Length > 0).Distinct().All(File.Exists);
     public void SpeakText(string text) => PlayVoice(new[] { 0 }, text);
 
     /// <summary>Messaggio vocale col suo esito; <paramref name="Gen"/> = _txGen alla pressione: Esc ferma solo quelli premuti prima.</summary>
@@ -1533,7 +1541,7 @@ public sealed partial class AppServices : IDisposable
     void StopVoiceQueue() { foreach (var m in _voiceQ.Clear()) { m.Tx.Stop(); m.Tx.End(); } }
 
     /// <summary>Il tasto ha un messaggio vocale: un file scelto (anche se poi non si apre) o il nominativo composto dalle lettere registrate.</summary>
-    public bool HasVoice(int k, string call) => _s.VoiceFor(k) is { } v && (v.WavPath.Length > 0 || v.Composed && call.Any(c => File.Exists(LetterFile(c))));
+    public bool HasVoice(int k, string call) => _s.VoicePath(k).Length > 0 || _s.VoiceFor(k)?.Composed == true && LetterFiles(call).Any(File.Exists);
 
     /// <summary>
     /// Uno o più messaggi vocali uno dopo l'altro (ESM in fonia: suo call F5 + scambio F2). Come in WavPTT,
@@ -1605,20 +1613,15 @@ public sealed partial class AppServices : IDisposable
         {
             if (k == 0)
             {   // testo detto lettera per lettera; allo spazio una pausa
-                foreach (var c in call)
-                    if (c == ' ') { if (parts.Count > 0) parts.Add((new float[parts[^1].rate / 4], parts[^1].rate)); }
-                    else if (File.Exists(LetterFile(c))) parts.Add(Wav.Read(LetterFile(c)));
+                foreach (var f in LetterFiles(call))
+                    if (f.Length == 0) { if (parts.Count > 0) parts.Add((new float[parts[^1].rate / 4], parts[^1].rate)); }
+                    else if (File.Exists(f)) parts.Add(Wav.Read(f));
                 continue;
             }
-            if (_s.VoiceFor(k) is not { } v) continue;
-            var f0 = Settings.WavFile(v.WavPath);
+            var f0 = _s.VoicePath(k);
             if (f0.Length > 0 && File.Exists(f0)) parts.Add(Wav.Read(f0));
-            if (v.Composed && call.Length > 0)
-                foreach (var c in call)
-                {
-                    var f = Path.Combine(VoiceDir, (c == '/' ? "stroke" : c.ToString().ToLowerInvariant()) + ".wav");
-                    if (File.Exists(f)) parts.Add(Wav.Read(f));
-                }
+            if (_s.VoiceFor(k)?.Composed == true)
+                foreach (var f in LetterFiles(call)) if (File.Exists(f)) parts.Add(Wav.Read(f));
         }
         if (parts.Count == 0) { Ui(() => _w.Toast(MacroSeries.KeyNames(keys) + ": nessun file WAV (tasto destro sul pulsante per le impostazioni)")); return null; }
         var (all, rate) = Wav.Concat(parts);

@@ -214,7 +214,7 @@ public sealed class ActivationTests : IDisposable
         var r = Assert.Single(AdifReader.ParseRecords(t));
         Assert.Equal(("POTA", "IT-1234", "IT-1234", "IFF-0001", "I/LO-001", "DE-0001"), (r["MY_SIG"], r["MY_SIG_INFO"], r["MY_POTA_REF"], r["MY_WWFF_REF"], r["MY_SOTA_REF"], r["POTA_REF"]));
         var q = Assert.Single(AdifReader.Parse(t)); Assert.Equal("IT-1234, IFF-0001, I/LO-001", q.MyRefs); Assert.Equal("DE-0001", q.Exch(Activation.TheirField));
-        Assert.DoesNotContain("SIG", AdifWriter.Write(Me, new AdifOptions(), new[] { Q("DL1ABC") }));   // gli altri log restano com'erano
-        Assert.Equal("IT-1234", PeerLog.CloneQso(Q("DL1ABC", my: "IT-1234")).MyRefs);
+        Assert.DoesNotContain("SIG:", AdifWriter.Write(Me, new AdifOptions(), new[] { Q("DL1ABC") }));   // gli altri log restano com'erano («SIG» da solo è anche dentro CALLSIGN)
+        Assert.Equal("IT-1234", new PeerLog("A").RecordLocal(PeerChangeKind.Added, Q("DL1ABC", my: "IT-1234"), 1).Qso!.MyRefs);
     }
 }

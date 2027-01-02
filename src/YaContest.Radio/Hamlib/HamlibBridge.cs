@@ -126,6 +126,7 @@ public sealed class HamlibBridge : IDisposable
             }
             catch (SocketException) { if (!_running) break; }   // ICMP "porta irraggiungibile" su Windows: si continua
             catch (ObjectDisposedException) { break; }
+            catch (IOException ex) { Trace?.Invoke("ponte: " + ex.Message); }   // porta caduta: Hamlib non ha risposta e la radio si ricollega
         }
     }
 

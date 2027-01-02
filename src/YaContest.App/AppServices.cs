@@ -772,16 +772,20 @@ public sealed partial class AppServices : IDisposable
                     int startGen = _startGen;
                     _ = Task.Run(async () =>
                     {
+                        // non collegato all'avvio: si riprova finché risponde, o finché cambiano le impostazioni
+                        for (int n = 0; startGen == Volatile.Read(ref _startGen); n++)
                         try
                         {
+                            if (n > 0) { await Task.Delay(5000).ConfigureAwait(false); if (startGen != Volatile.Read(ref _startGen)) return; }
                             var wk = await WinkeyerKeyer.OpenAsync(port).ConfigureAwait(false);
                             wk.SetSpeed(_s.CwWpm);
                             var times = PttTimes; wk.SetPttTiming(times.Lead, times.Tail);
                             wk.SetWeight(_s.CwWeight);
                             // nel frattempo le impostazioni sono cambiate (Restart): questo WinKeyer non serve più
                             Ui(() => { if (startGen != _startGen) { Safe(() => wk.Dispose()); return; } _cw = wk; _wkTimes = (-1, -1); ApplyPttTimes(); _w.Toast("WinKeyer pronto"); });
+                            return;
                         }
-                        catch (Exception ex) { Ui(() => _w.Toast("WinKeyer: " + ErrorText.Of(ex))); }
+                        catch (Exception ex) { if (n == 0) Ui(() => _w.Toast("WinKeyer: " + ErrorText.Of(ex) + " (ritento)")); }
                     });
                     break;
                 case "dtr":
@@ -834,9 +838,11 @@ public sealed partial class AppServices : IDisposable
     SharedPort Acquire(string name, int baud)
     {
         var p = SerialPortManager.Default.Find(name);
-        if (p != null) { p.Acquire(); _ports.Add(p); return p; }
+        if (p != null) { p.Acquire(later: true); _ports.Add(p); return p; }
         Diagnostics.Trace(LogTopic.Radio, "Porta " + name, $"apertura a {baud} baud");
-        p = SerialPortManager.Default.Acquire(name, new SerialSettings(baud));
+        // la porta può mancare (cavo staccato, radio spenta): resta registrata, e CAT, rotori, PTT e keyer la riaprono da soli
+        p = SerialPortManager.Default.Acquire(name, new SerialSettings(baud), later: true);
+        if (!p.IsOpen) Diagnostics.Trace(LogTopic.Radio, "Porta " + name, "non aperta: " + p.LastError);
         p.Trace = Diagnostics.Tap(LogTopic.Radio, "Porta " + name);
         p.Faulted += m => Diagnostics.Trace(LogTopic.Radio, "Porta " + name, "GUASTO: " + m);
         _ports.Add(p);
@@ -850,7 +856,9 @@ public sealed partial class AppServices : IDisposable
         if (_rigPort != null && SerialPortManager.Key(name) == SerialPortManager.Key(_s.RigPort)) return _rigPort;
         if (_s.RigType == "hamlib" && !_s.RigShareThroughBridge && SerialPortManager.Key(name) == SerialPortManager.Key(_s.RigPort))
         { _w.Toast("La porta del CAT è aperta da Hamlib: per usare DTR/RTS sulla stessa porta attiva il ponte interno."); return null; }
-        return Acquire(name, name == _s.RigPort ? _s.RigBaud : 9600);
+        var p = Acquire(name, name == _s.RigPort ? _s.RigBaud : 9600);
+        if (!p.IsOpen) _w.Toast(p.LastError + " (riprovo alla prossima trasmissione)");
+        return p;
     }
 
     static (string host, int port) HostPort(string s, int def)
@@ -1113,10 +1121,17 @@ public sealed partial class AppServices : IDisposable
     /// <summary>PTT o CW via CAT con la radio scollegata: il messaggio non può partire. Lo dice; vero se è così.</summary>
     bool NoCat(TxAttempt tx, bool catCw = false)
     {
+        if (!catCw && NoPtt)
+        {   // suonato senza PTT il messaggio non va in aria, e il QSO entrerebbe nel log
+            Ui(() => _w.Toast("Messaggio non partito: il PTT non è pronto (Impostazioni › Radio)"));
+            tx.Fail("il PTT non è pronto"); return true;
+        }
         if (!catCw && _ptt?.Method != PttMethod.Cat || _rig is { Status: DeviceStatus.Connected }) return false;
         Ui(() => _w.Toast("Messaggio non partito: la radio non è collegata"));
         tx.Fail("la radio non è collegata"); return true;
     }
+
+    bool NoPtt => !RemoteActive && PttController.Missing(_s.PttMethod, _s.RigType != "none", _ptt);
 
     async Task SendCw(string text, TxAttempt tx)
     {
@@ -1302,6 +1317,7 @@ public sealed partial class AppServices : IDisposable
         // col TCI il PTT lo chiude la radio: il tempo per il preamplificatore sul palo è silenzio davanti al messaggio
         if (_s.TxAudioTci && PttFloor > 0) samples = VoiceChain.PrependSilence(samples, rate, PttFloor);
         if (_s.TxAudioTci) { await PlayTci(samples, rate, next, cts, Stopped, started).ConfigureAwait(false); return; }
+        if (NoPtt) throw new IOException("il PTT non è pronto (Impostazioni › Radio)");   // testo in diretta, TUNE
         try
         {
             if (_ptt != null) await _ptt.OnAsync().ConfigureAwait(false);
@@ -1476,6 +1492,7 @@ public sealed partial class AppServices : IDisposable
         _tuneCts?.Cancel();
         LanClearTx(_lanAudio);
         Interlocked.Increment(ref _txGen);
+        _kbd.Cancel();   // tastiera CW che si sta aprendo
         StopVoiceQueue();
         foreach (var m in _afskQ.Clear()) { m.Tx.Stop(); m.Tx.End(); }
         _txCts?.Cancel();
@@ -2364,7 +2381,8 @@ public sealed partial class AppServices : IDisposable
     }
 
     // ------------------------------------------------------------------ tastiera CW (Ctrl+K / Alt+K)
-    bool _cwKbd;
+    readonly HeldTx _kbd = new();
+    bool _cwKbd => _kbd.On;
     Task<bool>? _cwKbdLast;
 
     /// <summary>Apre la trasmissione da tastiera: controllo multi-op e ampli, PTT chiuso finché la finestrella è aperta.</summary>
@@ -2372,10 +2390,11 @@ public sealed partial class AppServices : IDisposable
     {
         if (_cw == null) { Ui(() => _w.Toast("Tastiera CW: nessun keyer CW (Impostazioni › Radio)")); return false; }
         if (_cwKbd) return true;
-        if (!await TxGate().ConfigureAwait(false)) return false;
-        try { if (_ptt != null) await _ptt.OnAsync().ConfigureAwait(false); }
-        catch (Exception ex) { TxDone(); Ui(() => _w.Toast("PTT: " + ErrorText.Of(ex))); return false; }
-        _cwKbd = true;
+        if (_cw is SerialLineCwKeyer or AudioCwKeyer && NoPtt) { Ui(() => _w.Toast("Tastiera CW: il PTT non è pronto (Impostazioni › Radio)")); return false; }
+        var ptt = _ptt;
+        // chiusa mentre si apre (permesso del multi-op, radio lenta): PTT e permesso si lasciano appena arrivano
+        try { if (!await _kbd.StartAsync(() => TxGate(), () => ptt?.OnAsync() ?? Task.CompletedTask, () => ptt?.OffAsync() ?? Task.CompletedTask, TxDone).ConfigureAwait(false)) return false; }
+        catch (Exception ex) { Ui(() => _w.Toast("PTT: " + ErrorText.Of(ex))); return false; }
         HookEcho(); _txEchoLive = false;
         Ui(() => _w.Digital.BeginTx());
         return true;
@@ -2393,8 +2412,7 @@ public sealed partial class AppServices : IDisposable
     /// <summary>Chiude: aspetta i caratteri ancora in coda (abort = Esc: subito), poi PTT giù.</summary>
     public async Task CwKeyboardStopAsync(bool abort, string sent)
     {
-        if (!_cwKbd) return;
-        _cwKbd = false;
+        if (!_kbd.Stop()) return;
         try
         {
             if (abort) Safe(() => _cw?.Abort());

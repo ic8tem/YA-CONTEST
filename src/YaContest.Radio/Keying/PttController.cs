@@ -32,6 +32,8 @@ public sealed class PttController : IDisposable
     }
 
     public PttMethod Method { get; }
+    /// <summary>Un PTT è stato scelto nelle impostazioni ma non c'è (Hamlib non trovata, linea già usata…): un messaggio suonato lo stesso non andrebbe in aria. VOX, o nessuna radio scelta: si trasmette senza.</summary>
+    public static bool Missing(string method, bool radioChosen, PttController? ptt) => ptt == null && (method is "dtr" or "rts" || method == "cat" && radioChosen);
     /// <summary>Descrizione breve per la barra di stato (es. «PTT su RTS di COM5»).</summary>
     public string Name => Method is PttMethod.Dtr or PttMethod.Rts && _port != null ? $"PTT su {Method.ToString().ToUpperInvariant()} di {_port.Name}" : $"PTT {Method.ToString().ToUpperInvariant()}";
     /// <summary>Attesa dopo aver alzato il PTT (ms).</summary>
@@ -56,9 +58,10 @@ public sealed class PttController : IDisposable
         return t.IsCompletedSuccessfully && _rig.Status != DeviceStatus.Connected ? Task.FromException(new IOException("radio non collegata")) : t;
     }
 
-    /// <summary>Una porta chiusa o persa non prende la linea e non lo dice: qui è un errore.</summary>
+    /// <summary>Una porta chiusa o persa non prende la linea: qui è un errore. Per trasmettere si prova prima a riaprirla (cavo riattaccato).</summary>
     internal static void SetLine(SharedPort p, PortLine line, bool level)
     {
+        if (level) p.Ready();
         if (!p.IsOpen) throw new IOException($"{p.Name} non è aperta");
         p.SetLine(line, level);
     }

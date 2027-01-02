@@ -19,7 +19,7 @@ public sealed class SharedPort : IDisposable
     readonly object _stateLock = new();
     BlockingCollection<(byte[] Data, TaskCompletionSource<bool>? Done)>? _tx;
     Thread? _reader, _writer;
-    volatile bool _running;
+    volatile bool _running, _broken;
     int _refs;
     readonly Dictionary<PortLine, string> _lineOwners = new();
     readonly Dictionary<PortLine, int> _lineShares = new();
@@ -34,7 +34,8 @@ public sealed class SharedPort : IDisposable
 
     public string Name => _t.Name;
     public SerialSettings? Settings { get; }
-    public bool IsOpen => _running && _t.IsOpen;
+    /// <summary>Aperta e viva: dopo un errore di lettura (cavo staccato, apparecchio spento) è falso finché non si riapre.</summary>
+    public bool IsOpen => _running && !_broken && _t.IsOpen;
     public bool HasControlLines => _t.HasControlLines;
     public int RefCount => Volatile.Read(ref _refs);
     /// <summary>Usata dalle prove: il trasporto sotto la porta.</summary>
@@ -55,24 +56,44 @@ public sealed class SharedPort : IDisposable
 
     public string LastError { get; private set; } = "";
 
-    /// <summary>Apre la porta se non è già aperta. DTR e RTS partono bassi.</summary>
+    /// <summary>Apre la porta se non è già aperta; se è caduta la chiude e la riapre. DTR e RTS partono bassi.</summary>
     public void Open()
     {
         lock (_stateLock)
         {
-            if (_running) return;
+            if (IsOpen) return;
+            if (_running) Stop();   // caduta: chi se ne accorge per primo la riapre, gli altri la trovano aperta
             _t.Open();
             lock (_lineLock) { try { _t.Dtr = false; _t.Rts = false; } catch { } }
-            _tx = new BlockingCollection<(byte[], TaskCompletionSource<bool>?)>();
-            _running = true;
-            _reader = new Thread(ReadLoop) { IsBackground = true, Name = "YaContest porta RX " + Name, Priority = ThreadPriority.AboveNormal };
-            _writer = new Thread(WriteLoop) { IsBackground = true, Name = "YaContest porta TX " + Name, Priority = ThreadPriority.AboveNormal };
+            var q = _tx = new BlockingCollection<(byte[], TaskCompletionSource<bool>?)>();
+            _broken = false; _running = true;
+            _reader = new Thread(() => ReadLoop(q)) { IsBackground = true, Name = "YaContest porta RX " + Name, Priority = ThreadPriority.AboveNormal };
+            _writer = new Thread(() => WriteLoop(q)) { IsBackground = true, Name = "YaContest porta TX " + Name, Priority = ThreadPriority.AboveNormal };
             _reader.Start(); _writer.Start();
         }
     }
 
     /// <summary>Un utente in più (CAT, PTT, keyer...). Apre la porta al primo.</summary>
-    public SharedPort Acquire() { Interlocked.Increment(ref _refs); try { Open(); } catch { Interlocked.Decrement(ref _refs); throw; } return this; }
+    /// <param name="later">La porta può mancare (cavo staccato, radio spenta): l'utente resta registrato e la porta si apre quando torna, con <see cref="Ready"/>.</param>
+    public SharedPort Acquire(bool later = false)
+    {
+        Interlocked.Increment(ref _refs);
+        try { Open(); }
+        catch (Exception ex)
+        {
+            if (later) { Fault(ex.Message); return this; }
+            Interlocked.Decrement(ref _refs); throw;
+        }
+        return this;
+    }
+
+    /// <summary>Prima di usarla: se è caduta, o mancava all'avvio, prova a riaprirla. Lancia, col motivo, se non c'è.</summary>
+    public void Ready()
+    {
+        if (IsOpen) return;
+        if (Manager != null && RefCount <= 0) throw new IOException($"{Name} non è aperta");   // già lasciata da tutti
+        Open();
+    }
 
     /// <summary>Un utente in meno: all'ultimo la porta si chiude.</summary>
     public void Release()
@@ -87,14 +108,19 @@ public sealed class SharedPort : IDisposable
 
     public void Close()
     {
-        Thread? r, w;
+        // tutto sotto lo stesso blocco: chi riapre intanto aspetta, e non si trova chiusa la porta appena aperta
         lock (_stateLock)
         {
             if (!_running) { try { _t.Close(); } catch { } return; }
-            _running = false;
-            _tx?.CompleteAdding();
-            r = _reader; w = _writer;
+            Stop();
         }
+    }
+
+    void Stop()
+    {
+        _running = false;
+        _tx?.CompleteAdding();
+        Thread? r = _reader, w = _writer;
         if (w != null && w != Thread.CurrentThread) w.Join(2000);
         lock (_lineLock) { try { _t.Dtr = false; _t.Rts = false; } catch { } }
         try { _t.Close(); } catch { }
@@ -106,7 +132,7 @@ public sealed class SharedPort : IDisposable
     {
         if (data.Length == 0) return;
         var q = _tx;
-        if (!_running || q == null) throw new IOException($"{Name} non è aperta");
+        if (!_running || _broken || q == null) throw new IOException($"{Name} non è aperta");
         try { q.Add(((byte[])data.Clone(), null)); } catch (InvalidOperationException) { throw new IOException($"{Name} non è aperta"); }
     }
 
@@ -114,7 +140,7 @@ public sealed class SharedPort : IDisposable
     public Task WriteAsync(byte[] data)
     {
         var q = _tx;
-        if (!_running || q == null) return Task.FromException(new IOException($"{Name} non è aperta"));
+        if (!_running || _broken || q == null) return Task.FromException(new IOException($"{Name} non è aperta"));
         var tcs = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
         try { q.Add(((byte[])data.Clone(), tcs)); } catch (InvalidOperationException) { return Task.FromException(new IOException($"{Name} non è aperta")); }
         return tcs.Task;
@@ -123,13 +149,21 @@ public sealed class SharedPort : IDisposable
     public bool Dtr
     {
         get { lock (_lineLock) return _t.Dtr; }
-        set { lock (_lineLock) { if (_running) _t.Dtr = value; } }
+        set { lock (_lineLock) if (CanSet(value)) _t.Dtr = value; }
     }
 
     public bool Rts
     {
         get { lock (_lineLock) return _t.Rts; }
-        set { lock (_lineLock) { if (_running) _t.Rts = value; } }
+        set { lock (_lineLock) if (CanSet(value)) _t.Rts = value; }
+    }
+
+    /// <summary>Una linea non si alza su una porta chiusa o caduta (il tasto o il PTT non uscirebbero): è un errore. Abbassarla da chiusa non serve, è già bassa.</summary>
+    bool CanSet(bool level)
+    {
+        if (_running && !_broken) return true;
+        if (level || _running) throw new IOException($"{Name} non è aperta");
+        return false;
     }
 
     /// <summary>Imposta una linea (Dtr o Rts); None non fa niente.</summary>
@@ -176,15 +210,15 @@ public sealed class SharedPort : IDisposable
         }
     }
 
-    void WriteLoop()
+    void WriteLoop(BlockingCollection<(byte[] Data, TaskCompletionSource<bool>? Done)> q)
     {
-        var q = _tx!;
         try
         {
             foreach (var (data, done) in q.GetConsumingEnumerable())
             {
                 try
                 {
+                    if (_broken) throw new IOException("porta caduta");
                     if (TxSeen is { } seen) try { seen(data); } catch { }
                     _t.Write(data, 0, data.Length);
                     Trace?.Invoke("TX " + Hex(data));
@@ -193,7 +227,7 @@ public sealed class SharedPort : IDisposable
                 catch (Exception ex)
                 {
                     done?.TrySetException(ex);
-                    Fault($"{Name}: scrittura non riuscita ({ex.Message})");
+                    if (!_broken) Fault($"{Name}: scrittura non riuscita ({ex.Message})");
                 }
             }
         }
@@ -202,16 +236,17 @@ public sealed class SharedPort : IDisposable
         while (q.TryTake(out var rest)) rest.Done?.TrySetException(new IOException($"{Name} chiusa"));
     }
 
-    void ReadLoop()
+    void ReadLoop(object session)
     {
         var buf = new byte[4096];
-        while (_running)
+        bool Mine() => _running && ReferenceEquals(_tx, session);
+        while (Mine())
         {
             int n;
             try { n = _t.Read(buf, 0, buf.Length, 50); }
             catch (Exception ex)
             {
-                if (_running) Fault($"{Name}: lettura non riuscita ({ex.Message})");
+                if (Mine()) { _broken = true; Fault($"{Name}: lettura non riuscita ({ex.Message})"); }
                 break;
             }
             if (n <= 0) continue;

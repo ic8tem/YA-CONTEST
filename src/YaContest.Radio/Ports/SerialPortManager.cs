@@ -18,7 +18,8 @@ public sealed class SerialPortManager
     /// Porta condivisa per nome, aperta se serve; il chiamante diventa un utente (chiamare <see cref="SharedPort.Release"/>
     /// alla fine). Se la porta è già aperta con impostazioni diverse è un errore di configurazione.
     /// </summary>
-    public SharedPort Acquire(string portName, SerialSettings settings)
+    /// <param name="later">La porta può mancare adesso: si riapre da sola quando torna (vedi <see cref="SharedPort.Ready"/>).</param>
+    public SharedPort Acquire(string portName, SerialSettings settings, bool later = false)
     {
         if (string.IsNullOrWhiteSpace(portName)) throw new ArgumentException("porta non indicata");
         string key = Key(portName);
@@ -37,7 +38,7 @@ public sealed class SerialPortManager
                 _ports[key] = p;
             }
         }
-        try { return p.Acquire(); }
+        try { return p.Acquire(later); }
         catch
         {
             lock (_ports) if (p.RefCount == 0 && _ports.TryGetValue(key, out var x) && x == p) _ports.Remove(key);

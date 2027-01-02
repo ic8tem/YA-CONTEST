@@ -3,7 +3,7 @@
 // (https://github.com/ic8tem/LIVETROPOVHF, GPL-3.0), file Forecast/OwnForecast.cs della versione 1.8.3 (classe
 // OwnForecast): griglia, alta pressione estesa, persistenza, indice 0–10 interpolato fra le quattro celle vicine.
 // Differenze: la zona è fissa (circa 1000 km intorno al quadratone a 4 caratteri della stazione) con passo di 1°; si
-// tiene solo l'indice a 144 MHz e non i profili; su disco resta un file solo, l'ultima griglia calcolata; niente
+// tengono solo l'indice a 144 MHz e i condotti di ogni cella (DuctCheck.cs), non i profili; su disco resta un file solo, l'ultima griglia calcolata; niente
 // correzione dagli spot, casi storici, altri modelli meteo, percorsi col terreno.
 using YaContest.Core.Geo;
 using YaContest.Vhf.Air;
@@ -17,7 +17,7 @@ internal sealed class OwnForecast
     const int OpenMeteoMaxPoints = 240;
     /// <summary>Pausa fra due tentativi: per la stessa zona e, più corta, fra zone diverse.</summary>
     public static readonly TimeSpan RetryEvery = TimeSpan.FromMinutes(15), RetryGap = TimeSpan.FromSeconds(60);
-    const string Magic = "YA-GFS-1", FileName = "propria_gfs.bin";
+    const string Magic = "YA-GFS-2", FileName = "propria_gfs.bin";
 
     /// <summary>Riquadro in gradi interi.</summary>
     internal readonly record struct Box(int LatMin, int LatMax, int LonMin, int LonMax);
@@ -32,6 +32,7 @@ internal sealed class OwnForecast
         public string Source = "";
         public DateTime[] Times = Array.Empty<DateTime>();
         public float[][,] Index = Array.Empty<float[,]>();   // [istante][riga da sud, colonna da ovest]
+        public DuctCell?[][,] Ducts = Array.Empty<DuctCell?[,]>();   // stesse celle; null = profilo mancante
     }
 
     volatile Snapshot? _snap;
@@ -45,6 +46,8 @@ internal sealed class OwnForecast
     public event Action? Changed;
 
     public Snapshot? Current => _snap;
+    /// <summary>Scaricamento o calcolo in corso.</summary>
+    public bool Busy => _busy != 0;
     void Say(string s) { Status = s; Changed?.Invoke(); }
 
     /// <summary>Zona da scaricare: gradi interi intorno al centro del quadratone (4 caratteri), mai il locatore preciso. Null se non ha senso.</summary>
@@ -150,7 +153,7 @@ internal sealed class OwnForecast
             catch { }
         }
         int nt = wx.Times.Length;
-        var gain = new double[nt][,]; var duct = new bool[nt][,]; var index = new float[nt][,];
+        var gain = new double[nt][,]; var duct = new bool[nt][,]; var index = new float[nt][,]; var ducts = new DuctCell?[nt][,];
         for (int t = 0; t < nt; t++)
         {
             ct.ThrowIfCancellationRequested();
@@ -161,16 +164,17 @@ internal sealed class OwnForecast
                 if (p != null && drop.TryGetValue(i, out var d)) p.SstDrop = d;
             }
             MarkHighPressure(g, rows, cols);
-            gain[t] = new double[rows, cols]; duct[t] = new bool[rows, cols]; index[t] = new float[rows, cols];
+            gain[t] = new double[rows, cols]; duct[t] = new bool[rows, cols]; index[t] = new float[rows, cols]; ducts[t] = new DuctCell?[rows, cols];
             for (int r = 0; r < rows; r++)
                 for (int c = 0; c < cols; c++)
                 {
                     gain[t][r, c] = g[r, c]?.GainDb(FreqMHz) ?? double.NaN;
                     duct[t][r, c] = g[r, c]?.DuctLike(FreqMHz) ?? false;
+                    ducts[t][r, c] = DuctCell.From(g[r, c]);
                     index[t][r, c] = (float)Math.Max(0, Math.Min(10, (gain[t][r, c] + PersistBonus(gain, t, r, c, duct[t][r, c])) / 2.5));   // NaN resta NaN
                 }
         }
-        return new Snapshot { Area = box, Step = step, Rows = rows, Cols = cols, RunUtc = wx.RunUtc, FetchedUtc = nowUtc, Source = wx.Source, Times = wx.Times, Index = index };
+        return new Snapshot { Area = box, Step = step, Rows = rows, Cols = cols, RunUtc = wx.RunUtc, FetchedUtc = nowUtc, Source = wx.Source, Times = wx.Times, Index = index, Ducts = ducts };
     }
 
     /// <summary>
@@ -210,7 +214,7 @@ internal sealed class OwnForecast
             }
     }
 
-    static int TimeIndex(Snapshot s, DateTime utc)
+    internal static int TimeIndex(Snapshot s, DateTime utc)
     {
         int best = -1; double bd = 90.001;
         for (int i = 0; i < s.Times.Length; i++) { double d = Math.Abs((s.Times[i] - utc).TotalMinutes); if (d < bd) { bd = d; best = i; } }
@@ -234,6 +238,13 @@ internal sealed class OwnForecast
         return wsum < 0.25 ? double.NaN : sum / wsum;
     }
 
+    /// <summary>Cella più vicina al punto a un istante della griglia; null fuori dalla zona o senza profilo.</summary>
+    internal static DuctCell? Cell(Snapshot s, int t, double lat, double lon)
+    {
+        int r = (int)Math.Round((lat - s.Area.LatMin) / s.Step), c = (int)Math.Round((lon - s.Area.LonMin) / s.Step);
+        return t < 0 || t >= s.Ducts.Length || r < 0 || c < 0 || r >= s.Rows || c >= s.Cols ? null : s.Ducts[t][r, c];
+    }
+
     // ---- ultima griglia su disco: riaprendo il modulo non si riscarica la stessa corsa ----
 
     static void Save(Snapshot s, string dir)
@@ -248,10 +259,28 @@ internal sealed class OwnForecast
                 w.Write(s.Step); w.Write(s.RunUtc.Ticks); w.Write(s.FetchedUtc.Ticks); w.Write(s.Source); w.Write(s.Times.Length);
                 foreach (var t in s.Times) w.Write(t.Ticks);
                 foreach (var g in s.Index) foreach (var v in g) w.Write(v);
+                foreach (var g in s.Ducts) foreach (var x in g) WriteCell(w, x);
             }
             File.Move(tmp, Path.Combine(dir, FileName), true);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+    }
+
+    static void WriteCell(BinaryWriter w, DuctCell? x)
+    {
+        if (x == null) { w.Write((byte)255); return; }
+        w.Write((byte)x.Ducts.Length); w.Write(x.Elev);
+        foreach (var d in x.Ducts) { w.Write(d.Base); w.Write(d.Top); w.Write(d.Lambda); w.Write(d.Deficit); w.Write(d.Surface); w.Write(d.Weak); w.Write(d.Guess); }
+    }
+
+    static DuctCell? ReadCell(BinaryReader r)
+    {
+        int n = r.ReadByte();
+        if (n == 255) return null;
+        if (n > DuctCell.MaxDucts) throw new FormatException("griglia salvata rovinata");
+        float elev = r.ReadSingle(); var l = new CellDuct[n];
+        for (int i = 0; i < n; i++) l[i] = new CellDuct(r.ReadSingle(), r.ReadSingle(), r.ReadSingle(), r.ReadSingle(), r.ReadBoolean(), r.ReadBoolean(), r.ReadBoolean());
+        return new DuctCell(elev, l);
     }
 
     /// <summary>Griglia salvata, se è di questa zona e copre ancora quest'ora.</summary>
@@ -274,6 +303,8 @@ internal sealed class OwnForecast
             s.Times = Enumerable.Range(0, nt).Select(_ => Utc()).ToArray();
             s.Index = new float[nt][,];
             for (int t = 0; t < nt; t++) { var g = s.Index[t] = new float[rows, cols]; for (int i = 0; i < rows; i++) for (int c = 0; c < cols; c++) g[i, c] = r.ReadSingle(); }
+            s.Ducts = new DuctCell?[nt][,];
+            for (int t = 0; t < nt; t++) { var g = s.Ducts[t] = new DuctCell?[rows, cols]; for (int i = 0; i < rows; i++) for (int c = 0; c < cols; c++) g[i, c] = ReadCell(r); }
             if (TimeIndex(s, now ?? DateTime.UtcNow) < 0) return false;
             Publish(s);
             return true;

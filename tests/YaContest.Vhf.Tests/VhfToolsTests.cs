@@ -144,7 +144,7 @@ public class TropoIndexTests
     }
 
     [Fact]
-    public void Mappe_lette_da_LIVETROPOVHF_e_dalla_cartella_del_modulo()
+    public async Task Mappe_lette_da_LIVETROPOVHF_e_dalla_cartella_del_modulo()
     {
         var dir = Path.Combine(Path.GetTempPath(), "ya-vhf-tropo-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(dir);
@@ -156,8 +156,11 @@ public class TropoIndexTests
             File.WriteAllBytes(Path.Combine(dir, "tropo_hep_eur_024.png"), new byte[] { 1 });
             File.WriteAllBytes(Path.Combine(dir, "tropo_hep_nwe_024.png"), new byte[] { 1 });   // regione spenta: ignorata
             var idx = new TropoIndex();
-            Assert.True(idx.LoadLiveTropo(dir, 72));
+            var made = DateTime.UtcNow.AddHours(-9);
+            using var http = new HttpClient(new FakeHead(1, made));
+            Assert.Equal((true, false), await idx.LoadLiveTropoAsync(dir, 72, http, CancellationToken.None));   // manca F5LEN
             var r = Assert.Single(idx.Rasters);
+            Assert.Equal(TropoSources.EstimateRun("hepburn", made), r.RunUtc);
             Assert.Equal("hep_eur", r.Region);
             Assert.Equal(r.RunUtc.AddHours(24), r.ValidUtc);
             Assert.Equal(5, idx.Value("hepburn", 42, 30, r.ValidUtc), 6);
@@ -172,6 +175,17 @@ public class TropoIndexTests
             Assert.False(new TropoIndex().LoadCache(dir));   // vecchie: si riscaricano
         }
         finally { TropoIndex.Decoder = old; try { Directory.Delete(dir, true); } catch { } }
+    }
+
+    /// <summary>Sito che risponde solo con l'intestazione: lunghezza e ora di produzione dell'immagine.</summary>
+    sealed class FakeHead(long length, DateTime made) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+        {
+            Assert.Equal(HttpMethod.Head, request.Method);
+            var c = new ByteArrayContent(Array.Empty<byte>()); c.Headers.ContentLength = length; c.Headers.LastModified = made;
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = c });
+        }
     }
 
     /// <summary>Hepburn finto: la pagina e due mappe; prima di dare la seconda chiama BeforeSecond.</summary>

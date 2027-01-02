@@ -9,10 +9,10 @@ namespace YaContest.Vhf.Tropo;
 /// <summary>Direzione di riferimento: prefisso, nome e punto rappresentativo del paese (centro dell'area abitata).</summary>
 public sealed record TropoTarget(string Prefix, string Name, double Lat, double Lon);
 
-/// <summary>Indice lungo una direzione a un'ora: media e massimo sul percorso, fin dove resta aperto.</summary>
+/// <summary>Indice lungo una direzione a un'ora: media e massimo sul percorso, fin dove resta aperto. Con meno di metà percorso coperto dai dati non c'è valore.</summary>
 public sealed record TropoCell(DateTime ValidUtc, double Mean, double Max, double ReachKm, int Samples)
 {
-    public bool HasData => Samples > 0;
+    public bool HasData => !double.IsNaN(Mean);
 }
 
 public sealed record TropoDirection(TropoTarget Target, double AzDeg, double Km, IReadOnlyList<TropoCell> Cells);
@@ -46,16 +46,18 @@ public static class TropoOutlook
     /// </summary>
     public static TropoCell Along(Func<double, double, double> value, GeoPoint me, double azDeg, double km, DateTime validUtc, double stepKm = 25)
     {
-        double sum = 0, max = double.NaN, reach = 0; int n = 0;
+        double sum = 0, max = double.NaN, reach = 0; int n = 0, all = 0, hole = 0;
         for (double d = stepKm; d <= km + 1e-6; d += stepKm)
         {
             var p = Geo.Destination(me, azDeg, d);
             var v = value(p.Lat, p.Lon);
-            if (double.IsNaN(v)) continue;
+            all++;
+            if (double.IsNaN(v)) { hole++; continue; }
             sum += v; n++;
             max = double.IsNaN(max) ? v : Math.Max(max, v);
-            if (sum / n >= OpenThreshold) reach = d;
+            if (hole <= 4 && sum / n >= OpenThreshold) reach = d;   // oltre 100 km senza dati non si dice più «aperto fino a»
         }
+        if (n * 2 < all) return new TropoCell(validUtc, double.NaN, double.NaN, 0, n);
         return new TropoCell(validUtc, n > 0 ? sum / n : double.NaN, max, reach, n);
     }
 

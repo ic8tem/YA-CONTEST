@@ -176,11 +176,11 @@ public sealed class TropoIndex
     /// <summary>Decodifica di un'immagine (sostituibile nelle prove).</summary>
     public static Func<byte[], (int w, int h, int stride, byte[] px, bool rgba)> Decoder = ReadPixels;
 
-    /// <summary>Sostituisce le immagini lette (per fonte e regione).</summary>
-    public void SetRasters(IEnumerable<TropoRaster> list)
+    /// <summary>Sostituisce le immagini lette (per fonte e regione). <paramref name="fetchedUtc"/> = quando sono state scaricate (adesso, se manca).</summary>
+    public void SetRasters(IEnumerable<TropoRaster> list, DateTime? fetchedUtc = null)
     {
         lock (_lock) { _rasters = list.ToList(); _cand.Clear(); Version++; }
-        LastUpdateUtc = DateTime.UtcNow;
+        LastUpdateUtc = fetchedUtc ?? DateTime.UtcNow;   // lette dal disco restano vecchie come sono: a 6 ore si riscaricano
         Changed?.Invoke();
     }
 
@@ -207,6 +207,9 @@ public sealed class TropoIndex
         return (bytes, lm.HasValue ? lm.Value.UtcDateTime : DateTime.UtcNow);
     }
 
+    /// <summary>L'ora valida di una mappa serve: non è passata da più di 3 ore e sta nell'orizzonte (più 6 ore, per l'ultima colonna).</summary>
+    internal static bool Useful(DateTime validUtc, DateTime nowUtc, int maxHours) => validUtc >= nowUtc.AddHours(-3) && validUtc <= nowUtc.AddHours(maxHours + 6);
+
     static string IndexPath(string dir) => Path.Combine(dir, "tropo_indice.json");
 
     /// <summary>
@@ -224,18 +227,22 @@ public sealed class TropoIndex
                 List<TropoImageRef> refs;
                 try { refs = await TropoSources.ListImages(http, reg); }
                 catch (Exception ex) { problems.Add($"{fonte} {reg.Nome}: {ex.Message}"); continue; }
-                // ore passate della corsa e oltre l'orizzonte richiesto: non servono
-                foreach (var im in refs.Where(x => x.Hours <= maxHours + 6))
+                // ore già passate e oltre l'orizzonte richiesto: non servono. L'orizzonte si conta da adesso e non dalla corsa, che può
+                // avere più di un giorno (Hepburn ne fa una sola): contato dalla corsa mancavano le ultime ore
+                DateTime? regRun = null;   // F5LEN: la corsa si sa dalla prima immagine
+                foreach (var im in refs)
                 {
                     ct.ThrowIfCancellationRequested();
                     try
                     {
-                        if (im.RunUtc is DateTime known && known.AddHours(im.Hours) < DateTime.UtcNow.AddHours(-3)) continue;
+                        var known = im.RunUtc ?? regRun;
+                        if (known is DateTime k ? !Useful(k.AddHours(im.Hours), DateTime.UtcNow, maxHours) : im.Hours > maxHours + 6) continue;
                         var (bytes, produced) = await Download(http, im.Url, ct);
                         var file = $"tropo_{reg.Key}_{im.Hours:000}.png";
                         var run = im.RunUtc ?? TropoSources.EstimateRun(fonte, produced);
                         var r = Build(reg, fonte, Decoder(bytes), im.Hours, run, im.Url, out var why);
                         if (r == null) { problems.Add($"{fonte} {reg.Nome} +{im.Hours} h: {why}"); continue; }
+                        regRun ??= run;
                         fresh.Add(r);
                         index.Add(new TropoCacheEntry { Region = reg.Key, Fonte = fonte, Hours = im.Hours, Url = im.Url, File = file, RunUtc = run, FetchedUtc = DateTime.UtcNow });
                         files.Add(bytes);
@@ -289,7 +296,7 @@ public sealed class TropoIndex
                 if (r != null) { r.FetchedUtc = e.FetchedUtc; list.Add(r); }
             }
             if (list.Count == 0) return false;
-            SetRasters(list);
+            SetRasters(list, idx.Max(x => x.FetchedUtc));
             Status = $"Indice tropo: {list.Count} mappe (scaricate alle {idx.Max(x => x.FetchedUtc):HH:mm} UTC)";
             Changed?.Invoke();
             return true;
@@ -298,34 +305,81 @@ public sealed class TropoIndex
     }
 
     /// <summary>
-    /// Immagini già scaricate da LIVETROPOVHF (cartella Dati, file tropo_{regione}_{ore}.png): nessun accesso alla rete.
-    /// La corsa si stima dall'ora del file come fa LIVETROPOVHF quando il nome non la dice.
+    /// Corsa di Hepburn dall'ora in cui la mappa è stata scaricata, senza la rete: esce una volta al giorno verso le 17:50 UTC.
+    /// Scaricata fra le 16 e le 18:30 può essere quella di oggi o di ieri: null, non si sa.
     /// </summary>
-    public bool LoadLiveTropo(string dataDir, int maxHours)
+    internal static DateTime? HepburnRunAt(DateTime savedUtc)
+    {
+        var h = savedUtc.TimeOfDay.TotalHours;
+        return h is >= 16 and < 18.5 ? null : savedUtc.Date.AddHours(h < 16 ? -12 : 12);
+    }
+
+    /// <summary>
+    /// Immagini già scaricate da LIVETROPOVHF (cartella Dati, file tropo_{regione}_{ore}.png). L'ora del file è quella dello
+    /// scaricamento, non della mappa: fra le due possono passare 12 ore, quindi da sola non dice la corsa. Con
+    /// <paramref name="http"/> si chiede al sito la sola intestazione di un'immagine per regione: se è ancora la stessa
+    /// (stessa lunghezza) dà l'ora di produzione; se il sito ne ha una più nuova quelle sul disco si lasciano stare. Senza risposta
+    /// si usano solo le mappe di Hepburn scaricate in ore in cui la corsa è certa. Any = qualcosa di letto, All = tutte le regioni.
+    /// </summary>
+    public async Task<(bool Any, bool All)> LoadLiveTropoAsync(string dataDir, int maxHours, HttpClient http, CancellationToken ct)
     {
         try
         {
-            if (!Directory.Exists(dataDir)) return false;
+            if (!Directory.Exists(dataDir)) return (false, false);
             var list = new List<TropoRaster>();
-            DateTime newest = default;
+            DateTime newest = default, now = DateTime.UtcNow; bool all = true, asked = http != null;
             foreach (var reg in TropoSources.Regions.Where(r => RegionEnabled(r) && r.HasExtents))
+            {
+                var files = new List<(string Path, int Hours, DateTime Saved)>();
                 foreach (var f in Directory.EnumerateFiles(dataDir, $"tropo_{reg.Key}_*.png"))
                 {
                     var name = Path.GetFileNameWithoutExtension(f);
-                    if (!int.TryParse(name.Substring(name.LastIndexOf('_') + 1), NumberStyles.None, CultureInfo.InvariantCulture, out var h) || h > maxHours + 6) continue;
+                    if (!int.TryParse(name.Substring(name.LastIndexOf('_') + 1), NumberStyles.None, CultureInfo.InvariantCulture, out var h)) continue;
                     var when = File.GetLastWriteTimeUtc(f);
-                    if (DateTime.UtcNow - when > TimeSpan.FromHours(RefreshHours * 2)) continue;   // LIVETROPOVHF spento da tempo
-                    var run = TropoSources.EstimateRun(reg.Fonte, when);
-                    var r = Build(reg, reg.Fonte, Decoder(File.ReadAllBytes(f)), h, run, f, out _);
-                    if (r != null) { list.Add(r); if (when > newest) newest = when; }
+                    if (now - when <= TimeSpan.FromHours(RefreshHours * 2)) files.Add((f, h, when));   // più vecchie: LIVETROPOVHF spento da tempo
                 }
-            if (list.Count == 0) return false;
-            SetRasters(list);
+                DateTime? run = null;
+                if (files.Count > 0)
+                {
+                    var probe = files.OrderBy(x => x.Hours).First();
+                    var (answered, made) = http == null ? (false, null) : await Produced(http, TropoSources.ImageUrl(reg, probe.Hours), new FileInfo(probe.Path).Length, ct);
+                    if (made is DateTime m) run = TropoSources.EstimateRun(reg.Fonte, m);
+                    else if (!answered) { asked = false; run = reg.Fonte == "hepburn" ? HepburnRunAt(probe.Saved) : null; }
+                    // scaricate in più volte: la corsa vale solo per quelle prese insieme
+                    files.RemoveAll(x => Math.Abs((x.Saved - probe.Saved).TotalMinutes) > 20);
+                }
+                int before = list.Count;
+                if (run is DateTime rr)
+                    foreach (var (path, h, when) in files.Where(x => Useful(rr.AddHours(x.Hours), now, maxHours)))
+                    {
+                        ct.ThrowIfCancellationRequested();
+                        var r = Build(reg, reg.Fonte, Decoder(File.ReadAllBytes(path)), h, rr, path, out _);
+                        if (r != null) { r.FetchedUtc = when; list.Add(r); if (when > newest) newest = when; }
+                    }
+                if (list.Count == before) all = false;
+            }
+            if (list.Count == 0) return (false, false);
+            // con la rete le mappe sono state appena confrontate col sito: valgono come scaricate adesso
+            SetRasters(list, asked ? now : newest);
             Status = $"Indice tropo: {list.Count} mappe da LIVETROPOVHF (scaricate alle {newest:HH:mm} UTC)";
             Changed?.Invoke();
-            return true;
+            return (true, all);
         }
-        catch (Exception ex) { Log?.Invoke("LIVETROPOVHF: " + ex.Message); return false; }
+        catch (OperationCanceledException) { throw; }
+        catch (Exception ex) { Log?.Invoke("LIVETROPOVHF: " + ex.Message); return (false, false); }
+    }
+
+    /// <summary>Il sito ha risposto? E l'ora di produzione (Last-Modified) dell'immagine, se è ancora lunga quanto quella sul disco.</summary>
+    static async Task<(bool Answered, DateTime? Made)> Produced(HttpClient http, string url, long length, CancellationToken ct)
+    {
+        try
+        {
+            using var q = new HttpRequestMessage(HttpMethod.Head, url);
+            using var resp = await http.SendAsync(q, ct);
+            if (!resp.IsSuccessStatusCode) return (false, null);
+            return (true, resp.Content.Headers.ContentLength == length ? resp.Content.Headers.LastModified?.UtcDateTime : null);
+        }
+        catch (Exception ex) when (ex is HttpRequestException or IOException || ex is OperationCanceledException && !ct.IsCancellationRequested) { return (false, null); }
     }
 
     /// <summary>Pixel di un'immagine: larghezza, altezza, riga in byte, dati, ordine RGBA (altrimenti BGRA).</summary>

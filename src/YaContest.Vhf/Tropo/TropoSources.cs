@@ -96,6 +96,9 @@ public static class TropoSources
 
     public static string F5Url(string prefix, int h) => F5Maps + prefix + h.ToString("00", CultureInfo.InvariantCulture) + ".png";
 
+    /// <summary>Indirizzo di un'immagine (senza la variabile con la data, che Hepburn aggiunge solo per la memoria del browser).</summary>
+    public static string ImageUrl(TropoRegion r, int h) => r.Fonte == "f5len" ? F5Url(r.Prefix ?? "", h) : $"https://www.dxinfocentre.com/tr_map/fcst/{r.Code}{h:000}.png";
+
     /// <summary>
     /// Ora di previsione dal nome del file. Con il prefisso noto lo toglie e legge il resto; altrimenti prova le ultime
     /// 3, 2 e 1 cifre tenendo solo un'ora valida per la fonte: così "atleakp406" dà 6 e non 406.

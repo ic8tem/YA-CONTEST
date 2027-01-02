@@ -18,6 +18,7 @@ internal sealed class LayerDuct
 {
     public bool Inversion, Resolved, Surface;   // stabile e più secco sopra; M cala già fra i due livelli; la base tocca il suolo
     public double Deficit, DuctTop, DuctBase;   // unità M; m s.l.m.
+    public bool Guess;                          // strato più sottile dei livelli del modello e nessuna climatologia P.453 a frenarlo: può essere gonfiato
     public double LambdaMax;                    // lunghezza d'onda massima intrappolata (m), Kerr eq. 17 con calo lineare
     public bool Traps(double freqMHz) => LambdaMax >= 299.792458 / freqMHz;
 }
@@ -266,7 +267,7 @@ internal static class Refractivity
             double excess = -(b.N - a.N) - 40 * dz / 1000.0;      // calo di N oltre il normale (40 N/km)
             if (excess <= 0) continue;
             double qa = Q(a), qb = Q(b), lapse = (a.T - b.T) / (dz / 1000.0);
-            var ld = new LayerDuct { Inversion = lapse < 3.0 && (qa > 0 ? qb / qa : 1) < 0.8, Resolved = b.M < a.M };
+            var ld = new LayerDuct { Inversion = lapse < 3.0 && (qa > 0 ? qb / qa : 1) < 0.8, Resolved = b.M < a.M, Guess = b.M >= a.M && !clim.Ok };
             double deficit = 0, top = (a.Z + b.Z) / 2;
             if (ld.Resolved) { deficit = a.M - b.M; top = b.Z; }
             else if (ld.Inversion) deficit = excess - 157 * 0.05;  // salto in circa 50 m a metà strato

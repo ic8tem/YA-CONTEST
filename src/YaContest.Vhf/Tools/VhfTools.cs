@@ -65,7 +65,7 @@ public sealed partial class VhfTools : IDisposable
     {
         RenderBeam();
         RenderPointing(); RenderTour();
-        if (_tropoDirs.Count == 0 && _tropo.HasData) RecomputeTropo();
+        TropoClock();
         if (string.IsNullOrEmpty(_msTitle.Text)) RenderMsEme();
     }
 
@@ -85,7 +85,7 @@ public sealed partial class VhfTools : IDisposable
         else if (_tick % 60 == 0 && _s.TropoSource == OwnSource && !_tropoBusy && _own.NeedsUpdate(MyLoc, DateTime.UtcNow)) _ = RefreshTropoAsync(false);
         PointingTick();
         if (_tick % 5 == 0) RenderBeam();
-        if (_tick % 60 == 0) RenderMoonNow();
+        if (_tick % 60 == 0) { RenderMoonNow(); TropoClock(); }
     }
 
     public void SettingsChanged()

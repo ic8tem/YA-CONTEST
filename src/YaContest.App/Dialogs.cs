@@ -467,7 +467,7 @@ public sealed partial class RadioDialog : FormDialog
         _askMissing = Row("Manca un pezzo", new CheckBox { IsChecked = s.EsmAskMissing, Content = "Con ESM Invio chiede solo quello: LOC? o NR?" },
             "In RUN, nei contest col locatore. Spento, o se mancano tutt'e due: AGN. I testi si cambiano in Messaggi.");
         _codeAsk = Row("NL dal Labrador", new CheckBox { IsChecked = s.CodeAsk, Content = "Chiede se vale Labrador o Terranova" },
-            "Nei contest che li contano separati (CQ 160, ARRL DX, ARRL 10, ARRL RTTY, CQ WW RTTY). Spento: avvisa soltanto, e il QSO resta senza moltiplicatore finché non scegli col tasto destro.");
+            "Nei contest che li contano separati (CQ 160, ARRL DX, ARRL 10, ARRL RTTY, CQ WW RTTY). Spento: avvisa soltanto, e il QSO resta senza moltiplicatore finché non scegli con Ctrl+tasto destro sul QSO.");
         _workDupes = Row("Doppi in RUN", new CheckBox { IsChecked = s.WorkDupes, Content = "Lavora i doppi in RUN" },
             "Con ESM Invio fa il giro normale anche con un doppio: spesso chi richiama non ti ha nel suo log. Spento: Invio manda il tasto con «QSO B4» (di serie F7).");
         _ruleBanner = Row("Modo o banda non ammessi", new CheckBox { IsChecked = s.RuleBanner, Content = "Avviso sotto i campi, guardando la banda in uso" }, "Solo un avviso: il QSO si registra lo stesso.");

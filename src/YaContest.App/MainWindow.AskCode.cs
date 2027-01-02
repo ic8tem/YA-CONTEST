@@ -39,7 +39,7 @@ public partial class MainWindow
             _ = d.ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() =>
             {
                 if (d.Code is { } code) CodeAnswered(a.Session, a.Id, code);
-                else if (ask.Open) Toast($"{ask.Call}: {ask.Rule.Value} da decidere, è fra i QSO da rivedere. Si sceglie col tasto destro sul QSO");
+                else if (ask.Open) Toast($"{ask.Call}: {ask.Rule.Value} da decidere, è fra i QSO da rivedere. Si sceglie con Ctrl+tasto destro sul QSO");
                 (back ?? _call).Focus();
                 NextCode();
             }));

@@ -58,7 +58,7 @@ public sealed record CodeQuestion(string Call, AskRule Rule, string? Answer)
         return l.Count switch
         {
             0 => "",
-            1 => $"⚠ {l[0]!.Text} Si sceglie col tasto destro sul QSO; fino ad allora niente moltiplicatore",
+            1 => $"⚠ {l[0]!.Text} Si sceglie con Ctrl+tasto destro sul QSO; fino ad allora niente moltiplicatore",
             _ => $"⚠ {l.Count} QSO con una sigla da chiarire ({l[0]!.Text}): sono fra i QSO da rivedere (File › Verifica del regolamento)",
         };
     }

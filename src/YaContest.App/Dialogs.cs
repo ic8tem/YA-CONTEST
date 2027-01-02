@@ -898,7 +898,7 @@ public sealed class NetworkDialog : FormDialog
     readonly TextBox _bmColor;
     readonly NumericUpDown _bmNarrow, _bmWide, _bmVhfMin, _bmVhfMax, _bmFar, _ssbSec, _bmPeople, _bmAuto;
     readonly CheckBox _updOn, _updAuto, _rulesAuto;
-    readonly CheckBox _auto, _n1mm, _vhfLink, _wsjt, _wsjtOther, _upload, _upThis, _upCosb, _upRun, _upScope, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn, _moBan, _moYield, _moQtc, _moDown;
+    readonly CheckBox _auto, _n1mm, _vhfLink, _wsjt, _wsjtOther, _upload, _upThis, _upCosb, _upRun, _upScope, _upBoard, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn, _moBan, _moYield, _moQtc, _moDown;
     readonly ComboBox _moRole, _moRules, _moTx;
     readonly NumericUpDown _moPort;
     readonly NumericUpDown _wport, _mins, _riThr;
@@ -986,6 +986,8 @@ public sealed class NetworkDialog : FormDialog
             "Server che accettano lo stesso XML <dynamicresults> (POST text/xml).");
         _custUser = Row("Utente altri server", Tb(os.CustomUser));
         _custPass = Row("Password altri server", SecretUi.Box(os.CustomPassword, nameof(os.CustomPassword)));
+        _upBoard = Row("Tabellone", new CheckBox { IsChecked = s.ScoreboardButton, Content = "Pulsante «Apri il tabellone» nel riquadro Punteggio" },
+            "Apre nel browser la pagina principale del sito scelto qui sopra (senza scelte contestonlinescore.com), anche se non mandi il tuo punteggio. Resta anche in Visualizza.");
         var stTxt = new TextBlock { Text = scoreStatus ?? "", TextWrapping = TextWrapping.Wrap };
         var now = new Button { Content = "Invia ora", IsEnabled = sendScoreNow != null };
         now.Click += async (_, _) =>
@@ -1123,6 +1125,7 @@ public sealed class NetworkDialog : FormDialog
         os.AllContests = _upload.IsChecked == true; os.Minutes = (int)(_mins.Value ?? 5);
         if (_contestId != null) os.SetEnabledFor(_contestId, _upThis.IsChecked == true);
         os.ContestScope = _upScope.IsChecked == true; os.Cosb = _upCosb.IsChecked == true || os.ContestScope; os.ContestRun = _upRun.IsChecked == true;
+        _s.ScoreboardButton = _upBoard.IsChecked == true;
         os.CosbUser = (_cosbUser.Text ?? "").Trim().ToUpperInvariant(); os.CosbPassword = _cosbPass.Text ?? "";
         os.ContestRunUser = (_runUser.Text ?? "").Trim(); os.ContestRunPassword = _runPass.Text ?? "";
         os.CustomUrls = (_servers.Text ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList();

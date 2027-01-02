@@ -311,6 +311,24 @@ public static class OperatingTimeCalc
 {
     static DateTime Floor(DateTime t) => new(t.Year, t.Month, t.Day, t.Hour, t.Minute, 0, DateTimeKind.Utc);
 
+    /// <summary>Minuti liberi che fanno una pausa valida.</summary>
+    public static int MinOff(TimeLimits lim) => Math.Max(1, lim.MinOffMinutes - (lim.CountFirst ? 1 : 0));   // ore dal primo QSO: la pausa si misura fra i due QSO
+
+    /// <summary>I soli minuti di attività di chi ha fatto questi QSO, con le regole di <see cref="Compute"/>: ogni minuto con un QSO, più i buchi
+    /// fra due QSO troppo corti per essere una pausa. Limiti di ore e numero di pause sono della stazione, e qui non entrano.</summary>
+    /// <param name="within">Inizio e fine della gara: i QSO fuori non contano.</param>
+    public static int ActiveMinutes(IEnumerable<DateTime> times, int minOff, (DateTime Start, DateTime End)? within = null)
+    {
+        int on = 0; DateTime? prev = null;
+        foreach (var t in times.Select(Floor).Where(t => within is not { } w || t >= Floor(w.Start) && t < w.End).Distinct().OrderBy(t => t))
+        {
+            int free = prev is { } p ? (int)Math.Round((t - p).TotalMinutes) - 1 : 0;
+            on += free < minOff ? free + 1 : 1;
+            prev = t;
+        }
+        return on;
+    }
+
     /// <summary>
     /// Ore di attività col metodo «a minuti» dei log checker: ogni minuto del contest è attività o pausa. Un minuto con almeno un QSO
     /// (o QTC) è attività; una serie di minuti senza QSO è una pausa valida se dura almeno <see cref="TimeLimits.MinOffMinutes"/>
@@ -332,7 +350,7 @@ public static class OperatingTimeCalc
         var end = start.AddMinutes(durMin);
         var rep = new TimeReport { Limits = lim, StartUtc = start, EndUtc = end, NowUtc = nowUtc };
         if (lim.HasHourLimit) rep.MaxMinutes = (int)Math.Round(lim.MaxOperatingHours!.Value * 60);
-        int minOff = Math.Max(1, lim.MinOffMinutes - (lim.CountFirst ? 1 : 0));   // ore dal primo QSO: la pausa si misura fra i due QSO
+        int minOff = MinOff(lim);
         bool inARow = lim.Consecutive && lim.HasHourLimit;   // ore di seguito dal primo QSO: dal primo minuto in poi è tutta attività
 
         // minuti attivi dentro il contest

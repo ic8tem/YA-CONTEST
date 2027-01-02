@@ -70,6 +70,11 @@ class H(http.server.BaseHTTPRequestHandler):
             s = [r for r in rel.values() if not r["draft"] and not r["prerelease"]]
             s.sort(key=lambda r: [int(x) for x in re.findall(r"\d+", r["tag_name"])])
             return self.manda(self.mostra(s[-1])) if s else self.manda({"message": "Not Found"}, 404)
+        if x := re.fullmatch(REPO + "/git/matching-refs/tags/(.*)", p):   # il tag c'è solo dopo la pubblicazione
+            return self.manda([{"ref": "refs/tags/" + r["tag_name"]} for r in rel.values() if not r["draft"] and r["tag_name"].startswith(x[1])])
+        if x := re.fullmatch(r"/scarica/(\d+)", p):   # indirizzo pubblico di un file: solo delle release pubblicate
+            a = next((a for r in rel.values() if not r["draft"] for a in r["file"] if a["id"] == int(x[1])), None)
+            return self.manda(a["dati"], tipo="application/octet-stream") if a else self.manda({"message": "Not Found"}, 404)
         if x := re.fullmatch(REPO + "/releases/tags/(.+)", p):
             r = next((r for r in rel.values() if r["tag_name"] == x[1] and not r["draft"]), None)
             return self.manda(self.mostra(r)) if r else self.manda({"message": "Not Found"}, 404)

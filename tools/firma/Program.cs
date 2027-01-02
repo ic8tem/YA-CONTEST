@@ -3,6 +3,7 @@
 //   dotnet run --project tools/firma -- crea                       una volta sola: crea la coppia di chiavi d'uso
 //   dotnet run --project tools/firma -- crea-riserva --chiave <file>   una volta sola: crea la coppia di riserva, su una chiavetta
 //   dotnet run --project tools/firma -- firma <SHA256SUMS.txt>     a ogni versione: scrive SHA256SUMS.txt.sig e lo ricontrolla
+//                                                                    e a ogni pacchetto delle regole: SHA256SUMS-regole-N.txt
 //   dotnet run --project tools/firma -- controlla [--chiave <file>]    la chiave privata si apre ed è una delle due del programma; non firma niente
 //   opzioni: --chiave <file della chiave privata>   --pubblica <file della chiave pubblica>
 // La chiave pubblica di riserva sta accanto a quella d'uso, con «-riserva» nel nome: il programma accetta la firma di una delle due.
@@ -95,9 +96,7 @@ static void Firma(string priv, string pub, string somme)
     }
     if (nomi.Count == 0) throw new Problema($"{somme} è vuoto");
     if (nomi.Distinct().Count() != nomi.Count) throw new Problema($"{somme} ha due righe per lo stesso file");
-    var versioni = nomi.Select(n => Regex.Match(n, @"^ya-contest[-_](\d+\.\d+\.\d+)[-_.]", RegexOptions.IgnoreCase).Groups[1].Value).Distinct().ToList();
-    if (versioni.Count != 1 || versioni[0].Length == 0) throw new Problema($"{somme} non è di una sola versione di YA-CONTEST: {string.Join(", ", versioni.Select(v => v.Length == 0 ? "nome sconosciuto" : v))}");
-    Console.WriteLine($"Firmo YA-CONTEST {versioni[0]}, {nomi.Count} file.");
+    Console.WriteLine($"Firmo {Cosa(nomi, somme)}.");
 
     byte[] firma;
     using (var k = Apri(priv, Password("Password della chiave: ")))
@@ -112,6 +111,15 @@ static void Firma(string priv, string pub, string somme)
     if (quale == null) { File.Delete(sig); throw new Problema($"la chiave privata non è quella di {pub}: il programma rifiuterebbe questa firma. Non ho lasciato nessun file."); }
     Console.WriteLine($"Firma buona, con la chiave {quale}: {sig}");
     Console.WriteLine("Carica questo file nella bozza su GitHub, poi premi «Publish release».");
+}
+
+// che cosa si sta per firmare: una versione del programma, o un pacchetto delle regole dei contest (uno solo, mai insieme al programma)
+static string Cosa(List<string> nomi, string somme)
+{
+    if (nomi.Count == 1 && Regex.Match(nomi[0], @"^YA-CONTEST-regole-([1-9]\d*)\.zip$") is { Success: true } regole) return $"le REGOLE DEI CONTEST, pacchetto {regole.Groups[1].Value}";
+    var versioni = nomi.Select(n => Regex.Match(n, @"^ya-contest[-_](\d+\.\d+\.\d+)[-_.]", RegexOptions.IgnoreCase).Groups[1].Value).Distinct().ToList();
+    if (versioni.Count != 1 || versioni[0].Length == 0) throw new Problema($"{somme} non è di una sola versione di YA-CONTEST: {string.Join(", ", versioni.Select(v => v.Length == 0 ? "nome sconosciuto" : v))}");
+    return $"YA-CONTEST {versioni[0]}, {nomi.Count} file";
 }
 
 // prova con una firma finta: serve ogni tanto per la chiave di riserva, che non si usa mai

@@ -50,5 +50,9 @@ sbaglia "controlla una chiave che non è la nostra" "nessuna delle due" controll
 sbaglia "una chiave che non è la nostra" "chiave privata non" firma "$S" "$PW" "$T/altra.pem"; bene "nessun .sig" [ ! -e "$S.sig" ]
 echo '<html>' > "$T/pagina"; sbaglia "un file che non è un elenco di impronte" "un elenco di impronte" firma "$T/pagina"
 sed '2s/1.0.0/1.0.1/' "$S" > "$T/due"; sbaglia "due versioni insieme" "di una sola versione" firma "$T/due"
+R="$T/SHA256SUMS-regole-7.txt"; printf '%064d  YA-CONTEST-regole-7.zip\n' 7 > "$R"
+bene "firma delle regole dei contest" firma "$R"; cp "$T/u" "$T/u1"; bene "dice che non è il programma" grep -q 'REGOLE DEI CONTEST, pacchetto 7' "$T/u1"
+bene "la firma la riconosce openssl" bash "$qui/tools/verifica-firma.sh" "$R" "$R.sig" "$T/p.pub"
+cat "$R" "$S" > "$T/misto"; sbaglia "regole e programma insieme" "di una sola versione" firma "$T/misto"
 sbaglia "chiave privata che non c'è" "se sta altrove" firma "$S" "$PW" "$T/niente.pem"
 [ $male = 0 ] && echo "  tools/firma: tutto riuscito" || exit 1

@@ -75,7 +75,7 @@ public sealed class SettingsSecrets
         if (o[name] is JsonArray list)
         {
             // degli indirizzi sono cifrati solo quelli con una password dentro: gli altri sono già lì
-            if (plain != null) { foreach (var u in JsonSerializer.Deserialize<string[]>(plain) ?? Array.Empty<string>()) if (!list.Any(x => Text(x) == u)) list.Add(u); }
+            if (plain != null) { foreach (var u in JsonSerializer.Deserialize<string[]>(plain) ?? Array.Empty<string>()) if (!list.Any(x => Text(x) == u)) list.Add((JsonNode?)u); }   // non Add<string>: ToJsonString con opzioni senza resolver darebbe errore
             else if (others.Count > 0) _lost[at] = string.Join(" ", others);
         }
         else if (Text(o[name]) is { Length: > 0 }) { }   // in chiaro: l'ha scritta dopo una versione vecchia, e vale lei

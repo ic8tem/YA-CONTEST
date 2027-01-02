@@ -142,7 +142,7 @@ public class SettingsSecretsTests : IDisposable
         var disk = On("A").Seal(Clear); var told = new List<string>();
         var b = On("B"); b.Open(disk);
         var t = b.LostNotice(told, "PC-B")!;
-        Assert.Contains("QRZ.com (password)", t); Assert.Contains("va accettato una volta", t); Assert.DoesNotContain("segreta", t);
+        Assert.Contains("QRZ.com (password)", t); Assert.Contains("va accettato una volta", t); Assert.DoesNotMatch("segreta[- ]?[0-9]", t);   // le password; «parola segreta» è il nome di una voce
         Assert.Null(b.LostNotice(told, "PC-B"));
         var again = On("B"); again.Open(disk); Assert.Null(again.LostNotice(told, "PC-B"));
         var c = On("C"); c.Open(disk); Assert.NotNull(c.LostNotice(told, "PC-C"));

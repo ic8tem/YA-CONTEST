@@ -54,6 +54,10 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool CallVariantWarn { get; set; } = true;
     public string LastContest { get; set; } = "CQWWCW";
     public string LastLogFile { get; set; } = "";
+    /// <summary>Contest a tappe o a serate: all'avvio un log nuovo se la tappa di quello aperto è finita e ne comincia un'altra.</summary>
+    public bool NewLogPerStage { get; set; } = true;
+    /// <summary>Ultima volta che un log è stato aperto a mano (File › Apri log).</summary>
+    public DateTime? LogByHandUtc { get; set; }
     public int RunSerial { get; set; } = 1;
     /// <summary>Categoria Cabrillo come parole separate da spazi (es. "SINGLE-OP NON-ASSISTED ALL LOW MIXED"), letta da ContestCategory.Parse.</summary>
     public string Category { get; set; } = "SINGLE-OP ALL HIGH";
@@ -113,6 +117,10 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool VerboseSpotsAdded { get; set; }
     public string CwPort { get; set; } = "";        // vuoto = stessa porta del CAT
     public int CwWpm { get; set; } = 28;
+    /// <summary>Chiedere alla radio, col CAT, se sta trasmettendo (PTT a mano, pedale, VOX).</summary>
+    public bool ReadRadioTx { get; set; } = true;
+    /// <summary>IC-9700: log, numeri e rotore sul MAIN anche quando sulla radio è scelto il SUB.</summary>
+    public bool FollowMain { get; set; } = true;
     public int PttLeadMs { get; set; } = 50;         // ritardo tra PTT e primo segno CW (ms): non perdere le prime lettere
     public int RttyLeadMs { get; set; } = 150;       // ritardo tra PTT e primo carattere RTTY (ms): AFSK con la nota del mark
     public int PttTailMs { get; set; } = 30;         // coda: PTT ancora chiuso dopo la fine (ms)

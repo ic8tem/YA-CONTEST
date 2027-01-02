@@ -214,7 +214,7 @@ public sealed class ContestHeaderDialog : FormDialog
     readonly List<CheckBox> _bandChecks = new(), _modeChecks = new();
     readonly ComboBox _cOp, _cAss, _cBand, _cPow, _cMode, _cTx, _cStation, _cOverlay, _cTime;
     readonly ComboBox? _cEdi;
-    readonly CheckBox _score, _catCheck, _remind;
+    readonly CheckBox _score, _catCheck, _remind, _perStage;
     readonly List<CategoryRule> _ediCats = new();
     const string None = "—";
 
@@ -333,6 +333,8 @@ public sealed class ContestHeaderDialog : FormDialog
         foreach (var cb in new[] { _cOp, _cAss, _cBand, _cPow, _cMode, _cTx, _cStation, _cOverlay, _cTime, _cEdi }) if (cb != null) cb.SelectionChanged += (_, _) => PowerNote();
         _remind = Row("Promemoria d'invio", new CheckBox { IsChecked = s.LogReminder, Content = "All'avvio ricordami i log ancora da mandare" },
             "Vale per tutti i contest: dopo la gara, finché non segni «Log inviato», all'avvio compaiono la scadenza e il tempo che resta.");
+        _perStage = Row("Contest a tappe", new CheckBox { IsChecked = s.NewLogPerStage, Content = "All'avvio apri un log nuovo se ne comincia un'altra" },
+            "Vale per tutti i contest a tappe o a serate: solo all'avvio, e solo se la tappa del log aperto è finita e un'altra è in corso o comincia entro 6 ore. Il log di prima resta intatto.");
         Section("Punteggio online");
         var os = s.OnlineScore ??= new OnlineScoreSettings();
         _score = Row("Invia il punteggio", new CheckBox
@@ -376,7 +378,7 @@ public sealed class ContestHeaderDialog : FormDialog
         var keep = h.Category.ToUpperInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries).Where(w => w.Contains("DXPEDITION")).ToList();
         h.Category = string.Join(" ", new[] { CategoryText() }.Concat(keep)).Trim();
         if (_cEdi != null) { var i = _cEdi.SelectedIndex - 1; h.EdiSection = i >= 0 && i < _ediCats.Count ? _ediCats[i].Id : ""; }
-        _s.CategoryCheck = _catCheck.IsChecked == true; _s.LogReminder = _remind.IsChecked == true;
+        _s.CategoryCheck = _catCheck.IsChecked == true; _s.LogReminder = _remind.IsChecked == true; _s.NewLogPerStage = _perStage.IsChecked == true;
         if (_score.IsEnabled) (_s.OnlineScore ??= new OnlineScoreSettings()).SetEnabledFor(_id, _score.IsChecked == true);
         if (!_start) _s.UseContest(_id);   // un contest nuovo si mette in uso quando si apre
         _s.Save();
@@ -392,6 +394,7 @@ public sealed partial class RadioDialog : FormDialog
     static readonly Dictionary<string, string> CwPacings = new() { ["auto"] = "automatico (secondo la radio)", ["letters"] = "lettera per lettera", ["words"] = "a parole intere" };
     readonly ComboBox _cwPacing;
     readonly CheckBox _verbose;
+    readonly CheckBox _readTx, _followMain;
     readonly NumericUpDown _tune, _pttLead, _rttyLead, _pttTail, _cwFilter, _cwWeight, _baud, _wpm, _mark, _shift, _cwPitch;
     readonly CheckBox _tci; readonly TextBox _tciAddr;
     readonly ComboBox _enter;
@@ -462,6 +465,10 @@ public sealed partial class RadioDialog : FormDialog
         _pttLead = Row("Ritardo PTT → CW (ms)", Num(s.PttLeadMs, 0, 1000), "Attesa tra la chiusura del PTT e il primo segno CW, per non perdere le prime lettere (radio e relè dell'ampli; es. 50–100 ms).");
         _rttyLead = Row("Ritardo PTT → RTTY (ms)", Num(s.RttyLeadMs, 0, 2000), "Prima del primo carattere RTTY: in AFSK la nota del mark, in FSK il PTT chiuso sul mark, così chi riceve si aggancia (es. 150–300 ms).");
         _pttTail = Row("Coda del PTT (ms)", Num(s.PttTailMs, 0, 2000), "Il PTT resta chiuso per questo tempo dopo la fine del messaggio.");
+        _readTx = Row("Trasmissione letta dalla radio", new CheckBox { IsChecked = s.ReadRadioTx, Content = "chiedi alla radio se sta trasmettendo" },
+            "Vale con la radio via CAT: se premi il PTT del microfono o il pedale si fermano il giro d'ascolto e la rotazione automatica, e un clic su uno spot non sposta la radio. Se la radio non lo dice il programma smette di chiederlo. Spegnilo se la radio risulta sempre in trasmissione.");
+        _followMain = Row("IC-9700: MAIN e SUB", new CheckBox { IsChecked = s.FollowMain, Content = "log, numeri e rotore sempre sul MAIN" },
+            "Il SUB si vede accanto come «ascolto»: un clic li scambia. Spento: il programma segue il ricevitore scelto sulla radio.");
         _txMax = Row("Tempo massimo di trasmissione (s)", Num(s.TxMaxSeconds, 0, 3600), "Ferma messaggi e PTT comandati dal programma se restano in aria più a lungo; avvisa 10 s prima. Riparte a ogni messaggio e a ogni carattere scritto in diretta. 0 = nessun limite; sotto i 15 vale 15. Non tocca il microfono né il tasto della radio.");
         _pttPort = Row("Porta PTT (DTR/RTS)", Combo(ports, s.PttPort), "Vuoto = la porta del CW se il CW è su DTR/RTS (es. interfaccia su COM2: DTR = CW, RTS = PTT), altrimenti la porta del CAT.");
         _cw = Row("Manipolazione CW", Combo(new[] { "none", "winkeyer", "dtr", "rts", "audio", "cat" }, s.CwKeyer), "audio = tono CW verso la radio (in USB/AM/FM); cat = CW inviato dalla radio via CAT, se supportato.");
@@ -761,6 +768,7 @@ public sealed partial class RadioDialog : FormDialog
         _s.AmpOutOfBand = AmpActions.FirstOrDefault(a => a.Label == _ampAction.SelectedItem as string).Key ?? "stby";
         ApplySo2r();
         _s.RigBaud = (int)(_baud.Value ?? 19200); _s.RigShareThroughBridge = _bridge.IsChecked == true; _s.RigctldHost = _rigctld.Text ?? ""; _s.HamlibPath = _hamlibPath.Text ?? "";
+        _s.ReadRadioTx = _readTx.IsChecked == true; _s.FollowMain = _followMain.IsChecked == true;
         _s.PttMethod = _ptt.SelectedItem as string ?? "cat"; _s.PttPort = _pttPort.SelectedItem as string ?? ""; _s.PttLeadMs = (int)(_pttLead.Value ?? 50); _s.RttyLeadMs = (int)(_rttyLead.Value ?? 150); _s.PttTailMs = (int)(_pttTail.Value ?? 30); _s.CwKeyer = _cw.SelectedItem as string ?? "none"; _s.CwPort = _cwPort.SelectedItem as string ?? "";
         _s.CwCatPacing = CwPacings.FirstOrDefault(kv => kv.Value == _cwPacing.SelectedItem as string).Key ?? "auto"; _s.VerboseLog = _verbose.IsChecked == true;
         _s.CwWpm = (int)(_wpm.Value ?? 28); _s.CwWeight = (int)(_cwWeight.Value ?? 50); _s.CwFilterHz = (int)(_cwFilter.Value ?? 500); _s.TuneSeconds = (int)(_tune.Value ?? 5); _s.TxAudioTci = _tci.IsChecked == true; _s.TciAddress = string.IsNullOrWhiteSpace(_tciAddr.Text) ? YaContest.Radio.Audio.TciAudio.DefaultAddress : _tciAddr.Text.Trim(); _s.CwCutNumbers = CutLabels.FirstOrDefault(kv => kv.Value == _cut.SelectedItem as string).Key ?? ""; _s.RttyTx = _rtty.SelectedItem as string ?? "afsk"; _s.RttyFskPort = _fskPort.SelectedItem as string ?? "";

@@ -117,19 +117,20 @@ public partial class MainWindow
     }
 
     /// <summary>Un log vuoto per lo stesso contest, coi dati di quello aperto; quello di adesso resta dov'è, intatto.</summary>
-    public void NewEmptyLog(string call)
+    public bool NewEmptyLog(string call)
     {
-        if (_session is not { } s) return;
+        if (_session is not { } s) return false;
         try
         {
             var h = s.Header?.Clone() ?? _s.HeaderForLog(s.Def.Id).Clone();
             if (call.Length > 0) h.Call = call;
             var file = FreeName(Path.Combine(Settings.LogDir, LogNames.NewLog(s.Def.Id, h.Call, h.Locator, DateTime.UtcNow)));
             ContestSession.Create(file, s.Def.Id, h);
-            if (!OpenContest(s.Def.Id, file)) return;   // l'avviso l'ha già dato lui
+            if (!OpenContest(s.Def.Id, file)) return false;   // l'avviso l'ha già dato lui
             Toast("Log nuovo: " + Path.GetFileName(file));
+            return true;
         }
-        catch (Exception ex) { Toast("Log nuovo non creato: " + ErrorText.Of(ex)); }
+        catch (Exception ex) { Toast("Log nuovo non creato: " + ErrorText.Of(ex)); return false; }
     }
 
     public void ShowSerialClashes(IReadOnlyList<SerialClash> list) => _ = new NoticeDialog("Progressivi ripetuti",

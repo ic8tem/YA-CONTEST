@@ -22,7 +22,14 @@ public interface IRig : IDisposable
     string RawMode { get; }
     bool Split { get; }
     int RitHz { get; }
+    /// <summary>PTT comandato dal programma.</summary>
     bool Ptt { get; }
+    /// <summary>La radio dice di trasmettere (PTT a mano, pedale, VOX, un altro programma): letto dal CAT, non comandato da qui.</summary>
+    bool RadioTx => false;
+    /// <summary>Due ricevitori (IC-9700): frequenza in kHz del SUB quando sulla radio è scelto lui; 0 = si ascolta il MAIN. Il resto dello stato è sempre quello del MAIN.</summary>
+    double ListenKHz => 0;
+    /// <summary>Scambia MAIN e SUB. Falso = non c'era niente da scambiare (il MAIN era già su quella banda).</summary>
+    Task<bool> SwapMainSubAsync() => Task.FromResult(false);
     bool CanSendMorse { get; }
     /// <summary>Larghezza (Hz) del filtro di ricezione letta dalla radio; 0 = la radio non la dà.</summary>
     int FilterHz { get; }

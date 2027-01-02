@@ -67,12 +67,11 @@ public static class ContestNow
         if (def.IsStationLog || lim.DurationHours <= 0) return false;
         bool In(DateTime start) => nowUtc >= start && nowUtc < start.AddHours(lim.DurationHours);
         if (startOverrideUtc is DateTime o) return In(o);
-        if (lim.StartTimeOfDay is not TimeSpan tod) return false;
         for (int back = (int)Math.Ceiling(lim.DurationHours / 24); back >= 0; back--)
         {
             ContestDate d;
             try { d = ContestDates.Next(def, DateOnly.FromDateTime(nowUtc.AddDays(-back))); } catch (ArgumentException) { return false; }
-            if (d.Kind is DateKind.Published or DateKind.Computed && In(d.Start.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc) + tod)) return true;
+            if (d.Kind is DateKind.Published or DateKind.Computed && lim.StartsOn(d.Start).Any(In)) return true;
         }
         return false;
     }
@@ -85,14 +84,14 @@ public static class ContestNow
     {
         if (def.IsStationLog || log.Count == 0) return null;
         var lim = TimeLimits.For(def, category);
-        if (startOverrideUtc == null && lim.StartTimeOfDay is TimeSpan tod)
+        if (startOverrideUtc == null && lim.StartTimeOfDay != null)
         {
             ContestDate d = default;
             try { d = ContestDates.Next(def, DateOnly.FromDateTime(nowUtc)); } catch (ArgumentException) { }
             if (d.Kind is DateKind.Published or DateKind.Computed)
             {
-                var start = d.Start.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc) + tod;
-                if (start > nowUtc && start - nowUtc <= TimeSpan.FromHours(24)) return null;
+                var starts = lim.StartsOn(d.Start);
+                if (starts.Count > 0 && starts[0] is var start && start > nowUtc && start - nowUtc <= TimeSpan.FromHours(24)) return null;
             }
         }
         // senza durata o ora d'inizio nella definizione: dal primo QSO, come in Ore di attività (Ctrl+O)

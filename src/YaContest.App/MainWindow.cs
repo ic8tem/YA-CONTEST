@@ -152,7 +152,7 @@ public sealed partial class MainWindow : Window
             }
             if (Environment.GetEnvironmentVariable("YA_FULLSCREEN_TEST") == "1" && Screens.ScreenFromWindow(this) is { } ts)
             { var wa = ts.WorkingArea.Size.ToSize(ts.Scaling); Width = wa.Width; Height = wa.Height; Position = new PixelPoint(0, 0); }
-            OpenContest(_s.LastContest, _s.LastLogFile);
+            if (OpenContest(_s.LastContest, _s.LastLogFile)) StageAtStart();
             ApplyLayout(Bounds.Width);
             Services = new AppServices(this, _s);
             Services.TxFinished += OnTxFinished;
@@ -1034,7 +1034,7 @@ public sealed partial class MainWindow : Window
         var ids = _defs.Select(d => d.Id).ToList();
         var id = ContestSession.ReadHeader(f) is { } h && ids.Contains(h.Contest) ? h.Contest : LogNames.ContestOf(f, ids);
         if (id == null) { Toast($"{Path.GetFileName(f)}: non riconosco di quale contest è questo log"); return; }
-        OpenContest(id, f);
+        OpenByHand(id, f);
     }
 
     public void RefreshAll()

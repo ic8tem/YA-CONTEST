@@ -20,10 +20,24 @@ public sealed partial class AppServices
     {
         get
         {
-            try { return _txOn || _cwKbd || _cw?.IsSending == true || _ptt?.IsOn == true || _rig is { Status: DeviceStatus.Connected } r && (r.Ptt || PttStuck); }   // a CAT perso si lavora a mano
+            try
+            {
+                bool tx = _txOn || _cwKbd || _cw?.IsSending == true || _ptt?.IsOn == true || _rig is { Status: DeviceStatus.Connected } r && (r.Ptt || PttStuck);   // a CAT perso si lavora a mano
+                if (tx) Volatile.Write(ref _ownTxAt, Environment.TickCount64);
+                return tx;
+            }
             catch { return false; }
         }
     }
+
+    long _ownTxAt = long.MinValue / 2;   // ultima volta che trasmetteva il programma
+
+    /// <summary>
+    /// La radio dice di trasmettere e non è il programma: PTT a mano, pedale, VOX, un altro programma. Ferma giro d'ascolto, rotazione
+    /// automatica e QSY; per keyer, CQ, CW e SO2R il programma non sta trasmettendo. La lettura è ogni mezzo secondo: per un attimo
+    /// dopo un messaggio nostro può dire ancora «in trasmissione» e non conta.
+    /// </summary>
+    public bool RadioOnAir => _rig is { Status: DeviceStatus.Connected, RadioTx: true } && !Transmitting && Environment.TickCount64 - Volatile.Read(ref _ownTxAt) > 1200;
 
     /// <summary>Radio attiva (in SO2R quella che trasmette); oggi una sola radio.</summary>
     public int ActiveRadioNr { get; set; } = 1;
@@ -36,8 +50,8 @@ public sealed partial class AppServices
     /// </summary>
     public bool QsyBlockedByTx()
     {
-        if (!Transmitting) return false;
-        _w.Toast("In trasmissione: QSY bloccato");
+        if (!Transmitting && !RadioOnAir) return false;
+        _w.Toast(Transmitting ? "In trasmissione: QSY bloccato" : "La radio è in trasmissione: QSY bloccato");
         return true;
     }
 

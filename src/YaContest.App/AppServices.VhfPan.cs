@@ -34,7 +34,7 @@ public sealed partial class AppServices
     /// <summary>Stato della radio e impostazioni del panadapter per il modulo VHF.</summary>
     internal VhfLinkRig VhfRig() => new()
     {
-        FreqKHz = _w.FreqKHz, TxKHz = SplitTxKHz ?? 0, Split = SplitTxKHz != null, Mode = _w.CurrentMode.ToString(), Band = _w.CurrentBand, Tx = Transmitting || Tuning,
+        FreqKHz = _w.FreqKHz, TxKHz = SplitTxKHz ?? 0, Split = SplitTxKHz != null, Mode = _w.CurrentMode.ToString(), Band = _w.CurrentBand, Tx = Transmitting || RadioOnAir || Tuning,
         RigXvtr = LinkXvtr(RigXvtr), SdrXvtr = LinkXvtr(SdrXvtr),
         Source = _s.PanSource == Settings.PanSourceIc7610 ? VhfLinkRig.SourceIc7610 : SdrKind,
         TciAddress = _s.TciAddress, TciReceiver = _s.TciIqReceiver, TciRate = _s.TciIqRate, ExtIoDll = _s.ExtIoDll, ExtIoGui = _s.ExtIoShowGui, ExtIoSettingsFile = ExtIoSettingsFile(_s.ExtIoDll),
@@ -117,7 +117,7 @@ public sealed partial class AppServices
             {
                 var f = F();
                 if (f <= 0 || Band.FromKHz(f) == null) return true;
-                if (Transmitting) { _w.Toast("QSY dal modulo VHF non fatto: in trasmissione"); return true; }
+                if (Transmitting || RadioOnAir) { _w.Toast("QSY dal modulo VHF non fatto: in trasmissione"); return true; }
                 SetFrequency(Math.Round(f, 2));
                 return true;
             }
@@ -130,7 +130,7 @@ public sealed partial class AppServices
                 var call = g.Call.Trim().ToUpperInvariant();
                 var si = _w.SpotsPanel.Spots.Where(x => string.Equals(x.Call, call, StringComparison.OrdinalIgnoreCase) && Math.Abs(x.FreqKHz - g.FreqKHz) < 1).OrderByDescending(x => x.Time).FirstOrDefault()
                          ?? new SpotItem(g.FreqKHz, call, g.Source is PanLabel.Skimmer or PanLabel.Beacon ? "SKM" : "ON4KST", "", DateTime.UtcNow, "", g.Source is PanLabel.Skimmer or PanLabel.Beacon or SpotItem.Presence ? g.Source : "");
-                if (Transmitting) { _w.Toast("QSY dal modulo VHF non fatto: in trasmissione"); return true; }
+                if (Transmitting || RadioOnAir) { _w.Toast("QSY dal modulo VHF non fatto: in trasmissione"); return true; }
                 GoToSpot(si);
                 return true;
             }

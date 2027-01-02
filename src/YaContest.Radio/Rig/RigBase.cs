@@ -19,7 +19,11 @@ public abstract class RigBase : DeviceWorker, IRig
     public bool Split => _s.Split;
     public int RitHz => _s.RitHz;
     public bool Ptt => _s.Ptt;
+    public bool RadioTx => _s.RadioTx;
+    public double ListenKHz => _s.ListenKHz;
     public int FilterHz => _s.FilterHz;
+    /// <summary>Leggere ogni tanto se la radio trasmette (<see cref="RadioTx"/>).</summary>
+    public bool ReadTx { get; set; }
     public virtual bool CanSendMorse => false;
 
     public event Action<IRig>? FrequencyChanged;
@@ -36,6 +40,8 @@ public abstract class RigBase : DeviceWorker, IRig
         public bool Split { get; init; }
         public int RitHz { get; init; }
         public bool Ptt { get; init; }
+        public bool RadioTx { get; init; }
+        public double ListenKHz { get; init; }
         public int FilterHz { get; init; }
     }
 
@@ -45,13 +51,42 @@ public abstract class RigBase : DeviceWorker, IRig
     protected void Publish(RigSnapshot n)
     {
         var old = _s; _s = n;
-        if (Math.Abs(old.FreqKHz - n.FreqKHz) > 1e-6 || old.TxFreqKHz != n.TxFreqKHz || old.Split != n.Split || old.RitHz != n.RitHz)
+        if (Math.Abs(old.FreqKHz - n.FreqKHz) > 1e-6 || old.TxFreqKHz != n.TxFreqKHz || old.Split != n.Split || old.RitHz != n.RitHz || old.ListenKHz != n.ListenKHz)
             try { FrequencyChanged?.Invoke(this); } catch { }
         if (old.Mode != n.Mode || old.RawMode != n.RawMode)
             try { ModeChanged?.Invoke(this); } catch { }
         if (old.FilterHz != n.FilterHz)
             try { FilterChanged?.Invoke(this); } catch { }
     }
+
+    int _txPoll, _txErr;
+    bool _txReadable = true;
+
+    /// <summary>A ogni nuovo collegamento si riprova a leggere la trasmissione.</summary>
+    protected void TxReadReset() { _txPoll = _txErr = 0; _txReadable = true; }
+
+    /// <summary>
+    /// La radio trasmette? Da chiamare a ogni giro: si chiede un giro su due (mezzo secondo), mai mentre trasmette il programma.
+    /// Se la radio non lo dice (null) o non risponde tre volte di fila non si chiede più, per non rallentare la frequenza.
+    /// </summary>
+    protected bool PollTx(Func<bool?> read)
+    {
+        if (!ReadTx || !_txReadable || _s.Ptt) return false;
+        if (_txPoll++ % 2 != 0) return _s.RadioTx;
+        try
+        {
+            if (read() is bool on) { _txErr = 0; return on; }
+            _txReadable = false;
+        }
+        catch (Exception ex) when (ex is not ObjectDisposedException)
+        {
+            if (++_txErr < 3) return _s.RadioTx;
+            _txReadable = false; Trace?.Invoke("trasmissione non leggibile dal CAT: " + ex.Message);
+        }
+        return false;
+    }
+
+    public virtual Task<bool> SwapMainSubAsync() => Task.FromResult(false);
 
     public Task ConnectAsync(CancellationToken ct = default) => StartWorkerAsync(ct);
     public Task DisconnectAsync() => Task.Run(StopWorker);

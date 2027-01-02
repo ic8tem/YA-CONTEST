@@ -108,7 +108,7 @@ public sealed partial class AppServices
         if (s == null || s.Log.Count == 0) return;
         try
         {
-            if (PreContestQsos.Find(TimeLimits.For(s.Def, RulesCategory(s)).StartTimeOfDay, s.Log, DateTime.UtcNow, s.StartOverrideUtc) is not { } f) return;
+            if (PreContestQsos.FindAt(TimeLimits.For(s.Def, RulesCategory(s)), s.Log, DateTime.UtcNow, s.StartOverrideUtc) is not { } f) return;
             var key = $"{s.FilePath}|{f.StartUtc:s}";
             if (key == _testQsosKey) return;
             _testQsosKey = key;

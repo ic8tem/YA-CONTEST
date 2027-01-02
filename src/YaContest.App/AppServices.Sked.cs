@@ -25,7 +25,7 @@ public sealed partial class AppServices
         // la frequenza è quella vera: SetFrequency porta la radio sulla IF se c'è un transverter
         if (khz > 0 && Band.FromKHz(khz) != null)
         {
-            if (_rig?.Ptt == true) msg.Add("QSY non fatto: in trasmissione");
+            if (_rig?.Ptt == true || RadioOnAir) msg.Add("QSY non fatto: in trasmissione");
             else
             {
                 SetFrequency(khz);
@@ -33,7 +33,7 @@ public sealed partial class AppServices
             }
         }
         var mode = S("mode").ToUpperInvariant();
-        if (mode.Length > 0 && _rig?.Ptt != true && Enum.TryParse<Mode>(mode, true, out var m) && Enum.IsDefined(m)) { _w.ApplyMode(m); msg.Add(m.ToString()); }
+        if (mode.Length > 0 && _rig?.Ptt != true && !RadioOnAir && Enum.TryParse<Mode>(mode, true, out var m) && Enum.IsDefined(m)) { _w.ApplyMode(m); msg.Add(m.ToString()); }
 
         if (call.Length >= 3)
         {

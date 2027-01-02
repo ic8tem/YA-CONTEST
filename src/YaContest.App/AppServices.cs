@@ -664,7 +664,7 @@ public sealed partial class AppServices : IDisposable
                 case "hamlib":
                     if (!HamlibNative.IsLoaded && !HamlibNative.Load(string.IsNullOrWhiteSpace(_s.HamlibPath) ? null : _s.HamlibPath))
                     { _w.Toast("Hamlib non trovata: " + HamlibNative.Error); break; }
-                    var o = new HamlibRigOptions { Model = _s.HamlibModel, DisplayName = RigName(_s.HamlibModel), PttType = _s.PttMethod == "cat" ? HamlibPttType.Rig : HamlibPttType.None };
+                    var o = new HamlibRigOptions { Model = _s.HamlibModel, DisplayName = RigName(_s.HamlibModel), PttType = _s.PttMethod == "cat" ? HamlibPttType.Rig : HamlibPttType.None, ReadTx = _s.ReadRadioTx, FollowMain = FollowMainOf(_s.HamlibModel) };
                     if (_s.HamlibModel > 10 && _s.RigPort.Length > 0)
                     {
                         if (_s.RigShareThroughBridge) { _rigPort = Acquire(_s.RigPort, _s.RigBaud); o.SharedPort = _rigPort; }
@@ -691,7 +691,7 @@ public sealed partial class AppServices : IDisposable
                     // molto prima del PCM pieno); da verificare alla radio con l'ALC
                     if (_s.RigLanAudio) AttachLanAudio(new YaContest.Radio.Kenwood.KenwoodLanAudio(lan, new YaContest.Radio.Kenwood.KenwoodLanAudioSettings { TxGain = KenwoodTs890TxGain }));
                     int model = is990 || _s.HamlibModel == YaContest.Radio.Kenwood.KenwoodLanTransport.HamlibModelTs890S ? _s.HamlibModel : YaContest.Radio.Kenwood.KenwoodLanTransport.HamlibModelTs890S;
-                    _rig = new HamlibRig(new HamlibRigOptions { Model = model, DisplayName = RigName(model), PttType = HamlibPttType.Rig, SharedPort = _lanPort }) { ModeOptions = ModeOptions() };
+                    _rig = new HamlibRig(new HamlibRigOptions { Model = model, DisplayName = RigName(model), PttType = HamlibPttType.Rig, SharedPort = _lanPort, ReadTx = _s.ReadRadioTx }) { ModeOptions = ModeOptions() };
                     break;
                 }
                 case "icom-lan":
@@ -710,7 +710,7 @@ public sealed partial class AppServices : IDisposable
                     icom.Trace = Diagnostics.Tap(LogTopic.Radio, "Icom LAN");
                     icom.StatusChanged += (st, msg) => Ui(() => { if (msg.Length > 0) _w.Toast("Icom LAN: " + msg); _w.RefreshAll(); });
                     _lanPort = new SharedPort(icom) { Trace = Diagnostics.Tap(LogTopic.Radio, "CI-V in rete") };
-                    _rig = new HamlibRig(new HamlibRigOptions { Model = _s.HamlibModel, DisplayName = RigName(_s.HamlibModel), PttType = HamlibPttType.Rig, SharedPort = _lanPort }) { ModeOptions = ModeOptions() };
+                    _rig = new HamlibRig(new HamlibRigOptions { Model = _s.HamlibModel, DisplayName = RigName(_s.HamlibModel), PttType = HamlibPttType.Rig, SharedPort = _lanPort, ReadTx = _s.ReadRadioTx, FollowMain = FollowMainOf(_s.HamlibModel) }) { ModeOptions = ModeOptions() };
                     break;
                 }
                 case "ip-trx-ctrl":
@@ -719,7 +719,7 @@ public sealed partial class AppServices : IDisposable
                     break;
                 case "rigctld":
                     var (h, p) = HostPort(_s.RigctldHost, 4532);
-                    _rig = new RigctldRig(h, p) { ModeOptions = ModeOptions() };
+                    _rig = new RigctldRig(h, p) { ModeOptions = ModeOptions(), ReadTx = _s.ReadRadioTx };
                     break;
             }
         }
@@ -731,6 +731,7 @@ public sealed partial class AppServices : IDisposable
             void RigState(IRig r) { if (Diagnostics.On(LogTopic.Radio)) Diagnostics.Trace(LogTopic.Radio, "Radio", $"{r.FreqKHz:0.00} kHz {r.RawMode} filtro {r.FilterHz} Hz{(r.Split ? $" split TX {r.TxFreqKHz:0.00}" : "")}{(r.RitHz != 0 ? $" RIT {r.RitHz}" : "")}"); }
             _rig.FrequencyChanged += RigState; _rig.ModeChanged += RigState; _rig.FilterChanged += RigState;
             _rig.FrequencyChanged += r => { if (r.FreqKHz > 0) { try { if (_ampGuard != null) _ampGuard.OnFrequency(r.FreqKHz); else _amp?.FollowKHz(r.FreqKHz); So2rFrequency(RigToRf(r.FreqKHz)); } catch { } } Ui(() => { if (r.FreqKHz > 0) { var rf = RigToRf(r.FreqKHz); _w.SetRadio(rf, null); Remember(rf); } }); };
+            _rig.FrequencyChanged += r => Ui(() => ListenChanged(r));
             _rig.ModeChanged += r => Ui(() => RigMode(r));
             _rig.FilterChanged += r => Ui(OnRigFilterRead);
             var (cat, catRig) = (StartCatWatch(), _rig);
@@ -870,6 +871,7 @@ public sealed partial class AppServices : IDisposable
             {
                 parts.Add(_rig.Status switch { DeviceStatus.Connected => _rig.Name, DeviceStatus.Connecting => _rig.Name + " · collegamento…", DeviceStatus.Error => _rig.Name + " · errore: " + _rig.LastError, _ => _rig.Name + " · scollegata" });
                 if (_rig.Split && _rig.TxFreqKHz is double tx) parts.Add($"split TX {tx:0.00}");
+                if (ListenText.Length > 0) parts.Add(ListenText);
             }
             if (_ritHz != 0) parts.Add($"RIT {_ritHz:+0;-0} Hz");
             if (_ptt != null && _ptt.Method is PttMethod.Dtr or PttMethod.Rts) parts.Add(_ptt.Name);
@@ -899,7 +901,7 @@ public sealed partial class AppServices : IDisposable
 
     void CwTuneToAudio(double audioHz)
     {
-        if (!RigReady || _rig!.Ptt) { if (_cwRx != null) _cwRx.PitchHz = audioHz; return; }   // senza radio: solo il decoder segue il segnale
+        if (!RigReady || _rig!.Ptt || RadioOnAir) { if (_cwRx != null) _cwRx.PitchHz = audioHz; return; }   // senza radio: solo il decoder segue il segnale
         double khz = Math.Round(CwAudioToKHz(audioHz), 2);
         SetFrequency(khz);
         if (_cwRx != null) _cwRx.PitchHz = _s.CwPitchHz;   // dopo lo spostamento il segnale cade sul pitch
@@ -908,7 +910,7 @@ public sealed partial class AppServices : IDisposable
     void CwSplitToAudio(double audioHz)
     {
         if (!RigReady) { _w.Toast("Split: radio non collegata"); return; }
-        if (_rig!.Ptt) return;   // mai comandi alla radio durante la trasmissione
+        if (_rig!.Ptt || RadioOnAir) return;   // mai comandi alla radio durante la trasmissione
         if (SplitTxKHz != null && Math.Abs(audioHz - _s.CwPitchHz) <= 15)
         {   // clic destro sul proprio pitch = split spento
             SplitOff();

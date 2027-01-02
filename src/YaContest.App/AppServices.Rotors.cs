@@ -225,7 +225,7 @@ public sealed partial class AppServices
     public void AutoRotate(double az)
     {
         az = Bearing.Norm360(az);
-        if (!AutoRotateWanted(az)) return;
+        if (RadioOnAir || !AutoRotateWanted(az)) return;   // col PTT a mano premuto l'antenna non parte da sola
         if (_lastAutoAz is double l && Math.Abs(RotorPlanner.AngDiff(az, l)) < 3) return;
         _lastAutoAz = az; RotorHand();
         if (TurnRotor(az)) _w.Toast($"Rotore → {az:0}° (automatico)");

@@ -16,12 +16,12 @@ public static class ContestPeriod
         var lim = TimeLimits.For(def, category);
         if (lim.DurationHours <= 0 || log.Count == 0) return null;
         if (startOverrideUtc is DateTime o) return (o, o.AddHours(lim.DurationHours));
-        if (lim.StartTimeOfDay is not TimeSpan tod) return null;
+        if (lim.StartTimeOfDay == null) return null;
         DateOnly cal = default;
         try { cal = ContestDates.Next(def, DateOnly.FromDateTime(log.Min(q => q.TimeUtc))) is { Kind: DateKind.Published or DateKind.Computed } d ? d.Start : default; } catch (ArgumentException) { }
         int back = (int)Math.Ceiling(lim.DurationHours / 24);
         int In(DateTime s) => log.Count(q => q.TimeUtc >= s && q.TimeUtc < s.AddHours(lim.DurationHours));
-        var start = log.Select(q => q.TimeUtc.Date).Distinct().SelectMany(d => Enumerable.Range(0, back + 1).Select(k => DateTime.SpecifyKind(d.AddDays(-k) + tod, DateTimeKind.Utc))).Distinct()
+        var start = log.Select(q => q.TimeUtc.Date).Distinct().SelectMany(d => Enumerable.Range(0, back + 1).SelectMany(k => lim.StartsOn(DateOnly.FromDateTime(d.AddDays(-k))))).Distinct()
             .OrderByDescending(s => DateOnly.FromDateTime(s) == cal && In(s) * 2 >= log.Count).ThenByDescending(In).ThenByDescending(s => s).First();
         return (start, start.AddHours(lim.DurationHours));
     }
@@ -36,7 +36,7 @@ public static class ContestPeriod
         if (lim.DurationHours <= 0) return null;
         bool In(DateTime s) => nowUtc >= s && nowUtc < s.AddHours(lim.DurationHours) + after;
         if (startOverrideUtc is DateTime o) return In(o);
-        if (lim.StartTimeOfDay is not TimeSpan tod) return null;
+        if (lim.StartTimeOfDay == null) return null;
         bool dated = false;
         try
         {
@@ -44,7 +44,7 @@ public static class ContestPeriod
             if (ContestDates.Next(def, first) is { Kind: DateKind.Published or DateKind.Computed } d)
             {
                 dated = true;
-                if (In(DateTime.SpecifyKind(d.Start.ToDateTime(TimeOnly.MinValue) + tod, DateTimeKind.Utc))) return true;
+                if (lim.StartsOn(d.Start).Any(In)) return true;
             }
         }
         catch (ArgumentException) { }

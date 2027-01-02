@@ -96,6 +96,8 @@ public static class PeerProtocol
         public string Master { get; set; } = "";
         /// <summary>Il log di chi si collega (null = versione vecchia: manda i QSO senza aspettare risposta).</summary>
         public LogSummary? Log { get; set; }
+        /// <summary>Impronta delle regole del contest in uso (<see cref="YaContest.Core.Data.LogRules.Fingerprint"/>; null = versione vecchia, non si sa).</summary>
+        public string? Defs { get; set; }
         /// <summary>Chiave pubblica di questo PC e numero a caso da firmare (null = versione vecchia).</summary>
         public byte[]? Key { get; set; } public byte[]? Nonce { get; set; } }
     public sealed class WelcomeBody { public string Station { get; set; } = ""; public string Contest { get; set; } = ""; public string Rules { get; set; } = ""; public List<StationStatus> Peers { get; set; } = new(); public bool Qtc { get; set; }
@@ -105,6 +107,8 @@ public static class PeerProtocol
         public long? Term { get; set; }
         /// <summary>Il log della principale: la secondaria controlla che sia della stessa gara prima di scambiare QSO (null = versione vecchia).</summary>
         public LogSummary? Log { get; set; }
+        /// <summary>Come in <see cref="HelloBody"/>: le regole del contest di chi risponde.</summary>
+        public string? Defs { get; set; }
         /// <summary>La firma della principale (<see cref="PeerPairing.Proof"/>); null = versione vecchia.</summary>
         public byte[]? Sig { get; set; } }
     /// <summary>I dati delle chiavi: ogni messaggio usa quelli che gli servono.</summary>

@@ -29,6 +29,8 @@ public sealed class PeerLinkOptions
     public bool SerialPerBand { get; set; }
     /// <summary>Il contest ha i QTC (WAE): si avvisa se dall'altra parte c'è una versione che non li scambia.</summary>
     public bool UsesQtc { get; set; }
+    /// <summary>Impronta delle regole del contest di questo log: se dall'altra parte sono diverse si avvisa. Vuota = non si confronta.</summary>
+    public string Defs { get; set; } = "";
     /// <summary>Nominativo scritto nel log, per il controllo di <see cref="LogCheck"/>.</summary>
     public string LogCall { get; set; } = "";
     /// <summary>La chiave di questo PC e i PC di fiducia (<see cref="PeerTrust"/>); null = come le versioni vecchie, conta solo la parola.</summary>
@@ -102,7 +104,7 @@ public sealed partial class PeerLink : IDisposable
     readonly SemaphoreSlim _wake = new(0, 1);
     volatile bool _joined;             // client: i due log si possono fondere, lo scambio dei QSO è cominciato
     volatile LogDifference? _joinAsk;
-    string _masterStation = "", _refused = "", _noQtc = "", _oldLog = "";
+    string _masterStation = "", _refused = "", _noQtc = "", _oldLog = "", _otherDefs = "";
 
     public PeerLinkOptions Options { get; }
     public PeerLog Log { get; }
@@ -609,9 +611,9 @@ public sealed partial class PeerLink : IDisposable
                 _peers[station] = new StationStatus { Station = station, Operator = hello.Operator, Version = hello.Version, TimeUtc = DateTime.UtcNow };
             }
             old?.Dispose();   // la stessa stazione si è ricollegata
-            await conn.SendAsync(PeerProtocol.Welcome, new PeerProtocol.WelcomeBody { Station = Station, Contest = Options.ContestId, Rules = Options.Rules.Name, Peers = Peers.ToList(), Qtc = true, RuleSet = Options.Rules, Term = Log.Term, Log = Log.Summary(Options.LogCall), Sig = sig }).ConfigureAwait(false);
+            await conn.SendAsync(PeerProtocol.Welcome, new PeerProtocol.WelcomeBody { Station = Station, Contest = Options.ContestId, Rules = Options.Rules.Name, Peers = Peers.ToList(), Qtc = true, RuleSet = Options.Rules, Term = Log.Term, Log = Log.Summary(Options.LogCall), Defs = MyDefs, Sig = sig }).ConfigureAwait(false);
             await conn.SendAsync(PeerProtocol.TxState, new PeerProtocol.TxStateBody { Holders = Interlock!.Holders.ToList() }).ConfigureAwait(false);
-            SetState($"{station} collegato" + (Options.UsesQtc && !hello.Qtc ? OldQtc : "") + (hello.Log == null ? OldLog : ""));
+            SetState($"{station} collegato" + (Options.UsesQtc && !hello.Qtc ? OldQtc : "") + (hello.Log == null ? OldLog : "") + DefsText(station, hello.Defs));
             BroadcastPeers();
             if (status != null) await HandleFromClientAsync(conn, station, status).ConfigureAwait(false);
 
@@ -648,6 +650,17 @@ public sealed partial class PeerLink : IDisposable
 
     const string ChangeName = "cambialo in Impostazioni › Rete › Nome della postazione (diverso su ogni PC)";
     const string OldLog = ", ma con una versione vecchia che non controlla se il log è della stessa gara: guardalo tu";
+    const string OtherDefs = ". ATTENZIONE: ha regole del contest diverse da quelle di qui, punti e moltiplicatori possono non tornare. Su tutti i PC: Aiuto › Regole dei contest";
+    string? MyDefs => Options.Defs.Length > 0 ? Options.Defs : null;
+    /// <summary>L'avviso se le regole dell'altra postazione sono diverse; niente se una delle due non lo dice.</summary>
+    string DefsText(string station, string? theirs)
+    {
+        bool other = MyDefs is { } mine && theirs is { Length: > 0 } && mine != theirs;
+        if (other) OtherDefsAt = station; else if (OtherDefsAt == station) OtherDefsAt = "";
+        return other ? OtherDefs : "";
+    }
+    /// <summary>L'ultima postazione collegata con regole del contest diverse da quelle di qui; vuoto = nessuna.</summary>
+    public string OtherDefsAt { get; private set; } = "";
     const string OldQtc = ", ma con una versione vecchia che non scambia i QTC: aggiornala";
 
     /// <summary>La connessione nuova viene da un altro PC con lo stesso nome, e non dalla stessa postazione che si ricollega?</summary>
@@ -814,7 +827,7 @@ public sealed partial class PeerLink : IDisposable
         int changes0 = _changes;
         var merged = new Dictionary<string, SharedQso>();   // QSO uniti qui: una principale con la versione vecchia non lo fa da sola
         bool welcomed = false; var nonce = System.Security.Cryptography.RandomNumberGenerator.GetBytes(16); PeerProtocol.KeyBody? chal = null;
-        await conn.SendAsync(PeerProtocol.Hello, new PeerProtocol.HelloBody { Key = Options.Identity?.PublicKey, Nonce = Options.Identity == null ? null : nonce, Station = Station, Operator = Options.Operator, Version = Options.Version, Contest = Options.ContestId, Instance = Options.Instance, Qtc = true, Term = Log.Term, Master = _masterStation, Log = Log.Summary(Options.LogCall) }).ConfigureAwait(false);
+        await conn.SendAsync(PeerProtocol.Hello, new PeerProtocol.HelloBody { Key = Options.Identity?.PublicKey, Nonce = Options.Identity == null ? null : nonce, Station = Station, Operator = Options.Operator, Version = Options.Version, Contest = Options.ContestId, Instance = Options.Instance, Qtc = true, Term = Log.Term, Master = _masterStation, Log = Log.Summary(Options.LogCall), Defs = MyDefs }).ConfigureAwait(false);
         StationStatus self;
         lock (_lock) self = _self.Clone();
         await conn.SendAsync(PeerProtocol.Status, self).ConfigureAwait(false);
@@ -854,7 +867,7 @@ public sealed partial class PeerLink : IDisposable
                             _masterStation = w.Station; _masterRules = w.RuleSet; _noQtc = Options.UsesQtc && !w.Qtc ? OldQtc : "";
                             SetPeers(w.Peers);
                             lock (_lock) { _downSince = null; _why = ""; }
-                            _oldLog = w.Log == null ? OldLog : "";
+                            _oldLog = w.Log == null ? OldLog : ""; _otherDefs = DefsText(w.Station, w.Defs);
                             _joinAsk = w.Log is { } theirs ? LogCheck.Compare(Log.Summary(Options.LogCall), theirs) : null;
                             if (_joinAsk is { } ask)
                             {
@@ -891,7 +904,7 @@ public sealed partial class PeerLink : IDisposable
                             synced = true; conn.Synced = true; IsConnected = true;
                             foreach (var r in merged.Values.OrderBy(r => r.Deleted)) await conn.SendAsync(PeerProtocol.QsoMsg, new PeerProtocol.QsoBody { Rec = r }).ConfigureAwait(false);
                             while (_chatQueue.TryDequeue(out var m)) await conn.SendAsync(PeerProtocol.Chat, m).ConfigureAwait(false);
-                            SetState($"Collegato al master {_masterStation}, log sincronizzato ({Log.Count} QSO)" + _noQtc + _oldLog);
+                            SetState($"Collegato al master {_masterStation}, log sincronizzato ({Log.Count} QSO)" + _noQtc + _oldLog + _otherDefs);
                             Raise(SyncCompleted, _changes - changes0);
                         }
                         break;

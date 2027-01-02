@@ -39,11 +39,17 @@ public sealed record LogVersion(int Format, string Program)
     {
         var v = Read(file);
         if (v.Newer || v.Program == program) return;
+        Append(file, JsonSerializer.Serialize(new Line { F = Current, V = program }));
+    }
+
+    /// <summary>Aggiunge una riga in fondo a un log che c'è già.</summary>
+    internal static void Append(string file, string line)
+    {
         using var fs = new FileStream(file, FileMode.Open, FileAccess.ReadWrite, FileShare.Read);
         bool cut = false;   // ultima riga troncata da un crash: si chiude, come fa ContestSession
         if (fs.Length > 0) { fs.Seek(-1, SeekOrigin.End); cut = fs.ReadByte() != '\n'; }
         fs.Seek(0, SeekOrigin.End);
-        fs.Write(System.Text.Encoding.UTF8.GetBytes((cut ? "\n" : "") + JsonSerializer.Serialize(new Line { F = Current, V = program }) + "\n"));
+        fs.Write(System.Text.Encoding.UTF8.GetBytes((cut ? "\n" : "") + line + "\n"));
     }
 
     /// <summary>Copia del log com'è adesso, accanto a lui: «LOG_versione-1-2-0.copia-data-ora.yalog». Una sola per log e versione:

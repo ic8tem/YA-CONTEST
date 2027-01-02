@@ -21,6 +21,7 @@ public sealed partial class MainWindow
     bool GlobalKey(KeyEventArgs e)
     {
         if (e.Key == Key.Z && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift)) { UndoLast(); return true; }
+        if (_vhfAlerts.HandleKey(e)) return true;   // avvisi del modulo VHF: Alt+O, Alt+P, Alt+X
         // tasti come QARTest (le macro restano su F1–F12 senza modificatori)
         if (e.Key == Key.H && e.KeyModifiers == KeyModifiers.Alt) { _ = new HelpDialog().ShowDialog(this); return true; }
         if (e.Key is Key.F1 or Key.F2 && e.KeyModifiers == KeyModifiers.Control) { CycleMode(e.Key == Key.F1 ? 1 : -1); return true; }   // modo avanti/indietro
@@ -595,21 +596,6 @@ public sealed partial class MainWindow
 
     /// <summary>Cambia modo da fuori (sked del modulo VHF), come Ctrl+F1/Ctrl+F2.</summary>
     public void ApplyMode(Mode m) { if (m != _mode) ChangeMode(m); }
-
-    /// <summary>Scrive il locatore nel campo locatore del contest (se c'è), senza spostare la tastiera.</summary>
-    public bool PutLocator(string loc)
-    {
-        loc = (loc ?? "").Trim().ToUpperInvariant();
-        if (_session == null || loc.Length < 4) return false;
-        var fields = _session.Engine.FieldsFor(CallText);
-        for (int i = 0; i < fields.Count && i < _exch.Count; i++)
-        {
-            if (fields[i].Kind is not ("locator" or "locator4")) continue;
-            Propose(_exch[i], fields[i].Kind == "locator4" ? loc[..4] : loc);   // viene dalla chat o dalla mappa: si conferma sentendolo
-            return true;
-        }
-        return false;
-    }
 
     DispatcherTimer? _toastTimer;
 

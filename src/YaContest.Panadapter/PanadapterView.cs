@@ -7,6 +7,7 @@ using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
+using YaContest.Core;
 using YaContest.Sdr;
 
 namespace YaContest.Panadapter;
@@ -79,11 +80,14 @@ public sealed class PanadapterView : Control
 
     public void SetPalette(string name) { _palName = name; _pal = WaterfallPalette.Build(name); InvalidateVisual(); }
 
+    /// <summary>Inizio dello stato di una voce dove c'è una stazione già collegata: «forse IK2ABC».</summary>
+    public const string MaybeMark = "forse ";
+
     /// <summary>Colore dell'etichetta: viola per la chat ON4KST, altrimenti come la band map (molt., doppio, nuovo).</summary>
     public static IBrush SpotBrush(StyledElement e, bool kst, string status)
     {
         IBrush Br(string key, IBrush fb) => e.TryFindResource(key, e is Control c ? c.ActualThemeVariant : null, out var v) && v is IBrush b ? b : fb;
-        if (status == "doppio") return Br("YaDupe", Brushes.Gray);
+        if (status == "doppio" || status.StartsWith(MaybeMark, StringComparison.Ordinal)) return Br("YaDupe", Brushes.Gray);
         if (status == "beacon") return PanColors.Beacon;
         if (status == "non collegabile") return Br("YaMuted", Brushes.Gray);   // vietato dal regolamento: visibile ma spento
         if (kst) return KstBrush;
@@ -287,6 +291,8 @@ public sealed class PanadapterView : Control
     }
 
     static readonly IBrush SsbFill = new SolidColorBrush(Color.FromArgb(0x30, 0xC9, 0xA2, 0xFF));
+    static readonly IBrush MaybeFill = new SolidColorBrush(Color.FromArgb(0x28, 0x9A, 0x9A, 0x9A));
+    static readonly Pen MaybePen = new(new SolidColorBrush(Color.Parse("#8A8A8A")), 2);
     static readonly Pen SsbPen = new(new SolidColorBrush(Color.Parse("#C9A2FF")), 2);
 
     /// <summary>Nominativi alla loro frequenza, in righe che non si sovrappongono, con un trattino fino allo spettro.</summary>
@@ -304,13 +310,14 @@ public sealed class PanadapterView : Control
                 double xa = RfToX(lo, w), xb = RfToX(hi, w); if (xa > xb) (xa, xb) = (xb, xa);
                 if (xb > 0 && xa < w)
                 {
-                    ctx.FillRectangle(SsbFill, new Rect(xa, AxisH, Math.Max(2, xb - xa), specH));
-                    ctx.DrawLine(SsbPen, new Point(xa, AxisH + specH - 1), new Point(Math.Max(xa + 2, xb), AxisH + specH - 1));
+                    bool maybe = s.Status.StartsWith(MaybeMark, StringComparison.Ordinal);
+                    ctx.FillRectangle(maybe ? MaybeFill : SsbFill, new Rect(xa, AxisH, Math.Max(2, xb - xa), specH));
+                    ctx.DrawLine(maybe ? MaybePen : SsbPen, new Point(xa, AxisH + specH - 1), new Point(Math.Max(xa + 2, xb), AxisH + specH - 1));
                 }
             }
             if (x < 0 || x > w) continue;
             if (s.WidthKHz > 0 && _spots.Any(o => o.WidthKHz <= 0 && Math.Abs(o.FreqKHz - s.FreqKHz) < 1)) continue;   // c'è già il nominativo
-            vis.Add((s, x, DrawCache.Text(s.Call, bold, 11, SpotBrush(this, s.Kst, s.Status))));
+            vis.Add((s, x, DrawCache.Text(s.Status.StartsWith(MaybeMark, StringComparison.Ordinal) ? Lang.T(s.Status) : s.Call, bold, 11, SpotBrush(this, s.Kst, s.Status))));
         }
         if (vis.Count == 0) return;
         int maxRows = Math.Clamp((int)((specH - 8) / LabelH), 1, 8);

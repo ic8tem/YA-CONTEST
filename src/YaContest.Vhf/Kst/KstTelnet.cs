@@ -58,6 +58,8 @@ public static class KstTelnetParser
         var time = nowUtc;
         if (hhmm.Length >= 3 && int.TryParse(hhmm[..^2], out var h) && int.TryParse(hhmm[^2..], out var mi) && h < 24 && mi < 60)
             time = new DateTime(nowUtc.Year, nowUtc.Month, nowUtc.Day, h, mi, 0, DateTimeKind.Utc);
+        // un messaggio non arriva dal futuro: scritto alle 2359 e letto alle 0000 è di ieri (o di domani, se l'orologio di qui è indietro)
+        if (time > nowUtc.AddHours(12)) time = time.AddDays(-1); else if (time < nowUtc.AddHours(-23)) time = time.AddDays(1);
         // il testo diretto resta con «(DEST)» davanti, come lo scrive la chat
         return new KstChat(time, from.ToUpperInvariant(), name, to.Length > 0 ? $"({to}) {text}" : text, to, false);
     }

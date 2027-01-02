@@ -2487,10 +2487,10 @@ public sealed partial class AppServices : IDisposable
         var sess = _w.Session;
         if (sess != null)
         {
-            h.Contest = sess.Def.Name; h.Bands = sess.Def.Bands.ToList();
+            h.Contest = sess.Def.Name; h.StationLog = sess.Def.IsStationLog; h.Bands = sess.Def.Bands.ToList();
             h.Session = Path.GetFileNameWithoutExtension(sess.FilePath ?? "");
-            lock (sess.Log) h.Qsos = sess.Log.Where(q => !q.IsDupe).Select(q => new VhfLinkQso { Call = q.Call, Loc = VhfLoc(q), Band = q.Band }).ToList();
         }
+        h.Qsos = VhfQsos(); _vhfWorked.Reset(h.Qsos);
         return h;
     }
 
@@ -2500,12 +2500,12 @@ public sealed partial class AppServices : IDisposable
     {
         try
         {
-            if (t == "call" && e.TryGetProperty("call", out var c) && c.GetString() is { Length: > 2 } call) { _w.PutText(call, focus: false); _w.Toast("Dal modulo VHF: " + call.ToUpperInvariant()); }   // senza togliere la tastiera al modulo VHF
+            if (t == "call") CallFromVhf(e);
             else if (OnVhfRotorCommand(t, e)) { }      // giro d'ascolto, fascio per banda
             else if (OnVhfPanCommand(t, e)) { }        // panadapter nel modulo VHF: SDR, QSY, split, spot, skimmer
             else if (t == "kstfreq") AddKstSpot(e);   // frequenza annunciata nella chat ON4KST → panadapter
-            else if (t == "sked") GoToSked(e);        // clic su uno sked: QSY, nominativo e rotore
-            else if (t == "skedalert") SkedAlert(e);
+            else if (t == "sked") { if (VhfLinkMsg.Parse<VhfLinkSkedGo>(e) is { } g) GoToSked(g); }   // clic su uno sked: QSY, nominativo e rotore
+            else if (t == "alerts") { if (VhfLinkMsg.Parse<VhfLinkAlerts>(e) is { } al) _w.ShowVhfAlerts(al.Items); }
             else if (t == "rotorstop") { if (HasRotor) StopRotor(); }
             else if (t == "rotorfree") { if (HasRotor && e.TryGetProperty("dir", out var fd) && fd.TryGetInt32(out var d1) && d1 is 1 or -1) RotateFree(d1); }
             else if (t == "rotorstep") { if (HasRotor && e.TryGetProperty("deg", out var sd) && sd.TryGetDouble(out var d2) && Math.Abs(d2) <= 45) RotateStep(d2); }
@@ -2532,7 +2532,7 @@ public sealed partial class AppServices : IDisposable
     {
         if (_w.Session?.ReadOnly == true) return;
         Safe(() => RecordQso(q));
-        if (_vhf != null && !q.IsDupe) Safe(() => _vhf.SendQso(q.Call, VhfLoc(q), q.Band));
+        if (_vhf != null && !q.IsDupe) Safe(() => { _vhfWorked.Sent(new VhfLinkQso { Call = q.Call, Loc = VhfLoc(q), Band = q.Band }); _vhf.SendQso(q.Call, VhfLoc(q), q.Band); });
         try { _link?.PublishAdd(q); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); }
         if (q.TxForbidden) _w.Toast($"⚠ {q.Call} registrato mentre la regola vietava di trasmettere: è fra i QSO da rivedere (File › Verifica del regolamento)");
         if (ClubLogActive && !q.IsDupe) _clQueue.Enqueue(q);
@@ -2655,6 +2655,8 @@ public sealed partial class AppServices : IDisposable
             if (RotorNow?.Azimuth is double raz && (double.IsNaN(_vhfRotAz) || Math.Abs(raz - _vhfRotAz) >= 1)) { _vhfRotAz = raz; Safe(() => _vhf.SendRotor(raz)); }
             else if (RotorNow?.Azimuth == null && !double.IsNaN(_vhfRotAz)) { _vhfRotAz = double.NaN; Safe(() => _vhf.SendRotorNone()); }   // altra banda senza rotore, o rotore tolto
             VhfPanTick();
+            if (_ticks % 2 == 0) VhfLogTick();
+            _w.RefreshVhfAlerts();
         }
         if (_ticks % 60 == 0) UpdateScoreXml();
         if (_ticks % 30 == 0) { OffTimeTick(); TestQsosTick(); }

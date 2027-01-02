@@ -223,6 +223,13 @@ public sealed record SpotItem(double FreqKHz, string Call, string Spotter, strin
     public const string Skimmer = "skim", Beacon = "beacon", Worked = "log", Presence = "ssb", ClusterBeacon = YaContest.Panadapter.PanLabel.ClusterBeacon;
     /// <summary>Voce vista sul panadapter, senza nominativo.</summary>
     public bool IsPresence => Source == Presence;
+    /// <summary>Voce dove c'è (o c'era) una stazione già collegata: in grigio, «forse IK2ABC».</summary>
+    public string Maybe { get; init; } = "";
+    /// <summary>Forza sul rumore, se misurata qui (dB).</summary>
+    public double? SnrDb { get; init; }
+    public double WidthKHz { get; init; }
+    /// <summary>Scritto a me nella chat, o con uno sked: la distanza non lo nasconde.</summary>
+    public bool Keep { get; init; }
     public bool IsBeacon => Source is Beacon or ClusterBeacon;
     public bool IsSkimmer => Source is Skimmer or Beacon;
     /// <summary>Segno nel commento degli spot dello skimmer: il nominativo si è sentito, ma non stava chiamando CQ.</summary>
@@ -278,6 +285,7 @@ public sealed class SpotPanel : UserControl
         }
         menu.Items.Add(keep);
         menu.Items.Add(Check("Segnala le voci viste sul panadapter (SSB?)", s.SsbPresenceOn, v => s.SsbPresenceOn = v));
+        menu.Items.Add(Check("Voci dove c'è un collegato: in grigio («forse…») e saltate con Ctrl+Su/Giù", s.SsbWorkedGrey, v => s.SsbWorkedGrey = v));
         menu.Items.Add(Check("Avvisa quando mi spottano (anche con frequenza o nominativo sbagliati)", s.SelfSpotAlert, v => s.SelfSpotAlert = v));
         menu.Items.Add(Check("Un posto solo per stazione, banda e modo; salta gli spot «forse…»", s.BandmapOneSpot, v => s.BandmapOneSpot = v));
         menu.Items.Add(Check("Andando su uno spot metti la radio nel suo modo (CW, SSB, RTTY)", s.SpotSetsMode, v => s.SpotSetsMode = v));
@@ -287,6 +295,7 @@ public sealed class SpotPanel : UserControl
         menu.Items.Add(Check("Nascondi i doppi", s.BandmapHideDupes, v => s.BandmapHideDupes = v));
         menu.Items.Add(Check("Nascondi i già collegati (banda e modo)", s.BandmapHideWorked, v => s.BandmapHideWorked = v));
         menu.Items.Add(Check("Solo moltiplicatori", s.BandmapOnlyMults, v => s.BandmapOnlyMults = v));
+        menu.Items.Add(Check($"Nascondi oltre {s.BandmapFarKm} km (dai 50 MHz in su)", s.BandmapHideFar, v => s.BandmapHideFar = v));
         var pts = new MenuItem { Header = "Punti minimi" };
         foreach (var n in new[] { 0, 1, 2, 3, 4, 5, 6, 10 })
         {
@@ -311,7 +320,7 @@ public sealed class SpotPanel : UserControl
         menu.Items.Add(skq);
         menu.Items.Add(new Separator());
         var reset = new MenuItem { Header = "Mostra tutto (togli i filtri)" };
-        reset.Click += (_, _) => { s.BandmapHideDupes = s.BandmapHideWorked = s.BandmapOnlyMults = false; s.BandmapMinPoints = 0; s.BandmapHiddenSources = ""; Changed(); };
+        reset.Click += (_, _) => { s.BandmapHideDupes = s.BandmapHideWorked = s.BandmapOnlyMults = s.BandmapHideFar = false; s.BandmapMinPoints = 0; s.BandmapHiddenSources = ""; Changed(); };
         menu.Items.Add(reset);
         menu.ShowAt(_filterBtn);
     }
@@ -390,7 +399,7 @@ public sealed class SpotPanel : UserControl
         var voices = svc?.SsbItems(band).ToList() ?? new();
         _view.Items = items.Concat(voices).ToList();
         // una stazione collegata più di mezz'ora fa non occupa più la frequenza
-        _view.OccupiedKHz = all.Where(x => x.Source != SpotItem.Worked || (now - x.Time).TotalMinutes < 30).Concat(voices).Select(x => x.FreqKHz).ToList();
+        _view.Occupied = all.Where(x => x.Source != SpotItem.Worked || (now - x.Time).TotalMinutes < 30).Concat(voices).Select(x => (x.FreqKHz, x.SnrDb)).ToList();
         UpdateFilterButton(filtered, hiddenCount);
         _view.EmptyMessage = hiddenCount > 0 ? $"Nessuno spot da mostrare: {hiddenCount} nascosti dai filtri."
             : svc?.ClusterConnected == true || _spots.Count > 0 ? "Nessuno spot su questa banda."

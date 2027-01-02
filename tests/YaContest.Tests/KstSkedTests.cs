@@ -433,4 +433,138 @@ public class KstSkedTests
         finally { File.Delete(path); }
         Assert.Empty(SkedBook.FromJson("non json").Items);
     }
+
+    // ------------------------------------------------ rinunce, avvisi che restano, inviti miei
+
+    [Theory]   // un saluto o una scusa con un'ora buona non butta via la proposta
+    [InlineData("ok 144.370 at 2130 73 Klaus", 21, 30, true)]
+    [InlineData("sorry, was away. try 144.370 at 2140", 21, 40, false)]
+    [InlineData("leider QRM, 144.370 um 2145", 21, 45, false)]
+    public void Saluti_e_scuse_non_sono_rinunce(string text, int h, int mi, bool ok)
+    {
+        var s = P("9A2AA", "IC8TEM", text)!;
+        Assert.Equal(SkedHintKind.Proposal, s.Kind); Assert.Equal(ok, s.Confirm);
+        Assert.Equal((h, mi), (s.TimeUtc!.Value.Hour, s.TimeUtc.Value.Minute));
+    }
+
+    [Theory]
+    [InlineData("tnx 144.370, 73")] [InlineData("sri nil 144.360")] [InlineData("nil at 2110 on 144.360")] [InlineData("sorry pse 144.300 now")]
+    [InlineData("most stations on 144.300 qrt at 2200")]
+    public void Ne_proposta_ne_rinuncia(string text) => Assert.Null(P("9A2AA", "IC8TEM", text));
+
+    [Fact]
+    public void Rinuncia_chiude_lo_sked_della_banda_giusta()
+    {
+        var b = new SkedBook();
+        b.Apply(P("9A2AA", "IC8TEM", "sked 144.360 at 2130")!, Msg);
+        b.Apply(P("9A2AA", "IC8TEM", "sked 432.200 at 2140")!, Msg);
+        var c = b.Apply(P("9A2AA", "IC8TEM", "leider nicht qrv 432")!, Msg.AddMinutes(1))!;
+        Assert.Equal("70cm", c.Band); Assert.Equal(SkedStatus.Scaduto, c.Status); Assert.Equal("annullato", c.StateText);
+        Assert.True(b.Items.Single(x => x.Band == "2").Open);
+        Assert.Null(b.Apply(P("S51ZO", "IC8TEM", "sorry, no sked")!, Msg));   // nessuno sked con lui
+        b.Apply(SkedParser.Parse("IC8TEM", "9A2AA", "sorry no sked", Me, Msg, null, "2")!, Msg.AddMinutes(2));   // rinuncio io
+        Assert.DoesNotContain(b.Items, x => x.Open);
+    }
+
+    static SkedBook With(string text, out Sked s) { var b = new SkedBook(); s = b.Apply(P("9A2AA", "IC8TEM", text)!, Msg)!; return b; }
+    static DateTime T(int h, int mi, int sec = 0) => new(2026, 9, 5, h, mi, sec, DateTimeKind.Utc);
+
+    [Fact]
+    public void Avviso_resta_finche_non_si_risponde()
+    {
+        var b = With("sked 144.360 at 2130", out var s);
+        Assert.Empty(b.Tick(T(21, 26, 59), out _, 3));
+        Assert.Equal(SkedAlertStage.Before, Assert.Single(b.Tick(T(21, 27), out _, 3)).Stage);
+        Assert.True(s.Alerting);
+        Assert.Equal(SkedAlertStage.At, Assert.Single(b.Tick(T(21, 30), out _, 3)).Stage);
+        b.Tick(T(22, 30), out _, 3);
+        Assert.True(s.Open && s.Alerting);   // un'ora dopo è ancora lì
+        new VhfAlerts().Close(s.Id, b);
+        b.Tick(T(22, 30, 1), out _, 3);
+        Assert.Equal(SkedStatus.Scaduto, s.Status);
+    }
+
+    [Fact]
+    public void Chiuso_il_primo_avviso_quello_all_ora_arriva_lo_stesso()
+    {
+        var b = With("sked 144.360 at 2130", out var s);
+        b.Tick(T(21, 27), out _, 3); new VhfAlerts().Close(s.Id, b);
+        Assert.Empty(b.Tick(T(21, 29, 59), out _, 3));
+        Assert.Single(b.Tick(T(21, 30), out _, 3)); Assert.True(s.Alerting);
+    }
+
+    [Fact]
+    public void Aspetta_tace_anche_all_ora_e_poi_riavvisa()
+    {
+        var b = With("sked 144.360 at 2130", out var s);
+        b.Tick(T(21, 28), out _, 3);
+        Assert.True(b.Wait(s.Id, 5, T(21, 28)));
+        Assert.False(s.Alerting);
+        Assert.Empty(b.Tick(T(21, 30), out _, 3)); Assert.Empty(b.Tick(T(21, 32, 59), out _, 3));
+        Assert.Equal(SkedAlertStage.At, Assert.Single(b.Tick(T(21, 33), out _, 3)).Stage);
+        Assert.Empty(b.Tick(T(21, 33, 1), out _, 3)); Assert.True(s.Alerting);
+        // rimandato ancora, oltre la scadenza normale di 15 minuti
+        for (int i = 0; i < 4; i++) { b.Wait(s.Id, 10, T(21, 33).AddMinutes(10 * i)); b.Tick(T(21, 33).AddMinutes(10 * i + 9), out _, 3); Assert.True(s.Open); b.Tick(T(21, 43).AddMinutes(10 * i), out _, 3); Assert.True(s.Alerting); }
+        Assert.False(b.Wait("nessuno", 5, T(22, 0)));
+    }
+
+    [Fact]
+    public void Vai_sceglie_quello_che_avvisa()
+    {
+        var b = With("sked 144.360 at 2130", out var s);
+        var o = b.Apply(P("S51ZO", "IC8TEM", "sked 144.380 at 2150")!, Msg)!;
+        b.Tick(T(21, 27), out _, 3);
+        Assert.Same(s, b.Target(null, T(21, 27)));
+        Assert.Same(o, b.Target(o, T(21, 27)));          // scelto dall'operatore
+        o.Status = SkedStatus.Fatto; Assert.Same(s, b.Target(o, T(21, 27)));   // scelto ma già fatto
+        b.Went(s.Id, T(21, 28)); Assert.False(s.Alerting);
+        Assert.Single(b.Tick(T(21, 30), out _, 3));      // andato prima: all'ora si avvisa lo stesso
+    }
+
+    static SkedHint Mine(string text, int min = 0) => SkedParser.Parse("IC8TEM", "9A2AA", text, Me, Msg.AddMinutes(min), null, "2")!;
+
+    [Fact]
+    public void Inviti_miei_senza_avviso_finche_non_rispondono()
+    {
+        var b = new SkedBook();
+        var s = b.Apply(Mine("pse try 144.285 now"), Msg)!;
+        Assert.True(s.Invite);
+        Assert.Empty(b.Tick(Msg.AddSeconds(1), out _, 3)); Assert.False(s.Alerting);
+        Assert.Null(b.Apply(Mine("ok"), Msg.AddMinutes(1)));   // il mio ok non vale
+        b.Apply(SkedParser.Parse("9A2AA", "IC8TEM", "ok", Me, Msg.AddMinutes(4), null, "2")!, Msg.AddMinutes(4));
+        Assert.Equal(SkedStatus.Confermato, s.Status);
+        Assert.Single(b.Tick(Msg.AddMinutes(4).AddSeconds(1), out _, 3)); Assert.True(s.Alerting);
+    }
+
+    [Fact]
+    public void Invito_senza_risposta_sparisce_e_proposta_ricevuta_avvisa()
+    {
+        var b = new SkedBook();
+        b.Apply(Mine("pse try 144.285 now"), Msg);
+        b.Tick(Msg.AddMinutes(6), out var ch, 3); Assert.True(ch); Assert.Empty(b.Items);
+        var r = b.Apply(P("9A2AA", "IC8TEM", "pse 144.285 now")!, Msg)!;
+        Assert.False(r.Invite); Assert.Single(b.Tick(Msg.AddSeconds(1), out _, 3));
+        // rispondo con un'altra frequenza: la palla è sua
+        Assert.True(b.Apply(Mine("better 144.290 at 2130", 1), Msg.AddMinutes(1))!.Invite);
+    }
+
+    [Fact]
+    public void Qso_tolto_dal_log_riapre_lo_sked()
+    {
+        var b = With("ok sked 144.360 at 2130", out var s);
+        b.MarkWorked("9A2AA", "2", T(21, 20)); Assert.Equal(SkedStatus.Fatto, s.Status);
+        Assert.Equal(0, b.Reopen("9A2AA", "70cm", T(21, 21)));
+        Assert.Equal(1, b.Reopen("9A2AA", "2", T(21, 21))); Assert.Equal(SkedStatus.Confermato, s.Status);
+        Assert.Single(b.Tick(T(21, 27), out _, 3));
+        Assert.Equal(0, b.Reopen("9A2AA", "2", T(21, 28)));
+    }
+
+    [Fact]
+    public void Lo_stato_dell_avviso_si_salva()
+    {
+        var b = With("sked 144.360 at 2130", out var s);
+        b.Tick(T(21, 27), out _, 3); b.Wait(s.Id, 5, T(21, 28));
+        var c = Assert.Single(SkedBook.FromJson(b.ToJson()).Items);
+        Assert.Equal(T(21, 33), c.RemindUtc); Assert.True(c.AlertedBefore); Assert.False(c.Invite);
+    }
 }

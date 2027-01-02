@@ -207,6 +207,7 @@ public sealed partial class AppServices
             _w.Toast("Modulo VHF scollegato: l'SDR è di nuovo libero qui");
         }
         _vhfRigSent = "";
+        if (v == null || v.Clients == 0) _w.ShowVhfAlerts(Array.Empty<YaContest.Core.Net.VhfLinkAlert>());
         RotorVhfDropped();
     }
 }

@@ -10,7 +10,7 @@ Hva den gjør, kort fortalt:
 
 | Del | Innhold |
 |---|---|
-| Tester | 303 testdefinisjoner i `data/contests/` (CQ WW, WPX, ARRL, IARU, ARI DX, IOTA, WAE med QTC, RTTY-tester, VHF IARU og ARI, QSO-parties…); UDC-definisjoner fra N1MM kan også importeres |
+| Tester | 435 testdefinisjoner i `data/contests/` (CQ WW, WPX, ARRL, IARU, ARI DX, IOTA, WAE med QTC, RTTY-tester, VHF IARU og ARI, QSO-parties…); UDC-definisjoner fra N1MM kan også importeres |
 | Poeng | i sanntid: dubletter, multiplikatorer, kallesignalets status på hvert bånd, avstander og asimut, rate, ODX |
 | Innlegging | Enter ESM som N1MM eller i CT/QARTest-stil, check partial (Master.dta, MASTER.SCP), N+1, call history, lokatorer, kontroll av utvekslingen før logging |
 | Radio | CAT med Hamlib (COM/USB-port med intern bro, eller rigctld), nettverksradioer fra Icom og Kenwood TS-890/TS-990 med LAN-lyd, PTT, TUNE |
@@ -19,7 +19,7 @@ Hva den gjør, kort fortalt:
 | SSB | WAV-talemeldinger behandlet som i WavPTT (volum, filter, kompressor), tale satt sammen bokstav for bokstav, TCI |
 | Tilleggsutstyr | forsterkere (Italab, ACOM, SPE, Elecraft, PowerGenius XL), rotorer (Hamlib, GS-232, SPID, EasyComm, Prosistel, DCU-1, UDP) |
 | Nettverk | telnet-cluster med skimmer, UDP som N1MM, WSJT-X/JTDX/MSHV, nettbasert poengsum, Club Log, QRZ.com, multi-operatør med interlock |
-| Eksport | Cabrillo 3, ADIF, EDI (én fil per bånd), CSV, QSL-etiketter, sammendrag; import av Cabrillo og ADIF |
+| Eksport | Cabrillo 3, ADIF, EDI (én fil per bånd), CSV, QSL-etiketter, sammendrag; import av Cabrillo, ADIF og EDI |
 | Loggsikkerhet | hver QSO skrives straks til disk, angre, sikkerhetskopi i en mappe |
 
 **Viktigste bidragsytere.** RTTY-motor: IonoTTY av OK2ZAW (GPL-3). Dekoder C: DeepRTTY av e04. CW-dekoder: CWKey av IZ0JNY (GPL-3), utviklet sammen med IC8TEM; DeepCW av e04 (MIT) med ONNX Runtime. CAT og rotorer: Hamlib (LGPL). Rotorprotokoller og CALL3 fra YA-ROT av IC8TEM. Icom via nettverk: portering fra wfview. Land: cty.dat av AD1C. Grenser for CQ- og ITU-soner: HB9HIL (MIT). Grensesnitt: Avalonia; skrifttypene Inter og Roboto Mono. Inspirasjon: QARTest (IK3QAR), N1MM Logger+, CT (K1EA). Den fullstendige listen står i kapittel 19.
@@ -56,6 +56,8 @@ Pakkene ligger på prosjektets side *Releases* på GitHub.
 
 **Windows.** Med zip-filen: pakk ut mappen og start `YA-CONTEST.exe`. Med installasjonsprogrammet: følg sidene (italiensk, engelsk eller spansk); du kan velge et ikon på skrivebordet. Installasjonsprogrammet ber om administratorrettigheter, eller om å installere bare for deg.
 
+**Windows-advarsel ved første installasjon.** YA-CONTEST for Windows har ikke den betalte digitale signaturen. Første gang kan Windows vise «Windows beskyttet PC-en din» med «ukjent utgiver». Last ned programmet bare fra den offisielle siden, `https://github.com/ic8tem/YA-CONTEST/releases`. Har du hentet det derfra, trykker du **Mer informasjon** og deretter **Kjør likevel**. For å være sikker på at filen er den som er publisert, åpner du ledeteksten i mappen der filen ligger, og skriver `certutil -hashfile YA-CONTEST-x.y.z-win-x64-setup.exe SHA256`: tallet må være likt det som står ved siden av filnavnet i `SHA256SUMS.txt`, på samme side. Er det forskjellig, skal du ikke åpne filen, men laste den ned på nytt.
+
 **Linux.** Pakk ut og start `./YA-CONTEST`. For radioen trengs pakken `libhamlib4`; for serieportene må brukeren din være med i gruppen `dialout`.
 
 **macOS.** Pakk ut; appen er ikke signert, så systemet ber om bekreftelse første gang den åpnes. Hamlib installeres med Homebrew. `.dmg` → YA-CONTEST.app → `/Applications`.
@@ -83,12 +85,13 @@ I profilmappen:
 | `diagnosi` | `errori.log`, `dettaglio.log` |
 | `cty.dat` | nedlastet cty.dat (har forrang foran programmets egen) |
 | `regolamenti.json` | resultatet av siste kontroll av reglene |
+| `eccezioni-nominativi.txt` | landene du selv har gitt kallesignaler («… è di…» (… er fra…), kapittel 5) |
 
 **Bærbar versjon.** I pakken ligger filen `portable.txt.esempio`. Gi den nytt navn til `portable.txt`: fra da av ligger innstillinger og logger i mappen `profilo` ved siden av programmet, for eksempel på en minnepinne. Installasjonsprogrammet kopierer ikke `portable.txt`.
 
 ### Første oppstart
 
-1. Hvis kallesignalet ennå ikke er satt, åpnes vinduet **Stazione** (Stasjon) av seg selv: skriv kallesignal og lokator (kapittel 15).
+1. Første gang på hver PC åpnes **Bande di questa postazione** (Båndene på denne plassen): merk av dem du kan bruke herfra. Deretter åpnes **Verifica guidata** (Veiledet kontroll) ved en ny installasjon: ett trinn om gangen kontrollerer den kallesignal, radio, sending, lyd og resten (kapittel 15). Har du slått den av og kallesignalet mangler, åpnes vinduet **Stazione** (Stasjon): skriv kallesignal og lokator.
 2. **File › Nuovo contest…** (Fil › Ny test…): velg testen (kapittel 4).
 3. **Impostazioni › Radio, keyer e audio…** (Innstillinger › Radio, keyer og lyd…): tilkobling av radioen, PTT, CW, RTTY, lyd.
 4. **Impostazioni › Rete…** (Innstillinger › Nettverk…): cluster, UDP, nettbasert poengsum.
@@ -97,18 +100,28 @@ I profilmappen:
 
 ### Oppdatere databasene
 
-**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** laster ned `cty.dat` fra country-files.com (AD1C) og `MASTER.SCP` fra supercheckpartial.com. Filene legges i profilen; programmet leser dem inn igjen med en gang og åpner testen på nytt, slik at land og poeng beregnes på nytt. En melding i linjen nederst forteller hva som er oppdatert.
+**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** laster ned `cty.dat` fra country-files.com (AD1C) og `MASTER.SCP` fra supercheckpartial.com. Filene legges i profilen; programmet leser dem inn igjen med en gang og åpner testen på nytt, slik at land og poeng beregnes på nytt. En melding i linjen nederst forteller hva som er oppdatert. Landene du selv har rettet («… è di…» (… er fra…)), beholdes.
 
-**Programoppdateringer.** Ved hver oppstart (etter 15 sekunder) og deretter hver 6. time sjekker YA-CONTEST på GitHub om det finnes en nyere versjon. Som standard gjør det alt selv og **aldri under testen**: det laster ned den nye versjonen i bakgrunnen, kontrollerer at filen er identisk med den publiserte (SHA-256 oppgitt av GitHub), varsler med en tekst nederst og installerer den **når du lukker programmet**; neste gang åpnes det allerede oppdatert. Loggen, innstillingene og den portable profilen beholdes. Hvordan det oppdateres, avhenger av hvordan du installerte det:
+**Programoppdateringer.** Ved hver oppstart (etter 15 sekunder) og deretter hver 6. time sjekker YA-CONTEST på GitHub om det finnes en nyere versjon. Som standard gjør det alt selv og **aldri under testen**: det laster ned den nye versjonen i bakgrunnen, kontrollerer at filen er identisk med den publiserte (SHA-256 oppgitt av GitHub), varsler med en tekst nederst og installerer den **når du lukker programmet**; neste gang åpnes det allerede oppdatert. Hvis testen i den åpne loggen pågår, eller siste QSO er mindre enn en time gammel, installerer det ingenting og venter til neste lukking. Det samme gjelder hvis du holder på å slå av PC-en. Hvis en annen kopi av YA-CONTEST er åpen fra samme mappe, eller VHF-modulen som du selv har åpnet, venter oppdateringen til neste lukking: lukk i så fall modulen før programmet. Den som programmet har åpnet, lukkes av seg selv. Loggen, innstillingene og den portable profilen beholdes. De samme valgene finnes i **Impostazioni › Rete… › Aggiornamento automatico** (Innstillinger › Nettverk… › Automatisk oppdatering), med installasjonstypen og datoen for siste sjekk. Hvordan det oppdateres, avhenger av hvordan du installerte det:
 
 | Installasjon | Hvordan det oppdateres |
 |---|---|
 | Windows med setup | Ved lukking starter den nye setupen stille (hvis du installerte for alle brukere, ber Windows om administratortillatelse). |
-| Linux med .deb-pakke | Med apt, som resten av systemet: pakken legger selv til det signerte arkivet til YA-CONTEST, så oppdateringen kommer via **Programvareoppdatering** eller med `sudo apt update && sudo apt upgrade`; hvis systemet har automatiske oppdateringer (unattended-upgrades), installeres den også av seg selv. Programmet varsler bare her. |
-| Linux: `.rpm`, Arch, Slackware | Installert med en rpm-, Arch- eller Slackware-pakke: last ned den nye fra utgivelsessiden og installer den oppå. |
-| Portabel mappe (zip for Windows, tar.gz for Linux, zip for macOS), `.AppImage`, `YA-CONTEST.app` | Ved lukking kopieres den nye pakken over mappen: dine egne filer (profil, portable.txt) røres ikke. Mappen må være skrivbar; hvis ikke åpnes release-siden. |
+| Linux med .deb-pakke | Med apt, som resten av systemet: pakken legger selv til det signerte arkivet til YA-CONTEST, så oppdateringen kommer via **Programvareoppdatering** eller med `sudo apt update && sudo apt upgrade`; hvis systemet har automatiske oppdateringer (unattended-upgrades), installeres den også av seg selv. I tillegg gjør programmet det: det laster ned den nye pakken og installerer den ved lukking; systemet ber deg om passordet. Hvis apt allerede har oppdatert, spørres det ikke om noe. |
+| Linux: `.rpm`, Arch, Slackware | Programmet laster ned den nye pakken og installerer den ved lukking; systemet ber deg om passordet. |
+| Portabel mappe (zip for Windows, tar.gz for Linux, zip for macOS), `.AppImage`, `YA-CONTEST.app` | Ved lukking tar den nye versjonen plassen til den gamle: dine egne filer (profil, portable.txt, logger) røres ikke. Hvis noe går galt, kommer den forrige versjonen tilbake av seg selv. Mappen må være skrivbar; hvis ikke åpnes release-siden. |
 
-**Aiuto › Aggiornamenti del programma** (Hjelp › Programoppdateringer) har: **Controlla adesso** (Sjekk nå); **Installa ora l'aggiornamento scaricato (e riapri)** (Installer den nedlastede oppdateringen nå (og åpne igjen)); **Controllo automatico all'avvio e ogni 6 ore** (Automatisk sjekk ved oppstart og hver 6. time) ja/nei; **Scarica da solo e installa alla chiusura** (Last ned selv og installer ved lukking) ja/nei (med «nei» åpnes et vindu som spør: **Installa ora e riapri** (Installer nå og åpne igjen), **Alla chiusura** (Ved lukking), **Più tardi** (Senere), **Salta questa versione** (Hopp over denne versjonen)); **Anche le versioni di prova** (Også testversjoner) ja/nei (med «nei» kommer bare de offisielle versjonene).
+**Hvis oppdateringen av mappen blir avbrutt** (strømbrudd, antivirus), setter YA-CONTEST den forrige versjonen tilbake ved første oppstart, åpnes på nytt og sier ifra. Hvis programmet derimot ikke åpnes, finner du `RIPRISTINA-YA-CONTEST.cmd` i mappen (`ripristina-ya-contest.sh` på Linux og Mac): dobbeltklikk på den, så er den forrige versjonen tilbake. Filen finnes bare til den nye versjonen har åpnet seg som den skal.
+
+> ℹ Merk: hvis banen i Windows har en aksent (for eksempel brukeren «Nicolò»), ble ikke den automatiske oppdateringen installert til og med 0.9.9: last ned denne versjonen for hånd, de neste kommer av seg selv.
+
+**Aiuto › Aggiornamenti del programma** (Hjelp › Programoppdateringer) har: **Controlla adesso** (Sjekk nå); **Installa ora l'aggiornamento scaricato (e riapri)** (Installer den nedlastede oppdateringen nå (og åpne igjen)); **Torna alla versione precedente…** (Gå tilbake til forrige versjon…); **Controllo automatico all'avvio e ogni 6 ore** (Automatisk sjekk ved oppstart og hver 6. time) ja/nei; **Scarica da solo e installa alla chiusura** (Last ned selv og installer ved lukking) ja/nei (med «nei» åpnes et vindu som spør: **Installa ora e riapri** (Installer nå og åpne igjen), **Alla chiusura** (Ved lukking), **Più tardi** (Senere), **Salta questa versione** (Hopp over denne versjonen)); **Anche le versioni di prova** (Også testversjoner) ja/nei (med «nei» kommer bare de offisielle versjonene).
+
+**Gå tilbake til forrige versjon.** Hvis en ny versjon ikke passer deg, laster **Aiuto › Aggiornamenti del programma › Torna alla versione precedente…** (Hjelp › Programoppdateringer › Gå tilbake til forrige versjon…) ned den du hadde før, kontrollerer den og setter den tilbake; logg og innstillinger beholdes. Den forkastede versjonen installeres ikke av seg selv igjen: programmet venter på den neste. Det kreves internett, og du kan ikke gå lavere enn 0.9.5. Hvis du har åpnet logger med den nye versjonen, ta en kopi av dem først. Med Linux-pakkene laster programmet ned filen og gir deg kommandoen du skal skrive.
+
+**Linux-pakker.** Det er systemet som ber om passordet (polkit, kommandoen `pkexec`), ikke YA-CONTEST. Hvis du avbryter, hvis passordet er feil eller systemet er opptatt, blir den forrige versjonen værende, og programmet sier det én gang; den versjonen foreslås ikke på nytt av seg selv. I **Impostazioni › Rete… › Aggiornamento automatico** (Innstillinger › Nettverk… › Automatisk oppdatering) finner du årsaken og kommandoen du kan gi for hånd; for å prøve igjen: **Aiuto › Aggiornamenti del programma › Controlla adesso** (Hjelp › Programoppdateringer › Sjekk nå). Hvis `pkexec` mangler, lastes pakken ned, og du installerer den selv med den kommandoen. Der pakkene ikke kan installeres på denne måten (for eksempel Fedora Silverblue), åpnes release-siden.
+
+> ℹ Merk: Med `.rpm`, Arch og Slackware begynner den automatiske oppdateringen med den versjonen som inneholder den: den installerer du for hånd, de neste kommer av seg selv. Installasjon av Linux-pakkene fra programmet er ennå ikke prøvd på virkelige systemer.
 
 Slik installerer du på Linux med apt (bare én gang; deretter kommer oppdateringene av seg selv):
 
@@ -145,26 +158,26 @@ Ovenfra og ned:
 
 | Område | Innhold |
 |---|---|
-| Menylinje | File, Modifica, Impostazioni, Aiuto (Fil, Rediger, Innstillinger, Hjelp); til høyre testens navn, kallesignal og UTC-klokke |
-| Radiostripe | frekvens, modusknapp, RUN/S&P, TUNE, radioens status; til høyre testens bånd |
+| Menylinje | File, Modifica, Visualizza, Impostazioni, Aiuto (Fil, Rediger, Vis, Innstillinger, Hjelp); til høyre testens navn, kallesignal og UTC-klokke; ved siden av, når det trengs, pågående pause, tidene på båndet og nedtellingen til testens slutt (kapittel 5) |
+| Radiostripe | frekvens, modusknapp, RUN/S&P, TUNE, radioens status; til høyre testens bånd blant dem på denne plassen |
 | Panelområde | logg, mottatt tekst, QTC, check partial, poeng, cluster, kart |
-| Innleggingslinje | kallesignal, utvekslingsfelt, tre informasjonslinjer; til høyre makroene F1–F12 i 3 rader × 4 kolonner |
+| Innleggingslinje | kallesignal, utvekslingsfelt, tre informasjonslinjer og, når det trengs, advarslene og «Da finire»-QSO-ene (Uferdige); til høyre makroene F1–F12 i 3 rader × 4 kolonner |
 | Statuslinje | QSO-er, poeng, multiplikatorer, QTC, ODX, rate; poengsum; forsterker; til høyre den sendte teksten og meldingene |
 
 ### Radiostripe
 
-- **Frekvens** i kHz, lest fra radioen.
-- **Modusknapp**. Klikk: neste modus blant testens moduser; på HF er også RTTY med når testen ikke omfatter det (en melding minner om at QSO-ene gir 0 poeng). Høyreklikk: alle moduser (CW, SSB, RTTY, PSK, FT8, FT4, FM). En modus som reglene ikke tillater, merkes med «non previsto dal regolamento: QSO a 0 punti» (ikke tillatt etter reglene: QSO gir 0 poeng).
-- **RUN / S&P**. Klikk: veksler mellom de to (også Alt+U). I RUN er knappen gul.
+- **Frekvens** i kHz, lest fra radioen. Den blir rød, med teksten «CAT perso» (CAT falt ut), når radioen ikke svarer lenger (kapittel 10). Ved siden av kan det stå i rødt «PTT non rilasciato: controlla la radio» (PTT ikke sluppet: kontroller radioen) (kapittel 10). Med IC-9700, hvis SUB er valgt på radioen, vises **ascolto 432,200 ⇄** (lytter) på linjen under: logg, numre og rotor blir værende på MAIN, og et klikk bytter dem om. Med «?» til slutt vet programmet ennå ikke hvilken av de to mottakerne som har byttet bånd (kapittel 10).
+- **Modusknapp**. Klikk: neste modus blant testens moduser; på HF er også RTTY med når testen ikke omfatter det (en melding minner om at QSO-ene gir 0 poeng). Høyreklikk: alle moduser (CW, SSB, RTTY, PSK, FT8, FT4, FM, MSK144, JT6M, FSK441). En modus som reglene ikke tillater, merkes med «non previsto dal regolamento: QSO a 0 punti» (ikke tillatt etter reglene: QSO gir 0 poeng): de QSO-ene gir ingen multiplikatorer, og stasjonen kan kjøres på nytt i riktig modus. En modus som bare ikke er tillatt på båndet i bruk, har «solo un avviso» (bare en advarsel) ved siden av: QSO-en logges likevel. FM og AM gjelder som SSB.
+- **RUN / S&P**. Klikk: veksler mellom de to (også Alt+U). I RUN er knappen gul. På HF skifter den også av seg selv: F1 setter i RUN, og når du dreier VFO-en bort fra CQ-frekvensen, går den over til S&P. **Ctrl+Q** går tilbake til CQ-frekvensen og CQ-modusen, i RUN (kapittel 5).
 - **TUNE**: bærebølge for avstemming (kapittel 10). Under avstemmingen skifter knappen farge og teller sekundene.
 - **− 28 WPM +** (bare i CW, ved siden av TUNE): CW-hastigheten med musen, 1 WPM per klikk eller med musehjulet; PgUp / PgDn med 2.
 - **Stasjonspanel** (valgfritt): en linje under stripen, bare hvis det finnes en rotor (kapittel 10, «Rotorer») eller en fjernradio med IP-TRX-CTRL.
 - **Radioens status**: radioens navn og tilkoblingens status, split, RIT, keyer og CW-hastighet, rotorens asimut, eventuelle RTTY-feil.
-- **Testens bånd** (til høyre, høyst 10). Båndet i bruk er uthevet; for kallesignalet du skriver, er de andre båndene farget: multiplikator, ny, dublett (gjennomstreket). Klikk på et bånd: QSY til sist brukte frekvens på det båndet i gjeldende modus, ellers til en typisk frekvens.
+- **Testens bånd** (til høyre, høyst 10), blant dem på denne plassen (kapittel 15). Båndet i bruk er uthevet; for kallesignalet du skriver, er de andre båndene farget: multiplikator, ny, dublett (gjennomstreket). Klikk på et bånd: QSY til sist brukte frekvens på det båndet i gjeldende modus, ellers til en typisk frekvens.
 
 ### Statuslinje
 
-Til venstre: `QSO`, `Punti` (poeng), `Molt.` (multiplikatorer), `QTC`, `ODX` (VHF), `Rate` over de siste 10 QSO-ene; deretter poengsummen med store tall, forsterkerens status og, hvis den er på, støyreduksjonen `NR 1,2 %` (brukt CPU; klikk = på/av). Til høyre: teksten fra siste sending (`TX: …` eller `▶ F1 …` i telefoni) og programmets meldinger, som forsvinner etter 8 sekunder.
+Til venstre: `QSO`, `Punti` (poeng), `Molt.` (multiplikatorer), `QTC`, `ODX` (VHF), `Rate` over de siste 10 QSO-ene; deretter poengsummen med store tall, forsterkerens status og, hvis den er på, støyreduksjonen `NR 1,2 %` (brukt CPU; klikk = på/av). Når avspillingen er slått på, finnes også **↺ 30 s** (kapittel 9). Til høyre: teksten fra siste sending (`TX: …` eller `▶ F1 …` i telefoni) og programmets meldinger, som forsvinner etter 8 sekunder.
 
 ### Automatisk oppsett
 
@@ -184,7 +197,11 @@ Panelet **Testo ricevuto** (Mottatt tekst) vises bare i digitale moduser (RTTY, 
 
 **Poenglinje.** Under radiolinjen, med store tall: QSO-er, poeng, multiplikatorer (hvis testen har dem), QTC-er og rate. I radiolinjen, ved siden av radioens status: i VHF-tester **ODX** (kallesignal og km), med poengsummen til høyre i linjen; på HF **poengsummen**. I loggen viser den siste kolonnen de nye multiplikatorene og, i tester med bonus (IAC: ny rute), bonusen som ble oppnådd med den QSO-en (f.eks. «bonus +500 JN61»).
 
-**Logglinjer.** Høyreklikk på en loggrad åpner redigeringsvinduet for den QSO-en (OK lagrer, Avbryt lar den være som før; poengsummen beregnes på nytt fra bunnen i alle tilfeller). Høyreklikk på den tomme delen av loggen åpner en meny der du velger hvor mange rader som vises (alle, siste 5, 10, 15, 20). **Visualizza › Righe del log: … — cambia** (Vis › Logglinjer: … — endre) veksler etter tur mellom alle, siste 5, 10, 15, 20. Med et tall får loggen høyden av så mange linjer, og resten av plassen går til den mottatte teksten og fossefallet.
+**Modus eller bånd ikke tillatt.** Hvis reglene ikke vil ha modusen du bruker på det båndet, vises en innrammet linje med årsaken under feltene, for eksempel «⚠ 2 m FM: …». Det er bare en advarsel: QSO-en logges likevel. Der FM er tillatt fra 10 GHz og opp, kommer det ingen advarsel på de båndene. Slås av i **Tasto Invio** (Enter-tasten) (kapittel 15).
+
+**Testens slutt.** De siste 15 minuttene står det «Fine fra 12 min» (Slutt om 12 min) ved siden av klokken, deretter «GARA FINITA» (TESTEN ER SLUTT). QSO-er kjørt etterpå blir stående i loggen med «(dopo la fine)» (etter slutten) og gir 0 poeng. Det skjer bare der testens dato og varighet er sikre; starten rettes i aktivitetstimene (Ctrl+O). Slås av i **Tasto Invio** (Enter-tasten) (kapittel 15).
+
+**Logglinjer.** Høyreklikk på en loggrad åpner redigeringsvinduet for den QSO-en (OK lagrer, Avbryt lar den være som før; poengsummen beregnes på nytt fra bunnen i alle tilfeller). Høyreklikk på den tomme delen av loggen åpner en meny der du velger hvor mange rader som vises (alle, siste 5, 10, 15, 20), med valgene for den markerte QSO-en; **Ctrl+høyreklikk** på en rad åpner den for den QSO-en. Det samme gjør **Visualizza › Righe del log: … — cambia** (Vis › Logglinjer: … — endre), som veksler etter tur mellom valgene. Med et tall får loggen høyden av så mange linjer, og resten av plassen går til den mottatte teksten og fossefallet.
 
 ### Tilpasset oppsett i soner
 
@@ -232,11 +249,11 @@ Grensesnittets skrifttype gjelder fullt ut fra neste oppstart; størrelse og fas
 
 ### Panelene
 
-**Logg.** Kolonner: UTC, Banda, Modo, Nominativo (Bånd, Modus, Kallesignal; med «(dupe)» for dubletter), Inviato (Sendt), deretter ett mottatt felt per kolonne med testens etiketter, Pt (poeng) og Molt. (nye multiplikatorer; «×2», «×3» hvis QSO-en gir mer enn én). Dobbeltklikk på en linje: rediger QSO-en. Del: sletter valgt QSO. Etter et klikk i loggen er det bare å skrive: bokstaver, sifre og Enter går tilbake til kallesignalfeltet.
+**Logg.** Kolonner: UTC, Banda, Modo, Nominativo (Bånd, Modus, Kallesignal; med «(dupe)» for dubletter), Inviato (Sendt), deretter ett mottatt felt per kolonne med testens etiketter, Pt (poeng) og Molt. (nye multiplikatorer; «×2», «×3» hvis QSO-en gir mer enn én). I kolonnen Banda markerer «⚠» en QSO kjørt mens CAT var falt ut; «(da completare)» (må fullføres) en QSO lagret med ufullstendig utveksling; «(dopo la fine)» (etter slutten) en QSO kjørt etter at testen var over, som gir 0 poeng; «(loc. non confermato)» (lok. ikke bekreftet) en lokator som programmet har foreslått og som aldri er hørt. Dobbeltklikk på en linje: rediger QSO-en. Høyreklikk på en linje: det samme. Del: sletter valgt QSO, etter et spørsmål. For de andre valgene, blant dem **Locatore confermato** (Lokator bekreftet) og **… è di…** (… er fra…: riktig land, kapittel 5), Ctrl+høyreklikk på linjen. Etter et klikk i loggen er det bare å skrive: bokstaver, sifre og Enter går tilbake til kallesignalfeltet.
 
 **Check partial.** Fire grupper: kallesignaler fra MASTER.SCP/Master.dta som inneholder det du skriver (det identiske i farge), **N+1** (kallesignaler som skiller seg med ett tegn, sortert etter den typiske feilen for modusen), **Nel log** (I loggen: siste QSO-er med lignende kallesignaler; i grått de på gjeldende bånd), **Call history / locatore** (Call history / lokator). Klikk på et kallesignal: det settes inn i kallesignalfeltet.
 
-**Multiplikatorer per bånd og per modus** (**Visualizza › Moltiplicatori per banda e per modo…** (Vis › Multiplikatorer per bånd og per modus…) eller **Ctrl+M**): et vindu med en tabell for hver type multiplikator (land, sone, IOTA, provins…); for hver kjørt verdi en hake i kolonnene for de bånd og moduser (CW, SSB, DIG) der du allerede har kjørt den, og nederst totalene. Det oppdaterer seg selv ved hver QSO; feltet **Cerca** (Søk) filtrerer (f.eks. DL, 14, EU-031). Under hver tabell står en oppsummering: hvor mange du har kjørt av hvor mange mulige, og listen over dem som mangler, når mengden er kjent (provinser, amerikanske delstater, seksjoner og testens andre lister; CQ-soner 1–40 og ITU-soner 1–90); i IOTA, med den offisielle listen lastet inn, antallet per kontinent (EU, AF, AS, NA, OC, SA, AN). For multiplikatorer som teller per bånd (for eksempel powiatene i SP DX RTTY, 380 forkortelser) finnes det også en linje per bånd, «20 m: lavorati 12 su 380, mancano 368» (20 m: 12 kjørt av 380, 368 mangler): et klikk åpner den med listen over dem som mangler på det båndet. På kartet viser valget **Isole IOTA** (IOTA-øyer) de kjørte gruppene i oransje over alle gruppene i listen.
+**Multiplikatorer per bånd og per modus** (**Visualizza › Moltiplicatori per banda e per modo…** (Vis › Multiplikatorer per bånd og per modus…) eller **Ctrl+M**): et vindu med en tabell for hver type multiplikator (land, sone, IOTA, provins…); for hver kjørt verdi en hake i kolonnene for de bånd og moduser (CW, SSB, DIG) der du allerede har kjørt den, og nederst totalene. Der multiplikatoren teller per bånd **og** per modus, står modusenes bokstaver i båndets rute: **C** = CW, **S** = SSB, **R** = RTTY (**D** = digitale, hvis testen tillater mer enn én); tydelig = kjørt, svak = mangler. Holder du musen over, står det fullt ut. Bokstavene finnes også i ARI DX (C, S, R), der multiplikatoren likevel bare teller én gang per bånd. Det oppdaterer seg selv ved hver QSO; feltet **Cerca** (Søk) filtrerer (f.eks. DL, 14, EU-031). Under hver tabell står en oppsummering: hvor mange du har kjørt av hvor mange mulige, og listen over dem som mangler, når mengden er kjent (provinser, amerikanske delstater, seksjoner og testens andre lister; CQ-soner 1–40 og ITU-soner 1–90); i IOTA, med den offisielle listen lastet inn, antallet per kontinent (EU, AF, AS, NA, OC, SA, AN). For multiplikatorer som teller per bånd (for eksempel powiatene i SP DX RTTY, 380 forkortelser) finnes det også en linje per bånd, «20 m: lavorati 12 su 380, mancano 368» (20 m: 12 kjørt av 380, 368 mangler): et klikk åpner den med listen over dem som mangler på det båndet. På kartet viser valget **Isole IOTA** (IOTA-øyer) de kjørte gruppene i oransje over alle gruppene i listen.
 
 **Rateforløp** (**Visualizza › Andamento del rate…** (Vis › Rateforløp…) eller **Ctrl+R**): et vindu som oppdaterer seg selv etter hver QSO (og hvert 30. sekund, fordi raten for de siste minuttene endrer seg også uten nye QSO-er). Dubletter teller ikke.
 
@@ -250,7 +267,7 @@ Grensesnittets skrifttype gjelder fullt ut fra neste oppstart; størrelse og fas
 
 **Poengsum.** Tabell per bånd med QSO-er, poeng og en kolonne for hver type multiplikator, deretter totalene, poengsummen, formelen, (fra 50 MHz og opp) kolonnene **Media pt** (Snitt poeng) (poeng per QSO, med reglenes beregning) og **Media km** (Snitt km) (reelt gjennomsnitt av avstanden, uten multiplikatorer eller bonuspoeng), dublettene, raten over de siste 10 og 100 QSO-ene og varigheten.
 
-**Bandmap og cluster.** Spotter på gjeldende bånd fra de siste 30 minuttene, på en klikkbar frekvenslinjal (kapittel 11).
+**Bandmap og cluster.** Spotter på gjeldende bånd (som standard fra de siste 30 minuttene) på en klikkbar frekvenslinjal (kapittel 11).
 
 **Kart.** Tre visninger, fra panelets nedtrekksmeny: **Locatori (VHF)** (Lokatorer), **Zone CQ** (CQ-soner), **Zone ITU** (ITU-soner). Startvisningen avhenger av testen.
 
@@ -265,7 +282,9 @@ Grensesnittets skrifttype gjelder fullt ut fra neste oppstart; størrelse og fas
 
 Ved oppstart åpner programmet siste test og siste logg på nytt. Hvis en test åpnes uten angitt logg, blir filen `CODICE_AAAA.yalog`.
 
-**Grunndataene før du begynner.** Når testen er valgt med **Avanti** (Neste) eller dobbeltklikk, åpnes skjemaet med dataene som skal inn i Cabrillo- eller EDI-filen: kallesignal, lokator, soner, effekt, antenne, adresse, de som denne testen bruker i utvekslingen (provins, seksjon, IOTA, medlemsnummer), bånd og moduser, navn, e-post, klubb, operatører, klasse eller EDI-seksjon. Verdiene du sist brukte i den testen, er allerede fylt inn, eller ellers de generelle; **Rimetti i dati di Impostazioni › Stazione** (Gjenopprett dataene fra Innstillinger › Stasjon) går tilbake til de sistnevnte. Endrer du kallesignalet (f.eks. EA8/IC8XYZ), beregnes sonene på nytt. Navnet på filen som blir opprettet, står under lokatoren. **Apri il contest** (Åpne testen) oppretter loggen; med **Annulla** (Avbryt) forblir den forrige åpen.
+**Tester med etapper eller kvelder.** Hvis etappen i den åpne loggen er over ved oppstart, og en annen i samme test pågår eller begynner innen 6 timer, åpner programmet selv en ny logg med de samme dataene og sier ifra. Den forrige loggen er urørt: du finner den i **File › Apri log…** (Fil › Åpne logg…). Det skjer ikke med en logg du selv har åpnet de siste 24 timene; i multi-operatør, eller hvis datoene ikke er sikre, kommer det bare en advarsel. Slås av i **Dati e categoria** (Data og klasse), punktet **Contest a tappe** (Tester med etapper).
+
+**Grunndataene før du begynner.** Når testen er valgt med **Avanti** (Neste) eller dobbeltklikk, åpnes skjemaet med dataene som skal inn i Cabrillo- eller EDI-filen: kallesignal, lokator, soner, effekt, antenne, adresse, de som denne testen bruker i utvekslingen (provins, seksjon, IOTA, medlemsnummer), bånd og moduser, navn, e-post, klubb, operatører, klasse eller EDI-seksjon. Verdiene du sist brukte i den testen, er allerede fylt inn, eller ellers de generelle; **Rimetti i dati di Impostazioni › Stazione** (Gjenopprett dataene fra Innstillinger › Stasjon) går tilbake til de sistnevnte. Endrer du kallesignalet (f.eks. EA8/IC8XYZ), beregnes sonene på nytt. Navnet på filen som blir opprettet, står under lokatoren. **Apri il contest** (Åpne testen) oppretter loggen; med **Annulla** (Avbryt) forblir den forrige åpen. Rett etterpå åpnes **Controlla i messaggi** (Kontroller meldingene) (kapittel 6).
 
 **File › Apri log…** (Fil › Åpne logg…) åpner en eksisterende `.yalog`-logg: test, kallesignal, lokator og klasse blir igjen de som den ble laget med, for de står i loggen.
 
@@ -280,9 +299,15 @@ Når du åpner en test:
 
 `.yalog`-loggen er en tekstfil som det bare legges til i: hver innlegging, endring, sletting og QTC er en linje som skrives straks til disk. Den heter `CONTEST_NOMINATIVO_LOCATORE_data_ora.yalog` (test, kallesignal, lokator, dato, tid), for eksempel `IARUR1VHF_IC8XYZ-P_JN71AA_20270306_1355.yalog` («/» blir til «-»): to logger fra samme test, én hjemmefra og én portabel, kan skilles på navnet. Retter du kallesignal eller lokator mens loggen er åpen, endres også filnavnet (ikke ved multi-operatør). I første linje står loggens grunndata. Logger laget med tidligere versjoner beholder navnet sitt og får dataene første gang du åpner dem. Hvis PC-en slår seg av, mister du høyst QSO-en som pågår; en linje som er halvferdig etter et krasj, hoppes over ved ny innlesing. **File › Apri cartella dei log** (Fil › Åpne loggmappen) åpner mappen.
 
+**Samme logg åpnet to ganger.** Hvis loggen allerede er åpen i en annen kopi av YA-CONTEST, på denne PC-en eller på en annen i nettverket, åpnes den her **skrivebeskyttet**, med en rød stripe øverst: du kan se på den og eksportere den, men ikke logge, rette eller slette. Slik gjentas ikke løpenumrene. For å skrive herfra lukker du den andre kopien og trykker **Rileggi il log** (Les loggen på nytt) i stripen.
+
+**Logg laget med en nyere versjon.** Fra og med 1.0 står det i hver logg hvilken versjon av YA-CONTEST den er laget med. Hvis du åpner en logg fra en nyere versjon, for eksempel på en annen PC som ikke er oppdatert, lager programmet først en kopi ved siden av loggen, `…_versione-1-2-0.copia-data-ora.yalog`, og sier deretter ifra i en gul stripe øverst med banen til kopien. Du kan arbeide med en gang: dataene som denne versjonen ikke kjenner, vises ikke, men når du retter en QSO eller en QTC, blir de stående i loggen. Det lages bare én kopi for hver logg og versjon. Hvis kopien mislykkes, sier stripen hvorfor, og loggen åpnes likevel. Varselet vises bare når loggformatet virkelig er endret, ikke ved hver versjon; det fjernes i **Impostazioni › Rete › Backup** (Innstillinger › Nettverk › Sikkerhetskopi), feltet **Log di una versione più nuova** (Logg fra en nyere versjon), men kopien lages uansett.
+
 ### Data og klasse for denne testen
 
 **Impostazioni › Dati e categoria di questo contest…** (Innstillinger › Data og klasse for denne testen…) inneholder hodet for Cabrillo, EDI og nettbasert poengsum. Øverst, **Stazione in questo contest** (Stasjon i denne testen): kallesignal og lokator som bare brukes i denne testen (som standard de generelle fra **Impostazioni › Stazione** (Innstillinger › Stasjon); for eksempel et spesialkallesignal eller en portabel lokator). I radiolinjen, foran frekvensen, vises kallesignal og lokator for den åpne testen. Det er de samme dataene som i skjemaet som åpnes før en ny test, og de **hører til den åpne loggen**: å endre dem berører ikke de andre loggene. De som er like de generelle, følger **Impostazioni › Stazione** hvis du endrer dem der.
+
+Hvis effekten er over grensen for den valgte klassen, sier vinduet det: «⚠ 1000 W superano il limite della categoria LOW (100 W): correggi la categoria o i watt, se è un errore.» (1000 W overskrider grensen for klassen LOW (100 W): rett klassen eller effekten hvis det er en feil.) Det er bare en advarsel. Hvis du endrer effekt, sone eller provins når det allerede finnes QSO-er, sier en annen advarsel hvor mange som fortsatt har den forrige utvekslingen: loggen endres ikke av seg selv.
 
 | Felt | Hva det gjør |
 |---|---|
@@ -297,6 +322,10 @@ Når du åpner en test:
 | Stazione (Stasjon) | FIXED, PORTABLE, MOBILE, ROVER, ROVER-LIMITED, ROVER-UNLIMITED, EXPEDITION, HQ, SCHOOL, EXPLORER |
 | Overlay | —, CLASSIC, ROOKIE, YOUTH, TB-WIRES, NOVICE-TECH, OVER-50 |
 | Tempo (Tid) | —, 6-HOURS, 8-HOURS, 12-HOURS, 24-HOURS (bare hvis reglene har dem) |
+| Progressivo (Løpenummer) | kan bare leses: felles, eller fra 001 på hvert bånd, etter testen og klassen |
+| Controllo della categoria (Klassekontroll) | **Prima dell'invio controlla i QSO fuori dalla categoria** (Kontroller QSO-ene utenfor klassen før innsending): på som standard, gjelder for alle tester. Når den er på, er den oppgitte poengsummen i Cabrillo den for din klasse; når den er av, den for hele loggen (kapittel 14) |
+| Promemoria d'invio (Påminnelse om innsending) | **All'avvio ricordami i log ancora da mandare** (Minn meg ved oppstart på logger som ennå ikke er sendt inn): på som standard, gjelder for alle tester (kapittel 14) |
+| Contest a tappe (Tester med etapper) | **All'avvio apri un log nuovo se ne comincia un'altra** (Åpne en ny logg ved oppstart hvis en ny etappe begynner): på som standard, gjelder for alle tester med etapper eller kvelder |
 
 Klassen brukes også ved multi-operatør til å velge sendereglene (kapittel 12). Med overlay **CLASSIC** (CQ WW og CQ WPX) beregner programmet også selv Classic-poengsummen, ved siden av den vanlige (kapittel 5, *Ore di attività e pause* (Aktivitetstimer og pauser)); uten ordet CLASSIC i klassen beregnes den ikke. Cabrillo-filen har klassen du har valgt. I IOTA beholdes ordet DXPEDITION hvis det allerede er lagret.
 
@@ -314,11 +343,31 @@ Skriv kallesignalet: alt blir automatisk store bokstaver. Fra 3 tegn vises tre l
 2. **DOPPIO su questa banda** (DUBLETT på dette båndet, grått), eller **Nuovo moltiplicatore: …** (Ny multiplikator: …), eller **Nuovo · n punti** (Ny · n poeng). Kallesignalet farges som i N1MM: **grønt** hvis det er verdt minst to forskjellige multiplikatorer (f.eks. CQ-sone og land), **rødt** hvis det er verdt én, gjennomstreket hvis det er en dublett;
 3. med QRZ.com aktivert: navn, sted, lokator, QSL-manager og LoTW (kapittel 13).
 
-Utvekslingsfeltene endres etter testen og, hvis reglene sier det, etter kallesignalet (f.eks. W/VE eller DX). I inntastingslinjen kommer etter kallesignalet først det du sender: **RST tx** (kan endres, for eksempel i en blandet CW/SSB-QSO) og i fet skrift **nummeret** og de andre sendte dataene når testen krever dem; deretter det du mottar (**RST rx**, nummer, lokator, multiplikator). RST-feltet fylles ut automatisk med 599 (59 i telefoni) og følger skifte av modus: ved overgang fra CW til SSB blir 599 til 59 og omvendt (en rapport du selv har skrevet, som ikke er 59/599, blir stående). Feltene for CQ- og ITU-sone fylles ut fra cty.dat; hvis du retter sonen, beholdes din. Call history fyller de tomme feltene med den allerede kjente utvekslingen. En verdi som programmet foreslår (call history, sone, IOTA, lokator), er **grå og kursiv** til du bekrefter den med mellomrom, Tab eller Enter i feltet, eller skriver den på nytt: slik skiller du det du hørte, fra det programmet venter. Loggingen stopper ikke; hvis du endrer kallesignalet, blir en ubekreftet verdi oppdatert eller fjernet.
+Utvekslingsfeltene endres etter testen og, hvis reglene sier det, etter kallesignalet (f.eks. W/VE eller DX). I inntastingslinjen kommer etter kallesignalet først det du sender: **RST tx** (kan endres, for eksempel i en blandet CW/SSB-QSO) og i fet skrift **nummeret** og de andre sendte dataene når testen krever dem; deretter det du mottar (**RST rx**, nummer, lokator, multiplikator). RST-feltet fylles ut automatisk med 599 (59 i telefoni) og følger skifte av modus: ved overgang fra CW til SSB blir 599 til 59 og omvendt (en rapport du selv har skrevet, som ikke er 59/599, blir stående). Programmet foreslår den allerede kjente utvekslingen i denne rekkefølgen: **loggen for denne testen** (den nyeste QSO-en med stasjonen), **call history** og, for CQ- og ITU-sonene, **cty.dat**. Hvis du retter sonen, beholdes din. For stasjoner som flytter seg (/M, /MM, /AM, /R), foreslås ikke posisjonen på nytt fra loggen. I IARU HF sender forbundenes stasjoner forkortelsen sin (DARC, R1…): feltet godtar den i stedet for ITU-sonen, og for DA0HQ og lignende foreslås ingen sone. En verdi som programmet foreslår (logg, call history, sone, IOTA, lokator), er **grå og kursiv** til du bekrefter den med mellomrom, Tab eller Enter i feltet, eller skriver den på nytt: slik skiller du det du hørte, fra det programmet venter. Loggingen stopper ikke; hvis du endrer kallesignalet, blir en ubekreftet verdi oppdatert eller fjernet.
 
-**Flytte mellom feltene.** Mellomrom eller Tab: neste felt; forover hoppes det allerede utfylte RST-feltet over. Shift+Tab: forrige felt.
+**Flytte mellom feltene.** Mellomrom eller Tab: neste felt, gjennom alle: kallesignal, RST tx, RST rx, nummer, lokator. Shift+Tab: forrige felt. I de to rapportene er det andre sifferet allerede markert: med `2` blir 59 til 52. Vil du heller gå rett til nummeret, slår du på **Con Spazio: Salta i rapporti già scritti** (Med Mellomrom: Hopp over rapporter som allerede er skrevet) i **Impostazioni › Radio, keyer e audio… › Tasto Invio** (Innstillinger › Radio, keyer og lyd… › Enter-tasten); Tab går alltid gjennom alle feltene.
+
+**Endre rapporten.** Fra et hvilket som helst felt går **Alt+V** til den mottatte rapporten og **Alt+Shift+V** til den sendte, med det andre sifferet allerede markert; Enter, Mellomrom eller Tab fører deg tilbake dit du var. Bakerst i rapporten kan du skrive **s** (scatter), **a** (aurora) eller **m** (multipath): `59s`.
+
+**Bytte stasjon.** Hvis du velger en annen stasjon (en spot, et kallesignal i den mottatte teksten eller i check partial), tømmes linjen og begynner på nytt; hvis du bare retter kallesignalet, blir utvekslingen som alt er skrevet, stående. En komplett QSO som ennå ikke er logget, går ikke tapt med et klikk: første gang vises «⚠ QSO con … completo ma non registrato» (QSO-en med … er komplett, men ikke logget), og du går videre bare hvis du gjentar den samme kommandoen innen 5 sekunder.
 
 **Forkortede tall.** Med **Numeri abbreviati** (Forkortede tall) slått på (standard, kapittel 15) kan du i løpenummeret skrive N = 9, T eller O = 0, A = 1: «1TN» blir 109 mens du skriver. Loggen lagrer sifrene.
+
+### Fri skriving: hele QSO-en på én linje
+
+Hvis du helst vil skrive alt på én linje, som i TACLog, slår du på **Scrittura libera** (Fri skriving) i **Impostazioni › Radio, keyer e audio… › Tasto Invio** (Innstillinger › Radio, keyer og lyd… › Enter-tasten) (av som standard). I kallesignalfeltet skriver du delene i hvilken som helst rekkefølge, atskilt med mellomrom: `IK1ABC JN45OM 59R 014`. Under ser du hvor hver av dem havner: de tvilsomme i oransje, de som ikke er forstått, i rødt.
+
+- **Mellomrom** skiller delene; **Tab** legger dem i feltene og går dit; **Enter** legger hver del i sitt felt, og QSO-en fortsetter som vanlig.
+- En del som ikke er forstått, blir stående på linjen, og QSO-en logges ikke, heller ikke med Ctrl+Enter. Skriv delen på nytt for å rette den.
+- Hvis en del er tvilsom, trengs det et nytt trykk på Enter for å logge.
+
+| Skriv | Betyr |
+|---|---|
+| `59R` | mottatt rapport 59 |
+| `59SR`, `59AR`, `59MR` | mottatt rapport, via scatter, aurora eller multipath |
+| `59SS`, `59AS`, `59MS` | sendt rapport, via scatter, aurora eller multipath |
+| `59S` | mottatt rapport, via scatter; under 5 GHz er den tvilsom, for den kan bety «sendt» |
+| `45` | nummeret; er det rapporten, skriver du `45R` |
 
 ### Enter: ESM eller CT/QARTest-stil
 
@@ -326,30 +375,64 @@ Det velges i **Impostazioni › Radio, keyer e audio… › Tasto Invio** (Innst
 
 For å slå det av og på mens du kjører finnes knappen **ESM** ved siden av RUN: grønn = på. Med ESM på har F-knappene som sendes ved neste Enter en ramme. Det virker i CW, RTTY og tale.
 
+**Fra RUN til S&P av seg selv** (bare HF; slås av med **Run/S&P automatico** (Automatisk Run/S&P), kapittel 15). F1 setter i RUN og husker CQ-frekvensen, én per bånd. Hvis du dreier VFO-en mer enn 300 Hz i CW og RTTY, eller 1 kHz i telefoni, går den over til S&P; split teller ikke. **Ctrl+Q**, eller et klikk på merket **CQ** i band map, går tilbake til CQ-frekvensen og CQ-modusen, i RUN. Hvis du skifter selv, med knappen eller med Alt+U, bestemmer du til du trykker F1 igjen. Hvis frekvensen endres, stopper den automatiske CQ-en.
+
 **ESM (som N1MM)**, i RUN:
 
 | Situasjon | Enter gjør |
 |---|---|
 | kallesignalfeltet tomt | F1 (CQ) |
-| dublett | F6 (QSO B4) |
+| dublett | som de andre: ofte har den som kaller igjen, deg ikke i loggen sin. Med **Lavora i doppi in RUN** (Kjør dubletter i RUN) av (kapittel 15): tasten med «QSO B4» (som standard F7) |
 | utveksling ufullstendig | F5 + F2 (hans kallesignal og utveksling) og fokus på neste felt |
 | du har allerede svart det kallesignalet og markøren står på den fortsatt tomme utvekslingen | F8 (AGN): ber om gjentakelse |
+| som over, men i en test med lokator mangler bare lokatoren, eller bare nummeret | «LOC?», eller tasten som har «NR?» i teksten eller etiketten (som standard F9): spør bare om det som mangler |
 | utveksling fullstendig | F3 (TU) og logger QSO-en |
 | komplett utveksling, men du har rettet kallesignalet etter svaret | F5 + F3 (riktig kallesignal og TU) og logger QSO-en |
+| du har skrevet en annen stasjon over den forrige | F5 + F2 til den nye stasjonen; utvekslingen til den første slettes |
 
 I S&P:
 
 | Situasjon | Enter gjør |
 |---|---|
 | kallesignalfeltet tomt | ingenting |
-| utveksling ufullstendig | F4 (mitt kallesignal) og fokus på neste felt |
-| utveksling fullstendig | F2 (utveksling) og logger |
+| markøren på kallesignalet | F4 (mitt kallesignal), hver gang du trykker; markøren blir stående der |
+| markøren i utvekslingen, fortsatt ufullstendig | F4 (mitt kallesignal) |
+| markøren i utvekslingen, fullstendig (også bare foreslått) | F2 (utveksling) og logger |
+| Ctrl+Enter med fullstendig utveksling | F2 (utveksling) og logger, fra et hvilket som helst felt |
+
+Når stasjonen svarer deg, går du til utvekslingen med Mellomrom eller Tab. Etter et svar går det altså videre bare hvis du bestemmer det, og en utveksling som programmet har foreslått, logger ingenting av seg selv.
+
+**VFO dreid i S&P** (bare HF). Hvis du flytter deg fra en stasjon som er skrevet, men ennå ikke kalt opp, fjernes kallesignalet fra feltet, så du ikke logger en stasjon på frekvensen til en annen. Den blir stående i band map, der den var, med et svakt merke «non chiamata» (ikke kalt opp). Hvis du allerede har skrevet utvekslingen, røres ingenting. Slås av med **Cambio di stazione in S&P** (Stasjonsskifte i S&P) (kapittel 15).
+
+**Når QSO-en går i loggen.** QSO-en logges når meldingen som avslutter den, virkelig sendes. Hvis den ikke sendes (radio frakoblet, sending ikke tillatt, Esc før den begynner), forblir feltene utfylt, og det står «⚠ … non registrato, il messaggio non è partito» (… ikke logget, meldingen ble ikke sendt): trykk Enter igjen, eller **Ctrl+Enter** for å logge likevel. Med Esc når meldingen alt er på lufta, er QSO-en i loggen, og programmet sier det. Hvis det ikke er noe å sende, logges den med en gang.
 
 I telefoni er F5 + F2 to talemeldinger etter hverandre, med PTT inne.
 
-**CT/QARTest-stil**: Enter logger QSO-en når utvekslingen er fullstendig; Ins = hans kallesignal og utveksling; + = F3 (TU) og logg.
+**LOC? og NR?** I telefoni, hvis meldingen ikke har noen WAV-fil eller ingen tast heter «NR?», sendes ingenting, og et varsel sier at du skal spørre med stemmen: «Manca il numero: chiedilo a voce» (Nummeret mangler: spør om det med stemmen). Vil du at programmet skal spørre, velger du en WAV-fil og skriver `NR?` i etiketten. I CW og RTTY sendes AGN hvis meldingen «LOC?» er tom eller ingen tast har «NR?». Vil du alltid ha AGN, slår du av **Manca un pezzo** (Noe mangler) (kapittel 15).
+
+**CT/QARTest-stil**: Enter logger QSO-en når utvekslingen er fullstendig; Ins = hans kallesignal og utveksling; + (også den på talltastaturet) = F3 (TU) og logg. Hvis et felt mangler: «⚠ manca …: QSO non registrato» (… mangler: QSO ikke logget).
 
 Tasten **Ins** sender «hans kallesignal + utveksling» også i ESM-modus.
+
+**«NR?» etter logging.** Når kallesignalfeltet er tomt, gjentar F2, Ins og de andre meldingene med løpenummer utvekslingen fra den siste QSO-en du logget, med nummeret dens (ikke F1 og F3). I telefoni viser linjen nederst nummeret du skal gjenta med stemmen: «Ripeto 123 a …» (Gjentar 123 til …).
+
+### Kallesignaler på vent (Alt+A)
+
+Du er i RUN, og to kaller deg: skriv det første kallesignalet og trykk **Alt+A** (eller **Modifica › Metti in attesa il nominativo scritto** (Rediger › Sett det skrevne kallesignalet på vent)). Kallesignalet går til linjen «In attesa» (På vent), feltet blir ledig, og du kjører den andre. Når QSO-en er logget, går det første på vent **av seg selv til feltet**: ingenting sendes, du svarer selv med Enter. Det gjelder i CW, SSB og RTTY; i CW og RTTY kan du også bruke **Ctrl + klikk** på kallesignalet i den mottatte teksten.
+
+- **Klikk** på et kallesignal på vent: til feltet med en gang; **høyreklikk**: fjernes. Fargene er de samme som i band map.
+- Stasjoner som alt er kjørt, kommer med sammen med en advarsel; med **Lavora i doppi in RUN** (Kjør dubletter i RUN) av (kapittel 15) kommer de ikke med.
+- Hvis du allerede har skrevet utvekslingen til den stasjonen, blir kallesignalet stående i feltet.
+- Linjen tømmes hvis du bytter modus, hvis du flytter deg mer enn 1 kHz, eller hvis du går over til S&P.
+
+**Én enkelt melding.** I RTTY, med noen på vent, sender Enter som avslutter QSO-en, én melding i stedet for F3, som også kaller opp den neste: `DL1ABC TU NOW OK2XYZ 599 124 124 OK2XYZ`. I CW skjer det bare hvis du slår på **Nominativi in attesa in CW** (Kallesignaler på vent i CW) (kapittel 15): `DL1ABC TU NOW OK2XYZ 5NN 124`. I telefoni aldri.
+
+**Halvferdige QSO-er på VHF.** Fra 50 MHz og opp, hvis du allerede har svart en stasjon eller tatt ned noe og signalet forsvinner, legger **Alt+A** den blant **Da finire**-QSO-ene (Uferdige), under feltene. I S&P går den alltid dit. Nummeret blir ledig igjen: hvis stasjonen kaller på nytt, får den et nytt.
+
+- **Klikk** på et kallesignal: frekvens, modus og det du hadde tatt ned, kommer tilbake på plass, også delene som programmet ikke hadde forstått.
+- **Høyreklikk**: **Gira l'antenna a …°** (Drei antennen til …°), i retningen fra den gangen, eller **Togli dall'elenco** (Fjern fra listen). Antennen dreier bare herfra.
+- Seks av dem vises; resten ligger i **altri … ▾** (… til ▾).
+- Listen beholdes også hvis du lukker programmet. Stasjonen går ut av den når du logger QSO-en på det båndet, også med rettet kallesignal; angrer du den loggingen, kommer den tilbake i listen, så lenge loggen er åpen. I gruppe i IAC ser hver operatør sine egne.
 
 ### Kontroller før logging
 
@@ -358,27 +441,41 @@ Før logging kontrollerer programmet feltene:
 | Felt | Kontroll |
 |---|---|
 | Locatore (Lokator) | 6 tegn (eller 8; 4 der reglene tillater det), gyldig |
-| Rute på 4 tegn | gyldig (f.eks. JN61) |
+| Rute på 4 tegn | hvis testen krever ruten, gyldig (f.eks. JN61); krever den 6 tegn, logges QSO-en bare med Ctrl+Enter og gir 0 poeng til du fullfører den. På 50 MHz holder det med 4 for stasjoner utenfor Region 1 |
 | Progressivo (Løpenummer) | bare sifre, høyst 5 |
 | Zona CQ (CQ-sone) | 1–40 |
-| Zona ITU (ITU-sone) | 1–90 |
+| Zona ITU (ITU-sone) | 1–90 (i IARU HF også forkortelsen for et forbund) |
 | Felt med liste | verdien finnes i listen over tillatte verdier (provinser, stater, seksjoner…) |
 
 I UBA-testene (UBA DX, PSK63, Spring, ON Contest) blokkerer ikke en **UBA-seksjon som ikke står i listen**: QSO-en logges slik den er skrevet, og under feltene vises «⚠ sezione … non in elenco — accettata come scritta» (seksjon … ikke i listen — godtatt som skrevet); QSO-en havner også blant QSO-ene som bør kontrolleres (File › Verifica del regolamento (Fil › Regelkontroll)). «XXX» (ikke-medlemmer) står i listen: ingen advarsel, men i UBA DX teller det ikke som multiplikator. Belgiske spesialkallesignaler (OR, OS, OQ, OP0…) teller som eget prefiks, beregnet som i WPX (OR50UBA → OR50, OS0S → OS0).
 
+Det samme gjelder for stater, provinser og seksjoner i testene ARRL (10 m, 160 m, DX, Field Day, RTTY Roundup, Rookie Roundup, Sweepstakes), CQ 160, CQ WW RTTY, NAQP, North American Sprint, RAC, Russian DX, Winter Field Day og i QSO-partiene: en forkortelse utenfor listen logges slik den er skrevet, med advarselen, men **gir ikke multiplikator** før du retter den. Forkortelser som betegner samme sted, teller som én: PQ og QC, PEI og PE, NWT og NT, og nesten overalt NL og NF.
+
 Hvis et felt ikke er i orden, logges ikke QSO-en: meldingen sier hva som er galt, og fokus går til feltet. **Ctrl+Enter** logger likevel.
 
-Deretter kommer de **myke advarslene**, for feilene som oftest finnes ved loggkontrollen:
+Hvis **utvekslingen er ufullstendig**, åpner Ctrl+Enter vinduet «QSO incompleto» (Ufullstendig QSO): det sier hva som mangler, og at QSO-en slik gir 0 poeng. **Salvalo lo stesso (S)** (Lagre den likevel (S)) legger den i loggen med «(da completare)» (må fullføres), **Non salvarlo (N)** (Ikke lagre den (N)) lar den falle, Esc går tilbake til feltene. I **Impostazioni › Radio, keyer e audio… › QSO incompleto** (Innstillinger › Radio, keyer og lyd… › Ufullstendig QSO) kan du velge **Salva e consuma il numero** (Lagre og bruk opp nummeret): da lagres den med en gang, uten spørsmål. Ingenting sendes i noen av de to tilfellene. En QSO som må fullføres, gjør ikke den gode QSO-en du kjører senere, til dublett; når du fullfører den, får den poengene igjen.
 
-- kallesignalet finnes ikke i databasene, men det finnes lignende («forse …», kanskje …);
+**Tvilsomt kallesignal.** Hvis kallesignalet ikke finnes i databasene, og det finnes et som ligner, vises «… non è nel database; forse …» (… finnes ikke i databasen; kanskje …) under feltene så snart du slutter å skrive (eller går ut av feltet). Det er bare en advarsel: den stopper ikke Enter.
+
+**Ukjent land og portable.** Under feltene kan det også stå «paese sconosciuto: controlla il nominativo» (ukjent land: kontroller kallesignalet), når cty.dat ikke kjenner det igjen, og «già collegato come IK1ABC alle 12:34» (allerede kjørt som IK1ABC kl. 12:34), når stasjonen allerede står i loggen med eller uten /P, /QRP, /M eller /A. De slås av i **Tasto Invio** (Enter-tasten) (kapittel 15).
+
+Deretter kommer de **myke advarslene**, som krever et nytt trykk på Enter:
+
 - lokatoren avviker fra den kjente for det kallesignalet (utenom VHF-tester; for VHF se nedenfor);
-- løpenummer mye høyere enn dem som er mottatt de siste to timene (krever minst 10 QSO-er).
+- løpenummer mye høyere enn dem som er mottatt de siste to timene (krever minst 10 QSO-er);
+- frekvens utenfor alle bånd («… kHz è fuori da ogni banda: nel log andrebbe nei …» (… kHz er utenfor alle bånd: i loggen ville den havne på …)).
+- umulig rapport (f.eks. 95);
+- halvferdig kallesignal (f.eks. «IK8?»);
 
 - IOTA: referanse som ikke finnes i listen, som hører til et annet DXCC-land enn kallesignalet, eller som avviker fra den som er kjent for kallesignalet (fra loggen, call history, en klusterspot eller landet).
 
 Ved første Enter vises advarselen (i gult, med «Invio di nuovo per registrare», Enter igjen for å logge); ved andre Enter logges QSO-en.
 
 **VHF-tester: lokator som må bekreftes.** I tester med utveksling av lokator (fra 50 MHz og opp), hvis den mottatte lokatoren ikke stemmer med den fra forrige QSO med samme stasjon i denne loggen, fra call history eller fra databasene (MasterVHF.dta, CALL3, EME/GHz, vhf.csv), vises et kort spørsmål før logging, for eksempel «JN61FW atteso (call history): registro JN61FX?» (JN61FW ventet (call history): logge JN61FX?). **Enter** = Ja, QSO-en logges med lokatoren som er skrevet; **Esc** = Nei, tilbake til lokatorfeltet for å rette den. Hvis stasjonen er kjent i flere ruter og den skrevne lokatoren er en av dem, spørres det ikke. Uvanlige avstander meldes ikke under trafikken, bare i regelkontrollen.
+
+**Lokator og land.** Hvis det ikke er kjent noen stasjoner fra det landet i den ruten, vises for eksempel «JN41: qui non si conoscono stazioni DL» (JN41: her er det ikke kjent noen stasjoner fra DL) under feltene. Den stopper ikke Enter; i tester via Månen finnes den ikke.
+
+**Lokator aldri hørt.** Hvis du logger med lokatoren fortsatt i grått, altså foreslått av programmet, blir QSO-en merket «(loc. non confermato)» (lok. ikke bekreftet). For å bekrefte den går du gjennom feltet med Mellomrom, Tab eller Enter før du logger; etterpå bruker du **Locatore confermato** (Lokator bekreftet) (Ctrl+høyreklikk på QSO-en) eller fjerner merket i **Modifica QSO** (Rediger QSO). Merket blir i loggen din: det kommer ikke med i filene som skal sendes inn.
 
 ### IOTA: gruppe og multiplikator i den andre modusen
 
@@ -403,31 +500,39 @@ Skriv og trykk Enter:
 
 Poengsummen beregnes automatisk på nytt ved hver QSO, endring eller sletting. Dubletter blir stående i loggen med «(dupe)» og teller null.
 
-**/MM-stasjoner i CQ WW (CW, SSB og RTTY).** Maritime mobile har ikke noe land: de teller bare som sonemultiplikator, aldri som land, uten advarsler. Sonen er den du mottar (sonen til hjemmekallesignalet foreslås ikke og sammenlignes ikke med cty.dat); poengene telles ut fra kontinentet til den sonen (I2XYZ/MM i sone 15 er verdt 1 poeng for en italiener, ikke null som samme land). Soner som ligger over to kontinenter (20, 28, 40) og en /MM uten sone teller som annet kontinent. I WPX endrer ikke /MM prefikset. Det sendte løpenummeret er det høyeste allerede sendte + 1, så etter en sletting gjentas det ikke. Om det er felles eller starter på 001 på hvert bånd, bestemmer testens regler (IARU R1 VHF/UHF/µW og nesten alle VHF-tester med km: per bånd; Field Day di Ferragosto: felles): valget står i **Impostazioni › Dati e categoria di questo contest** (Innstillinger › Data og klasse for denne testen), linjen «Progressivo» (Løpenummer).
+**/MM-stasjoner i CQ WW (CW, SSB og RTTY).** Maritime mobile har ikke noe land: de teller bare som sonemultiplikator, aldri som land, uten advarsler. Sonen er den du mottar (sonen til hjemmekallesignalet foreslås ikke og sammenlignes ikke med cty.dat); poengene telles ut fra kontinentet til den sonen (I2XYZ/MM i sone 15 er verdt 1 poeng for en italiener, ikke null som samme land). Soner som ligger over to kontinenter (20, 28, 40) og en /MM uten sone teller som annet kontinent. I WPX endrer ikke /MM prefikset. Det sendte løpenummeret er det høyeste allerede sendte + 1, så etter en sletting gjentas det ikke. Om det er felles eller starter på 001 på hvert bånd, bestemmer testens regler (IARU R1 VHF/UHF/µW og nesten alle VHF-tester med km: per bånd; Field Day di Ferragosto: felles). I noen tester avhenger det av **klassen**: i CQ WPX multi-two og multi-multi, i ARI DX og Russian DX multi-multi, i OK-OM DX multi-two og i Trans-Tasman multi-multi begynner det på 001 på hvert bånd, i de andre klassene er det felles. Valget står i **Impostazioni › Dati e categoria di questo contest** (Innstillinger › Data og klasse for denne testen), linjen «Progressivo» (Løpenummer).
 
 ### Rette loggen
 
 | Handling | Slik |
 |---|---|
 | Redigere en QSO | dobbeltklikk på linjen, eller **Modifica › Modifica QSO selezionato (o l'ultimo)** (Rediger › Rediger valgt QSO (eller den siste)) |
-| Slette en QSO | Del på linjen, eller **Modifica › Cancella QSO selezionato** (Rediger › Slett valgt QSO) |
+| Slette en QSO | Del på linjen, eller **Modifica › Cancella QSO selezionato** (Rediger › Slett valgt QSO); programmet ber om bekreftelse |
 | Angre siste endring | **Ctrl+Shift+Z**, eller **Modifica › Annulla ultima modifica al log** (Rediger › Angre siste endring i loggen) |
 | Tømme innleggingslinjen | **Alt+W** |
+| Gi et kallesignal riktig land | Ctrl+høyreklikk på QSO-en i loggen, **… è di…** (… er fra…) |
+
+**Før du sletter** sier et vindu hvilken QSO det gjelder og hva du mister (multiplikatorer og poeng): **Cancella (C)** (Slett (C)), **Non contare, X-QSO (N)** (Ikke tell, X-QSO (N)), **Annulla (A)** (Avbryt (A)). Enter og Esc avbryter. Spørsmålet slås av i **Modifica › Chiedi prima di cancellare** (Rediger › Spør før sletting).
 
 Vinduet **Modifica QSO** (Rediger QSO):
 
 | Felt | Hva det gjør |
 |---|---|
 | Ora UTC (aaaa-mm-gg hh:mm:ss) (UTC-tid) | tidspunkt for QSO-en |
-| Frequenza (kHz) (Frekvens) | båndet beregnes på nytt fra frekvensen |
-| Modo (Modus) | QSO-ens modus |
+| Frequenza (Frekvens) | i kHz (14025.0) eller i MHz (14.025); båndet beregnes på nytt fra frekvensen |
+| Modo (Modus) | QSO-ens modus; ved overgang fra CW til SSB blir standardrapportene 599 til 59, og omvendt, også i den sendte utvekslingen |
 | Nominativo (Kallesignal) | |
 | Ricevuto: RST, Ricevuto: Locatore, … (Mottatt: RST, Mottatt: Lokator, …) | ett felt for hvert element i testens utveksling (som de separate ADIF-feltene: RST_RCVD, SRX, GRIDSQUARE…); har QSO-en ekstra verdier, vises **Ricevuto: altro** (Mottatt: annet) |
 | RST inviato (Sendt RST) | endrer du den uten å røre den sendte utvekslingen, oppdateres også utvekslingen (RST_SENT i ADIF) |
 | Progressivo inviato (Sendt løpenummer) | hvis du endrer nummeret og ikke rører den sendte utvekslingen, oppdateres også utvekslingen |
 | Scambio inviato (Sendt utveksling) | slik den vises i Cabrillo (f.eks. 599 015) |
+| Trasmettitore (Sender) | bare i klassene med to signaler: hvem som kjørte QSO-en, TX1 eller TX2 (run eller mult); det er den siste kolonnen i Cabrillo |
+| Registrato col CAT perso (Logget uten CAT) | bare i de QSO-ene: fjern merket etter at du har kontrollert bånd og frekvens |
+| Locatore non confermato (Lokator ikke bekreftet) | bare i de QSO-ene: fjern merket hvis du virkelig har hørt den; endrer du lokatoren, fjernes det av seg selv |
 
-Du redigerer en kopi: QSO-en i loggen endres først med OK. Angre gjelder for innlegginger, endringer og slettinger gjort siden loggen ble åpnet. **Non contare (X-QSO)** (Ikke tell): avkryssingsboksen i redigeringsvinduet (høyreklikk på raden), eller punktet i menyen Modifica, beholder QSO-en i loggen med 0 poeng og uten multiplikatorer; raden viser «(non conta)», og i Cabrillo skrives den som `X-QSO:`, slik at motstasjonen ikke blir «ikke i loggen». Stasjonen kan kjøres på nytt. `X-QSO:`-linjer fra en importert Cabrillo teller heller ikke. I EDI-filer, som ikke har X-QSO, skrives QSO-en med 0 poeng.
+Du redigerer en kopi: QSO-en i loggen endres først med OK. Hvis klokkeslettet, frekvensen eller løpenummeret ikke er gyldig, forblir vinduet åpent og sier hva som er galt; en umulig verdi (sone 82, en provins som ikke finnes) kan beholdes med **Salva lo stesso** (Lagre likevel). Angre gjelder for innlegginger, endringer og slettinger gjort siden loggen ble åpnet; en serie QTC-er som er lagret sammen, fjernes i én operasjon, og det samme gjelder en import. I multi-operatør angrer den bare det du har gjort på denne PC-en, og det når også de andre plassene. **Non contare (X-QSO)** (Ikke tell): avkryssingsboksen i redigeringsvinduet (høyreklikk på raden), eller punktet i menyen Modifica, beholder QSO-en i loggen med 0 poeng og uten multiplikatorer; raden viser «(non conta)», og i Cabrillo skrives den som `X-QSO:`, slik at motstasjonen ikke blir «ikke i loggen». Stasjonen kan kjøres på nytt. `X-QSO:`-linjer fra en importert Cabrillo teller heller ikke. I EDI-filer skrives den som en `ERROR`-linje: 0 poeng, men tiden og nummeret du sendte, blir stående.
+
+**Dette kallesignalet er fra…** Hvis cty.dat gir en stasjon feil land (en ekspedisjon, et spesialkallesignal), høyreklikker du på spotten og velger **… è di…** (… er fra…), eller Ctrl+høyreklikker på QSO-en i loggen: søk etter landet og skriv CQ- og ITU-sone hvis det trengs. Det gjelder også med /P, /M og /QRP, for alle tester; poeng og multiplikatorer beregnes på nytt med en gang. Med **Togli l'eccezione** (Fjern unntaket) blir det igjen som i cty.dat.
 
 ### Aktivitetstimer og pauser (Ctrl+O)
 
@@ -439,34 +544,54 @@ Mange regler begrenser aktivitetstimene for enkeltoperatøren: CQ WPX 36 timer a
 - listen over strekkene uten QSO, med hvilke som gjelder som pause og hvilke som ikke gjør det;
 - rådene: når timene tar slutt hvis du kjører uten stopp, hvor mange pauser som gjenstår, timene på døgnet med færrest QSO-er hittil (de beste til å stoppe).
 
-**Hvordan de telles.** Slik loggsjekkerne gjør, er hvert minutt med minst én QSO (eller en QTC i WAE) aktivitet; en rekke minutter uten QSO er bare en gyldig pause hvis den når minstevarigheten, ellers teller den som aktivitet. La derfor ett minutt mer enn minimum gå mellom to QSO-er: for en pause på 60 minutter, etter en QSO kl. 12:00 den neste kl. 13:01 eller senere (12:00 → 13:00 gir bare 59 ledige minutter). Tiden før første QSO og etter den siste er pause; i Stew Perry teller også disse minuttene som aktivitet hvis hullet er kortere enn 30 minutter. I ARRL RTTY Roundup gjelder bare de to lengste pausene. Hvis du går over grensen, sier programmet fra hvilket klokkeslett og hvor mange QSO-er som risikerer ikke å telle (mange regler teller bare de første timene). Det er bare en advarsel: du kan fortsette å logge, og de ekstra QSO-ene blir stående i loggen og i poengsummen (også i Sweepstakes, 24 timer av 30): loggsjekkeren avgjør.
+**Hvordan de telles.** Slik loggsjekkerne gjør, er hvert minutt med minst én QSO (eller en QTC i WAE) aktivitet; en rekke minutter uten QSO er bare en gyldig pause hvis den når minstevarigheten, ellers teller den som aktivitet. La derfor ett minutt mer enn minimum gå mellom to QSO-er: for en pause på 60 minutter, etter en QSO kl. 12:00 den neste kl. 13:01 eller senere (12:00 → 13:00 gir bare 59 ledige minutter). Tiden før første QSO og etter den siste er pause; i Stew Perry teller også disse minuttene som aktivitet hvis hullet er kortere enn 30 minutter. I ARRL RTTY Roundup gjelder bare de to lengste pausene. Hvis du går over grensen, sier programmet fra hvilket klokkeslett og hvor mange QSO-er som risikerer ikke å telle (mange regler teller bare de første timene). Det er bare en advarsel, unntatt i VHF-klassene på 6 timer (nedenfor): du kan fortsette å logge, og de ekstra QSO-ene blir stående i loggen og i poengsummen (også i Sweepstakes, 24 timer av 30): loggsjekkeren avgjør.
+
+**VHF-klasser på 6 timer** (Trofeo ARI 59 og 60, Marconi 59, IARU 6H og lignende). Tellingen begynner med den første QSO-en og kan ikke velges: den første pausen som er lang nok, gjelder, målt fra én QSO til den neste. Her blir QSO-er kjørt etter de 6 timene stående i loggen, men gir 0 poeng. I Marconi er de 6 timene sammenhengende, pauser medregnet. Der timene telles bånd for bånd (Trofeo ARI, Marconi, IARU 6H), teller også vinduet og advarslene hvert bånd for seg: vinduet viser båndet i bruk, eller båndet til den siste QSO-en, og skriver hvilket. I regelkontrollen står båndet foran linjen, f.eks. «2 m: …».
 
 **Classic-poengsum.** Hvis klassen har overlay CLASSIC (CQ WW, CQ WPX), vises «Classic (prime 24 h di attività)» (Classic (de første 24 timene med aktivitet)) under poengsummen, med poengsummen for bare de første 24 timene med aktivitet, telt som ovenfor med pauser på minst 60 minutter: reglene sier at hvis loggen har flere, teller bare de første 24. Hvis du har gått over, sier linjen fra hvilket klokkeslett QSO-ene ikke teller for Classic; den vanlige poengsummen er fortsatt for hele loggen. Den samme linjen står i sammendraget og i regelkontrollen.
 
 **FT4 Field Day, 12-timersklasser.** Velg 12-HOURS under «Tid»: programmet teller selv de 12 UTC-klokketimene med flest poeng, også når de ikke følger etter hverandre; ved siden av poengsummen står for eksempel «(12/20 h)».
 
-**Oppgitte pauser.** «Inizio pausa» (Start pause) og «Fine pausa» (Slutt pause) markerer pausen du tar nå; «Aggiungi pausa…» (Legg til pause…) legger inn en for hånd (`gg/mm hh:mm - gg/mm hh:mm`, også bare `hh:mm - hh:mm`, med en merknad etter semikolonet). Programmet sier om den er gyldig, for kort, eller om det finnes en QSO inni den. Det er alltid minuttene uten QSO i loggen som teller: å oppgi pausen er for å følge den. Starten på testen utledes fra reglene og første QSO; med «Cambia inizio…» (Endre start…) velger du den selv. **Prøve-QSO-er.** Hvis det ved starttidspunktet er få QSO-er i loggen (høyst 30) fra de tre foregående timene, spør programmet om de skal arkiveres slik at du begynner på nytt fra 001; en full kopi av loggen blir liggende i loggmappen i en fil `.prova-….yalog`. Vinduet tar ikke fokus, så du kan skrive videre. Hvis reglene ikke oppgir tidspunktet, kommer spørsmålet først etter at du har valgt det med «Cambia inizio…».
+**Oppgitte pauser.** «Inizio pausa» (Start pause) og «Fine pausa» (Slutt pause) markerer pausen du tar nå; «Aggiungi pausa…» (Legg til pause…) legger inn en for hånd (`gg/mm hh:mm - gg/mm hh:mm`, også bare `hh:mm - hh:mm`, med en merknad etter semikolonet). Programmet sier om den er gyldig, for kort, eller om det finnes en QSO inni den. Det er alltid minuttene uten QSO i loggen som teller: å oppgi pausen er for å følge den. Starten på testen utledes fra reglene og første QSO; med «Cambia inizio…» (Endre start…) velger du den selv. I tester med runder eller kvelder gjelder en start skrevet for hånd bare for sin egen runde, den på den dagen med nærmeste klokkeslett: de andre båndene og de andre kveldene beholder tidene sine. **Prøve-QSO-er.** Hvis det ved starttidspunktet er få QSO-er i loggen (høyst 30) fra de tre foregående timene, spør programmet om de skal arkiveres slik at du begynner på nytt fra 001; en full kopi av loggen blir liggende i loggmappen i en fil `.prova-….yalog`. Vinduet tar ikke fokus, så du kan skrive videre. Hvis reglene ikke oppgir tidspunktet, kommer spørsmålet først etter at du har valgt det med «Cambia inizio…».
 
-**CQ Bande Basse Italia, 160 m.** Reglene tillater maks. 10 minutter fra første QSO på 160, deretter 10 minutters pause; en QSO på et annet bånd avslutter økten. Ved siden av klokken står nedtellingen («160 m: til 18:42» eller «160 m: pause til 18:53»), med et varsel 2 minutter før slutt. En QSO i pausen kan loggføres, men programmet varsler. Mottatt MDXC-nummer skrives i det tredje feltet: det gir 10 poeng (20 for IQ og IY).
+**Pågående pause.** I tester med timegrense vises det etter 10 minutter uten QSO ved siden av klokken for eksempel «Pausa 0:42, valida alle 04:01» (Pause 0:42, gyldig kl. 04:01); når den gjelder, blir det til «già valida» (allerede gyldig). Hvis du begynner igjen i de siste 20 minuttene før den blir gyldig, og du trenger den pausen, sier programmet ifra, og kommandoen utføres ikke: gjenta den for å fortsette, Esc for å bli i pausen. Hvis du allerede holder på å kalle, spør det ikke om noe.
+
+**Tidene på båndet.** Hvis klassen din har 10-minuttersregelen eller et maksimalt antall skifter per time, står det ved siden av klokken «20 m: libero alle 14:13» (20 m: ledig kl. 14:13) og «cambi 9/10» (skifter 9/10): det gjelder også enkeltoperatører (for eksempel i EUHFC, der også skifte av modus teller). I oransje er du på grensen, i rødt er en QSO nå i strid med reglene; hvis du skifter for tidlig, sier et varsel hvorfor. Med bare én PC blokkeres ikke sendingen; med flere plasser i nettverk gjør den det, unntatt mikrofonen (kapittel 12, **TX VIETATO** (TX forbudt)).
+
+De to tellerne og advarslene deres slås av i vinduet for aktivitetstimer (Ctrl+O).
+
+**CQ Bande Basse Italia, 160 m.** Reglene tillater maks. 10 minutter fra første QSO på 160, deretter 10 minutters pause; en QSO på et annet bånd avslutter økten. Ved siden av klokken står nedtellingen («160 m: til 18:42» eller «160 m: pause til 18:53»), med et varsel 2 minutter før slutt. En QSO i pausen kan loggføres, men programmet varsler; det sier også ifra hvis du går til 160 m før pausen er over. Mottatt MDXC-nummer skrives i det tredje feltet: det gir 10 poeng (20 for IQ og IY).
 
 Når det gjenstår 30 og 10 minutter aktivitet, og når de er brukt opp, vises et varsel i linjen nederst (kan slås av i samme vindu).
 
-**Klokke.** Ved oppstart spør programmet en NTP-server om tiden (pool.ntp.org, deretter time.google.com) og varsler hvis PC-klokken går feil med mer enn 2 sekunder, og med hvor mye: den må rettes i Windows før testen, fordi QSO-tidene kommer fra PC-en. PC-tiden endres ikke. Kontrollen slås av, eller kjøres på nytt med en gang, i vinduet for aktivitetstimer; uten nettverk eller med UDP-port 123 stengt skjer ingenting.
+**PC-en holdes våken.** Under testen, med loggen åpen, går ikke PC-en i hvilemodus, og skjermen forblir på; når testen er over, eller programmet er lukket, blir alt som før. Det er på som standard og slås av i dette vinduet. På Linux trengs `systemd-inhibit`, på Mac `caffeinate`, som vanligvis allerede finnes; på Linux og Mac er det ennå ikke prøvd.
+
+**Klokke.** Ved oppstart og deretter hver time spør programmet en NTP-server om tiden (pool.ntp.org, deretter time.google.com) og varsler hvis PC-klokken går feil med mer enn 2 sekunder, og med hvor mye: synkroniser klokken i operativsystemet, helst før testen, fordi QSO-tidene kommer fra PC-en. PC-tiden endres ikke. Kontrollen slås av, eller kjøres på nytt med en gang, i vinduet for aktivitetstimer; uten nettverk eller med UDP-port 123 stengt sier programmet det én gang: sammenlign tiden for hånd.
 
 ### Regelkontroll og QSO-er som bør kontrolleres
 
-**File › Verifica del regolamento** (Fil › Regelkontroll) kontrollerer loggen før innsending: klasse, effekt sendt i utvekslingen over klassens maksimum (ARRL DX utenfra W/VE: «Potenza inviata 1000 W, categoria LOW (max 100 W)» (Sendt effekt 1000 W, klasse LOW (maks 100 W))), QSO-er som ikke er tillatt eller er utenfor segmentet, aktivitetstimer og pauser, Classic-poengsum hvis oppgitt, 10-minuttersregelen og båndskifter i multi, løpenumre som ikke øker, hvor og når loggen skal sendes. Under står listen over **QSO da rivedere** (QSO-er som bør kontrolleres), én per linje med årsaken:
+**File › Verifica del regolamento** (Fil › Regelkontroll) kontrollerer loggen før innsending: klasse, effekt sendt i utvekslingen over klassens maksimum (ARRL DX utenfra W/VE: «Potenza inviata 1000 W, categoria LOW (max 100 W)» (Sendt effekt 1000 W, klasse LOW (maks 100 W))), QSO-er som ikke er tillatt eller er utenfor segmentet, aktivitetstimer og pauser, Classic-poengsum hvis oppgitt, 10-minuttersregelen og båndskifter (telt per sender, og også per modus der reglene sier det), løpenumre som ikke øker, hvor og når loggen skal sendes. Under står listen over **QSO da rivedere** (QSO-er som bør kontrolleres), én per linje med årsaken:
 
 - kallesignal som ikke står i MASTER.SCP (for /P, /MM og lignende gjelder også hjemmekallesignalet): «unico, non in MASTER.SCP» (unikt, ikke i MASTER.SCP) hvis du har kjørt det bare én gang, ellers hvor mange ganger;
 - uten MASTER.SCP lastet inn, alle unike kallesignaler;
 - CQ- eller ITU-sone som avviker fra den ventede: fra call history, eller fra cty.dat i land med bare én sone (for USA, Canada, asiatisk Russland, Australia, Brasil og de andre landene med flere soner bare fra call history). /MM i CQ WW sammenlignes ikke.
-- VHF-tester: avstand over det sannsynlige maksimum for bånd og modus, «spesso un locatore copiato male» (ofte en feilavskrevet lokator). Maksimum i telefoni og CW: 4 m 6000 km, 2 m 2000, 70 cm 1500, 23 cm 1200, 13 og 9 cm 1000, 6 og 3 cm 900, 24 GHz 600, millimeterbølger 400–200; med FT8/FT4 og meteorscatter (MSK144, JT6M, FSK441) litt mer (2 m: 2500 og 2400 km). 6 m (Es, F2) kontrolleres ikke.
+- VHF-tester (ikke de via Månen): avstand over det sannsynlige maksimum for bånd og modus, «spesso un locatore copiato male» (ofte en feilavskrevet lokator). Maksimum i telefoni og CW: 4 m 6000 km, 2 m 2000, 70 cm 1500, 23 cm 1200, 13 og 9 cm 1000, 6 og 3 cm 900, 24 GHz 600, millimeterbølger 400–200; med FT8/FT4 og meteorscatter (MSK144, JT6M, FSK441) litt mer (2 m: 2500 og 2400 km). 6 m (Es, F2) kontrolleres ikke.
 - ARRL 160 m: ARRL/RAC-seksjon som ikke stemmer med kallesignalets område (f.eks. W1ABC som sender STX; KH6 = PAC, KL7 = AK, KP4 = PR eller VI, VE3 = ONE/ONN/ONS/GH). Under QSO-en vises den samme advarselen under feltene («— accettata come scritta» (godtatt som skrevet)), og QSO-en logges som den er: i USA kan man operere utenfor sitt eget område, portabel «W1ABC/5» gjelder for område 5.
-- verdi godtatt utenfor listen (f.eks. «sezione QQQ non in elenco» (seksjon QQQ ikke i listen) i UBA-testene, eller en powiat i SP DX RTTY som ikke står i den offisielle listen).
+- verdi godtatt utenfor listen (f.eks. «sezione QQQ non in elenco» (seksjon QQQ ikke i listen), eller en powiat i SP DX RTTY som ikke står i den offisielle listen);
+- QSO logget mens CAT var falt ut: «controlla banda e frequenza» (kontroller bånd og frekvens);
+- QSO kjørt i multi-operatør mens reglene forbød å sende: «controlla i cambi di banda» (kontroller båndskiftene) (kapittel 12);
+- modus som testen ikke omfatter: 0 poeng;
+- bånd, eller modus på det båndet, som reglene ikke tillater;
+- QSO-er som må fullføres, med det som mangler, og QSO-er kjørt etter testens slutt;
+- lokator som ikke er bekreftet, og lokator som ikke stemmer med landet;
+- umulig rapport og ufullstendig kallesignal;
+- ukjent land, og samme stasjon kjørt med og uten /P, /QRP, /M eller /A;
 - sone, provins, seksjon, øy eller lokator som avviker fra det samme stasjon har sendt i de andre QSO-ene: «Sone 04, i de andre QSO-ene 05»;
 - et kallesignal kjørt bare én gang og nesten likt et som er kjørt flere ganger: «ligner K5ZD, kjørt 3 ganger».
 
 **ARRL 10 m, blandet utveksling.** W/VE og XE (også KH6 og KL7) sender delstat eller provins, DX sender løpenummer. Hvis en DX sender en forkortelse eller en W/VE/XE sender et tall, logges QSO-en som skrevet, med en advarsel under feltene («… — accettato come scritto» (godtatt som skrevet)) som ikke blokkerer; regelkontrollen sier hvor mange det er. QSO-en gir sine poeng; et tall i stedet for delstat gir ikke multiplikator, mens for en DX kommer multiplikatoren uansett fra kallesignalet.
+
+**QTC i WAE.** Regelkontrollen og kontrollene av Cabrillo sier også om en QTC du har sendt, er forskjellig fra QSO-en slik den nå står i loggen («mandato «0648 DL1ABC 12», nel log adesso «0648 DL1ABD 12»» (sendt «0648 DL1ABC 12», i loggen nå «0648 DL1ABD 12»)), eller om den QSO-en ikke finnes lenger. I filen blir QTC-en stående slik den virkelig ble sendt.
 
 **Dobbeltklikk** på en linje åpner **Modifica QSO** (Rediger QSO); etter OK oppdateres listen. De riktige kallesignalene blir som de er: listen er til for å kontrollere dem på nytt, den fjerner ingenting.
 
@@ -476,7 +601,9 @@ I WAE følger listen over **QTC da rivedere** (QTC-er som bør kontrolleres), é
 
 Tastene F1–F12 (eller knappene til høyre for innleggingslinjen) sender makroen for gjeldende modus: CW, RTTY (også PSK og de andre digitale modusene) eller talemeldingen i SSB, FM og AM. På knappen vises makroens etikett.
 
-**Høyreklikk på en knapp**: vinduet **Macro e messaggi vocali** (Makroer og talemeldinger) åpnes rett i feltet for den tasten og den modusen.
+**Høyreklikk på en knapp**: et lite vindu åpnes med meldingen for den tasten, i modusen og serien i bruk; **Tutte le macro…** (Alle makroer…) åpner hele vinduet.
+
+**Egne meldinger i S&P.** Hver tast kan ha sin egen melding for S&P, i CW, RTTY og telefoni. Det er valgfritt: er den tom, gjelder RUN-meldingen også i S&P, og som standard er alle tomme. For å skrive den går du over til S&P og høyreklikker på knappen: **Messaggio di RUN…** (RUN-melding…) åpner den for RUN, **Togli la versione S&P** (Fjern S&P-versjonen) går tilbake til den felles meldingen. Knapper med en S&P-melding står i *kursiv*. Hvis F1 i S&P har en melding uten «CQ» (for eksempel `QRL?`), setter den ikke i RUN. QTC-meldingene finnes i bare én serie.
 
 ### Standardmakroer
 
@@ -487,13 +614,24 @@ Tastene F1–F12 (eller knappene til høyre for innleggingslinjen) sender makroe
 | F3 | `TU *` | `TU * TEST` | TU |
 | F4 | `*` | `* *` | Mio call (Mitt call) |
 | F5 | `!` | `!` | Suo call (Hans call) |
-| F6 | `QSO B4` | `QSO B4 TU` | QSO B4 |
-| F7 | `?` | `AGN?` | ? |
+| F6 | `?` | `?` | ? |
+| F7 | `QSO B4` | `QSO B4 TU` | QSO B4 |
 | F8 | `AGN` | `AGN AGN` | AGN |
 | F9 | `NR?` | `NR? NR?` | NR? |
 | F10 | `{SPOT}` | `QRV QTC?` | Spot |
 | F11 | `{WIPE}` | `{WIPE}` | Wipe |
 | F12 | `QRZ? *` | `QRZ? *` | QRZ |
+
+**LOC?** er en melding uten tast: ESM sender den når bare lokatoren mangler. I CW og RTTY skrives den i **Controlla i messaggi** (Kontroller meldingene) (nedenfor) eller i meldingsvinduet, linjen **ESM: manca il locatore** (ESM: lokatoren mangler); i telefoni er det en WAV-fil, som velges der.
+
+### Kontroller meldingene
+
+Hver gang du begynner en ny test, åpnes **Controlla i messaggi** (Kontroller meldingene) etter grunndataene. Det er en fane for hver av testens moduser: til venstre hvordan hver melding er skrevet, til høyre hvordan den vil lyde på lufta, med et eksempelkallesignal. Her sendes ingenting.
+
+- Problemene er merket med ⚠: CQ som er tom eller mangler kallesignalet ditt, tom eller manglende utveksling, kommando i krøllparentes som ikke gjenkjennes, WAV-fil som ikke finnes lenger.
+- I CW og RTTY retter du teksten der; i telefoni spiller **▶** av filen, uten PTT.
+- I tester med lokator er den siste linjen, **ESM**, meldingen «LOC?».
+- **Vanno bene, comincia** (De er bra, begynn) (også Enter) lagrer; **Tutte le macro…** (Alle makroer…) åpner hele vinduet; **Chiudi senza cambiare** (Lukk uten å endre) lar alt være som det var.
 
 ### Variabler
 
@@ -502,12 +640,12 @@ Tastene F1–F12 (eller knappene til høyre for innleggingslinjen) sender makroe
 | `*` eller `{MYCALL}` | ditt kallesignal |
 | `!` eller `{CALL}` | kallesignalet i feltet |
 | `#` eller `{NR}` | løpenummeret som skal sendes (3 sifre) |
-| `{EXCH}` | utvekslingen som skal sendes etter testen |
+| `{EXCH}` | utvekslingen som skal sendes etter testen; rapporten er den i feltet **RST tx** |
 | `{LOC}` | din lokator |
 | `{WIPE}` | sender ikke: tømmer innleggingslinjen |
 | `{SPOT}` | sender ikke: sender en spot av kallesignalet i feltet på gjeldende frekvens til clusteret |
 | `{LOG}` | logger QSO-en etter meldingen, i CW, RTTY og tale. Med ufullstendig utveksling sender den ikke og varsler; med tomt kallesignalfelt sender den bare meldingen |
-| `<` og `>` (bare CW) | hastighet +2 eller −2 WPM fra det punktet; ved slutten av meldingen går den tilbake til den forrige |
+| `<` og `>` (bare CW) | hastighet +2 eller −2 WPM fra det punktet; ved slutten av meldingen går den tilbake til den du har valgt med PgUp / PgDn, også hvis du har endret den i mellomtiden |
 | `{CR}` (bare RTTY) | linjeskift på det punktet |
 
 I CW blir 599 alltid 5NN; i løpenummeret forkortes nuller og niere etter **Numeri tagliati in CW** (Forkortede tall i CW, kapittel 15). Soner og andre felt forblir alltid i sifre: i CQ WW sendes «5NN 15», også når QSO-ens løpenummer er det samme tallet som sonen. I ARRL DX utenfra W/VE sendes effekten nøyaktig slik du skriver den i *Potenza (W)* (Effekt (W)) i stasjonsdataene («5NN 100», «5NN 1000»): ingen automatisk 1K eller KW og ingen forkortede tall; foretrekker du «KW» eller «1TT», skriv dem i makroene.
@@ -520,7 +658,7 @@ I RTTY-delen av makrovinduet finnes **A capo automatico — A capo prima e dopo 
 
 ### Importere makroer fra N1MM
 
-**File › Importa › Macro N1MM (.mc)…** (Fil › Importer › N1MM-makroer (.mc)…) leser én eller flere `.mc`-filer. Tastene F1–F12 fra første del (RUN) brukes; S&P-makroene som følger, leses ikke. Gruppen bestemmes slik: fil med WAV eller med «SSB» i navnet → talemeldinger; «Digi» eller «RTTY» i navnet, eller `{TX}` i teksten → RTTY; ellers CW. N1MMs variabler konverteres (`{SENTRST}` → 599, `#` → `{NR}`); de som YA-CONTEST ikke kjenner, fjernes.
+**File › Importa › Macro N1MM (.mc)…** (Fil › Importer › N1MM-makroer (.mc)…) leser én eller flere `.mc`-filer. Tastene F1–F12 fra begge deler, RUN og S&P, brukes; S&P-taster som er like RUN-tastene, kopieres ikke. Gruppen bestemmes slik: fil med WAV eller med «SSB» i navnet → talemeldinger; «Digi» eller «RTTY» i navnet, eller `{TX}` i teksten → RTTY; ellers CW. N1MMs variabler konverteres (`{SENTRST}` → 599, `#` → `{NR}`); de som YA-CONTEST ikke kjenner, fjernes.
 
 ## 7. CW
 
@@ -531,14 +669,14 @@ Keyeren velges i **Impostazioni › Radio, keyer e audio › Manipolazione CW** 
 | Valg | Slik sendes det |
 |---|---|
 | none | ingen keyer |
-| winkeyer | WinKeyer på valgt port; hastighet, vekt og PTT-tider kommer fra YA-CONTEST |
+| winkeyer | WinKeyer på valgt port; hastighet, vekt og PTT-tider (for båndet i bruk) kommer fra YA-CONTEST |
 | dtr / rts | DTR- eller RTS-linjen på en serieport (også den samme som CAT, med den interne broen) |
 | audio | CW-tone til radioens lydinngang, som blir i USB/AM/FM |
 | cat | CW-en genereres av radioen via CAT, hvis Hamlib tillater det |
 
 Med DTR/RTS brukes ikke separat PTT hvis PTT bruker samme linje som keyeren.
 
-**Hastighet.** PgUp / PgDn: ±2 WPM, med en gang også på keyeren (fra 10 til 60 WPM). Hastigheten lagres. I makroene endrer `<` og `>` den for en strekning.
+**Hastighet.** PgUp / PgDn: ±2 WPM, med en gang også på keyeren (fra 10 til 60 WPM). Hastigheten lagres. I makroene endrer `<` og `>` den for en strekning; trykker du PgUp eller PgDn under den strekningen, blir forskjellen stående.
 
 **CW via CAT.** YA-CONTESTs hastighet går også til radioens keyer, hvis den godtar kommandoen; ellers gjelder den som er innstilt på radioen. **Yaesu**-radioer (f.eks. FTDX10, FT-891) sender bare hele ord: det du skriver på CW-tastaturet, sendes ved mellomrommet eller etter en kort pause, og hvert ord venter til det forrige er ferdig. Icom, Kenwood og Elecraft tar også én bokstav om gangen. **CW-tastatur via CAT** (Innstillinger › Radio, keyer og lyd) velger: automatisk, bokstav for bokstav, hele ord. Hvis noe ikke virker, slå på **Detaljert loggfil**: filen `dettaglio.log` i diagnosemappen viser hva som er sendt, når og med hvilken feil.
 
@@ -586,7 +724,7 @@ Den dekodede teksten viser ikke klokkeslett; med UTC-tider lagres den i filen `l
 
 **Kallesignaler fra dekoderen.** Programmet leser den dekodede teksten og henter ut kallesignalet også når det kommer «sammenklistret», slik det skjer med virkelige signaler: i «CQCQW3RJ W3R J W3RJ» skiller det ut CQ som henger fast foran, setter sammen de oppdelte bitene («W3R J» → W3RJ) og beholder formen som gjentas oftest. Et kallesignal gjelder hvis det har kommet to ganger eller etter CQ, TEST, DE eller QRZ; MASTER.SCP, call history og loggen bekrefter det (ett som databasene ikke kjenner, må både være gjentatt og komme etter CQ). Når det gjenkjennes, blir kallesignalet **grønt** i den mottatte teksten (klikk på «CQCQW3RJ» setter W3RJ i feltet), under feltet og øverst i check partial vises **«Dal decodificatore: W3RJ (CQ)»** (Fra dekoderen) (klikk = i feltet), og i band map oppstår en **SKM**-spot på frekvensen. I **S&P** går kallesignalet av seg selv inn i feltet hvis det er tomt (feltet **Nominativo dal decodificatore** (Kallesignal fra dekoderen), på som standard; aldri for en dublett); i **RUN** røres ikke feltet: ett klikk er nok. Etter en QSY på mer enn 150 Hz begynner det forfra.
 
-**Lydskimmer (mottakerens passbånd).** Med feltet på (standard) går den samme lyden fra radioen også til en skimmer som dekoder **all CW innenfor filteret samtidig** (fra 200 til 3200 Hz tone, opptil 8 signaler, de sterkeste først, også bare 70 Hz fra hverandre), ikke bare den på pitchen. Kallesignaler som roper **CQ eller TEST** (f.eks. «CQ IZ0JNY», «TEST IZ0JNY») eller som gjentas, havner i band map som **SKM**-spotter (lyseblå rombe, «SKM nn wpm»), på den virkelige frekvensen: dial + (tone − pitch), snudd i CW-R. For å se flere lønner det seg med bredt filter (2,4–3 kHz): det egne filteret for CW er som standard 600 Hz og kan gjøres bredere med Ctrl+Shift+F eller i innstillingene (kapittel 10); mens du sender, lytter ikke skimmeren, og ved hver QSY starter den på nytt. Statuslinjen i panelet viser hvor mange kanaler som er åpne og hvor mange spotter den har gitt. Den takler rene signaler godt fra ca. 5 dB over støyen i 500 Hz (ca. 10 dB i sin egen kanal på 31 Hz), også i 38 WPM; med QRM, kraftig QSB eller ujevn håndnøkling kan den miste eller feillese tegn, derfor gjelder bare det som gjentas eller følger etter CQ/TEST.
+**Lydskimmer (mottakerens passbånd).** Med feltet på (standard) går den samme lyden fra radioen også til en skimmer som dekoder **all CW innenfor filteret samtidig** (fra 200 til 3200 Hz tone, opptil 8 signaler, de sterkeste først, også bare 70 Hz fra hverandre), ikke bare den på pitchen. Kallesignaler som roper **CQ eller TEST** (f.eks. «CQ IZ0JNY», «TEST IZ0JNY») eller som gjentas, havner i band map som **SKM**-spotter (lyseblå rombe, «SKM nn wpm»), på den virkelige frekvensen: dial + (tone − pitch), snudd i CW-R. På HF kommer stasjoner som svarer en annen stasjon, ikke med; det endres i **Filtri › Skimmer: anche chi è in QSO** (Filtre › Skimmere: også de som er i QSO) (kapittel 11). For å se flere lønner det seg med bredt filter (2,4–3 kHz): det egne filteret for CW er som standard 600 Hz og kan gjøres bredere med Ctrl+Shift+F eller i innstillingene (kapittel 10); mens du sender, lytter ikke skimmeren, og ved hver QSY starter den på nytt. Statuslinjen i panelet viser hvor mange kanaler som er åpne og hvor mange spotter den har gitt. Den takler rene signaler godt fra ca. 5 dB over støyen i 500 Hz (ca. 10 dB i sin egen kanal på 31 Hz), også i 38 WPM; med QRM, kraftig QSB eller ujevn håndnøkling kan den miste eller feillese tegn, derfor gjelder bare det som gjentas eller følger etter CQ/TEST.
 
 **Styrt dekoding med MASTER.SCP og call history.** Med feltet på (standard; Impostazioni › Radio, keyer e audio (Innstillinger › Radio, keyer og lyd), gjelder for CW og RTTY) sammenlignes kallesignalene fra dekoderen og skimmerne med dem man venter å høre: MASTER.SCP/Master.dta, call history, kallesignaler som allerede er i loggen, og dem i band map (de to siste veier tyngre). Sammenligningen tar hensyn til modusens typiske feil: i CW prikker og streker som byttes om, mistes eller kommer i tillegg (E↔T, S↔H, H↔5), en falsk E eller T foran eller bak, et tegn som deles eller to som smelter sammen (W → AT), et tegn som ikke gjenkjennes «*»; i RTTY tapt bytte mellom bokstaver og tall (DLQABC → DL1ABC) og feil bits i koden; i begge ord som henger sammen fordi mellomrommet er tapt («DL1ABCTEST»). Flere kopier av samme kallesignal med ulike feil legges sammen. Reglene: et lest kallesignal som allerede står i en liste, **endres ikke** uten mye sterkere bevis; et som har riktig form men ikke står i noen liste (en **ny stasjon**), blir som det er, med **«?»**, og rettes bare hvis kandidaten allerede er i loggen eller i band map; en tekst som ikke er et kallesignal («TDL1ABC», «W*WP»), rettes bare hvis kandidaten klart er den mest sannsynlige. **Den mottatte teksten skrives aldri om**: i panelet blir den dekodede teksten stående; forslaget «Dal decodificatore: DL1ABC (CQ · letto TDL1ABC)» (Fra dekoderen: DL1ABC (CQ · lest TDL1ABC)) viser den leste teksten ved siden av; et **usikkert** kallesignal vises med **«?»** og svakere, og går i S&P av seg selv inn i feltet bare hvis det har kommet likt flere ganger uten rettelser (ny stasjon), aldri hvis det er en usikker rettelse; i band map vises en usikker SKM-spot i kursiv med «?» og «forse …» (kanskje …, det mest sannsynlige alternativet), en rettet spot viser «letto …» (lest …) i kommentaren. I RTTY blir kallesignaler som ropes etter CQ/TEST/DE/QRZ eller gjentas (også inni { }-ordene i Repeat Match), uthevet og foreslått som i CW, men feltet fylles ikke av seg selv. I tester som forbyr databaser (f.eks. WRTC) brukes bare kallesignalene i loggen. Målinger på testbenken (`YaBench calls`, syntetisk lyd med ekte kallesignaler fra MASTER.SCP, ett av fem tatt ut av listen som ny stasjon): riktige kallesignaler i CW fra 52 til 55 % (58 % med band map), i RTTY med DeepRTTY fra 66 til 68 % (73 % med band map; ved −12 dB fra 24 til 34 %, 48 % med band map), ingen riktige kallesignaler endret til feil og ingen nye stasjoner ødelagt; detaljer i tools/bench/README.md.
 
@@ -607,9 +745,9 @@ Den dekodede teksten viser ikke klokkeslett; med UTC-tider lagres den i filen `l
 
 **FSK på DTR/RTS og delt port.** FSK-porten er den som er valgt i **Porta FSK** (FSK-port); hvis den er tom, PTT-porten via linje, ellers CW-porten på DTR/RTS (f.eks. et grensesnitt på COM2), ellers CAT-porten. Slik kan FSK, CW og PTT ligge på samme port. Hvis FSK er valgt, men linjen eller porten ikke er tilgjengelig, **sender ikke programmet** og sier fra: med radioen i RTTY ville AFSK-lyden bare gitt mark.
 
-**Ritardo PTT → RTTY** (Forsinkelse PTT → RTTY, standard 150 ms): før første tegn. I AFSK sendes mark-tonen, i FSK holdes PTT inne på mark; mottakeren låser seg og mister ikke de første bokstavene.
+**Ritardo PTT → RTTY** (Forsinkelse PTT → RTTY, standard 150 ms): før første tegn. I AFSK sendes mark-tonen, i FSK holdes PTT inne på mark; mottakeren låser seg og mister ikke de første bokstavene. På et bånd med forforsterker i masten går ikke forsinkelsen under det valgte minimum (kapittel 10). I FSK sender radioen ut så snart PTT lukkes: der trengs en sequencer.
 
-Den sendte teksten vises i rødt i panelet **Testo ricevuto** (Mottatt tekst), på en ny linje, **mens den sendes**: i FSK tegn for tegn slik keyeren sender det, i AFSK etter sendingens tider (PTT-forsinkelser, mark-tone, omtrent 165 ms per tegn på 45,45 baud). Med **Esc** stopper ekkoet der sendingen stoppet. I filen `decodifica_AAAAMMGG.txt` er det merket `[TX]`.
+Den sendte teksten vises i rødt i panelet **Testo ricevuto** (Mottatt tekst), på en ny linje, **mens den sendes**: i FSK tegn for tegn slik keyeren sender det, i AFSK etter sendingens tider (PTT-forsinkelser, mark-tone, omtrent 165 ms per tegn på 45,45 baud). En AFSK-melding som startes mens en annen er på lufta, venter på tur. Med **Esc** stopper alt, også meldinger som venter, og ekkoet stopper der sendingen stoppet. I filen `decodifica_AAAAMMGG.txt` er det merket `[TX]`.
 
 ### Fri RTTY-tekst
 
@@ -661,7 +799,7 @@ Målinger på testbenken (desember 2026, tegnfeil): med hvit støy gjør C ingen
 
 Frekvens vannrett. Øverst spekteret (10 dB per rute), under det fossefallet med den nyeste linjen øverst. De oransje linjene er mark (heltrukket) og space (stiplet), med et bånd på ±0,8 baud; de grønne trekantene viser hvor AFC faktisk følger signalet (når den er låst og SNR er minst 6 dB). Under musen viser to stiplede linjer hvor mark og space havner ved klikk, og frekvensen i Hz. Nede til høyre: AFC, SNR, REV hvis signalet er invertert, bredde.
 
-**Bredde.** Med lydkort eller LAN-lyd er vinduet **600 Hz rundt toneparet** (rullehjul: 600, 500, 350 Hz): radioen har allerede filtrert, RTTY-filtrene er smale. Hele båndet 0–3000 Hz blir nødvendig med en SDR, som i dag ennå ikke er en mottakskilde.
+**Bredde.** Med lydkort eller LAN-lyd er vinduet **600 Hz rundt toneparet** (rullehjul: 600, 500, 350 Hz): radioen har allerede filtrert, RTTY-filtrene er smale. I RTTY brukes SDR-en i dag bare til skimmeren (kapittel 10), ikke til dette fossefallet.
 
 | Mus | Virkning |
 |---|---|
@@ -694,7 +832,7 @@ Ord som er konvertert med høyreklikk, vises i oransje.
 
 **Tømme teksten.** I CW åpner **høyreklikk** på den mottatte teksten, og i RTTY høyreklikk utenfor ordene, menyen **Tøm teksten**.
 
-**Kallesignaler på vent.** Mens du kjører en stasjon, setter **Ctrl + klikk** på et annet kallesignal det på vent, på en linje over friteksten, med fargene fra bandmappen. I RUN går det neste av seg selv til feltet når QSO-en er logget; med Enter (ESM) sendes én melding i stedet for F3: `DL1ABC TU NOW OK2XYZ 599 124 124 OK2XYZ`. Klikk på et ventende kallesignal: til feltet nå; høyreklikk: fjernes. Stasjoner som alt er kjørt, blir ikke med; ved bytte av modus, eller av frekvens med mer enn 1 kHz, tømmes linjen.
+**Kallesignaler på vent.** Mens du kjører en stasjon, setter **Ctrl + klikk** på et annet kallesignal det på vent; i RTTY står linjen over friteksten. Hvordan det virker, står i kapittel 5, «Kallesignaler på vent (Alt+A)».
 
 **Utveksling fra hele linjen.** Et klikk på utvekslingen fyller alle feltene på en gang, og gjentatte verdier tas bare én gang: «599 123 123» → 599 og 123; «599 KR KR» → 599 og KR; «599 05 MA 05 MA» → 599, 05 og MA. Kallesignaler, TU, DE, BK og de andre tjenesteordene hoppes over. Hvis gjentakelsene ikke stemmer («599 123 128»), går den mest sannsynlige verdien inn i feltet (den som står i listen, deretter den som gjentas oftest, deretter den som ligger nærmest løpenummeret som allerede er mottatt fra samme stasjon), og under feltene vises **«scambio incerto: Nr 123/128 — controlla»** (usikker utveksling: Nr 123/128 — kontroller), til du endrer feltene. Gjelder i alle RTTY-tester og i de andre digitale modusene.
 
@@ -747,7 +885,16 @@ F-knappen viser nede til høyre `▶ Fn etikett` under sending. Hvis filen mangl
 
 I **Innstillinger › Radio, keyer og lyd… › Lyd** lagrer **QSO-opptaker** et stykke lyd for hver QSO: som standard fra 10 sekunder før til 15 sekunder etter loggingen. Den er av til du slår den på. Den tar lyden fra inngangen valgt i samme del, eller fra nettverket for nettverksradioer.
 
-WAV-filene ligger i en mappe ved siden av loggen, omtrent 0,4 MB per QSO. Over maksimal plass (som standard 2 GB per logg) slettes de eldste. For å lytte igjen: høyreklikk på QSO-en i loggen, **▶ Lytt til denne QSO-en igjen**. Avspillingen går til PC-ens hodetelefoner, aldri til radioen, og stopper hvis du sender.
+WAV-filene ligger i en mappe ved siden av loggen, omtrent 0,4 MB per QSO. Over maksimal plass (som standard 2 GB per logg) slettes de eldste. For å lytte igjen: Ctrl+høyreklikk på QSO-en i loggen, **▶ Lytt til denne QSO-en igjen**. Avspillingen går til PC-ens hodetelefoner, aldri til radioen, og stopper hvis du sender; hvis den ikke starter, velger du **Uscita per l'ascolto** (Utgang for lytting) (nedenfor).
+
+### Avspilling av de siste 30 sekundene
+
+Fikk du ikke med deg kallesignalet eller nummeret? Med **Riascolto degli ultimi 30 secondi** (Avspilling av de siste 30 sekundene) slått på i **Impostazioni › Radio, keyer e audio… › Audio** (Innstillinger › Radio, keyer og lyd… › Lyd) (av som standard) lar **Alt+Y** deg høre på nytt det du nettopp mottok; trykker du igjen, stopper det. **Alt+Shift+Y** lagrer det i en fil. Det samme gjør merket **↺ 30 s** i linjen nederst: klikk for å lytte igjen, høyreklikk for å lagre.
+
+- Lyden ligger bare i minnet til du lagrer den. Filene, `ascolto_…wav` med dato, tid, kallesignal, bånd og modus, går til lydmappen ved siden av loggen og slettes ikke av seg selv.
+- Dine egne sendinger er ikke med. Hvis du sender, stopper avspillingen.
+- Den høres fra **Uscita per l'ascolto** (Utgang for lytting), altså i PC-ens hodetelefoner: velg den i den samme delen **Audio** (Lyd). Avspillingen starter ikke hvis denne utgangen og **Uscita (verso la radio)** (Utgang (til radioen)) begge står på «predefinito» (standard), hvis de er det samme lydkortet eller har samme navn, eller hvis det valgte lydkortet ikke finnes lenger. Meldingen «Riascolto fermo: …» (Avspillingen er stoppet: …) sier hvorfor. Det gjelder også for opptakene av QSO-ene.
+- Med IF på 12 kHz kommer det ingen lyd fra lydkortet som kan spilles av.
 
 ### Støyreduksjon ved mottak (RNNoise)
 
@@ -760,7 +907,7 @@ Veien er: lyden fra radioen (den samme **Ingresso (dalla radio)** (Inngang (fra 
 | Felt (Impostazioni › Radio, keyer e audio › Audio) | Standard | Hva det gjør |
 |---|---|---|
 | Riduzione del rumore in SSB (rete neurale RNNoise) (Støyreduksjon i SSB (nevralt nettverk RNNoise)) | av | slår på renset lytting i PC-ens hodetelefoner |
-| Uscita per l'ascolto (cuffie del PC) (Utgang for lytting (PC-ens hodetelefoner)) | standard | PC-ens lydkort eller hodetelefoner; **ikke** lydkortet som er koblet til radioen (det brukes til sending) |
+| Uscita per l'ascolto (cuffie del PC) (Utgang for lytting (PC-ens hodetelefoner)) | standard | PC-ens lydkort eller hodetelefoner; **ikke** lydkortet som er koblet til radioen (det brukes til sending). For avspillingen må den velges, ikke stå på standard |
 | Miscela (% di audio ripulito) (Blanding (% renset lyd)) | 70 | 100 = bare renset lyd; 70 = 70 % renset og 30 % original; 0 = bare original |
 | Riserva audio (ms) (Lydbuffer (ms)) | 30 | margin mellom inngang og utgang: høyere = færre hull, men mer forsinkelse (med radioens nettverkslyd minst 60) |
 
@@ -806,11 +953,11 @@ Stasjonen du mottar fra, eller sender til, er den i feltet **Nominativo** (Kalle
 | Tutto AGN (Alt AGN) | ber om hele serien på nytt |
 | Roger | bekrefter linjen; i CW og SSB går det av seg selv med Enter på nummeret |
 | OK | i RTTY: den gule linjen er bra som den er |
-| Salva (Lagre) | legger QTC-ene i loggen |
+| Salva (Lagre) | legger QTC-ene i loggen og lukker |
 
 I **CW** og **SSB** skriver du linjen som dikteres, og trykker **Enter** på nummeret: roger sendes (i CW bare `R`), og markøren går til neste linje. I SSB sier du roger selv, eller lar en WAV-fil som du velger med høyreklikk på knappen, si det. I **RTTY** fylles linjene ut av seg selv fra den mottatte teksten (se RTTY-kapittelet).
 
-**Sending.** Når økten åpnes, er linjene allerede klare med de eldste QSO-ene som ennå ikke er overført: høyst 10 per stasjon, aldri QSO-ene med stasjonen selv.
+**Sending.** Når økten åpnes, er linjene allerede klare med de eldste QSO-ene som ennå ikke er overført: høyst 10 per stasjon, aldri QSO-ene med stasjonen selv. En QSO som allerede er sendt som QTC, sendes ikke på nytt, selv om du senere retter kallesignalet, tiden eller nummeret; i logger laget med gamle versjoner og i importerte logger kan en rettelse få den tilbake blant dem som skal sendes: kontroller der.
 
 | Knapp | Hva den gjør |
 |---|---|
@@ -833,13 +980,20 @@ QTC 1/10 QTC 1/10
 QSL?? BK DE IC8TEM K
 ```
 
-**Lagre.** Først med «Salva» kommer QTC-ene i loggen og poengsummen øker: 1 poeng per QTC, til begge. Før det kontrolleres kallesignal, serie, tider, numre, duplikater og grensen på 10 per stasjon. Er det færre linjer enn annonsert, varsler programmet; trykk «Salva» en gang til for å beholde dem du har tatt ned. I Cabrillo kommer de ut som `QTC:`-linjer.
+**Lagre mottatte QTC-er.** Når du trykker «Salva» (Lagre), lukker panelet eller går til en annen stasjon, ser programmet på serien:
+
+- hvis den er **fullstendig og leselig** (like mange linjer som hodet sier, ingenting i gult), logges den av seg selv;
+- hvis **noe mangler**, spør det, for eksempel «Ricevute 5 righe su 10 da W1AW: salvarle o cancellarle?» (5 linjer av 10 mottatt fra W1AW: lagre eller slette dem?), med årsakene: **Salva** (Lagre) beholder de fullstendige linjene, **Cancella** (Slett) kaster dem, **Continua a copiare** (Fortsett å ta inn) (også Enter og Esc) går tilbake til serien.
+
+Linjene hører alltid til stasjonen som sender dem: retter du kallesignalet til stasjonen, følger de med; skriver du en annen stasjon, må de først gjøres ferdige. Hvis programmet lukkes mens serien er åpen, går ikke linjene tapt: når du åpner igjen, står det «… righe QTC di … non ancora salvate: Ctrl+Z per riprenderle» (… QTC-linjer fra … er ikke lagret ennå: Ctrl+Z for å fortsette med dem).
+
+QTC-ene kommer i loggen, og poengsummen øker, først når de er lagret: 1 poeng per QTC, til begge. Ved sending kontrollerer «Salva» kallesignal, serie, tider, numre og grensen på 10 per stasjon. En retning som reglene ikke tillater, meldes, men forbys ikke. I Cabrillo kommer de ut som `QTC:`-linjer.
 
 Tekstene for roger, AGN, klar og avslutning endres med høyreklikk på den tilhørende knappen.
 
-**QTC-er i loggen.** Hver QTC har sin egen linje i loggen, i tidsrekkefølge og i en annen farge: i kolonnen Modo (Modus) står «RQTC» (mottatt) eller «SQTC» (sendt), som i N1MM, i Nominativo (Kallesignal) stasjonen du utvekslet den med, i utvekslingskolonnene serien, tiden, kallesignalet og nummeret, og til slutt «QTC ricevuto» (QTC mottatt) eller «QTC mandato» (QTC sendt). Dobbeltklikk eller høyreklikk for å rette den, Del for å slette den; Ctrl+Shift+Z angrer.
+**QTC-er i loggen.** Hver QTC har sin egen linje i loggen, i tidsrekkefølge og i en annen farge: i kolonnen Modo (Modus) står «RQTC» (mottatt) eller «SQTC» (sendt), som i N1MM, i Nominativo (Kallesignal) stasjonen du utvekslet den med, i utvekslingskolonnene serien, tiden, kallesignalet og nummeret, og til slutt «QTC ricevuto» (QTC mottatt) eller «QTC mandato» (QTC sendt). Dobbeltklikk eller høyreklikk for å rette den, Del for å slette den (ber om bekreftelse); Ctrl+Shift+Z angrer, og fjerner i én operasjon en serie som er lagret sammen.
 
-**QTC-vindu (Alt+Q).** Åpner et eget vindu for kallesignalet i feltet eller, hvis det er tomt, for siste QSO. Som europeer åpnes det i **Ricezione** (Mottak): serien har allerede antall mulige linjer (f.eks. «/10», eller «/3» hvis du allerede har mottatt 7), og markøren står på serienummeret, som avsenderen oppgir; linjer over grensen på 10 QTC per stasjon er deaktivert. I CW og SSB skriver du linjene som dikteres (Enter på nummeret = neste linje); i RTTY klikker du på linjene i den mottatte teksten eller limer dem inn i feltet «Riga» (Linje). **Ctrl+Enter** logger serien. Utenfor Europa (eller når du velger «Invio» (Sending)) forbereder vinduet neste serie fra **køen** av QSO-er som ennå ikke er overført: høyst 10, aldri stasjonens egne QSO-er, innenfor de QTC-ene som gjenstår med den, med serienummeret etter det sist sendte; **Trasmetti serie** (Send serie) sender den (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** (Merk som overført) logger den og forbereder den neste.
+**QTC-vindu (Alt+Q).** Åpner et eget vindu for kallesignalet i feltet eller, hvis det er tomt, for siste QSO. Som europeer åpnes det i **Ricezione** (Mottak): serien har allerede antall mulige linjer (f.eks. «/10», eller «/3» hvis du allerede har mottatt 7), og markøren står på serienummeret, som avsenderen oppgir; linjer over grensen på 10 QTC per stasjon er deaktivert. I CW og SSB skriver du linjene som dikteres (Enter på nummeret = neste linje); i RTTY klikker du på linjene i den mottatte teksten eller limer dem inn i feltet «Riga» (Linje). **Ctrl+Enter** logger serien; når vinduet lukkes, gjelder de samme reglene som for panelet. Utenfor Europa (eller når du velger «Invio» (Sending)) forbereder vinduet neste serie fra **køen** av QSO-er som ennå ikke er overført: høyst 10, aldri stasjonens egne QSO-er, innenfor de QTC-ene som gjenstår med den, med serienummeret etter det sist sendte; **Trasmetti serie** (Send serie) sender den (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** (Merk som overført) logger den og forbereder den neste.
 
 **Påminnelse.** Etter en QSO med en stasjon som fortsatt kan gi deg QTC-er, vises «QTC? 3 ancora possibili con W1AW» (QTC? 3 til mulig med W1AW); **Shift+Alt+Q** sender «QTC?» i CW eller RTTY (i telefoni spør du muntlig). Når du skriver et kallesignal, sier linjen under feltene «QTC: 7 ricevuti, 3 ancora possibili» (QTC: 7 mottatt, 3 til mulig).
 
@@ -864,7 +1018,20 @@ Alt stilles inn i **Impostazioni › Radio, keyer e audio…** (Innstillinger �
 
 Listen over radioer kommer fra det innleste Hamlib-biblioteket (ellers fra `data/hamlib_rigs.csv`): Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache øverst, deretter de andre merkene. Skriv de første bokstavene for å søke. Tallet i parentes er Hamlib-modellen.
 
-Hvis radioen ikke svarer, prøver programmet igjen av seg selv. Den leste frekvensen vises i stripen; radioens modus endrer programmets modus (i en test med bare FT8/FT4, eller med WSJT-X aktiv, gjelder DATA/USB som FT8/FT4). Programmet husker siste frekvens på hvert bånd og hver modus.
+Hvis radioen ikke svarer, prøver programmet igjen av seg selv. Den leste frekvensen vises i stripen; radioens modus endrer programmets modus (i en test med bare FT8/FT4, eller med WSJT-X aktiv, gjelder DATA/USB som FT8/FT4). Programmet husker siste frekvens på hvert bånd og hver modus. Hvis radioen avviser en frekvens (et bånd den ikke har, en overskredet grense), går skjermen og loggen tilbake til den virkelige.
+
+**DATA betyr.** Mange radioer bruker DATA-modusen (USB-D, LSB-D) både til RTTY og til talemeldinger fra PC-en. I **Impostazioni › Radio, keyer e audio…** (Innstillinger › Radio, keyer og lyd…) velger du hva det skal bety for loggen: **secondo il contest** (etter testen, standard), **RTTY** eller **SSB**. «Secondo il contest» betyr SSB i tester med telefoni og uten RTTY eller digitale moduser, RTTY i de andre. Med SSB blir radioen stående i DATA.
+
+**CAT falt ut.** Hvis radioen ikke svarer lenger, blir frekvensen rød med teksten «CAT perso» (CAT falt ut), og loggen fortsetter med den sist leste. Ved den første QSO-en spør et vindu «Su che banda era il QSO con …?» (Hvilket bånd var QSO-en med … på?): ← → endrer båndet, ↑ ↓ modusen, Enter bekrefter, Esc lar det være som det er; deretter spør det ikke mer før CAT er tilbake. QSO-er kjørt slik har «⚠» i kolonnen Banda (Bånd) og havner blant dem som bør kontrolleres (kapittel 5). Når CAT er tilbake, retter skjermen seg etter radioen igjen. Slås av med **Se il CAT cade** (Hvis CAT faller ut) (kapittel 15).
+
+**IC-9700: MAIN og SUB.** Programmet arbeider med MAIN, der det sendes fra. Når du bytter bånd fra radioens panel, og ved tilkobling, kan **ascolto 432,200 ?** (lytter) vises: det er ennå ikke kjent om du har valgt SUB, eller om det er MAIN som har byttet bånd.
+
+- **Programmet kontrollerer det selv** før det sender, gir et nummer eller logger: det går et øyeblikk til MAIN og tilbake til SUB.
+- Hvis MAIN er på et annet bånd, sendes ikke meldingen, og QSO-en logges ikke. Logg, nummer og rotor går over til det båndet: se på nummeret og gjenta.
+- Hvis radioen allerede sender, eller ikke svarer, sendes ingenting og logges ingenting: slipp PTT og gjenta.
+- **Et klikk på «ascolto»** (lytter) avgjør det med en gang: fra da av er MAIN på frekvensen du lytter på.
+
+> ⚠ Advarsel: Med manuell PTT kan ikke programmet kontrollere på forhånd. Etter et båndskifte fra panelet klikker du på **ascolto** (lytter) og sender deretter: inntil da blir forsterker og rotor stående på det forrige båndet.
 
 **RIT.** Ctrl+PgUp / Ctrl+PgDn: RIT ±100 Hz (opptil ±9900 Hz), vist i radioens status.
 
@@ -978,9 +1145,9 @@ Som i NBMODES-IC8TEM kan en SDRplay-mottaker (RSP1A, RSPdx, RSPduo…) støtte r
 
 Ved åpning fylles fossen ovenfra: under er palettens laveste farge til historikken når bunnen. Med avkryssingen **Alltid synlig** åpnes panadapteren igjen av seg selv sammen med programmet, på samme sted, og ligger over hovedvinduet. **Vis › Logg øverst og spekter nederst** legger de to vinduene over hverandre over hele skjermen (det kreves en skjerm som er minst 1000 punkter høy).
 
-**CW-skimmer.** På HF og VHF, i tester som har CW og med alle fire I/Q-kildene, dekoder YA-CONTEST, så lenge SDR-en mottar (panadapter åpen eller CW-mottak fra SDR-en), selv CW i hele det mottatte båndet: den finner de smale bærebølgene over støyen (de sterkeste først, som standard opptil 24 samtidig), dekoder hver med den klassiske dekoderen og henter ut kallesignalene. **Ingen trenger å rope CQ:** også kallesignaler som er lest inne i en forbindelse, meldes, selv om du med antennen dreid en annen vei bare hører den ene av de to. Da kan du dreie antennen og prøve å kjøre en av dem. En stasjon som roper, har en **fylt** rombe og teksten «CQ»; en stasjon som er i forbindelse, har en **hul** rombe og «in QSO» (i QSO) (man vet ikke alltid hvem av de to som sender: «IK1ABC 599012» sies av motstasjonen til IK1ABC). Hvert kallesignal blir **verifisert**: er det kjent (MASTER.SCP, lokatordatabaser, logg, band map, ON4KST-chat), kommer det med straks; er det ukjent, kommer det med bare hvis det er lest to ganger eller roper CQ, og det har «?» til det høres igjen etter mer enn ett minutt. Feilleste kopier av en allerede verifisert stasjon på samme frekvens forkastes. Lokatoren som sendes rett etter, kommer ved siden av (SKM JN45). Skimmerspotter har en **lyseblå rombe** (fylt eller hul) foran kallesignalet og «SKM» med hastigheten til høyre; i panadapteren har etiketten en stiplet ramme og i sidekolonnen forkortelsen SKM. Frekvensen er bærebølgens virkelige (med transvertere). Kallesignaler som slutter på **/B**, er **fyr**, og det er også alle dekodinger i fyrsegmentene (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): i **rav**, i kursiv, med ordet «beacon»; de er verken nye eller multiplikatorer, Ctrl+Opp/Ned hopper over dem og klikket fører bare radioen dit for å lytte, uten kallesignal i feltet. Er den av, **slås den på av seg selv** når CW-signaler vises i spekteret (**CW-skimmer automatisk** i innstillingene); slår du den av for hånd, forblir den av til neste oppstart. Feltet **Skimmer CW** (CW-skimmer) i panadapterens linje slår den på eller av (ved siden av: åpne kanaler og funne kallesignaler); i **Impostazioni › Radio, keyer e audio… › Panadapter** (Innstillinger › Radio, keyer og lyd… › Panadapter) finnes også antall **kanaler** og **minste SNR** (10 dB som standard, målt i kanalen på ca. 100 Hz). Dekodingen takler godt signaler fra ca. 6 dB over støyen i 500 Hz; under det, eller med kraftig QSB og ujevn håndnøkling, kan den miste tegn eller lese dem feil: et kallesignal med «?» i band map er kanskje feil (det står ikke i MASTER.SCP, men et lignende gjør det).
+**CW-skimmer.** På HF og VHF, i tester som har CW og med alle fire I/Q-kildene, dekoder YA-CONTEST, så lenge SDR-en mottar (panadapter åpen eller CW-mottak fra SDR-en), selv CW i hele det mottatte båndet: den finner de smale bærebølgene over støyen (de sterkeste først, som standard opptil 24 samtidig), dekoder hver med den klassiske dekoderen og henter ut kallesignalene. **På VHF trenger ingen å rope CQ:** også kallesignaler som er lest inne i en forbindelse, meldes, selv om du med antennen dreid en annen vei bare hører den ene av de to. Da kan du dreie antennen og prøve å kjøre en av dem. På HF kommer stasjoner som svarer en annen stasjon, ikke med i band map. Valget ligger i **Filtri › Skimmer: anche chi è in QSO** (Filtre › Skimmere: også de som er i QSO) (kapittel 11). En stasjon som roper, har en **fylt** rombe og teksten «CQ»; en stasjon som er i forbindelse, har en **hul** rombe og «in QSO» (i QSO) (man vet ikke alltid hvem av de to som sender: «IK1ABC 599012» sies av motstasjonen til IK1ABC). Hvert kallesignal blir **verifisert**: er det kjent (MASTER.SCP, lokatordatabaser, logg, band map, ON4KST-chat), kommer det med straks; er det ukjent, kommer det med bare hvis det er lest to ganger eller roper CQ, og det har «?» til det høres igjen etter mer enn ett minutt. Feilleste kopier av en allerede verifisert stasjon på samme frekvens forkastes. Lokatoren som sendes rett etter, kommer ved siden av (SKM JN45). Skimmerspotter har en **lyseblå rombe** (fylt eller hul) foran kallesignalet og «SKM» med hastigheten til høyre; i panadapteren har etiketten en stiplet ramme og i sidekolonnen forkortelsen SKM. Frekvensen er bærebølgens virkelige (med transvertere). Kallesignaler som slutter på **/B**, er **fyr**, og det er også alle dekodinger i fyrsegmentene (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz): i **rav**, i kursiv, med ordet «beacon»; de er verken nye eller multiplikatorer, Ctrl+Opp/Ned hopper over dem og klikket fører bare radioen dit for å lytte, uten kallesignal i feltet. Det samme gjelder fyr som kommer fra clusteret: de kjennes igjen på /B, på segmentet eller på ordet «beacon» i kommentaren. Er den av, **slås den på av seg selv** når CW-signaler vises i spekteret (**CW-skimmer automatisk** i innstillingene); slår du den av for hånd, forblir den av til neste oppstart. Feltet **Skimmer CW** (CW-skimmer) i panadapterens linje slår den på eller av (ved siden av: åpne kanaler og funne kallesignaler); i **Impostazioni › Radio, keyer e audio… › Panadapter** (Innstillinger › Radio, keyer og lyd… › Panadapter) finnes også antall **kanaler** og **minste SNR** (10 dB som standard, målt i kanalen på ca. 100 Hz). Dekodingen takler godt signaler fra ca. 6 dB over støyen i 500 Hz; under det, eller med kraftig QSB og ujevn håndnøkling, kan den miste tegn eller lese dem feil: et kallesignal med «?» i band map er kanskje feil (det står ikke i MASTER.SCP, men et lignende gjør det).
 
-**Stemmer i SSB.** Med panadapteren åpen, i tester som har SSB, finner programmet ut fra spekteret hvor noen snakker, uten å lytte til stemmen, og setter **SSB?** i band map på den frekvensen. Når det opptatte området kommer opp i 1500 Hz, tildeles frekvensen SSB: merket blir **SSB**, med bredden ved siden av, og i spekteret vises den opptatte delen. Et klikk (eller Ctrl+↑/↓) stiller radioen dit, uten å skrive noe i feltet. Merket sier ikke hvem det er: det vises også på frekvensen til en stasjon som allerede er kjørt, fordi det kan være en annen. Det forsvinner 20 sekunder etter siste stemme og kommer tilbake hvis noen snakker igjen. Det slås av med **Filtre › Merk stemmer sett på panadapteren (SSB?)**; sekundene endres i **Innstillinger › Nettverk… › Band map**. Det kreves signaler ca. 6–10 dB over støyen og et spektrum på minst 12 kHz bredde; frekvensen stemmer innenfor ca. 100–200 Hz. Virker også fra panadapteren i VHF-modulen.
+**Stemmer i SSB.** Med panadapteren åpen, i tester som har SSB, finner programmet ut fra spekteret hvor noen snakker, uten å lytte til stemmen, og setter **SSB?** i band map på den frekvensen. Når det opptatte området kommer opp i 1500 Hz, tildeles frekvensen SSB: merket blir **SSB**, med bredden ved siden av, og i spekteret vises den opptatte delen. Et klikk (eller Ctrl+↑/↓) stiller radioen dit, uten å skrive noe i feltet. Merket sier ikke hvem det er. Innenfor 500 Hz fra en stasjon som allerede er kjørt i S&P og sett for under en halvtime siden, blir det grått, «forse IK2ABC» (kanskje IK2ABC): Ctrl+↑/↓ hopper over det, men et klikk går dit likevel, fordi det kan være en annen. Det grå slås av fra menyen **Filtre**. Det forsvinner 20 sekunder etter siste stemme og kommer tilbake hvis noen snakker igjen. Det slås av med **Filtre › Merk stemmer sett på panadapteren (SSB?)**; sekundene endres i **Innstillinger › Nettverk… › Band map**. Det kreves signaler ca. 6–10 dB over støyen og et spektrum på minst 12 kHz bredde; frekvensen stemmer innenfor ca. 100–200 Hz. Virker også fra panadapteren i VHF-modulen.
 
 **RTTY-skimmer.** Med de samme fire kildene finner den, i tester som har RTTY, tonepar med 170 Hz skift og dekoder opptil 8 stasjoner samtidig på 45,45 Bd. Kallesignalene går til band map etter de samme reglene som for CW-skimmeren og med kommentaren «RTTY». Frekvensen til spotten er **mark**-tonens: med ett klikk går radioen til riktig sted både i FSK og i AFSK på LSB. Den slås på og av for seg selv med feltet **Skimmer RTTY** (RTTY-skimmer), i panadapterens linje eller i innstillingene.
 
@@ -1017,7 +1184,7 @@ Når vinduet lukkes, slås SDR-en av hvis den ikke trengs til CW.
 
 ### IC-7610: I/Q fra USB 3-porten til panadapter og skimmer
 
-IC-7610 har på baksiden en **USB 3**-kontakt som sender mottakerens I/Q: 1,92 millioner sampler per sekund, altså ca. **±960 kHz** rundt radioens frekvens. YA-CONTEST kan bruke den i stedet for en SDRplay som kilde for **panadapteren** og **CW- og RTTY-skimmerne**: samme spekter, foss, spotetiketter, klikk = QSY, høyreklikk = split, zoom. På HF ser du nesten et helt bånd; på VHF, med radioen på MF-en til en transverter, viser skalaen de virkelige frekvensene (144 MHz, ikke 28 MHz) takket være radioens transverter (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Innstillinger › Radio, keyer og lyd… › Transverter › På radioen)). Med IC-7610 arbeider skimmerne over ca. ±200 kHz rundt radioens frekvens (I/Q-en deres reduseres til 480 kS/s for ikke å belaste PC-en). CW-kanalen i diversity gjelder fortsatt bare SDRplay.
+IC-7610 har på baksiden en **USB 3**-kontakt som sender mottakerens I/Q: 1,92 millioner sampler per sekund, altså ca. **±960 kHz** rundt radioens frekvens. YA-CONTEST kan bruke den i stedet for en SDRplay som kilde for **panadapteren** og **CW- og RTTY-skimmerne**: samme spekter, foss, spotetiketter, klikk = QSY, høyreklikk = split, zoom. På HF ser du nesten et helt bånd; på VHF, med radioen på MF-en til en transverter, viser skalaen de virkelige frekvensene (144 MHz, ikke 28 MHz) takket være radioens transverter (**Impostazioni › Radio, keyer e audio… › Transverter › Tabella per banda…** (Innstillinger › Radio, keyer og lyd… › Transverter › Tabell per bånd…)). Med IC-7610 arbeider skimmerne over ca. ±200 kHz rundt radioens frekvens (I/Q-en deres reduseres til 480 kS/s for ikke å belaste PC-en). CW-kanalen i diversity gjelder fortsatt bare SDRplay.
 
 **Dette trengs.**
 
@@ -1053,10 +1220,28 @@ Deretter `sudo udevadm control --reload-rules && sudo udevadm trigger`, kontroll
 
 I **Impostazioni › Radio, keyer e audio… › Transverter** (Innstillinger › Radio, keyer og lyd… › Transverter):
 
-- **Sulla radio** (På radioen): radioen arbeider på mellomfrekvensen (f.eks. 28 MHz) og transverteren bringer opp i båndet (f.eks. 144 MHz med oscillator på 116 MHz). Programmet viser, logger og sender den virkelige frekvensen til clusteret; når du bytter frekvens (bandmap, kallesignalfelt, makroer), får radioen riktig mellomfrekvens.
+- **Tabella per banda…** (Tabell per bånd…): sier på hvilke bånd radioen arbeider med transverter, og med hvilken oscillator (nedenfor). Radioen arbeider på mellomfrekvensen (f.eks. 28 MHz) og transverteren bringer opp i båndet (f.eks. 144 MHz med oscillator på 116 MHz). Programmet viser, logger og sender den virkelige frekvensen til clusteret; når du bytter frekvens (bandmap, kallesignalfelt, makroer), får radioen riktig mellomfrekvens.
 - **SDR sulla IF della radio** (SDR på radioens MF) (på som standard): SDR-en som er koblet til mellomfrekvensen på radioens transverter, gjør samme subtraksjon, RF − oscillator: med 144,350 MHz og oscillator på 116 MHz går SDR-en til 28,350 MHz, ikke til 144,350.
 - **Sull'SDR** (På SDR-en): en SDR som mottar bak sin egen transverter (går foran boksen over).
-- **Oscillatore sopra** (Oscillator over): for transvertere der den virkelige frekvensen er oscillator minus MF.
+- **Oscillatore sopra** (Oscillator over): for transvertere der den virkelige frekvensen er oscillator minus MF. I tabellen per bånd er det feltet **sopra** (over).
+
+### Tabell per bånd: transverter, forsterker og PTT
+
+**Impostazioni › Radio, keyer e audio… › Transverter › Tabella per banda…** (Innstillinger › Radio, keyer og lyd… › Transverter › Tabell per bånd…) har én linje for hvert bånd. Når du bytter bånd, gjelder riktig linje av seg selv. Et bånd du ikke rører, virker som alltid: radioen direkte, generell forsterker og generelle PTT-tider.
+
+| Kolonne | Hva den gjør |
+|---|---|
+| Radio | direkte, eller med transverter |
+| Oscillatore (MHz) (Oscillator) | transverterens oscillator for det båndet (f.eks. 116 for 144 MHz fra 28 MHz) |
+| sopra (over) | oscillatoren ligger over: den virkelige frekvensen er oscillator minus MF |
+| ampli (forst.) | fjernet = på det båndet arbeider ikke forsterkeren |
+| W max (W maks) | maksimal effekt fra radioen: en påminnelse når du kommer til båndet, fra programmet eller fra radioens panel, og ved tilkobling. Programmet regulerer den ikke |
+| ritardo PTT (ms), coda PTT (ms) (PTT-forsinkelse, PTT-etterheng) | tomme = de generelle |
+| preampl. sul palo (forforst. i masten) | PTT er lukket minst så lenge som **Ritardo minimo col preamplificatore** (Minste forsinkelse med forforsterker) før signalet |
+
+**Ritardo minimo col preamplificatore** (Minste forsinkelse med forforsterker) står øverst i det samme vinduet: 200 ms som standard, fra 50 til 1000. Den gjelder for CW, tale, RTTY og digitale moduser. Hvis radioen med den oscillatoren måtte gå til en umulig frekvens, sier programmet ifra, sender ikke og endrer ingenting: frekvens, modus og kallesignal blir som før. Det gjelder også for spotter, skeder og «Da finire»-QSO-er (Uferdige).
+
+**To bånd med samme mellomfrekvens** (for eksempel 432 med oscillator 404 og 1296 med 1268, begge fra 28 MHz): når du går fra det ene til det andre, står radioen stille, men forsterkeren og SO2R-enheten følger det virkelige båndet. Hvis forsterkeren må gå i STBY, skifter antenner og transvertere som styres av SO2R-enheten, først etter bekreftelsen. Kommer ikke bekreftelsen, står det «L'amplificatore non conferma lo STBY: antenne e transverter (SO2R) restano sulla banda di prima. Non trasmettere» (Forsterkeren bekrefter ikke STBY: antenner og transverter (SO2R) blir stående på det forrige båndet. Ikke send).
 
 ### Fyr (beacons)
 
@@ -1076,6 +1261,14 @@ I **Impostazioni › Radio, keyer e audio…** (Innstillinger › Radio, keyer o
 | Ritardo PTT → RTTY (Forsinkelse PTT → RTTY) | 150 ms | mark-tone (AFSK) eller PTT inne på mark (FSK) før første tegn |
 | Ritardo PTT → voce (Forsinkelse PTT → tale) | 100 ms | i makrovinduet; bare den delen som PTT ikke allerede har ventet, telles |
 | Coda del PTT (PTT-etterheng) | 30 ms | PTT holdes inne etter at meldingen er slutt |
+
+Forsinkelse og etterheng kan endres bånd for bånd i **Tabella per banda…** (Tabell per bånd…); der det er forforsterker i masten, går ikke forsinkelsen under det valgte minimum.
+
+**PTT ikke sluppet.** Høyfrekvens i USB-kabelen, eller et CAT som faller ut mens du sender, kan etterlate radioen i sending. Hvis programmet ber om å gå tilbake til mottak og ikke får bekreftelse, vises det i rødt ved siden av frekvensen **«PTT non rilasciato: controlla la radio»** (PTT ikke sluppet: kontroller radioen), og kommandoen gjentas hvert sekund til radioen svarer; **Esc** prøver igjen med en gang. Teksten forsvinner av seg selv. Skjer det ofte, setter du ferritter på kablene.
+
+**Maksimal sendetid** (120 sekunder som standard, kapittel 15): hvis en melding eller PTT styrt av programmet blir værende på lufta lenger, stoppes sendingen, også automatisk CQ; et varsel kommer 10 sekunder før. Tellingen starter på nytt ved hver melding og ved hvert tegn som skrives direkte. Mikrofonen og radioens egen tast røres ikke.
+
+> ⚠ Advarsel: Disse beskyttelsene er ikke prøvd med virkelige radioer, og de kan ikke gjøre noe hvis radioen ikke lenger hører på PC-en: ha bryteren til radioen eller forsterkeren innen rekkevidde.
 
 ### TUNE
 
@@ -1109,7 +1302,7 @@ Statusen vises i linjen nederst: OPER/STBY/TX, bånd, effekt, SWR, temperatur og
 
 #### Forsterkerens bånd
 
-Forsterkeren arbeider bare på de **tillatte** båndene: de modellen dekker, minus de du utelukker i **Impostazioni › Radio, keyer e audio… › Amplificatore › Bande escluse per l'ampli** (Innstillinger › Radio, keyer og lyd… › Forsterker › Bånd utelukket for PA-en) (for eksempel 6 m uten antenne, eller 60 m hvis du ikke vil ha PA-en der: på Italab går 60 m gjennom 40 m-filteret, og det er ditt valg).
+Forsterkeren arbeider bare på de **tillatte** båndene: de modellen dekker, minus de du utelukker i **Impostazioni › Radio, keyer e audio… › Amplificatore › Bande escluse per l'ampli** (Innstillinger › Radio, keyer og lyd… › Forsterker › Bånd utelukket for forsterkeren) (for eksempel 6 m uten antenne, eller 60 m hvis du ikke vil ha PA-en der: på Italab går 60 m gjennom 40 m-filteret, og det er ditt valg). Også et bånd uten avkrysning for **ampli** (forst.) i **Tabella per banda…** (Tabell per bånd…) er utelukket.
 
 | Modell | Dekkede bånd |
 |---|---|
@@ -1127,7 +1320,7 @@ Med **Rimetti OPER** (Gjenopprett OPER) går PA-en selv tilbake til OPER når du
 
 Contestens bånd **blokkerer aldri** forsterkeren: utenfor contesten kjører man også for diplomer, inkludert WARC og 60 m. Med **Avvisa quando la banda non è del contest aperto** (Advar når båndet ikke hører til den åpne contesten) vises bare en advarsel.
 
-> ⚠ Advarsel: Programmet kontrollerer bare sendingene som går gjennom det. Fotbryter-PTT, VOX eller en nøkkel koblet til radioen, og forsterkere som følger radioen selv (CAT, BCD, Flex), slipper unna kontrollen: programmet kan bare sette PA-en i STBY. En sikker blokkering krever maskinvare (for eksempel INHIBIT-linjen på KPA500 og KPA1500).
+> ⚠ Advarsel: Programmet kontrollerer bare sendingene som går gjennom det. Fotbryter-PTT, VOX eller en nøkkel koblet til radioen, og forsterkere som følger radioen selv (CAT, BCD, Flex), slipper unna kontrollen: programmet kan bare sette PA-en i STBY. Etter et båndskifte venter du til det står STBY før du trykker PTT. En sikker blokkering krever maskinvare (for eksempel INHIBIT-linjen på KPA500 og KPA1500).
 
 #### ACOM 2000A: oppvarming, høyspenning og «svarer ikke»
 
@@ -1199,26 +1392,28 @@ Forkortelser: **SP5** = slå av forsterkeren i 5 minutter og prøv igjen; **RPA*
 | PstRotator | UDP-kommandoer (standard 127.0.0.1:12000) |
 | N1MM-format | UDP, port 12040 |
 
-**For hver rotor**: navn, farge (viser og lobe på kartet), **bånd den dekker** (ingen avkrysning = alle), lobens bredde, toveis antenne, korreksjon av avlesningen, **forskyvning** for når de dreies samlet (180 = antenne montert bakvendt), elevasjon (hvis rotoren har det). **Rampen** får rotoren til å starte og stoppe mykt: 50 % av hastigheten, så 75 %, så 100 %, og omvendt før målet, med valgfritt antall sekunder for hver del. Den virker med Yaesu GS-232B og med rotctld (YA-ROT server): andre styreenheter har ingen hastighetskommando.
+**For hver rotor**: navn, farge (viser og lobe på kartet), **bånd den dekker** (ingen avkrysning = alle), lobens bredde, toveis antenne, korreksjon av avlesningen, **forskyvning** for når de dreies samlet (180 = antenne montert bakvendt), elevasjon (hvis rotoren har det). **Rampen** får rotoren til å starte og stoppe mykt: 50 % av hastigheten, så 75 %, så 100 %, og omvendt før målet, med valgfritt antall sekunder for hver del. Den virker med Yaesu GS-232B og med rotctld (YA-ROT server): andre styreenheter har ingen hastighetskommando. Loben brukes til kartet, til varselet «fuori dal fascio» (utenfor strålen) og til den automatiske dreiingen; fra 50 MHz og opp, med VHF-modulen åpen, gjelder bredden per bånd som er skrevet i modulen.
 
-**Panel.** En linje under radiostripen: til venstre den styrte rotoren (**Alle** = de for båndet i bruk), gradene som skrives inn manuelt (med elevasjonen: `120/35`), **±°** (trinn på 1, 2, 5 og 10 grader begge veier: klikk etter hverandre legges sammen), **→ DX**, **LP** (lang vei), **⟲** og **⟳** (fri dreiing) og **STOP**; deretter en rute per rotor med kompassrosen, posisjonen, målet og, hvis det er flere enn én, egne **→ DX** og **STOP**. Slås av i fanen **Alternativer**. Med **fri dreiing** dreier antennen den veien til du trykker STOP, eller til endestoppet eller kanten av en forbudt sektor; det kreves en rotor som oppgir posisjonen sin. Fra 50 MHz og opp vises det ved siden av STOP et varsel når den skrevne stasjonen er utenfor strålen, eller retningen VHF-modulen foreslår: **Drei** fører antennen dit. Med **Sterk vind** slått på i alternativene (av som standard) leser programmet vinden fra Open-Meteo hvert kvarter og foreslår, over grensen, å stille antennen i vindretningen; det flytter den ikke av seg selv.
+**Panel.** En linje under radiostripen: til venstre den styrte rotoren (**Alle** = de for båndet i bruk; når du bytter bånd, går den tilbake til Alle, og ingen antenne beveger seg), gradene som skrives inn manuelt (med elevasjonen: `120/35`), **±°** (trinn på 1, 2, 5 og 10 grader begge veier: klikk etter hverandre legges sammen), **→ DX**, **LP** (lang vei), **⟲** og **⟳** (fri dreiing) og **STOP**; deretter en rute per rotor med kompassrosen, posisjonen, målet og, hvis det er flere enn én, egne **→ DX** og **STOP**. Hvis ingen rotor dekker båndet i bruk, sier panelet det. Slås av i fanen **Alternativer**. Med **fri dreiing** dreier antennen den veien til du trykker STOP, eller til endestoppet eller kanten av en forbudt sektor; det kreves en rotor som oppgir posisjonen sin. Fra 50 MHz og opp vises det ved siden av STOP et varsel når den skrevne stasjonen er utenfor strålen, eller retningen VHF-modulen foreslår: **Drei** fører antennen dit. Med **Sterk vind** slått på i alternativene (av som standard) leser programmet vinden fra Open-Meteo hvert kvarter og foreslår, over grensen, å stille antennen i vindretningen; det flytter den ikke av seg selv. Hvis VHF-modulens lytterunde stopper fordi du har dreid antennen på en annen måte, vises **Runden på pause** med **Fortsett** og **Tilbake til …°**: antennen beveger seg bare med klikket.
 
 | Tast | Hva den gjør |
 |---|---|
 | Alt+L / Alt+Shift+L | dreier båndets rotorer mot stasjonen i kallesignalfeltet / lang vei |
 | Ctrl+Shift+B | **stopper alle rotorer** |
 
-**Forbudte sektorer.** De skrives i grader, med klokken og atskilt med «;»: `300-20; 90-110`. Rotoren går ikke dit, og hvis den styres direkte, velger den en vei som ikke går gjennom dem; finnes det ingen, beveger den seg ikke, og programmet sier ifra. Med YA-ROT, PstRotator, N1MM-formatet og den eksterne serveren kontrolleres bare målet, fordi de selv bestemmer veien.
+**Forbudte sektorer.** De skrives én per linje, i grader og med klokken, med et navn hvis du vil: `120-150 tetto del vicino`. Et annet intervall på samme linje, eller et navn som inneholder to tall forbundet med bindestrek (`casa 12-14`), blir avvist. Den gamle måten, uten navn og med semikolon (`300-20; 90-110`), går fortsatt bra. De vises i rødt på rosene og på kartet (fjernes i fanen **Alternativer**), og lytterunden hopper over etappene som faller innenfor dem. Rotoren går ikke dit, og hvis den styres direkte, velger den en vei som ikke går gjennom dem; finnes det ingen, beveger den seg ikke, og programmet sier hvilken sektor som hindrer det. Med YA-ROT, PstRotator, N1MM-formatet og den eksterne serveren kontrolleres bare målet, fordi de selv bestemmer veien.
 
 **Sikkerhet.** Hvis rotoren er kommandert, men posisjonen ikke endrer seg på 10 sekunder, eller den dreier i mer enn 120 sekunder, stopper programmet den og varsler (**Rotor blokkert** og **Lengste dreining**, 0 = kontroll av). Det krever en rotor som melder posisjonen sin.
+
+Etter en sikkerhetsstopp beveger ikke automatisk dreiing, Månen og lytterunden den rotoren mer før du selv har dreid den manuelt første gang; STOP er ikke nok. Programmet minner om det: «Rotore …: fermato per sicurezza. Prova prima a girarlo a mano» (Rotor …: stoppet av sikkerhetsgrunner. Prøv først å dreie den manuelt).
 
 Hvis rotoren ikke starter i det hele tatt, kan kommandoen ha gått tapt: programmet gjentar den to ganger, med et varsel, før den stoppes. Den totale tiden før stopp er den samme.
 
 > ℹ Viktig: STOP og programmets kontroller erstatter ikke rotorens endebrytere.
 
-**Automatisk dreiing** (fanen **Alternativer**): velges separat for HF, for 50 og 70 MHz og fra 144 MHz og opp, mellom **aldri**, **bare hvis utenfor strålen** og **alltid**. På HF er standard **aldri**, og den som hadde slått den på før, har den fortsatt fra 50 MHz og opp. Når lokatoren til stasjonen i kallesignalfeltet er kjent (skrevet, fra call history eller fra KST-chatten), dreier rotoren mot den etter 1,2 sekunder uten skriving; den beveger seg ikke for forskjeller under 3°. I tester via Månen dreier den aldri av seg selv: der finnes **Månen** i rotorpanelet. Med ett klikk følger antennen Månen, i asimut og, hvis rotoren har det, i elevasjon, og flytter seg for hver 2° (trinnet og minste elevasjon ligger i alternativene); hvis Månen står lavt, venter den til den kommer høyere. STOP, eller en hvilken som helst annen rotorkommando, slår av følgingen. Knappen vises i tester med EME eller MOON i navnet, som ARRL EME.
+**Automatisk dreiing** (fanen **Alternativer**): velges separat for HF, for 50 og 70 MHz og fra 144 MHz og opp, mellom **aldri**, **bare hvis utenfor strålen** og **alltid**. På HF er standard **aldri**, og den som hadde slått den på før, har den fortsatt fra 50 MHz og opp. Når lokatoren til stasjonen i kallesignalfeltet er kjent (skrevet, fra call history eller fra KST-chatten), dreier rotoren mot den etter 1,2 sekunder uten skriving; den beveger seg ikke for forskjeller under 3°. Mens du kaller CQ (RUN), dreier den aldri av seg selv, uansett bånd: «fuori dal fascio» (utenfor strålen) vises med **Drei** (på HF bare hvis den automatiske dreiingen er slått på for det båndet). Mens du sender, også med PTT trykket manuelt, starter den ikke. Etter en STOP eller en manuell kommando (grader, **→ DX**, fri dreiing) begynner ikke antennen å dreie av seg selv igjen for den stasjonen, heller ikke hvis du retter kallesignalet: panelet skriver «… è a 45°: fuori dal fascio» (… er på 45°: utenfor strålen) med **Drei**, og den automatiske dreiingen fortsetter med neste stasjon. Den starter heller ikke for en stasjon hentet fram fra «Da finire»-QSO-ene (Uferdige). Fra 50 MHz og opp, uten lokator, forblir retningen ukjent. I tester via Månen dreier den aldri av seg selv: der finnes **Månen** i rotorpanelet. Med ett klikk følger antennen Månen, i asimut og, hvis rotoren har det, i elevasjon, og flytter seg for hver 2° (trinnet og minste elevasjon ligger i alternativene); hvis Månen står lavt, venter den til den kommer høyere. STOP, eller en hvilken som helst annen rotorkommando, slår av følgingen. Knappen vises i tester med EME eller MOON i navnet, som ARRL EME.
 
-**Dreieområde og overlapp.** Start og slutt på dreieområdet er som standard 0 og 360°. Noen rotorer dreier forbi en full runde, opptil 450° (f.eks. Yaesu G-450/G-800/G-1000 med GS-232, mange SPID): med **Slutt på dreieområdet** over 360 tar programmet **korteste vei** fra nåværende posisjon. Står antennen på 400° (altså 40° i overlappen) og du ber om 30°, går rotoren til 390° i stedet for å gå 370° tilbake; fra 350° mot 10° går den via nord og stopper på 370°. Gjelder GS-232, SPID, EasyComm og Hamlib (sjekk at modellen godtar mer enn 359°). **Endestopp i sør** er for rotorer som passerer nord. YA-ROT, PstRotator og den eksterne serveren håndterer dreieområdet selv.
+**Dreieområde og overlapp.** Start og slutt på dreieområdet er som standard 0 og 360°. Noen rotorer dreier forbi en full runde, opptil 450° (f.eks. Yaesu G-450/G-800/G-1000 med GS-232, mange SPID): med **Slutt på dreieområdet** over 360 tar programmet **korteste vei** fra nåværende posisjon. Står antennen på 400° (altså 40° i overlappen) og du ber om 30°, går rotoren til 390° i stedet for å gå 370° tilbake; fra 350° mot 10° går den via nord og stopper på 370°. Gjelder GS-232, SPID, EasyComm og Hamlib (sjekk at modellen godtar mer enn 359°). **Nord-passerende (endestopp i sør)** er for rotorer som passerer nord; overlappen deres ligger i sør og skrives i **Overlapp i sør** (SPID, EasyComm og Hamlib; ikke GS-232). Den veiledede kontrollen spør om endestopp, overlapp og sektorer for hver rotor, og har **Test: drei 10°**, som bare starter med klikket. YA-ROT, PstRotator og den eksterne serveren håndterer dreieområdet selv.
 
 ### SO2R: OTRSP-enhet
 
@@ -1258,32 +1453,43 @@ Under en test er RBN-strømmen på hundrevis av spotter i minuttet: bruk heller 
 
 ### Bandmap
 
-Panelet **Bandmap e cluster** (Bandmap og cluster) viser spotter på gjeldende bånd fra de siste 30 minuttene (høyst 200) på frekvensen deres, på en loddrett linjal som i QARTest:
+Panelet **Bandmap e cluster** (Bandmap og cluster) viser spotter på gjeldende bånd på frekvensen deres, uten grense for antallet (en spot forsvinner bare når den utløper, som standard etter 30 minutter), på en loddrett linjal som i QARTest:
 
 - **linjal til venstre** med frekvensene; **klikk på linjalen**: radioen går til den frekvensen (verktøytipset under musen viser hvor);
 - **oransje linje**: radioens frekvens; bandmappet følger den;
+- **merket «CQ»** med en stiplet linje (bare HF): der du kalte CQ; et klikk går tilbake dit i RUN, som Ctrl+Q;
+- **svakt merke «non chiamata»** (ikke kalt opp): en stasjon som er skrevet i S&P og forlatt før du kalte den opp (kapittel 5). Den går ikke til clusteret;
 - **musehjul**: blar gjennom båndet; **Ctrl + musehjul** eller knappene **+ / −** i tittelen: zoom (valget huskes);
 - etiketter nær hverandre overlapper ikke: de flytter seg en linje ned, med en strek som peker på den virkelige frekvensen;
 - i alle automatiske layouter er bandmappet den første kolonnen til venstre;
 - **Ctrl+A**: viser eller skjuler bandmappet (i den store layouten lukkes kolonnen og loggen blir bredere);
-- i **Impostazioni › Rete…** (Innstillinger › Nettverk…), delen **Band map**: **rekkefølgen** (stigende eller synkende frekvenser ovenfra og ned) og de **ledige områdene**: hvis boksen er krysset av, farges de delene av båndet som ligger minst 500 Hz (CW, RTTY, digitale) eller 3,5 kHz (SSB, AM, FM) fra enhver spot med den valgte fargen (som standard gjennomsiktig grønn, #3338B000); begge verdiene endres der. De beregnes bare ut fra spottene som er mottatt: et område uten spotter er ikke nødvendigvis ledig på lufta;
+- i **Impostazioni › Rete…** (Innstillinger › Nettverk…), delen **Band map**: **rekkefølgen** (stigende eller synkende frekvenser ovenfra og ned) og de **ledige områdene**: hvis boksen er krysset av, farges de delene av båndet som ligger minst 500 Hz (CW, RTTY, digitale) eller 3,5 kHz (SSB, AM, FM) fra enhver spot med den valgte fargen (som standard gjennomsiktig grønn, #3338B000); begge verdiene endres der. De beregnes bare ut fra spottene som er mottatt: et område uten spotter er ikke nødvendigvis ledig på lufta. På VHF og UHF regnes ikke fyrsegmentene med, heller ikke det som ligger utenfor båndet (146 MHz på 2 m) og, i telefoni, den nedre delen med CW og EME (under 144,150). Fra 50 MHz og opp, i telefoni, avhenger avstanden av styrken som vises i spekteret: 3 kHz fra svake stemmer, opptil 10 kHz fra svært sterke. Hvis den automatiske CQ-en starter nær anropsfrekvensen (f.eks. 144,300), vises en advarsel, men CQ-en starter likevel. I den samme delen velger du **hvor lenge spottene blir stående**, fra 5 til 240 minutter: én varighet for dem som er skrevet av mennesker (cluster og chat), og én for de automatiske (RBN og skimmere), som standard 30 og 30. Den samme varigheten gjelder for panadapteren. Blir band map for full med RBN, setter du den andre ned;
 
 - farger som i N1MM: i grønt de som er verdt minst to forskjellige multiplikatorer, i rødt de som er verdt én, i lyseblått de nye, i grått gjennomstreket dublettene; i matt grått (ikke gjennomstreket) stasjonene reglene ikke lar deg kjøre (ARRL DX fra Italia: de som ikke er W/VE). De forblir synlige, teller som opptatte frekvenser i de ledige områdene for CQ, og Ctrl+Opp/Ned hopper over dem; statusen beregnes på nytt mot loggen ved hver endring, per bånd og per modus; Multiplikatorer er uthevet: kallesignal på hel grønn eller rød bakgrunn.
 - **kommentaren i spotten teller**: programmet leser ut verdiene i utvekslingen som den åpne testen trenger, og bruker dem til å avgjøre om spotten er en multiplikator. Det gjenkjenner IOTA-referanser («IOTA EU-123», «EU123», «EU-123 Isle of X»), lokatorer («JN61FW»; med to lokatorer i formen «IO91<ES>JN70» gjelder den andre, den spottede stasjonens), CQ-soner («Z14», «zone 14», «CQZ 14») og ITU-soner («ITU 28»), kodene i testens lister (provinser, amerikanske delstater, VE-provinser, seksjoner…) når det bare er én i kommentaren eller nøkkelordet står der («PROV NA», «STATE IN», «DOK P03»). Vanlige ord som ligner koder (IN, OR, ME, NA, TO…) gjelder bare etter nøkkelordet. Det en spot har sagt, forblir kjent for stasjonen også når det kommer en senere spot uten kommentar (f.eks. fra RBN); sier kommentaren ingenting, gjelder loggen, call history, landet (IOTA) og de kjente lokatorene;
 - i IOTA-tester står den leste referansen ved siden av kallesignalet; er multiplikatoren allerede kjørt i spottens modus, men mangler i den andre modusen på samme bånd, vises **→SSB** (eller **→CW**), og når spotten kommer, en kort melding nederst («Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB»). Dette gjelder alle tester der multiplikatorene teller per modus;
 - spotter på bånd utenfor testen tas ikke med; spotter i moduser utenfor testen vises ikke (modusen er den som er oppgitt i spotten, ellers utledes den fra frekvensen);
-- **klikk** på en spot: QSY, kallesignal i feltet og bytte til S&P, som N1MM;
-- **Ctrl+↑ / Ctrl+↓**: forrige eller neste spot på båndet, dubletter og spotter skjult av filtrene hoppes over;
-- **under sending** (CW-, RTTY- eller talemelding, CW-tastatur, PTT lukket, eller radioen som sier den er i TX) gjelder: klikk på spotter og linjal, Ctrl+↑/↓, klikk på etiketter og spekteret i panadapteren og QSY bedt om av VHF-modulen **flytter ikke radioen**: bare varselet «In trasmissione: QSY bloccato» (Sender: QSY sperret) vises. Slik endrer ikke et uoppmerksomt klikk frekvensen (og forsterkerens eller banddekoderens bånd) mens det går ut RF.
+- **bare én plass**: av en stasjon blir bare den siste spotten per bånd og modus stående; ligger to spotter innenfor 1 kHz, gjelder den mest nøyaktige frekvensen. Usikre spotter («forse …» (kanskje …)) har ikke multiplikatorenes fylte bakgrunn;
+- **klikk** på en spot: QSY, kallesignal i feltet og overgang til S&P, som N1MM. Radioen tar også **spottens modus**, hvis spotten oppgir den, hvis testen har bare én modus, eller hvis frekvensen ligger i en tydelig del av båndet (20 m: CW opp til 14070, SSB fra 14112; 144, 432 og 1296 MHz: CW under ,150, SSB derfra og opp), og bare hvis testen omfatter den; i de usikre delene endres ikke modusen;
+- **split og RIT** slås av når du går til en spot, skriver en frekvens eller bytter bånd; dreier du VFO-en, blir de stående. Hvis kommentaren sier hvor stasjonen lytter («UP 2», «DN 1», «QSX 14205»), viser spotten det, og **et nytt klikk på den samme spotten slår på split** på den frekvensen. «UP» uten tall betyr 1 kHz i CW og digitale moduser, 5 kHz i telefoni;
+- **Ctrl+↑ / Ctrl+↓**: forrige eller neste spot på båndet; dubletter, «forse …»-spotter (kanskje …) og spotter skjult av filtrene hoppes over;
+- **høyreklikk** på en spot: fjern den, eller **… è di…** (… er fra…) for å gi stasjonen riktig land (kapittel 5);
+- **under sending** (CW-, RTTY- eller talemelding, CW-tastatur, PTT lukket, eller radioen som sier den er i TX, også med mikrofonens PTT eller pedalen) gjelder: klikk på spotter og linjal, Ctrl+↑/↓, klikk på etiketter og spekteret i panadapteren og QSY bedt om av VHF-modulen **flytter ikke radioen**: bare varselet «In trasmissione: QSY bloccato» (Sender: QSY sperret) vises. Slik endrer ikke et uoppmerksomt klikk frekvensen (og forsterkerens eller banddekoderens bånd) mens det går ut RF. Også lytterunden og den automatiske dreiingen stopper. Hvis radioen alltid ser ut til å sende, slår du av **Trasmissione letta dalla radio** (Sending lest fra radioen) (kapittel 15).
 
 **Filtre.** Knappen **Filtri** (Filtre) i tittelen på band map åpner en meny; valgene huskes fra start til start og gjelder også etikettene i panadapteren (og panadapteren i VHF-modulen) og Ctrl+↑/↓:
 
 - **Vis kjørte stasjoner på frekvensen deres**: stasjoner kjørt i S&P blir stående i band map der du kjørte dem, så lenge som valgt i **Behold kjørte stasjoner i** (standard 1 time). Hvis en spot fra cluster plasserer dem et annet sted, flyttes de straks. QSO-er kjørt i Run merkes ikke: der er frekvensen din;
 - **Merk stemmer sett på panadapteren (SSB?)**: se panadapteren;
+- **Stemmer der det er en kjørt stasjon: i grått («kanskje…») og hoppes over med Ctrl+Opp/Ned**: på som standard;
 - **Forkast FT8- og FT4-spotter**: på som standard, fjerner spottene som FT8-skimmere i noen cluster sender i titalls på samme frekvens. De gjenkjennes på modus, kommentar eller frekvens. Gjelder ikke hvis du kjører FT8 eller FT4 eller en rent digital test;
 - **Nascondi i doppi** (Skjul dubletter);
 - **Nascondi i già collegati (banda e modo)** (Skjul allerede kjørte (bånd og modus)): også stasjoner som reglene ville latt deg kjøre igjen;
 - **Solo moltiplicatori** (Bare multiplikatorer);
+- **Skjul lenger unna enn 800 km (fra 50 MHz og opp)**: av som standard; avstanden i km endres i **Innstillinger › Nettverk…**. Stasjoner uten kjent lokator blir stående, og det gjør også de som har skrevet til deg i chatten eller har en sked med deg;
+- **Bare én plass per stasjon, bånd og modus; hopper over spotter med «kanskje…»**: på som standard;
+- **Når du går til en spott, settes radioen i spottens modus (CW, SSB, RTTY)**: på som standard;
+- **Ved stasjonsskifte slås split og RIT av, og split foreslås for spotter med «UP»**: på som standard;
+- **Skimmere: også de som er i QSO**: om også stasjonene som skimmeren på denne PC-en hører svare en annen stasjon uten å kalle CQ, skal vises. Det velges for seg **på HF** (av som standard) og **fra 50 MHz og opp** (på som standard);
 - **Punti minimi** (Minimum poeng): bare spotter som ville vært verdt minst så mange poeng (stasjoner som ikke kan kjøres, forsvinner);
 - **kildene**: spotter fra cluster, RBN og skimmer i cluster, skimmer på denne PC-en, ON4KST-chat (bare panadapter);
 - **Mostra tutto** (Vis alt) fjerner filtrene.
@@ -1293,15 +1499,15 @@ Med et filter på er knappen i fet skrift og viser hvor mange spotter den skjule
 
 Uten cluster sier panelet «Cluster non collegato: Impostazioni › Rete.» (Cluster ikke tilkoblet: Innstillinger › Nettverk.).
 
-**Sende en spot.** Makroen `{SPOT}` (standard CW F10) sender `DX frequenza nominativo` (DX frekvens kallesignal) for kallesignalet i feltet.
+**Sende en spot.** Makroen `{SPOT}` (som standard CW F10) sender `DX frequenza nominativo` (DX frekvens kallesignal) for kallesignalet i feltet. **Alt+F3** gjør det samme; med tomt felt sender den den siste QSO-en som er kjørt her, med **dens egen** frekvens, hvis den er under 10 minutter gammel. **Ctrl+Alt+F3** melder deg selv: i tester der programmet vet at det er forbudt, ber det først om bekreftelse (**Manda lo stesso** (Send likevel) eller **Annulla (Esc)** (Avbryt (Esc))); i de andre kontrollerer du reglene selv.
 
 ### Båndåpninger (fra spotter)
 
-**Vis › Båndåpninger (fra spotter)…** viser for hvert HF-bånd og kontinent hvor mange ulike stasjoner som er hørt fra ditt kontinent de siste 10 minuttene, og utviklingen de siste 3 timene. Med minst 5 stasjoner utheves båndet: det er åpent. Et klikk på båndet setter radioen dit. Clusteret må være tilkoblet, helst med RBN.
+**Vis › Båndåpninger (fra spotter)…** viser for hvert HF-bånd på denne plassen og hvert kontinent hvor mange ulike stasjoner som er hørt fra ditt kontinent de siste 10 minuttene, og utviklingen de siste 3 timene. Med minst 5 stasjoner utheves båndet: det er åpent. Et klikk på båndet setter radioen dit. Clusteret må være tilkoblet, helst med RBN.
 
 ### Hvor jeg høres (RBN)
 
-**Vis › Hvor jeg høres (RBN)…** viser hvilke skimmere som hører CQ-en din: for hvert bånd og kontinent hvor mange det er de siste 15 minuttene, medianstyrken og utviklingen de siste 3 timene. Under står listen over skimmerne, sterkeste først. Den hjelper deg å velge bånd og antenne, eller å se om det lønner seg å bytte frekvens. Skimmere hører bare CW og RTTY, og det trengs en cluster-node som sender RBN-spotter.
+**Vis › Hvor jeg høres (RBN)…** viser hvilke skimmere som hører CQ-en din: for hvert bånd på denne plassen og hvert kontinent hvor mange det er de siste 15 minuttene, medianstyrken og utviklingen de siste 3 timene. Under står listen over skimmerne, sterkeste først. Den hjelper deg å velge bånd og antenne, eller å se om det lønner seg å bytte frekvens. Skimmere hører bare CW og RTTY, og det trengs en cluster-node som sender RBN-spotter.
 
 ## 12. Multi-operatør
 
@@ -1310,11 +1516,37 @@ Flere kopier av YA-CONTEST i et nettverk deler loggen, med sendings-interlock. D
 1. Alle plassene åpner samme test.
 2. På én plass: **Collega più postazioni** (Koble sammen flere plasser) slått på, **Questa postazione** (Denne plassen) = principale (hovedplass).
 3. På de andre: secondaria (sekundær), med **Indirizzo della principale** (Hovedplassens adresse, f.eks. 192.168.1.10).
-4. **Nome della postazione** (Plassens navn) forskjellig på hver (f.eks. RUN1, MULT; tomt = PC-ens navn).
+4. **Nome della postazione** (Plassens navn) forskjellig på hver (f.eks. RUN1, MULT; tomt = PC-ens navn). Hvis to PC-er har samme navn, blir den andre avvist med en melding som sier at navnet må endres.
 5. Samme **Porta TCP** (TCP-port, standard 12070) og samme **Parola segreta** (Hemmelig ord) på alle.
 6. **Trasmettitore** (Sender): 1 (run) eller 2 (mult / TX2).
 
-QSO-ene fra hver plass kommer inn i de andres logg; endringer og slettinger også. En logg som allerede er fylt, starter med den første synkroniseringen. Tilkoblingens status og mottatte chatmeldinger vises i linjen nederst. Ved siden av loggen ligger filen `.multiop.json` med delingens status. I tester med løpenummer blir nummeret **reservert hos hovedstasjonen** når du sender utvekslingen (på fone når du går fra kallesignalet til utvekslingen): det er dette som havner i loggen, og to operatører sender aldri det samme. Hvis QSO-en ikke fullføres, blir nummeret et hull i rekken. Hvis hovedstasjonen ikke svarer, sier et varsel at telleren på den aktuelle PC-en brukes.
+QSO-ene og QTC-ene fra hver plass kommer inn i de andres logg; endringer og slettinger også. En logg som allerede er fylt, starter med den første synkroniseringen. Tilkoblingens status vises i linjen nederst. Ved siden av loggen ligger filen `.multiop.json` med delingens status. I tester med løpenummer blir nummeret **reservert hos hovedplassen** når du sender utvekslingen (i telefoni når du går fra kallesignalet til utvekslingen): det er dette som havner i loggen, og så lenge nettverket virker, sender to operatører aldri det samme. Hvis QSO-en ikke fullføres, blir nummeret et hull i rekken. Hvis hovedplassen ikke svarer, sier et varsel at telleren på den aktuelle PC-en brukes.
+
+**Forskjellig logg.** Hvis loggen på en sekundær plass har et annet kallesignal, eller QSO-er mer enn 3 timer unna dem i nettverket, utveksles ingen QSO-er før du velger: **Log nuovo vuoto** (Ny tom logg: den fylles med QSO-ene i nettverket; den nåværende blir liggende i arkivet), **Unisci** (Slå sammen: de to loggene blir til én, for alle) eller **Annulla** (Avbryt: plassen forblir frakoblet; **Collega** (Koble til), i stripen øverst, prøver igjen). En prøvelogg laget kort tid før testen kan se lik ut: kontroller selv.
+
+**PC-enes klokke.** Hvis klokken på en plass og klokken på hovedplassen skiller seg med mer enn 2 sekunder, vises en advarsel. Klokkene endres ikke: synkroniser dem i operativsystemet.
+
+**CLEARLOG og slettinger.** I nettverk er det bare én logg. **CLEARLOG** kan bare gis fra hovedplassen og tømmer loggen på alle plassene, etter at det er laget en kopi av den (kapittel 16). Også en QSO slettet med Del forsvinner fra alle: er den logget på en annen plass, sier spørsmålet hvilken.
+
+### Plasser i nettverket og meldinger (Alt+J)
+
+**Visualizza › Postazioni in rete e messaggi…** (Vis › Plasser i nettverket og meldinger…) (**Alt+J** eller **Alt+I**, som også lukker det) åpner et vindu som viser hva hver plass gjør: operatør, bånd, frekvens, modus, RUN eller S&P, antall QSO-er, siste QSO og båndene den kan bruke (kolonnen **Sue bande** (Plassens bånd)). Din egen linje er uthevet; den gule prikken er hos den som sender. Hvis en annen plass har valgt bånd som også er dine, sier en stripe øverst det: **Va bene così** (Det er greit) fjerner den. Den blokkerer ingenting.
+
+- **Meldinger.** Skriv nederst og trykk **Enter**: markøren går tilbake til kallesignalet. **Alt+G** tar deg rett til skrivefeltet. I **A:** (Til) velger du **tutti** (alle) eller én enkelt plass, også med et klikk på linjen dens. Stjernen markerer meldinger som bare er skrevet til deg.
+- **Passa nominativo** (Gi videre kallesignal) sender kallesignalet i feltet, frekvensen og modusen til den valgte plassen. Mottakeren får knappen **Vai a …** (Gå til …) og spotten i sin egen band map.
+- Når det kommer en melding, vises vinduet av seg selv, og markøren blir stående i kallesignalet. Hvis du slår av **Compare da sola quando arriva un messaggio** (Vises av seg selv når det kommer en melding), står meldingen i linjen nederst når vinduet er lukket.
+
+Meldingene beholdes så lenge programmet er åpent.
+
+### Hvis hovedplassen stopper
+
+Etter 5 sekunder uten svar vises stripen «Rete caduta dalle …» (Nettverket nede siden kl. …) øverst på de sekundære plassene. Alle fortsetter å logge på sin egen PC.
+
+1. På **bare én PC** trykker du **Diventa principale** (Bli hovedplass) og bekrefter: fra da av er det den som gir løpenumre og sendetillatelser.
+2. De andre plassene i det samme lokalnettet kobler seg til den av seg selv, og QSO-ene slås sammen uten duplikater. Med VPN, eller hvis brannmuren blokkerer kunngjøringene (UDP, samme nummer som TCP-porten), endrer du **Indirizzo della principale** (Hovedplassens adresse) for hånd i **Impostazioni › Rete…** (Innstillinger › Nettverk…).
+3. Når den gamle hovedplassen er tilbake, spør den hva den skal gjøre: **Diventa secondaria** (Bli sekundær) eller **Resta principale** (Forbli hovedplass).
+
+Løpenumre sendt fra to plasser mens nettverket var nede, blir meldt (**Vedi** (Vis) viser listen), men aldri endret: det er dem motstasjonene har tatt ned. Stripen om at nettverket er nede, slås av i **Impostazioni › Rete… › Rete caduta** (Innstillinger › Nettverk… › Nettverket nede).
 
 ### Senderegler
 
@@ -1322,20 +1554,66 @@ Med **Regole di trasmissione** (Senderegler) satt til «Automatica (dal contest 
 
 | Klasse | Test | Regler |
 |---|---|---|
-| single-op | alle | Multi-Single (10 minutter): ett signal om gangen |
-| MULTI-OP, LIMITED eller UNLIMITED | alle | uten begrensninger (multi-multi): ett signal per bånd |
-| MULTI-OP, TWO | CQ WW, CQ WPX | testens Multi-Two: to signaler på forskjellige bånd, 8 båndskifter per klokketime per sender |
-| MULTI-OP, TWO | andre | generell Multi-Two (8 skifter/time per TX) |
-| MULTI-OP, ONE | CQ WW, CQ WPX, ARRL DX | Multi-Single med multstasjon på et annet bånd bare for nye multiplikatorer, 10-minuttersregelen |
-| MULTI-OP, ONE | IARU HF, WAE, All Asian | ett signal om gangen, 10 minutter per bånd, ingen multstasjon |
+| single-op | alle | ett signal om gangen; båndskifter bare begrenset hvis klassen gjør det (f.eks. EUHFC: 10 skifter av bånd og modus per time) |
+| MULTI-OP, LIMITED eller UNLIMITED | alle | ett signal per bånd |
+| MULTI-OP, TWO | CQ WW, CQ WPX, WW Digi, Russian DX, OK-OM DX | to signaler på forskjellige bånd, høyst 8 båndskifter per time per sender |
+| MULTI-OP, TWO | ARRL DX | som over, med 6 skifter per time |
+| MULTI-OP, TWO | IARU HF | to signaler på forskjellige bånd |
+| MULTI-OP, ONE | CQ WW CW og SSB, All Asian, ARI DX, Russian DX, SAC | run pluss mult-stasjon på et annet bånd, bare nye multiplikatorer; 10 minutter per bånd |
+| MULTI-OP, ONE | CQ WW RTTY | run pluss mult-stasjon på et annet bånd, bare nye multiplikatorer; høyst 8 båndskifter per time per sender |
+| MULTI-OP | WAE | run pluss mult-stasjoner på andre bånd, bare nye multiplikatorer; 10 minutter per bånd bare for run-stasjonen |
+| MULTI-OP, ONE | CQ WPX, ARRL DX | ett signal om gangen, høyst 10 båndskifter per time |
+| MULTI-OP, ONE | IARU HF | ett signal om gangen, 10 minutter per bånd |
 | MULTI-OP, ONE | WW Digi | ett signal om gangen, høyst 8 båndskifter per time |
-| MULTI-OP, ONE | andre | Multi-Single (10 minutter) |
+| MULTI-OP, ONE | ARRL 10 m | ett signal om gangen |
 
-Vinduet sier hvilken regel som gjelder for den åpne testen. De andre valgene i listen tvinger fram et bestemt regelverk.
+De andre testene følger sin egen definisjon. Vinduet sier hvilken regel som gjelder for den åpne testen. De andre valgene i listen tvinger fram et bestemt regelverk.
 
-Før hver sending (makro, tale, TUNE, CW-tastatur) ber plassen om tillatelse; hvis reglene ikke tillater det, starter ikke sendingen, og linjen nederst sier hvorfor. TX2-plassen sender bare hvis gjeldende kallesignal er en ny multiplikator, der regelen krever det.
+Før hver sending (makro, tale, TUNE, CW-tastatur) ber plassen om tillatelse; hvis reglene ikke tillater det, starter ikke sendingen, og linjen nederst sier hvorfor. Mult-stasjonen sender bare hvis gjeldende kallesignal er en ny multiplikator, der regelen krever det.
 
-> ⚠ Advarsel: Reglene for ARRL DX, WAE, All Asian og WW Digi er i koden merket som at de må kontrolleres mot gjeldende regelverk.
+**TX forbudt.** Når regelen ikke lar deg sende, blinker et rødt felt over loggen med den gule teksten **TX VIETATO** (TX forbudt), årsaken og hvor lenge det er igjen: «20 m libera alle 18:32 · mancano 4:10» (20 m ledig kl. 18:32 · 4:10 igjen), «cambi finiti: libera alle …» (skiftene er brukt opp: ledig kl. …), «stazione mult: solo nuovi moltiplicatori» (mult-stasjon: bare nye multiplikatorer), «è la banda della run» (det er run-stasjonens bånd), eller hvilken plass som sender. CW, RTTY, digitale moduser, talemeldinger og TUNE er blokkert, også hvis nettverket faller ut; **mikrofonen er det ikke**: i telefoni bestemmer du selv. En QSO kjørt mens regelen forbød det, blir stående i loggen og havner blant dem som bør kontrolleres (kapittel 5). Feltet slås av i **Impostazioni › Rete… › TX VIETATO** (Innstillinger › Nettverk… › TX forbudt); blokkeringen består.
+
+**Én operatør, to PC-er og to radioer.** Meldingen i en QSO stopper CQ-en på den andre radioen, også den automatiske; trykk F1 for å ta den opp igjen. Hvis den andre holder på å sende meldingen i en QSO, venter din og starter av seg selv når den er ferdig, høyst i 30 sekunder; **Esc** fjerner den. Her fører ikke signalet fra den andre radioen til at **TX VIETATO** (TX forbudt) vises.
+
+**Flere operatører på samme bånd.** QSO-en går foran CQ-en. Hvis en annen plass er i QSO, stopper din automatiske CQ, sendelinjen sier hvem det ventes på («CQ: aspetto, POSTO2 è in QSO con DL1ABC» (CQ: venter, POSTO2 er i QSO med DL1ABC)), og deretter fortsetter den av seg selv. Den andres QSO gjelder så lenge plassen har kallesignalet i feltet, og i 45 sekunder etter dens siste sending. F1 trykket for hånd, uten automatisk CQ, starter med en gang. Slås av i **Impostazioni › Rete… › CQ automatico e QSO degli altri** (Innstillinger › Nettverk… › Automatisk CQ og de andres QSO-er).
+
+**Hvem som kjørte QSO-en.** Skriv **RUN** eller **MULT** i kallesignalfeltet for å si om denne PC-en er sender 1 eller 2. Også med bare én PC gjelder de for QSO-ene som følger, hvis klassen har to signaler. Nummeret går i den siste kolonnen i Cabrillo og rettes i **Modifica QSO** (Rediger QSO).
+
+> ⚠ Advarsel: Reglene kommer fra testdefinisjonene, og regelverkene endres fra år til år: kontroller dem før testen. Multi-operatør er bare prøvd med simuleringer, ikke med to virkelige PC-er i nettverk: gjør en prøve før testen.
+
+### IAC i gruppe: flere operatører, hver med sitt eget kallesignal
+
+I IAC brukes hvert kallesignal bare av innehaveren. En gruppe kan kjøre med én enkelt logg, fra samme PC eller fra flere PC-er i nettverk: hver operatør har sine egne dubletter, bonuser, poeng og EDI-filer. Med et seksjonskallesignal (IQ) forblir loggen felles, med operatørene i operatørfeltet.
+
+**Operatørene.** I **Impostazioni › Operatori, ognuno col suo nominativo…** (Innstillinger › Operatører, hver med sitt eget kallesignal…) trykker du **Aggiungi un operatore** (Legg til en operatør) og skriver kallesignal, lokator, watt, navn, e-post, PClub (koden for ARI-seksjonen, 3 tegn) og, hvis det trengs, underklassen. Står lokator og watt tomme, gjelder de til loggens innehaver. Øverst står reglene du bør kjenne før du begynner. Retter du et kallesignal, endres det også i QSO-ene operatøren allerede har kjørt, her og på de andre plassene. En ny logg begynnes av innehaveren.
+
+**Bytte operatør.** Klikk på kallesignalet ved siden av **Operatore:** (Operatør:), under feltene, og velg hvem som kjører nå; eller skriv **OPON** og Enter. Fra da av er kallesignal, lokator og effekt operatørens egne i meldingene, i QSO-ene og i poengsummen. I loggen sier kolonnen **Operatore** (Operatør) hvem hver QSO tilhører. Når loggen åpnes igjen, fortsetter den med den som kjørte sist.
+
+**Flere PC-er i nettverk.** Hver QSO tilhører fortsatt den som kjørte den. Men **operatørenes data går ikke over nettverket**: kallesignal, lokator og resten må skrives på hver PC. Hvis det kommer en QSO fra en operatør som ikke finnes der, vises **⚠ NOMINATIVO: da completare** (⚠ KALLESIGNAL: må fullføres) på linjen **Operatore** (Operatør): klikk, kontroller kallesignal og lokator, og trykk **OK**. Operatørens QSO-er teller ikke for de andre; så lenge lokatoren er tom, regnes km fra innehaverens. Står det «?» i stedet for kallesignalet, skriver du hvem som har kjørt de QSO-ene.
+
+**Kopier fra forrige logg.** Lager en liste, **logger ingen QSO-er**: reglene krever at hver operatør virkelig kjører sine egne.
+
+- Listen viser stasjonene som den forrige operatøren, eller en annen du velger, har kjørt på det båndet og i den runden.
+- Et klikk på en stasjon, eller **Alt+D** for den første, setter kallesignalet og lokatoren i feltene, til bekreftelse. Frekvensen endres ikke, og ingenting sendes.
+- Kall opp stasjonen og kjør QSO-en: den går i loggen med Enter, med sin egen rapport og sin egen tid. Deretter forsvinner stasjonen fra listen.
+
+**Én EDI per operatør og per bånd.** **File › Prepara i log EDI per l'invio…** (Fil › Klargjør EDI-logger for innsending…) skriver alle på én gang; med **File di:** (Filer for:) velger du hvem du vil se kontrollen for. Hver operatør sender inn sine egne. Underklassen (NEWBIE, PORTATILE) går i filens merknader. Hvis du importerer EDI-, Cabrillo- eller ADIF-filen til en operatør som ikke finnes i loggen, kommer vedkommende med i gruppen med QSO-ene sine; for Cabrillo og ADIF spør programmet først (**Aggiungi e importa** (Legg til og importer)). Kontroller deretter dataene blant operatørene.
+
+**Hva som går ut, og med hvilket kallesignal.** En QSO går bare ut med kallesignalet til den som kjørte den. Der tjenesten bare holder ett kallesignal, utelates de andre QSO-ene, og et varsel sier hvor mange det er.
+
+| Utgang | QSO-er som sendes | Kallesignal |
+|---|---|---|
+| LoTW, og QRZ fra sendevinduet | de til den som kjører nå; for de andre bytter du operatør og gjentar | den som kjører, med sin egen Station Location og sin egen QRZ-nøkkel |
+| QRZ, mens du kjører | innehaverens | innehaveren |
+| Club Log | de til én enkelt operatør | det som er skrevet i **Nominativo del log** (Loggens kallesignal); er det tomt, innehaveren |
+| QLog, ADIF, CSV, QSL-etiketter | alle | hver sitt eget |
+| UDP-sendeveier | alle; har veien et **nominativo di stazione** (stasjonskallesignal), bare dets egne | hver sitt eget |
+| Cabrillo og sammendrag | de til den som kjører nå | den som kjører |
+| EDI | alle, én fil per operatør og per bånd | hver sitt eget |
+| Nettbasert poengsum | poengsummen til den som kjører nå | den som kjører |
+| Kopi til stasjonsloggen | de med kallesignalet til den loggen | stasjonsloggens |
+
+> ℹ Merk: En advarsel vises hvis kallesignalet ditt har /QRP, /P eller /M, eller hvis du i gruppe er i CW eller digitalt: reglene forbyr det, programmet blokkerer ikke. Aldri to operatører i sending samtidig. Linjen **Operatore** (Operatør) slås av med **Operatori in gruppo** (Operatører i gruppe) (kapittel 15).
 
 ## 13. Nettverk: Club Log, QRZ, QLog, nettbasert poengsum, WSJT-X
 
@@ -1357,11 +1635,11 @@ Alt i **Impostazioni › Rete…** (Innstillinger › Nettverk…); med OK start
 | WSJT-X ADIF | stasjonslogger som mottar QSO-er fra WSJT-X (f.eks. Log4OM på 2237), andre logginstanser | som meldingen «Logged ADIF» fra WSJT-X |
 | ADIF | logger som tar imot en QSO i ADIF via UDP | ren ADIF-tekst |
 
-**nominativo di stazione** (stasjonskallesignal) for en vei erstatter ditt eget på den veien: det brukes for en Award på HamAward, som vil ha spesialstasjonens kallesignal. Som standard finnes to veier: HamConnect/N1MM og stasjonsloggen på 2237 (av).
+**nominativo di stazione** (stasjonskallesignal) for en vei erstatter ditt eget på den veien: det brukes for en Award på HamAward, som vil ha spesialstasjonens kallesignal. I gruppe i IAC sender veien derimot bare QSO-ene med det kallesignalet (kapittel 12). Som standard finnes to veier: HamConnect/N1MM og stasjonsloggen på 2237 (av).
 
 > ⚠ Advarsel: Ikke send en vei til samme port som YA-CONTEST mottar fra WSJT-X på: to programmer på samme maskin kan ikke lytte på samme port (unntatt med multicast). YA-CONTESTs egne QSO-er som kommer tilbake, ignoreres uansett.
 
-**WSJT-X / JTDX / MSHV / NBMODES** (standard av, port 2237): dekodingene vises i Testo ricevuto (Mottatt tekst), QSO-er logget av WSJT-X kommer automatisk inn i loggen («Registrato da …», Logget av …), med den dekodede lokatoren hvis utvekslingen ikke inneholder den; samme QSO som kommer to ganger, forkastes. Modusen følger WSJT-X. Hvis porten allerede brukes av et annet program (JTAlert, GridTracker, en annen logger), bruk **Indirizzo multicast** (Multicastadresse) 224.0.0.1, den samme i WSJT-X (Settings › Reporting › UDP Server): da mottar alle.
+**WSJT-X / JTDX / MSHV / NBMODES** (standard av, port 2237): dekodingene vises i Testo ricevuto (Mottatt tekst), QSO-er logget av WSJT-X kommer automatisk inn i loggen («Registrato da …», Logget av …), med den dekodede lokatoren hvis utvekslingen ikke inneholder den; samme QSO som kommer to ganger, forkastes. Modusen følger WSJT-X bare hvis radioen står i DATA, eller hvis det ikke er noe CAT; i CW, SSB og FM gjelder fortsatt radioens. I tester uten telefoni følger den WSJT-X også i SSB. Uten CAT er det WSJT-X som oppgir båndet: 28,074 MHz er 10 meter, eller 144 MHz hvis den transverteren finnes i **Tabella per banda…** (Tabell per bånd…) og testen bare er VHF. Hvis testen ikke tillater den modusen, går ikke QSO-en i loggen: den blir i loggen til WSJT-X, og en melding sier det. Hvis porten allerede brukes av et annet program (JTAlert, GridTracker, en annen logger), bruk **Indirizzo multicast** (Multicastadresse) 224.0.0.1, den samme i WSJT-X (Settings › Reporting › UDP Server): da mottar alle.
 
 ### Nettbasert poengsum
 
@@ -1394,27 +1672,31 @@ Noen tester har forskjellige navn fra server til server, og YA-CONTEST tilpasser
 
 **Feil og nye forsøk.** Linjen viser et varsel bare når utfallet endrer seg. Varslene er på italiensk: kallesignal eller passord ikke godtatt, testen stengt eller ikke gjenkjent, klasse avvist, server ikke tilgjengelig. Uten nettverk, eller med serveren midlertidig ute av drift, prøves sendingen igjen etter 1, 2, 4 … minutter, aldri oftere enn det valgte intervallet. Feil som ikke løser seg selv, som et feil passord eller en stengt test, prøves igjen først ved neste intervall. Bare den siste poengsummen teller: mellomliggende som ikke ble sendt, forkastes. **Ultimo invio** (Siste sending) viser utfallet, og **Invia ora** (Send nå) sender med en gang, med innstillingene som allerede er lagret.
 
+**Når den sendes.** Poengsummen sendes av seg selv under testen og i inntil 6 timer etter slutten. Hvis du åpner loggen igjen senere for å rette den, sendes ingenting mer; **Invia ora** (Send nå) sender den likevel, én gang. Hvis programmet ikke kjenner testens datoer, sendes den alltid.
+
 > ℹ Merk: Sammenlignet med tidligere versjoner har sendingen gått over til formatet som contestonlinescore.com dokumenterer: rå XML med kallesignal og passord. Før ble et skjemafelt sendt uten autentisering. Hvis du hadde slått på **Invia il punteggio** (Send poengsum), blir valget stående og gjelder for alle tester. Ved første oppstart minner et varsel deg om å legge inn COSB-kallesignal og -passord. Hvis den var av, forblir den av.
 
 > ⚠ Advarsel: Noen regler begrenser hva en NON-ASSISTED stasjon kan se på under testen. ContestScope skjuler for eksempel bånddetaljene etter den oppgitte klassen. Sjekk reglene for testen.
 
 ### Sikkerhetskopi
 
-**Cartella di copia (anche cloud)** (Kopimappe (også sky)): for eksempel mappen til OneDrive eller Dropbox. Loggen kopieres for hver 10. QSO og hvert 10. minutt.
+**Cartella di copia (anche cloud)** (Kopimappe (også sky)): for eksempel mappen til OneDrive eller Dropbox, eller en minnepinne. Loggen kopieres for hver 10. QSO og hvert 10. minutt til en ny fil, `… .copia-data-ora.yalog`; de siste 5 kopiene av hver logg beholdes.
+
+Hvis mappen mangler, foreslår en gul stripe øverst den når du åpner en ny test: **Scegli la cartella…** (Velg mappe…), **Non chiedermelo più** (Ikke spør meg igjen) eller **Chiudi** (Lukk) (feltet **Senza cartella** (Uten mappe)). Hvis kopieringen slutter å virke, for eksempel fordi minnepinnen er tatt ut, sier stripen det med årsaken til den virker igjen; den åpne loggen røres ikke.
 
 ### Club Log
 
-Med **Invia i QSO a Club Log** (Send QSO-er til Club Log) går hver nettopp loggede QSO til clublog.org i testen **DXpedition**; med **Anche nei contest** (Også i tester) i alle tester. Uten nettverk blir QSO-ene stående i køen og sendes når nettverket er tilbake. Det kreves **E-mail** (E-post), **Password** (Passord; helst Club Logs «Application Password»), **Nominativo del log** (Loggens kallesignal; tomt = stasjonens) og **Chiave API** (API-nøkkel), som Club Log gir ut på forespørsel til sin helpdesk.
+Med **Invia i QSO a Club Log** (Send QSO-er til Club Log) går hver nettopp loggede QSO til clublog.org i testen **DXpedition**; med **Anche nei contest** (Også i tester) i alle tester. Uten nettverk blir QSO-ene stående i køen og sendes når nettverket er tilbake. Det kreves **E-mail** (E-post), **Password** (Passord; helst Club Logs «Application Password»), **Nominativo del log** (Loggens kallesignal; tomt = det for den åpne testen) og **Chiave API** (API-nøkkel), som Club Log gir ut på forespørsel til sin helpdesk.
 
-**File › Invia tutto il log a Club Log** (Fil › Send hele loggen til Club Log) sender hele loggen i én fil: for første opplasting eller etter et langt fravær av nettverk.
+**File › Invia tutto il log a Club Log** (Fil › Send hele loggen til Club Log) sender hele loggen i én fil: for første opplasting eller etter et langt fravær av nettverk. I gruppe i IAC sendes bare QSO-ene for ett kallesignal (kapittel 12).
 
 ### QRZ.com
 
-**Cerca i nominativi su QRZ** (Slå opp kallesignaler på QRZ): etter en kort skrivepause vises navn, sted, lokator, QSL-manager og LoTW under feltet. Fullstendige data med QRZs XML-abonnement; uten bare en del. **Invia i QSO al logbook QRZ** (Send QSO-er til QRZ-loggboken; DXpedition, eller også i tester) med **Chiave API del logbook** (Loggbokens API-nøkkel), som kopieres fra loggbokens innstillinger på qrz.com.
+**Cerca i nominativi su QRZ** (Slå opp kallesignaler på QRZ): etter en kort skrivepause vises navn, sted, lokator, QSL-manager og LoTW under feltet. Fullstendige data med QRZs XML-abonnement; uten bare en del. **Invia i QSO al logbook QRZ** (Send QSO-er til QRZ-loggboken; DXpedition, eller også i tester) med **Chiave API del logbook** (Loggbokens API-nøkkel), som kopieres fra loggbokens innstillinger på qrz.com. I gruppe i IAC sendes bare innehaverens QSO-er av seg selv (kapittel 12).
 
 > ℹ Merk: I tester som forbyr kallesignaldatabaser (WRTC), bruker check partial bare allerede kjørte kallesignaler, og N+1 og QRZ er slått av.
 
-**LoTW og QRZ etter testen.** **File › Invia i QSO a LoTW e QRZ…** (Fil › Send QSO-er til LoTW og QRZ…) sender QSO-ene i den åpne loggen som du ennå ikke har sendt, til de to plattformene. Det gjelder for alle tester og for stasjonsloggen. Kryss av for hvor det skal sendes, og trykk **Invia** (Send); resultatet vises under hvert punkt, og i loggen er det notert hva som allerede er sendt.
+**LoTW og QRZ etter testen.** **File › Invia i QSO a LoTW e QRZ…** (Fil › Send QSO-er til LoTW og QRZ…) sender QSO-ene i den åpne loggen som du ennå ikke har sendt, til de to plattformene. Det gjelder for alle tester og for stasjonsloggen. Kryss av for hvor det skal sendes, og trykk **Invia** (Send); resultatet vises under hvert punkt, og i loggen er det notert hva som allerede er sendt. I gruppe i IAC sendes bare QSO-ene til operatøren som kjører nå (kapittel 12).
 
 - **LoTW** går via **TQSL** fra ARRL, som må være installert med sertifikatet ditt. Velg **Station Location** (den må gjelde kallesignalet som er brukt i loggen). Passordet til sertifikatet, hvis det finnes, spør TQSL om.
 - **QRZ.com** krever **Chiave API del logbook** (Loggbokens API-nøkkel), som finnes i loggbokens innstillinger på qrz.com. QSO-ene sendes én om gangen, omtrent to i sekundet: 1000 QSO-er tar rundt ti minutter. **Ferma** (Stopp) avbryter; neste gang fortsetter det der du slapp.
@@ -1438,9 +1720,9 @@ Menyen **File › Esporta** (Fil › Eksporter):
 
 | Valg | Fil |
 |---|---|
-| Cabrillo… | `NOMINATIVO_LOCATORE_CONTEST_DATA.log` (DATA = dagen for den første QSO-en), Cabrillo 3 med testens hode og klasse, oppgitt poengsum og QTC-ene |
+| Cabrillo… | `NOMINATIVO_LOCATORE_CONTEST_DATA.log` (DATA = dagen for den første QSO-en), Cabrillo 3 med testens hode og klasse, oppgitt poengsum og QTC-ene. Det samme vinduet som for **Prepara il Cabrillo per l'invio** (Klargjør Cabrillo for innsending) åpnes |
 | ADIF… | `NOMINATIVO_LOCATORE_CONTEST_DATA.adi` |
-| EDI (VHF)… | én fil per bånd (REG1TEST), aldri forskjellige bånd i samme fil: `NOMINATIVO_LOCATORE_DATA_145MHz.edi`, `…_435MHz.edi`, `…_1_3GHz.edi`…, i mappen du velger; modusen for hver QSO i SSB/CW utledes av de to rapportene (2 sifre = telefoni, 3 sifre = CW): 1 SSB, 2 CW, 3 sendt SSB og mottatt CW, 4 sendt CW og mottatt SSB. For en blandet QSO er det nok å rette den mottatte rapporten |
+| EDI (VHF)… | én fil per bånd (REG1TEST), aldri forskjellige bånd i samme fil: `NOMINATIVO_LOCATORE_DATA_145MHz.edi`, `…_435MHz.edi`, `…_1_3GHz.edi`…, i mappen du velger; krever reglene et eget navn, brukes det (Romagna: `NOMINATIVO_432F.edi`); modusen for hver QSO i SSB/CW utledes av de to rapportene (2 sifre = telefoni, 3 sifre = CW): 1 SSB, 2 CW, 3 sendt SSB og mottatt CW, 4 sendt CW og mottatt SSB. For en blandet QSO er det nok å rette den mottatte rapporten. Rapporter som slutter på s, a eller m (59s, 55a), blir stående slik du har skrevet dem, og endrer ikke modusen |
 | CSV (Excel)… | `NOMINATIVO_LOCATORE_CONTEST_DATA.csv` |
 | Etichette QSL (CSV per la stampa)… (QSL-etiketter (CSV for utskrift)…) | `NOMINATIVO_LOCATORE_CONTEST_DATA_QSL.csv` |
 | Riepilogo punteggio… (Poengsammendrag…) | `NOMINATIVO_LOCATORE_CONTEST_DATA_riepilogo.txt`: QSO-er, poeng og multiplikatorer per bånd, dubletter, QTC, ODX, poengsum |
@@ -1451,16 +1733,39 @@ Særtrekk ved Cabrillo, i henhold til reglene:
 - RST i utvekslingen bare hvis testen krever det;
 - mottatt løpenummer med 3 sifre («7» → «007»);
 - IOTA-referanser i formen med bindestrek (EU-031) i tester med IOTA-felt;
-- senderkolonne for WRTC og multi-two;
+- senderkolonne for WRTC, for multi-two og for multi-single der mult-stasjonen er tillatt;
 - CQ WW RTTY: «DX» for stasjoner utenfor USA og Canada; IOTA: CATEGORY-DXPEDITION.
 
-**Import.** **File › Importa › Log Cabrillo o ADIF…** (Fil › Importer › Cabrillo- eller ADIF-logg…) legger QSO-ene til i den åpne testen og hopper over dem som allerede finnes (samme kallesignal, bånd, modus og tid). I WAE-tester kommer også **QTC-ene** med fra Cabrillo-loggen (også fra den til N1MM), både mottatte og sendte, uten å gjenta dem som allerede finnes. **File › Importa › Definizione di contest N1MM (.udc)…** (Fil › Importer › N1MM-testdefinisjon (.udc)…) legger til en test (lagret i `contest` i profilen): kontroller poeng og multiplikatorer, UDC beskriver ikke alle.
+**Import.** **File › Importa › Log Cabrillo, ADIF o EDI…** (Fil › Importer › Cabrillo-, ADIF- eller EDI-logg…) legger QSO-ene til i den åpne testen og hopper over dem som allerede finnes (samme kallesignal, bånd, modus og minutt; har filen to i samme minutt og loggen bare én, kommer den andre med). I WAE-tester kommer også **QTC-ene** med fra Cabrillo-loggen (også fra den til N1MM), både mottatte og sendte, uten å gjenta dem som allerede finnes. **File › Importa › Definizione di contest N1MM (.udc)…** (Fil › Importer › N1MM-testdefinisjon (.udc)…) legger til en test (lagret i `contest` i profilen): kontroller poeng og multiplikatorer, UDC beskriver ikke alle.
+
+**Importere en EDI-fil.** Først vises en forhåndsvisning: hvor mange QSO-er som er nye, hvor mange som allerede er i loggen (samme stasjon og bånd innen 10 minutter; der modusen teller for dubletter, er CW og telefoni to QSO-er), og en advarsel hvis filen er fra en annen test eller et annet kallesignal. `ERROR`-linjene utelates. QSO-ene kommer inn bare med knappen **Unisci** (Slå sammen), og **Modifica › Annulla ultima modifica al log** (Rediger › Angre siste endring i loggen) fjerner alle på én gang.
 
 Loggen sendes til arrangøren via arrangørens nettsted eller per e-post, med den eksporterte Cabrillo- (eller EDI-)filen.
 
+### Klargjøre Cabrillo for innsending
+
+**File › Prepara il Cabrillo per l'invio…** (Fil › Klargjør Cabrillo for innsending…) kontrollerer loggen på nytt og klargjør filen, i ett enkelt vindu:
+
+- den valgte **klassen** og de andre mulige, med QSO-er, poeng, multiplikatorer og poengsum for hver og hvor mange QSO-er som ville falle utenfor; **Passa a questa** (Bytt til denne) endrer den;
+- den **oppgitte poengsummen**: den for din klasse, ikke for hele loggen (er du for eksempel i 20 m, teller 20 m);
+- **hvor den sendes** og fristen, beregnet ut fra reglene: kontroller den på testens nettsted;
+- **merknadene**: manglende data (navn, e-post, operatører), ufullstendige utvekslinger, soner med 00, QSO-er utenfor tiden, bånd eller moduser som ikke er med i reglene, og det regelkontrollen finner. Dobbeltklikk på en linje: rett QSO-en.
+
+**Salva il Cabrillo…** (Lagre Cabrillo…) skriver filen; den kan lagres også om det gjenstår merknader. **Ricontrolla** (Kontroller på nytt) gjør beregningen om igjen. **Log inviato** (Logg sendt inn) noterer i loggen at du har sendt den, og fjernes ved å trykke igjen; den finnes også i vinduet for EDI-loggene.
+
+**File › Quale categoria?…** (Fil › Hvilken klasse?…) viser bare sammenligningen mellom klassene, også under testen. Kontrollen slås av der eller i **Dati e categoria** (Data og klasse): da er den oppgitte poengsummen den for hele loggen.
+
+**Logger som ennå ikke er sendt inn.** Ved oppstart minner et vindu om testlogger som er ferdige og ennå ikke merket som sendt, med fristen og tiden som gjenstår (til 7 dager etter): **Apri il log** (Åpne loggen), **Log inviato** (Logg sendt inn) eller **Ricordamelo la prossima volta** (Minn meg på det neste gang). Slås av i det samme vinduet eller i **Dati e categoria** (Data og klasse).
+
 ### Klargjøre EDI-loggene for innsending
 
-**File › Prepara i log EDI per l'invio…** (Fil › Klargjør EDI-logger for innsending…) skriver straks en EDI-fil for hvert kjørt bånd i `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (med **Cambia cartella…** (Bytt mappe…) velger du en annen), pluss rapporten `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, og kontrollerer dem slik rettingsrobotene gjør (IARU/ARI-robot, VHFcc, UBN-rapporter). Øverst sammendraget per bånd: QSO-er, dubletter, poeng, poengsum, ODX, seksjon og klasse. Under merknadene, bånd for bånd og feilene først: manglende, ugyldige eller 4-tegns lokatorer; lokator som avviker fra den i databasene (call history, MasterVHF, CALL3, vhf.csv: begge vises) eller fra den samme stasjon har gitt på et annet bånd; lokator lik din; frekvens utenfor filens bånd; umerkede dubletter; QSO-er utenfor datoene eller lengre enn testens varighet; RST og løpenumre som mangler, ikke er numeriske, er gjentatt eller har hull; moduskode som ikke stemmer med RST-ene; ugyldige kallesignaler; ufullstendig hode (PCall, PWWLo, PSect, PBand, RName, e-post i RHBBS, operatører for multi-operatør, TName); poeng, totaler og ODX beregnet på nytt; uvanlige avstander på mikrobølgene. I Europa endres ikke lokatoren under testen: en QSO sendt med en annen lokator, eller filer for forskjellige bånd med forskjellig PWWLo, er feil. Et klikk på en merknad velger QSO-en i loggen (dobbeltklikk i loggen for å rette den); deretter **Ricontrolla e riscrivi** (Kontroller på nytt og skriv om). Er seksjonen i reglene ikke valgt, sier vinduet fra, og **Dati e categoria…** (Data og klasse…) lar deg velge den. **Apri cartella** (Åpne mappe) viser filene som er klare til å lastes opp på testens nettsted.
+**File › Prepara i log EDI per l'invio…** (Fil › Klargjør EDI-logger for innsending…) skriver straks en EDI-fil for hvert kjørt bånd i `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (i den bærbare versjonen i `profilo/EDI`; med **Cambia cartella…** (Bytt mappe…) velger du en annen), pluss rapporten `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, og kontrollerer dem slik rettingsrobotene gjør (IARU/ARI-robot, VHFcc, UBN-rapporter). Øverst sammendraget per bånd: QSO-er, dubletter, poeng, poengsum, ODX, seksjon og klasse. Under merknadene, bånd for bånd og feilene først: manglende, ugyldige eller 4-tegns lokatorer; lokator som avviker fra den i databasene (call history, MasterVHF, CALL3, vhf.csv: begge vises) eller fra den samme stasjon har gitt på et annet bånd; lokator lik din; frekvens utenfor filens bånd; umerkede dubletter; QSO-er utenfor datoene eller lengre enn testens varighet; RST og løpenumre som mangler, ikke er numeriske, er gjentatt eller har hull; moduskode som ikke stemmer med RST-ene; ugyldige kallesignaler; ufullstendig hode (PCall, PWWLo, PSect, PBand, RName, e-post i RHBBS, operatører for multi-operatør, TName); poeng, totaler og ODX beregnet på nytt; uvanlige avstander på mikrobølgene. I Europa endres ikke lokatoren under testen: en QSO sendt med en annen lokator, eller filer for forskjellige bånd med forskjellig PWWLo, er feil. Et klikk på en merknad velger QSO-en i loggen (dobbeltklikk i loggen for å rette den); deretter **Ricontrolla e riscrivi** (Kontroller på nytt og skriv om). Er seksjonen i reglene ikke valgt, sier vinduet fra, og **Dati e categoria…** (Data og klasse…) lar deg velge den. **Apri cartella** (Åpne mappe) viser filene som er klare til å lastes opp på testens nettsted.
+
+**Hvor de sendes.** Øverst står adressen loggene skal sendes til, fristen og merknadene fra reglene, med **Apri** (Åpne) for å gå til nettstedet eller e-posten. Programmet sender ingenting av seg selv. Hvis båndene har frist på forskjellige dager, viser kolonnen **Entro il** (Innen), ved siden av hvert bånd, datoen for det båndet; øverst og i påminnelsen ved oppstart står den nærmeste. I gruppe i IAC finnes det én fil for hver operatør og hvert bånd (kapittel 12).
+
+**Seksjon og stasjonsdata.** Seksjonen velges bånd for bånd i tabellen. **Stazione per banda…** (Stasjon per bånd…) tar vare på effekt, antenne, høyde og radio for hvert bånd, og gjelder for alle tester; et tomt felt bruker stasjonens felles verdi. Hvis operatørene som er skrevet i filen, ikke er de som kjørte QSO-ene, sier en linje det, og **Usa chi ha fatto i QSO** (Bruk dem som kjørte QSO-ene) ordner det; **Elenco della stazione** (Stasjonens liste) går tilbake til den forrige. Valg gjort bånd for bånd gjelder bare for den loggen; endrer du seksjon eller operatører i **Dati e categoria** (Data og klasse), gjelder de nye på alle bånd.
+
+**QSO-er til 0 poeng.** QSO-er merket «Non contare» (Ikke tell) skrives som en `ERROR`-linje. De som er kjørt etter slutten, ut over klassens 6 timer, uten lokator eller med lokator på 4 tegn der det kreves 6, blir stående i filen med 0 poeng, utenfor totalene.
 
 Kontrollen melder også: aldri sett kallesignal nesten likt et kjent fra samme lokator, lokator som avviker fra det vanlige for en stasjon, kallesignaler på mer enn 14 tegn, linjer over 75 tegn, bokstaver med aksent, gjentatte eller feilordnede oppføringer i hodet.
 
@@ -1506,6 +1811,42 @@ Den første kommandoen trenger bare `--statistiche`, den andre to logger; resten
 
 ## 15. Innstillinger, ett vindu om gangen
 
+### Båndene på denne plassen
+
+Åpnes av seg selv første gang på hver PC, aldri under en test, og åpnes igjen fra **Impostazioni › Bande di questa postazione…** (Innstillinger › Båndene på denne plassen…) (også fra menyen **Aiuto** (Hjelp)). Merk av båndene du kan bruke herfra: de andre forsvinner fra knapper, spotvarsler og tabeller, men blokkeres ikke.
+
+- Hvis radioen går til et bånd som ikke er valgt, følger programmet den, logger og sier det én gang, med **Aggiungila** (Legg til) eller **Nascondi** (Skjul).
+- QSO-er som allerede er i loggen, vises og teller alltid.
+- Hvis du lukker vinduet uten å svare, beholdes alle båndene.
+- Vil du alltid se alt, slår du av **Impostazioni › Nascondi le bande che questa postazione non usa** (Innstillinger › Skjul båndene denne plassen ikke bruker).
+
+### Veiledet kontroll
+
+Ved en ny installasjon åpnes den av seg selv ved første oppstart; den som oppdaterer, ser i stedet, bare én gang, en kort veiledning med bare de **nye valgene**. Den åpnes ikke under en test. Du kan åpne den igjen når du vil fra **Aiuto › Verifica guidata delle impostazioni…** (Hjelp › Veiledet kontroll av innstillingene…), og den korte fra **Aiuto › Opzioni nuove di questa versione…** (Hjelp › Nye valg i denne versjonen…). Bare trinnene som trengs for dine bånd og ditt utstyr, vises; **Mostra tutto** (Vis alt) viser alle 16:
+
+| Trinn | Hva det kontrollerer |
+|---|---|
+| Lingua (Språk) | språk i menyer og vinduer |
+| Stazione (Stasjon) | kallesignal og lokator |
+| Bande di questa postazione (Båndene på denne plassen) | båndene du bruker fra denne PC-en, og om VHF-modulen åpnes av seg selv |
+| Radio | CAT-tilkobling, med testen «leggi frequenza e modo» (les frekvens og modus) (bare lesing) |
+| Trasmissione (Sending) | PTT, CW og RTTY, med en prøve på lufta |
+| Audio (Lyd) | radioens lydkort, med måling av nivået (bare lytting) |
+| Messaggi F1–F6 (Meldingene F1–F6) | de seks første meldingene |
+| Avvisi in gara (Varsler under testen) | modus eller bånd ikke tillatt, testens slutt, allerede kjørte stemmer i grått |
+| Contest VHF (VHF-tester) | lokatorer, halvferdige QSO-er, plass til CQ, og veiviseren for VHF-modulen |
+| Cluster e rete (Cluster og nettverk) | cluster, nettbasert poengsum og de andre tjenestene |
+| Rotore e amplificatore (Rotor og forsterker) | bare hvis du styrer dem fra PC-en: båndene for hver rotor, endestopp, forbudte sektorer og testen på 10° |
+| Banche dati e ora (Databaser og klokke) | cty.dat, MASTER.SCP og PC-klokken |
+| Copia di sicurezza (Sikkerhetskopi) | mappen for loggkopiene |
+| Aggiornamenti (Oppdateringer) | om de skal søkes etter og installeres automatisk |
+| Funzioni facoltative (Valgfrie funksjoner) | fri skriving, Mellomrom som hopper over rapportene, avspilling av de siste 30 sekundene, fjerne spotter skjult: alle av som standard |
+| Riepilogo (Oppsummering) | hva som gjenstår å kontrollere |
+
+Ved siden av hvert trinn står ✓ (i orden), **!** (må kontrolleres) eller **–** (ikke brukt). **Avanti** (Neste) (også Enter) og **Indietro** (Tilbake) flytter deg; **Salta questo passo** (Hopp over dette trinnet) går videre, og oppsummeringen minner deg om det; **Finisci dopo** (Fullfør senere) (eller Esc) lukker, og ved neste oppstart fortsetter du derfra; **Non mostrarla più** (Ikke vis den igjen) slår den av. Valgene er de samme som i vinduene i dette kapittelet: veiledningen åpner de samme vinduene. Kontrollen ved første oppstart slås også av fra **Impostazioni › Verifica guidata al primo avvio** (Innstillinger › Veiledet kontroll ved første oppstart). I den korte veiledningen husker **Finisci dopo** (Fullfør senere) trinnet, men den åpnes ikke igjen av seg selv: du finner den i **Aiuto** (Hjelp). Den slås av fra **Impostazioni › Opzioni nuove dopo un aggiornamento** (Innstillinger › Nye valg etter en oppdatering).
+
+> ⚠ Advarsel: I trinnet **Trasmissione** (Sending) sender TUNE-knappen virkelig, i det valgte antallet sekunder. Koble først til en kunstlast, eller sett effekten til minimum på en ledig frekvens i båndet til antennen din. Den starter bare med et klikk eller med mellomromstasten, aldri med Enter; Esc stopper den. I trinnet **Rotore e amplificatore** (Rotor og forsterker) beveger knappen **Prova: gira di 10°** (Test: drei 10°) virkelig antennen, bare med et klikk; **STOP** stopper den.
+
 ### Stazione (Stasjon)
 
 | Felt | Hva det gjør |
@@ -1542,15 +1883,42 @@ Med OK åpnes testen på nytt, og poengene beregnes på nytt.
 | Porta condivisa (ponte interno) (Delt port (intern bro)) | på | nødvendig når CAT, PTT og nøkling ligger på samme port |
 | Indirizzo rigctld (rigctld-adresse) | 127.0.0.1:4532 | |
 | Cartella di Hamlib (Hamlib-mappe) | tom | tom = libhamlib i programmappen og i standardstiene |
+| DATA significa (DATA betyr) | secondo il contest (etter testen) | hva radioens DATA-modus betyr: etter testen, RTTY eller SSB (kapittel 10) |
+| Se il CAT cade (Hvis CAT faller ut) | på | frekvens i rødt, bekreftelse av båndet ved første QSO og QSO-er merket for kontroll (kapittel 10) |
+
+**Tasto Invio** (Enter-tasten) (kapittel 5)
+
+| Felt | Standard | Hva det gjør |
+|---|---|---|
+| Con Invio (Med Enter) | ESM | ESM som N1MM, eller CT/QARTest-stil |
+| Scrittura libera (Fri skriving) | av | hele QSO-en i kallesignalfeltet, i hvilken som helst rekkefølge (kapittel 5) |
+| Con Spazio (Med Mellomrom) | av | Mellomrom hopper over rapporter som allerede er skrevet (59, 599); Tab går alltid gjennom alle feltene |
+| Run/S&P automatico (Automatisk Run/S&P) | på | F1 setter i RUN, og når VFO-en dreies bort fra CQ-en, går den over til S&P; bare på HF |
+| Cambio di stazione in S&P (Stasjonsskifte i S&P) | på | når VFO-en dreies, fjernes kallesignalet som ennå ikke er kalt opp, fra feltet; bare på HF, over 300 Hz i CW og RTTY og 1 kHz i telefoni |
+| Paese sconosciuto (Ukjent land) | på | advarer hvis cty.dat ikke kjenner kallesignalet |
+| Con e senza /P (Med og uten /P) | på | advarer hvis stasjonen allerede er i loggen med eller uten /P, /QRP, /M, /A |
+| Manca un pezzo (Noe mangler) | på | med ESM i RUN, i tester med lokator, spør Enter bare om det som mangler: LOC? eller NR? |
+| Doppi in RUN (Dubletter i RUN) | på | med ESM kjører Enter også dublettene; når det er av, sender den tasten med «QSO B4» (som standard F7) |
+| Modo o banda non ammessi (Modus eller bånd ikke tillatt) | på | advarsel under feltene, ut fra båndet i bruk; QSO-en logges likevel |
+| Fine della gara (Testens slutt) | på | nedtelling de siste 15 minuttene; QSO-er kjørt etterpå gir 0 |
+| QSO a metà in VHF (Halvferdige QSO-er på VHF) | på | fra 50 MHz og opp legger Alt+A dem i listen «Da finire» (Uferdige) |
+| Operatori in gruppo (Operatører i gruppe) | på | i IAC, linjen «Operatore» (Operatør) under feltene og stasjonene som skal kjøres på nytt (kapittel 12) |
+| Locatore mai sentito (Lokator aldri hørt) | på | merker QSO-er med lokator som er foreslått og ikke bekreftet |
+| Locatore e paese (Lokator og land) | på | advarer hvis det ikke er kjent noen stasjoner fra det landet i den ruten; ikke i tester via Månen |
+| Nominativi in attesa in CW (Kallesignaler på vent i CW) | av | i RUN, med et kallesignal på vent, avslutter Enter QSO-en og kaller opp neste i én melding |
+| QSO incompleto (Ufullstendig QSO) | advarer om at QSO-en ikke er gyldig | med Ctrl+Enter: spør, eller lagrer og bruker opp nummeret |
 
 **Trasmissione** (Sending)
 
 | Felt | Standard | Hva det gjør |
 |---|---|---|
 | PTT | cat | cat, dtr, rts, vox |
-| Ritardo PTT → CW (ms) (Forsinkelse PTT → CW) | 50 | 0–1000 |
+| Ritardo PTT → CW (ms) (Forsinkelse PTT → CW) | 50 | 0–1000; endres per bånd i Tabell per bånd |
 | Ritardo PTT → RTTY (ms) (Forsinkelse PTT → RTTY) | 150 | 0–2000 |
-| Coda del PTT (ms) (PTT-etterheng) | 30 | 0–2000 |
+| Coda del PTT (ms) (PTT-etterheng) | 30 | 0–2000; endres per bånd i Tabell per bånd |
+| Trasmissione letta dalla radio (Sending lest fra radioen) | på | spør radioen om den sender, også med mikrofonens PTT eller pedalen; slå den av hvis radioen alltid ser ut til å sende |
+| IC-9700: MAIN e SUB (IC-9700: MAIN og SUB) | på | logg, numre og rotor blir værende på MAIN (kapittel 10); når det er av, følger de mottakeren som er valgt på radioen |
+| Tempo massimo di trasmissione (s) (Maksimal sendetid) | 120 | 0–3600; stopper programmets meldinger og PTT som er blitt værende på lufta. 0 = ingen grense, under 15 gjelder 15 (kapittel 10) |
 | Porta PTT (DTR/RTS) (PTT-port) | tom | kapittel 10 |
 | Manipolazione CW (CW-nøkling) | none | none, winkeyer, dtr, rts, audio, cat |
 | Porta CW / Winkeyer (CW-/Winkeyer-port) | tom | tom = PTT-porten hvis PTT er på DTR/RTS på en annen port (grensesnitt med to linjer: DTR = CW, RTS = PTT), ellers CAT-porten |
@@ -1564,6 +1932,8 @@ Med OK åpnes testen på nytt, og poengene beregnes på nytt.
 | Porta FSK (FSK-port) | tom | kapittel 8 |
 | Tono mark (Hz) (Mark-tone) | 2125 | 300–3000 |
 | Shift (Hz) | 170 | 50–1000 |
+
+**Transverter**: Beacon (Fyr; på som standard), knappen **Tabella per banda…** (Tabell per bånd…) (transverter, forsterker, PTT-tider og forforsterker for hvert bånd), SDR på radioens MF og SDR-ens transverter: kapittel 10.
 
 **Filtri della radio** (Radioens filtre)
 
@@ -1590,7 +1960,7 @@ Med OK åpnes testen på nytt, og poengene beregnes på nytt.
 | Canali dello skimmer audio (Lydskimmerens kanaler) | 8 | signaler som dekodes samtidig (1–16) |
 | SNR minimo dello skimmer audio (dB) (Lydskimmerens minste SNR, dB) | 10 | 4–30; lavere = flere svake signaler, men flere feil |
 
-**Audio** (Lyd): **Ingresso (dalla radio)** (Inngang (fra radioen)) og **Uscita (verso la radio)** (Utgang (til radioen)), som standard systemets standard lydkort. Deretter **riduzione del rumore in SSB** (støyreduksjon i SSB; RNNoise, av som standard), **Uscita per l'ascolto** (Utgang for lytting: hodetelefonene eller høyttalerne **på PC-en**; den rensede lyden høres bare der, ikke fra radioen), **Miscela** (Blanding, 70 %) og **Riserva audio** (Lydbuffer, 30 ms): kapittel 9.
+**Audio** (Lyd): **Ingresso (dalla radio)** (Inngang (fra radioen)) og **Uscita (verso la radio)** (Utgang (til radioen)), som standard systemets standard lydkort. Deretter **riduzione del rumore in SSB** (støyreduksjon i SSB; RNNoise, av som standard), **Uscita per l'ascolto** (Utgang for lytting: hodetelefonene eller høyttalerne **på PC-en**; den rensede lyden høres bare der, ikke fra radioen; for avspillingen må den velges), **Miscela** (Blanding, 70 %) og **Riserva audio** (Lydbuffer, 30 ms), **Riascolto degli ultimi 30 secondi** (Avspilling av de siste 30 sekundene, av som standard) og **Registratore dei QSO** (QSO-opptaker): kapittel 9.
 
 **Schermo** (Skjerm): **Disegno software** (Programvaretegning) ved svart vindu, flimring eller heng med gamle skjermdrivere; gjelder fra neste oppstart.
 
@@ -1598,51 +1968,54 @@ Med OK åpnes testen på nytt, og poengene beregnes på nytt.
 
 **SO2R (dispositivo OTRSP)** (SO2R, OTRSP-enhet): Dispositivo (Enhet; standard ingen), Porta COM del dispositivo (Enhetens COM-port), Velocità (Hastighet; 9600), Cuffie (Hodetelefoner; standard bare radioen med fokus), Banda al dispositivo (Bånd til enheten; av) og knappen **Prova manuale…** (Manuell test…). Detaljer i kapittel 10, «SO2R: OTRSP-enhet».
 
-**Antennerotorer**: eget vindu (**Innstillinger › Antennerotorer…**), med fanen Alternativer og fire Rotor-faner (kapittel 10).
+**Antennerotorer**: eget vindu (**Innstillinger › Antennerotorer…**), med fanen Alternativer (automatisk dreiing, varsel utenfor strålen, forbudte sektorer i rødt) og fire Rotor-faner (kapittel 10).
 
 ### Rete (Nettverk)
 
 | Del | Felt |
 |---|---|
 | Cluster / RBN / skimmer | Cluster (liste eller egen adresse), Indirizzo tuo n. 1 e n. 2 (Egen adresse nr. 1 og nr. 2), Connetti all'avvio (Koble til ved oppstart) |
+| Band map | rekkefølge, ledige områder med farge og avstander; Tieni gli spot scritti da persone (Behold spotter skrevet av mennesker, 30 minutter) og Tieni gli spot automatici (Behold automatiske spotter, 30 minutter), fra 5 til 240; CQ-avstand fra 50 MHz og opp, fra en svak stemme (3000 Hz) og fra en svært sterk (10000 Hz); Frequenza di chiamata (Anropsfrekvens; advarsel, på); Distanza per «Nascondi oltre… km» (Avstand for «Skjul lenger unna enn… km», 800) (kapittel 11) |
 | Altri programmi (Andre programmer) | Messaggi UDP come N1MM (UDP-meldinger som N1MM), Destinazione (Mål) e RadioInfo subito oltre (Hz) (RadioInfo straks over (Hz)); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (UDP-port), Indirizzo multicast (Multicastadresse) |
 | Punteggio online (Nettbasert poengsum) | Questo contest (Denne testen), Tutti i contest (Alle tester), Ogni (minuti) (Hvert (minutter)), contestonlinescore.com med Nominativo e Password COSB (COSB-kallesignal og -passord), contestscope.com, contest.run med Utente e Password (Bruker og Passord), Altri server (Andre servere) med Utente e Password, Ultimo invio (Siste sending) og Invia ora (Send nå) |
-| Backup (Sikkerhetskopi) | Cartella di copia (Kopimappe) |
+| Aggiornamento automatico (Automatisk oppdatering) | Cerca da solo le versioni nuove (Se automatisk etter nye versjoner); Versione nuova (Ny versjon: last ned og installer når jeg lukker programmet); Questa installazione (Denne installasjonen): type, siste sjekk og eventuell kommando for hånd (kapittel 2) |
+| Backup (Sikkerhetskopi) | Cartella di copia (Kopimappe); Senza cartella (Uten mappe: foreslå den når jeg åpner en ny test); Log di una versione più nuova (Logg fra en nyere versjon: varsel, på) |
 | Club Log | Invia i QSO (Send QSO-er), Anche nei contest (Også i tester), E-mail (E-post), Password (Passord), Nominativo del log (Loggens kallesignal), Chiave API (API-nøkkel) |
 | QRZ.com | Cerca i nominativi (Slå opp kallesignaler), Utente (Bruker), Password (Passord), Invia i QSO al logbook (Send QSO-er til loggboken), Anche nei contest, Chiave API del logbook (Loggbokens API-nøkkel) |
 | QLog | Invia i QSO a QLog (Send QSO-er til QLog), Metodo (Metode: Database eller UDP), File qlog.db (Fil qlog.db) og Sfoglia (Bla gjennom), Copia di sicurezza (Sikkerhetskopi), Schemi più recenti (Nyere skjemaer), Indirizzo UDP di QLog (QLogs UDP-adresse), Prova (Test) |
-| Multi-operatore (Multi-operatør) | Collega più postazioni (Koble sammen flere plasser), Questa postazione (Denne plassen), Nome (Navn), Indirizzo della principale (Hovedplassens adresse), Porta TCP (TCP-port), Parola segreta (Hemmelig ord), Regole di trasmissione (Senderegler), Trasmettitore (Sender) |
+| Multi-operatore (Multi-operatør) | Collega più postazioni (Koble sammen flere plasser), Questa postazione (Denne plassen), Nome (Navn), Indirizzo della principale (Hovedplassens adresse), Porta TCP (TCP-port), Parola segreta (Hemmelig ord), Regole di trasmissione (Senderegler), Trasmettitore (Sender); Rete caduta (Nettverket nede: stripe øverst, på); TX VIETATO (TX forbudt: rødt felt over loggen, på); CQ automatico e QSO degli altri (Automatisk CQ og de andres QSO-er, på) |
 
 Betydningen står i kapittel 11, 12 og 13.
 
 ### Macro e messaggi vocali (Makroer og talemeldinger)
 
-Delene **Macro CW** (CW-makroer) og **Macro RTTY** (RTTY-makroer) (12 linjer hver; i RTTY-delen også **A capo automatico**, Automatisk linjeskift) og **Fonia (SSB)** (Telefoni (SSB)): kapittel 6 og 9. Vinduet åpnes også med høyreklikk på en F-knapp.
+Delene **Macro CW** (CW-makroer) og **Macro RTTY** (RTTY-makroer) (12 linjer hver; i RTTY-delen også **A capo automatico**, Automatisk linjeskift) og **Fonia (SSB)** (Telefoni (SSB)), hver også **in S&P** (i S&P; valgfritt: tom = samme melding som i RUN): kapittel 6 og 9. Med høyreklikk på en F-knapp endrer du bare én melding.
 
 ### Menyene i korte trekk
 
 | Meny | Valg |
 |---|---|
-| File (Fil) | Ny test, Åpne logg, Åpne loggmappen; **Esporta** (Eksporter: Cabrillo, ADIF, EDI, CSV, QSL-etiketter, poengsammendrag); **Importa** (Importer: Cabrillo- eller ADIF-logg, N1MM-definisjon, N1MM-makroer); Send hele loggen til Club Log; Send hele loggen til QLog; Klargjør EDI-logger for innsending; Regelkontroll; Avslutt (Alt+E); Statistikk og loggkontroll |
-| Modifica (Rediger) | Angre siste endring i loggen (Ctrl+Shift+Z); Rediger valgt eller siste QSO (Ctrl+Shift+S); Slett valgt QSO (Del); Ikke tell / tell valgt QSO igjen (X-QSO); Notat til pågående QSO (Alt+N) |
-| Visualizza (Vis) | Multiplikatorer per bånd og per modus (Ctrl+M); Aktivitetstimer og pauser (Ctrl+O); Rateforløp (Ctrl+R); Poengsum (Alt+S); Vis/skjul band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Radioens filter smalt / bredt (Ctrl+Shift+F); Kart i VHF-tester ja/nei; Logglinjer (alle, siste 5, 10, 15, 20); Paneloppsett; Skrifttyper og størrelse; **Tema** (Tema: de seks temaene fra NBMODES pluss Arancione, Verde og Rosso); Båndåpninger (fra spotter); Hvor jeg høres (RBN) |
-| Impostazioni (Innstillinger) | Stasjon; Data og klasse for denne testen; Radio, keyer og lyd; Nettverk; Makroer og talemeldinger (med knappen for mappen `voce`); **Banche dati** (Databaser: last ned cty.dat og MASTER.SCP, åpne mappen `dati`, IOTA-liste: nedlastingsside og mappe, last databasene på nytt) |
-| Aiuto (Hjelp) | Brukerhåndbok (Shift+F1; søk i teksten Ctrl+F, neste treff F3), Håndbok i PDF, Hurtigtaster (Alt+H); Endrede regler, Sjekk reglene nå; Programoppdateringer (Sjekk nå, Installer nå, automatisk sjekk, installasjon ved lukking, testversjoner); diagnosefil; Om og takk; Detaljert loggfil |
+| File (Fil) | Ny test, Åpne logg, Stasjonslogg, Åpne loggmappen; **Esporta** (Eksporter: Cabrillo, ADIF, EDI, CSV, QSL-etiketter, poengsammendrag); **Importa** (Importer: Cabrillo-, ADIF- eller EDI-logg, N1MM-definisjon, N1MM-makroer); Send QSO-er til LoTW og QRZ; Kopier denne testen til stasjonsloggen; Send hele loggen til Club Log; Send hele loggen til QLog; Klargjør EDI-logger for innsending; Klargjør Cabrillo for innsending; Hvilken klasse?; Regelkontroll; Avslutt (Alt+E); Statistikk og loggkontroll |
+| Modifica (Rediger) | Angre siste endring i loggen (Ctrl+Shift+Z); Rediger valgt eller siste QSO (Ctrl+Shift+S); Slett valgt QSO (Del); Ikke tell / tell valgt QSO igjen (X-QSO); Spør før sletting ja/nei; Sett det skrevne kallesignalet på vent (Alt+A); Notat til pågående QSO (Alt+N); Endre mottatt rapport (Alt+V); Endre sendt rapport (Alt+Shift+V) |
+| Visualizza (Vis) | Multiplikatorer per bånd og per modus (Ctrl+M); Aktivitetstimer og pauser (Ctrl+O); Rateforløp (Ctrl+R); Plasser i nettverket og meldinger (Alt+J); Skriv en melding til plassene (Alt+G); Poengsum (Alt+S); Vis/skjul band map (Ctrl+A); Panadapter (SDRplay / IC-7610); Logg øverst og spekter nederst; Åpne VHF-modulen; Støyreduksjon i SSB (Ctrl+Shift+N); Radioens filter smalt / bredt (Ctrl+Shift+F); Kart i VHF-tester ja/nei; Logglinjer (alle, siste 5, 10, 15, 20); Paneloppsett; Skrifttyper og størrelse; **Tema** (Tema: de seks temaene fra NBMODES pluss Arancione, Verde og Rosso); Båndåpninger (fra spotter); Hvor jeg høres (RBN) |
+| Impostazioni (Innstillinger) | Stasjon; Data og klasse for denne testen; Operatører, hver med sitt eget kallesignal; Veiledet kontroll ved første oppstart ja/nei; Nye valg etter en oppdatering ja/nei; Båndene på denne plassen; Skjul båndene denne plassen ikke bruker ja/nei; VHF-modulen automatisk i VHF-tester ja/nei; Radio, keyer og lyd; Antennerotorer; Nettverk; Makroer og talemeldinger (med knappen for mappen `voce`); **Banche dati** (Databaser: last ned cty.dat og MASTER.SCP, åpne mappen `dati`, IOTA-liste: nedlastingsside og mappe, last databasene på nytt) |
+| Aiuto (Hjelp) | Brukerhåndbok (Shift+F1; søk i teksten Ctrl+F, neste treff F3), Håndbok i PDF, Hurtigtaster (Alt+H); Veiledet kontroll av innstillingene; Nye valg i denne versjonen; Båndene på denne plassen; Endrede regler, Sjekk reglene nå; Programoppdateringer (Sjekk nå, Installer nå, Gå tilbake til forrige versjon, automatisk sjekk, installasjon ved lukking, testversjoner); diagnosefil; Om og takk; Detaljert loggfil |
 
 ## 16. Hurtigtaster
 
 | Tast | Hva den gjør |
 |---|---|
 | Enter | ESM eller logging i CT-stil (kapittel 5); etter et klikk i loggen tilbake til kallesignalfeltet |
-| Ctrl+Enter | logger selv om et felt ikke består kontrollen |
-| Mellomrom, Tab | neste felt (hopper over allerede utfylt RST) |
+| Ctrl+Enter | logger selv om et felt ikke består kontrollen; med ufullstendig utveksling spør det (kapittel 5) |
+| Mellomrom, Tab | neste felt, rapportene medregnet; med fri skriving skiller Mellomrom delene i kallesignalfeltet |
 | Shift+Tab | forrige felt |
-| Ins | hans kallesignal + utveksling (i telefoni F5 + F2) |
-| + | CT-stil: F3 (TU) og logg |
+| Alt+V / Alt+Shift+V | går til mottatt / sendt rapport, med det andre sifferet allerede markert |
+| Ins | hans kallesignal + utveksling (i telefoni F5 + F2); med tomt felt gjentas utvekslingen fra siste QSO |
+| + (også på talltastaturet) | CT-stil: F3 (TU) og logg |
 | F1–F12 | CW-/RTTY-makroer eller talemeldinger |
 | Esc | stopper sendingen (også TUNE og køen av talemeldinger), uansett hvor fokus er |
 | Ctrl+F1 / Ctrl+F2 | neste / forrige modus blant contestens (som QARTest) |
-| Alt+F1 / Alt+F2 | neste / forrige bånd blant contestens |
+| Alt+F1 / Alt+F2 | neste / forrige bånd blant testens og denne plassens |
 | Alt+F9 / Alt+F10 | CW-hastighet −2 / +2 WPM |
 | Ctrl+T | tune (bare i CW) |
 | Ctrl+Home / Ctrl+End | første / siste QSO i loggen |
@@ -1652,8 +2025,8 @@ Delene **Macro CW** (CW-makroer) og **Macro RTTY** (RTTY-makroer) (12 linjer hve
 | Ctrl+B / Ctrl+Shift+B | dreier båndets rotorer mot stasjonen / stopper alle rotorer |
 | Ctrl+Shift+F | radioens filter smalt / bredt i CW, RTTY og SSB (kapittel 10) |
 | Ctrl+Shift+N | støyreduksjon i SSB (RNNoise) på / av; høres bare i hodetelefonene som er koblet til PC-en (kapittel 9) |
-| Alt+F3 | spot til clusteret for kallesignalet i feltet (eller for siste QSO) |
-| Ctrl+Alt+F3 (AltGr+F3) | self-spot: eget kallesignal på gjeldende frekvens (sjekk at reglene tillater det) |
+| Alt+F3 | spot til clusteret for kallesignalet i feltet; med tomt felt, for siste QSO med dens frekvens, hvis den er under 10 minutter gammel |
+| Ctrl+Alt+F3 (AltGr+F3) | self-spot: eget kallesignal på gjeldende frekvens (ber om bekreftelse der programmet vet at det er forbudt; i de andre testene kontrollerer du selv) |
 | Alt+T | kommando til clusteret |
 | Alt+N | notat for pågående QSO (blir i loggen) |
 | Ctrl+Shift+S | redigerer valgt QSO eller den siste (sendt løpenummer) |
@@ -1662,17 +2035,24 @@ Delene **Macro CW** (CW-makroer) og **Macro RTTY** (RTTY-makroer) (12 linjer hve
 | Ctrl+M | vinduet med multiplikatorer per bånd og per modus |
 | Alt+W | tømmer innleggingslinjen |
 | Alt+U | RUN / S&P |
+| Ctrl+Q | går tilbake til CQ-frekvensen og CQ-modusen, i RUN |
+| Alt+A | i RUN settes det skrevne kallesignalet på vent og feltet blir ledig; fra 50 MHz og opp, hvis du allerede har svart stasjonen, legges den blant de uferdige QSO-ene |
+| Alt+D | i gruppe i IAC, med **Copia dal log precedente** (Kopier fra forrige logg) åpen: den første stasjonen som skal kjøres på nytt, går til feltene (kapittel 12) |
+| Alt+O / Alt+P / Alt+X | med et varsel fra VHF-modulen på skjermen, på første linje: Gå, Svar, Flytt, Prøv igjen eller Skriv i chatten / vent 5 minutter (bare sked) / lukk |
+| Alt+Y / Alt+Shift+Y | spiller av de siste 30 sekundene som er mottatt / lagrer dem i en fil (kapittel 9) |
+| Alt+J, Alt+I | multi-operatør: plasser i nettverket og meldinger, åpner og lukker (kapittel 12) |
+| Alt+G | multi-operatør: skriver en melding til alle plassene eller til bare én |
 | Ctrl+Shift+Z | angrer siste endring i loggen |
 | Ctrl+Z | QTC-økt (WAE-tester): mottak, så sending, så lukket |
 | Alt+Q | QTC-vinduet i WAE: mottak, eller sending av serien utenfor Europa |
 | Shift+Alt+Q | ber om «QTC?» i CW eller RTTY |
 | Ctrl+K, Alt+K | i CW CW-tastaturet; i RTTY panelet for fri tekst |
-| Ctrl+↑ / Ctrl+↓ | forrige / neste spot som ikke er dublett eller skjult av filtrene (bytter til S&P; ikke under sending) |
+| Ctrl+↑ / Ctrl+↓ | forrige / neste spot som ikke er dublett, usikker eller skjult av filtrene (bytter til S&P; ikke under sending) |
 | PgUp / PgDn | CW-hastighet ±2 WPM |
 | Ctrl+PgUp / Ctrl+PgDn | RIT ±100 Hz |
 | Alt+L | rotoren mot stasjonen |
 | Alt+Shift+L | rotoren, long path |
-| Del (i loggen) | sletter valgt QSO |
+| Del (i loggen) | sletter valgt QSO, etter bekreftelse |
 | Alt+H | vindu med hurtigtaster (også **Aiuto › Tasti rapidi**, Hjelp › Hurtigtaster) |
 
 **Comandi nel campo nominativo** (Kommandoer i kallesignalfeltet) (som i QARTest: skriv dem og bekreft med Enter):
@@ -1681,30 +2061,37 @@ Delene **Macro CW** (CW-makroer) og **Macro RTTY** (RTTY-makroer) (12 linjer hve
 |---|---|
 | CW, SSB, RTTY, FT8, FT4, PSK | bytter modus |
 | BM | viser eller skjuler bandmappet (= Ctrl+A) |
-| RPT / NORPT | automatisk CQ på / av: med RPT på, i RUN, starter F1 (eller Enter med tomt felt) CQ-en, som gjentas av seg selv etter en pause på 3 s fra slutten av meldingen; den stopper så snart du skriver et kallesignal, med Esc, med en annen makro, ved bytte til S&P eller med NORPT |
+| RPT / NORPT | automatisk CQ på / av: med RPT på, i RUN, starter F1 (eller Enter med tomt felt) CQ-en, som gjentas av seg selv etter en pause på 3 s fra slutten av meldingen; den stopper så snart du skriver et kallesignal, hvis du skifter frekvens, med Esc, med en annen makro, ved bytte til S&P, hvis meldingen ikke sendes, eller med NORPT |
 | RPTn | som RPT med en pause på n sekunder (f.eks. RPT5), som blir lagret som innstilling |
 | CWABBREV eller CWA | forkortede sifre i CW-løpenummeret, hver kommando går til neste trinn: ingen → 0 = T → 0 = T og 9 = N |
 | NOCWABBREV eller NOCWA | CW-løpenummer med sifre (599 forblir 5NN) |
 | LEADINGZERO eller LZ / NOLEADINGZERO eller NOLZ | CW-løpenummer med eller uten innledende nuller (001 / 1) |
-| IMPORTCAB | importerer en Cabrillo- eller ADIF-logg |
-| RUN / MULT | multi-operatør: denne PC-en er RUN (TX1) eller MULT (TX2) |
-| OPON | bytter gjeldende operatør (kommer med i QSO-ene) |
-| CLEARLOG | sletter alle QSO-er i loggen, etter at du har skrevet CANCELLA for å bekrefte |
-| SAVELOGX | kopi av loggen i roten av stasjon X (bare Windows), f.eks. SAVELOGE |
+| IMPORTCAB | importerer en Cabrillo-, ADIF- eller EDI-logg |
+| RUN / MULT | denne PC-en er RUN (TX1) eller MULT (TX2); med bare én PC gjelder det for QSO-ene som følger, hvis klassen har to signaler |
+| OPON | bytter gjeldende operatør (går inn i QSO-ene, også i dem fra WSJT-X); når du åpner en annen logg, går den tilbake til stasjonens. I IAC velger den operatøren i gruppen, som har med seg sitt eget kallesignal |
+| CLEARLOG | sletter alle QSO-er og QTC-er i loggen, etter at du har skrevet CANCELLA for å bekrefte. Først lages en kopi ved siden av loggen (de siste 5 beholdes): mislykkes kopien, slettes ingenting. I multi-operatør bare fra hovedplassen |
+| SAVELOGX | kopi av loggen i roten av stasjon X (bare Windows), f.eks. SAVELOGE; hvis det mislykkes, sier det ifra |
 | et tall | QSY: frekvens i kHz (eller bare kHz innenfor gjeldende bånd) |
 
 | Mus | Hvor | Hva den gjør |
 |---|---|---|
 | klikk / høyreklikk | modusknapp | neste modus (på HF også RTTY) / alle moduser |
-| høyreklikk | F-knapp | åpner makroen for den tasten |
+| høyreklikk | F-knapp | åpner makroen for den tasten, i serien i bruk (RUN eller S&P) |
 | klikk | bånd i stripen | QSY til det båndet |
 | klikk / Ctrl+klikk | forsterkerens status | OPER/STBY / tilbakestilling av alarmene |
 | dobbeltklikk | logglinje | redigerer QSO-en |
+| klikk / høyreklikk | stasjon blant «Da finire»-QSO-ene (Uferdige) | setter frekvens, modus og felt tilbake / dreier antennen eller fjerner stasjonen |
+| klikk / høyreklikk | «↺ 30 s» i linjen nederst | spiller av de siste 30 sekundene / lagrer dem i en fil |
 | klikk | kallesignal i Check partial | til kallesignalfeltet |
-| klikk | spot | QSY, kallesignal, S&P |
+| klikk | spot | QSY, spottens modus, kallesignal, S&P; et nytt klikk på en «UP 2»-spot slår på split |
+| klikk | merket «CQ» i band map | går tilbake til CQ-en, som Ctrl+Q |
 | klikk / Shift+klikk / høyreklikk | Testo ricevuto (Mottatt tekst) | kallesignal / utveksling / bokstaver ↔ sifre |
+| Ctrl+klikk | kallesignal i Testo ricevuto (Mottatt tekst) (CW og RTTY) | på vent (kapittel 5) |
 | høyreklikk | mottatt tekst i CW, eller utenfor ordene i RTTY | menyen «Tøm teksten» |
-| høyreklikk | bandmap | fjerner spotten under musen, båndets spotter eller alle |
+| høyreklikk | bandmap | fjerner spotten under musen, båndets spotter eller alle; «… è di…» (… er fra…) |
+| høyreklikk | logglinje | redigerer QSO-en |
+| Ctrl+høyreklikk | logglinje | meny for den QSO-en: rediger, ikke tell, slett, «… è di…» (… er fra…), lytt igjen; og synlige linjer |
+| høyreklikk | tom plass i loggen | synlige linjer; for den valgte QSO-en: rediger, ikke tell, slett, «… è di…» (… er fra…), lytt igjen |
 | klikk på − og +, musehjul | CW-hastighet ved siden av TUNE | ±1 WPM |
 | klikk, rullehjul | fossefall | kapittel 7 og 8 |
 
@@ -1712,7 +2099,7 @@ Delene **Macro CW** (CW-makroer) og **Macro RTTY** (RTTY-makroer) (12 linjer hve
 
 ### Inkluderte tester
 
-Definisjonene er 303 JSON-filer i `data/contests/`; den fullstendige listen, med Cabrillo-kode, moduser og reglenes status, står i `docs/CONTEST.md`. Hver definisjon kommer fra de offisielle reglene; de som er merket «da verificare» (må kontrolleres, rundt femti), må sammenlignes med reglene før testen. Listene over tillatte verdier (provinser, stater, seksjoner, counties…) ligger i `data/lists/`; i samme mappe kan du legge til N1MMs `.sec`-filer og QARTests `.mlt`-filer.
+Definisjonene er 435 JSON-filer i `data/contests/`; den fullstendige listen, med Cabrillo-kode, moduser og reglenes status, står i `docs/CONTEST.md`. Hver definisjon kommer fra de offisielle reglene; de som er merket «da verificare» (må kontrolleres, rundt femti), må sammenlignes med reglene før testen. Listene over tillatte verdier (provinser, stater, seksjoner, counties…) ligger i `data/lists/`; i samme mappe kan du legge til N1MMs `.sec`-filer og QARTests `.mlt`-filer.
 
 ### Månedlig kontroll
 
@@ -1753,6 +2140,8 @@ Hvis programmet ikke åpnes, start det med `--verboso`: det registrerer alt fra 
 |---|---|
 | «Hamlib non trovata» (Hamlib ikke funnet) | Windows: Hamlib er med i pakken; Linux: installer `libhamlib4`; macOS: Hamlib fra Homebrew; eller fyll ut **Cartella di Hamlib** (Hamlib-mappe) |
 | «La porta del CAT è aperta da Hamlib» (CAT-porten er åpnet av Hamlib) | slå på **Porta condivisa (ponte interno)** (Delt port (intern bro)) for å bruke DTR/RTS på samme port |
+| «CAT perso» (CAT falt ut), frekvens i rødt | radioen svarer ikke: kontroller kabel, strømforsyning og port. Loggen fortsetter; bekreft båndet ved første QSO (kapittel 10) |
+| «PTT non rilasciato: controlla la radio» (PTT ikke sluppet: kontroller radioen) | se om radioen fortsatt sender, og slå den av hvis det trengs; Esc prøver igjen. Ofte er det høyfrekvens i USB-kabelen (kapittel 10) |
 | serieporten åpnes ikke på Linux | legg brukeren til i gruppen `dialout` |
 | RTTY i FSK sender ikke | kontroller FSK-port og -linje, eller velg AFSK |
 | «WSJT-X non collegato» (WSJT-X ikke tilkoblet) | port 2237 brukes av et annet program: bruk multicastadressen 224.0.0.1 |
@@ -1801,9 +2190,9 @@ YA-CONTEST er fri programvare: GNU General Public License v3.0 eller senere (fil
 
 ## 20. VHF-modul: ON4KST-chat og aircraft scatter
 
-VHF-modulen er et annet program, **YA-CONTEST-VHF**, ment for en ekstra skjerm under VHF/UHF-contester. Den installeres sammen med YA-CONTEST (i Start-menyen: «YA-CONTEST VHF»), men starter bare hvis YA-CONTEST allerede kjører: ellers vises en advarsel og den lukkes. Slik forblir hovedprogrammet lett.
+VHF-modulen er et annet program, **YA-CONTEST-VHF**, ment for en ekstra skjerm under VHF/UHF-contester. Den installeres sammen med YA-CONTEST (i Start-menyen: «YA-CONTEST VHF»), men starter bare hvis YA-CONTEST allerede kjører: ellers vises en advarsel og den lukkes. Slik forblir hovedprogrammet lett. I VHF-tester som bruker et av båndene på denne plassen, åpnes den av seg selv, uten å ta tastaturet, og lukkes sammen med programmet. I tester som også har HF-bånd, åpnes den først når radioen går til et av de båndene fra 50 MHz og opp. Lukker du den selv, kommer den ikke tilbake før du bytter test. Den åpnes også fra **Visualizza › Apri il modulo VHF** (Vis › Åpne VHF-modulen); den automatiske åpningen slås av i **Impostazioni › Modulo VHF da solo nei contest VHF** (Innstillinger › VHF-modulen automatisk i VHF-tester).
 
-> ℹ Merk: Forbindelsen mellom de to programmene er lokal (127.0.0.1, port 12071). Den slås på i **Impostazioni › Rete e cluster… › Collegamento modulo VHF** (Innstillinger › Nettverk og cluster… › Tilkobling til VHF-modul) (på som standard).
+> ℹ Merk: Forbindelsen mellom de to programmene er lokal (127.0.0.1, port 12071). Den slås på i **Impostazioni › Rete… › Collegamento modulo VHF** (Innstillinger › Nettverk… › Tilkobling til VHF-modul) (på som standard).
 
 ### Hva den henter fra YA-CONTEST
 
@@ -1812,15 +2201,28 @@ VHF-modulen er et annet program, **YA-CONTEST-VHF**, ment for en ekstra skjerm u
 - radioens bånd;
 - kallesignalet du skriver i feltet: hvis det er i chatten, blir det den valgte stasjonen.
 
-Fra modulen kan du sende det valgte kallesignalet til YA-CONTEST (**Metti nel campo** (Sett i feltet), eller dobbeltklikk på brukeren) og dreie rotoren mot stasjonen (**Gira il rotore** (Drei rotoren)); fra skedene også frekvensen og modusen (se **Sked** nedenfor).
+Fra modulen kan du sende det valgte kallesignalet til YA-CONTEST (**Metti nel campo** (Sett i feltet), eller dobbeltklikk på brukeren) og dreie rotoren mot stasjonen (**Gira il rotore** (Drei rotoren)); fra skedene også frekvensen og modusen (se **Sked** nedenfor). Lokatoren settes inn som foreslått og må bekreftes. Står det en komplett QSO i feltene som ikke er logget, varsler den første kommandoen, og den andre utføres; under sending utføres ikke kommandoen.
+
+### Veiviser for VHF-modulen
+
+**Procedura guidata** (Veiviser), ved siden av **Impostazioni…** (Innstillinger…), stiller inn modulen én side om gangen: tilkobling, chat, varsler, fly, antenne, lytterunde, terreng og tropo, panadapter, valgfrie funksjoner. Den viser bare sidene som er nyttige for testens bånd og det tilkoblede utstyret; **Mostra tutto** (Vis alt) viser alle.
+
+- **Avanti** (Neste) bekrefter og lagrer siden; **Salta** (Hopp over) lar den være som den var.
+- **Finisci dopo** (Fullfør senere) (eller Esc) avslutter og beholder det du har bekreftet; **Annulla** (Avbryt) setter alt tilbake som det var.
+- **Prova la chat** (Test chatten) og **Prova le fonti** (Test kildene) starter bare med klikket.
+- Første gang foreslår en linje øverst veiviseren, aldri under en test: **Comincia** (Begynn) åpner den, **Togli questa riga** (Fjern denne linjen) fjerner linjen for godt.
 
 ### ON4KST-chat
 
-Du trenger en konto på on4kst.org (kallesignal og passord). Skriv dem inn i modulens **Impostazioni…** (Innstillinger…); passordet sendes i klartekst, så bruk et som bare er for chatten. Rommet velges automatisk ut fra båndet (50/70 MHz, 144/432 MHz, mikrobølger…) eller manuelt.
+Du trenger en konto på on4kst.org (kallesignal og passord). Skriv dem inn i **Procedura guidata** (Veiviser) eller i modulens **Impostazioni…** (Innstillinger…); passordet sendes i klartekst, så bruk et som bare er for chatten. Rommet velges automatisk ut fra båndet (50/70 MHz, 144/432 MHz, mikrobølger…) eller manuelt, og står alltid skrevet i statuslinjen. Hvis du bytter bånd og det trengs et annet, vises **Passa a …** (Bytt til …): rommet byttes bare hvis du trykker på den.
 
 - Til venstre meldingene: i oransje de til deg, i gult de fra den valgte stasjonen, i grått dine egne.
 - Til høyre brukerne med lokator, IARU-avstand i km, asimut, neste aircraft scatter-vindu (✈) og bånd som allerede er kjørt. I **grønt** de som gjenstår på gjeldende bånd, i **grått** de som allerede er kjørt; i kursiv de som er borte. **Nascondi già collegati** (Skjul allerede kjørte) fjerner dem fra listen. Mange skriver båndene i navnet («Ronny 2m-9cm», «23/13/6/3», «SWL»): modulen viser dem etter et «+», og med **lyseblått** dem som bare oppgir andre bånd. Over listen velger du rekkefølgen (kallesignal, asimut, avstand), største avstand i km, **Nascondi assenti** (Skjul fraværende) og **Solo questa banda** (Bare dette båndet); den som ikke oppgir bånd, blir alltid stående i listen.
-- **Enter** sender meldingen; med **Diretto alla stazione scelta** (Direkte til valgt stasjon) blir den en «/cq KALLESIGNAL …» bare for den.
+- **Enter** sender meldingen; med **Diretto a …** (Direkte til …) slått på blir den en «/cq NOMINATIVO …» bare for stasjonen som er skrevet ved siden av. Det kallesignalet endrer du ved å velge en stasjon; mens du skriver, endres det ikke av seg selv, heller ikke hvis du setter et annet kallesignal i feltet i YA-CONTEST.
+- **Knappene med ferdige meldinger** (Sked ora, Ti chiamo, Aspetta, Grazie… (Sked nå, Jeg kaller deg, Vent, Takk…)) skriver teksten i linjen: du leser den over og sender den selv. De endres i **Impostazioni…** (Innstillinger…), én per linje, «scritta | testo» (knappetekst | melding), høyst 12; i teksten kan du bruke `{CALL}`, `{FREQ}`, `{MODE}`, `{TIME}` og `{TIME+10}`. Tom liste = ingen knapper.
+- Under en test, hvis meldingen inneholder QSO-dataene (rapport med nummer eller lokator), sier et varsel det, fordi mange regler forbyr å gi dem videre i chatten; for å sende den trengs et nytt trykk på Enter.
+- Hvis du leser gamle meldinger, flytter ikke listen seg: **↓ N nuovi** (↓ N nye) går til bunnen.
+- Når noen skriver til deg, eller chatten faller ut, vises en gul stripe også i YA-CONTEST: **Rispondi** (Svar) (Alt+O) klargjør svaret. Står det allerede en melding til en annen stasjon i feltet, blir den stående, og modulen sier det: send eller slett den, og svar deretter.
 
 > ⚠ Advarsel: Modulen skriver aldri i chatten på egen hånd: hver melding sendes av deg.
 
@@ -1834,9 +2236,12 @@ Under brukerne finnes panelet **Sked**. Modulen leser meldingene mellom deg og e
 | confermato (bekreftet) | det har kommet et «ok», «cfm», «rr», «va bene»… (også i samme melding som forslaget) |
 | fatto (utført) | QSO-en med den stasjonen på det båndet står i YA-CONTEST-loggen, eller det har kommet «tnx qso» i chatten |
 | scaduto (utløpt) | det har gått 15 minutter fra avtalt tid uten QSO |
+| annullato (avbrutt) | en av de to har trukket seg i chatten |
 
-- Ett minutt før tiden blir linjen **oransje**, på tiden **lilla** (i to minutter); det vises en advarsel over listen og i meldingslinjen i YA-CONTEST. Med **Suono** (Lyd) hører du også systemets varsellyd.
-- **Vai** (Gå) (eller dobbeltklikk på linjen, eller Enter): YA-CONTEST går til sked-frekvensen (den virkelige: programmet tar seg av transverteren), setter modusen, kallesignalet og lokatoren i feltet og dreier, med **Gira il rotore** (Drei rotoren) aktivert og en rotor konfigurert, antennen mot stasjonen. **Shift+klikk** på Vai (eller menyvalget med høyre museknapp) dreier via den lange veien.
+- Tre minutter før (endres i **Impostazioni…** (Innstillinger…)) og på tidspunktet vises en gul stripe, her og i YA-CONTEST, som blir stående til du svarer: **Vai** (Gå) (Alt+O), **Aspetta** (Vent) 2, 5 (Alt+P) eller 10 minutter, eller ✕ (Alt+X). Linjen for skeden blir **oransje**, og på tidspunktet **lilla** i to minutter. Med **Suono** (Lyd) hører du også systemets varsellyd.
+- Det varsles for bekreftede skeder og for forslag fra andre, ikke for dine egne ubesvarte invitasjoner: de forblir gule og fjernes 5 minutter etter tiden.
+- Et varsel vises også hvis to skeder ligger mindre enn 5 minutter fra hverandre, eller hvis QSO-en ikke er der etter 5 minutter: **Sposta …** (Flytt …) og **Riprova…** (Prøv igjen…) klargjør meldingen, du sender den selv.
+- **Vai** (Gå) (eller dobbeltklikk på linjen, eller Enter): YA-CONTEST går til sked-frekvensen (den virkelige: programmet tar seg av transverteren), setter modusen, kallesignalet og lokatoren i feltet og dreier, med **Gira il rotore** (Drei rotoren) aktivert og en rotor konfigurert, antennen mot stasjonen. **Shift+klikk** på Vai (eller menyvalget med høyre museknapp) dreier via den lange veien. Under sending gjør **Vai** (Gå) ingenting, og varselet blir stående.
 - **Nuovo…** (Ny…), **Modifica…** (Rediger…) og **Elimina** (Slett) (eller Del-tasten) brukes for sked avtalt muntlig, på telefon eller i en annen chat. Med høyre museknapp kan du også endre status.
 - Skedene lagres per økt, i mappen `sked` i profilen: åpner du den samme loggen igjen, finner du listen igjen.
 
@@ -1844,9 +2249,13 @@ Under brukerne finnes panelet **Sked**. Modulen leser meldingene mellom deg og e
 
 ### Aircraft scatter
 
-Når en stasjon er valgt, leter modulen etter flyene som i løpet av de neste 15 minuttene passerer over radiohorisonten til dere begge, nær ruten (korridor på 25 km). For hvert fly vises start, varighet, flyvning, flygenivå, avstand fra ruten og elevasjonen sett fra deg og fra DX-en. I lilla vinduene som er åpne nå, i rødt de som åpner innen 3 minutter. **Testo AS in chat** (AS-tekst i chatten) forbereder en melding med neste vindu, som du leser gjennom og sender.
+Når en stasjon er valgt, leter modulen etter flyene som i løpet av de neste 15 minuttene passerer over radiohorisonten til dere begge, nær ruten (korridor på 25 km). For hvert fly vises start, varighet, flyvning, flygenivå, avstand fra ruten og elevasjonen sett fra deg og fra DX-en. I lilla vinduene som er åpne nå, i rødt de som åpner innen 3 minutter. **Testo AS in chat** (AS-tekst i chatten) forbereder en melding med tidspunktet for den sterkeste refleksjonen mellom 2 og 15 minutter fram i tid, som du leser gjennom og sender; linjen **Da proporre** (Kan foreslås) sier hvilket fly og når.
+
+**Varsel om refleksjon.** Ett minutt før den sterkeste refleksjonen mot den valgte stasjonen vises et varsel, uten lyd: **Scrivi in chat…** (Skriv i chatten…) (Alt+O) klargjør meldingen. Antenne og radio beveger seg ikke. Slås av i **Impostazioni…** (Innstillinger…), delen **Avvisi** (Advarsler).
 
 **Zona forte** sier i hvor mange sekunder flyet passerer svært nær linjen mellom de to stasjonene, der refleksjonen er mye sterkere: midt på en strekning på 650 km er det omtrent 5 km til hver side på 144 MHz og 1,7 km på 432 MHz. **Riflessi laterali (beta)**, som slås på i innstillingene, hjelper når et fjell stenger den direkte linjen: den viser fly utenfor linjen som begge stasjonene ser. Dere må begge peke mot flyet, ikke mot den andre stasjonen; et klikk på raden dreier antennen din. Tapet har to anslag, et optimistisk og et forsiktig, fordi målinger fortsatt mangler. Fjell teller bare med Copernicus-terrenget; med AirScout aktiv vises ikke listen.
+
+**Rain scatter og FM.** På mikrobølgene, når signalet reflekteres av regnet, blir stemmen i SSB ofte utydelig: i FM er den vanligvis lettere å forstå. Reglene for IARU Region 1 tillater CW, SSB og FM; andre tester begrenser FM til noen bånd, og programmet advarer bare der den ikke er tillatt (i Contest Romagna er den tillatt fra 10 GHz og opp). Rapporten for et reflektert signal kan avsluttes med «s», for eksempel 59s; med «a» hvis det kommer via aurora.
 
 Kildene for flyene, prøvd i denne rekkefølgen:
 
@@ -1865,13 +2274,13 @@ Hvis du bruker AirScout av DL2ALF, slår du på serveren i AirScouts innstilling
 
 ### Terreng (Copernicus)
 
-Uten AirScout kan modulen også kontrollere optisk sikt over terrenget, din og DX-ens mot flyet, med den digitale modellen Copernicus (GLO-90, ca. 90 m; GLO-30 på forespørsel). Flisene lastes bare ned hvis du slår på **Scarica il terreno Copernicus** (Last ned Copernicus-terreng), og bare langs ruten; de blir i mappen `dem` i profilen. I **Impostazioni…** (Innstillinger…) velger du også høyden på antennen din og k-faktoren (4/3 som standard).
+Uten AirScout kan modulen også kontrollere optisk sikt over terrenget, din og DX-ens mot flyet, med den digitale modellen Copernicus (GLO-90, ca. 90 m; GLO-30 på forespørsel). Flisene lastes bare ned hvis du slår på **Scarica il terreno Copernicus** (Last ned Copernicus-terreng), og bare langs ruten; de blir i mappen `dem` i profilen. Høyden på antennen din skrives i **Procedura guidata** (Veiviser) eller i **Impostazioni…** (Innstillinger…), der du også finner k-faktoren (4/3 som standard).
 
 > ℹ Merk: Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
 
 ### VHF-verktøy: Tropo, I loben, Multibånd, MS / EME
 
-Nederst, ved siden av fanen **Aircraft scatter**, er det fem faner med hjelp til testen. Innstillingene ligger nederst i **Impostazioni…** (Innstillinger…) for modulen, i delen «Strumenti VHF» (VHF-verktøy). Den første, **Retning**, viser hvor det lønner seg å dreie antennen: den summerer kilometerne til stasjonene som ennå ikke er kjørt i hver retning (ON4KST-chat, cluster, skeder de neste 10 minuttene og, med liten vekt, lokatordatabasene) og flytter nylig avlyttede retninger nedover. **Drei**, eller et klikk på rosen, fører antennen dit. **Lytterunde** går fra én retning til den neste med tidene du skriver (asimut/sekunder, f.eks. `325/60, 0/60`), med dem som hentes **Fra beste retninger** eller **Fra de tettest befolkede smårutene**: den venter mens du sender eller det står et kallesignal i feltet, og settes på pause hvis du dreier antennen på annen måte. Ved siden av hver etappe står byen og smårutene med 6 tegn med flest stasjoner i den retningen (f.eks. «Roma JN61FU 23, JN61GV 23»), talt i databasen til IARU-roboten (iaru.oevsv.at) innen 750 km fra deg; avstanden endres i **Småruter innen km**. **Alle smårutene** åpner den fullstendige listen, rute for rute og for alle land: et klikk dreier antennen dit. Under ligger trinnene på **±1, ±2, ±5 og ±10** grader, **fri dreiing** begge veier og **STOP**. Med **Ta med tropoprognosen** teller stasjoner lenger enn 200 km mer der tropoen er åpen. Gjelder fra 144 MHz og opp; på 50 og 70 MHz med egen avkryssing; på HF er den av. Uten rotor er den en påminnelse om å dreie for hånd.
+Nederst, ved siden av fanen **Aircraft scatter**, er det fem faner med hjelp til testen. Innstillingene ligger nederst i **Impostazioni…** (Innstillinger…) for modulen, i delen «Strumenti VHF» (VHF-verktøy). Den første, **Retning**, viser hvor det lønner seg å dreie antennen: den summerer kilometerne til stasjonene som ennå ikke er kjørt i hver retning (ON4KST-chat, cluster, skeder de neste 10 minuttene og, med liten vekt, lokatordatabasene) og flytter nylig avlyttede retninger nedover. **Drei**, eller et klikk på rosen, fører antennen dit. **Lytterunde** går fra én retning til den neste med tidene du skriver (asimut/sekunder, f.eks. `325/60, 0/60`), med dem som hentes **Fra beste retninger** eller **Fra de tettest befolkede smårutene**: den venter mens du sender eller det står et kallesignal i feltet, og settes på pause hvis du dreier antennen på annen måte. Etapper i forbudte sektorer hoppes over. Mens du kaller CQ, beveger ikke antennen seg av seg selv, heller ikke i pausene, og runden fortsetter ett minutt etter siste CQ. Med **Drei også mens jeg kaller CQ, for hver N CQ** (av som standard, N = 3) sender den N CQ per retning, lytter gjennom hele pausen etter den siste og dreier deretter; den automatiske CQ-en venter til antennen er framme, høyst halvannet minutt. Trykker du F1 selv, starter CQ-en med en gang. Ved siden av hver etappe står byen og smårutene med 6 tegn med flest stasjoner i den retningen (f.eks. «Roma JN61FU 23, JN61GV 23»), talt i databasen til IARU-roboten (iaru.oevsv.at) innen 750 km fra deg; avstanden endres i **Småruter innen km**. **Alle smårutene** åpner den fullstendige listen, rute for rute og for alle land: et klikk dreier antennen dit. Under ligger trinnene på **±1, ±2, ±5 og ±10** grader, **fri dreiing** begge veier og **STOP**. Med **Ta med tropoprognosen** teller stasjoner lenger enn 200 km mer der tropoen er åpen. Gjelder fra 144 MHz og opp; på 50 og 70 MHz med egen avkryssing; på HF er den av. Uten rotor er den en påminnelse om å dreie for hånd.
 
 **Tropo** — prognose for troposfærisk utbredelse de neste 72 timene, beregnet med motoren i **LIVETROPOVHF** fra IC8TEM (GPL-3.0, github.com/ic8tem/LIVETROPOVHF): kartene over tropoindeksen fra William Hepburn (dxinfocentre.com) og fra F5LEN (tropo.f5len.org) leses farge for farge og samples langs storsirkelen fra din lokator mot de viktigste landene (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Nord-Afrika …). I feltet ved siden av **Oppdater** velger du kilden: de to kartene eller bare ett av dem, eller **egen (GFS)**, den «egne» prognosen til LIVETROPOVHF, som modulen beregner fra profilene i GFS-modellen (NOAA). Den dekker ca. 1000 km rundt ruten din med 4 tegn, hver 3. time i 3 døgn, med samme indeks fra 0 til 10, for 144 MHz. Den laster ned ca. 1,5 MB på halvannet minutt, bare hvis du velger den, ved hver nye modellkjøring (fire om dagen); hvis NOAA ikke svarer, prøver den med Open-Meteo. Tynne kanaler nær bakken kan unnslippe den.
 
@@ -1883,7 +2292,7 @@ Nederst, ved siden av fanen **Aircraft scatter**, er det fem faner med hjelp til
 
 > ℹ Merk: Indeksen er en modellprognose: bekreft alltid med fyrene og med spottene fra clusteret.
 
-**I loben** — hvem som er innenfor antennens lobe akkurat nå. Asimuten kommer fra rotoren i YA-CONTEST (med **Segui il rotore** (Følg rotoren)); uten rotor velger du den for hånd. Strålebredden per bånd stilles i **Impostazioni…** (Innstillinger…) (standard 30° på 144, 20° på 432, 12° på 1296).
+**I loben** — hvem som er innenfor antennens lobe akkurat nå. Asimuten kommer fra rotoren i YA-CONTEST (med **Segui il rotore** (Følg rotoren)); uten rotor velger du den for hånd. Strålebredden per bånd stilles i **Impostazioni…** (Innstillinger…) (standard 30° på 144, 20° på 432, 12° på 1296). Så lenge modulen er åpen, gjelder den også for varselet «fuori dal fascio» (utenfor strålen) i YA-CONTEST.
 
 - Kilder: brukere i ON4KST-chatten (i fet skrift), clusterspotter fra 50 MHz og oppover med lokator (fra kommentaren eller fra databasene), lokatordatabaser (MasterVHF.dta, CALL3.TXT, vhf.csv, EME/GHz, call history, fra de samme mappene som YA-CONTEST).
 - I grått de du allerede har kontaktet på gjeldende bånd, i oransje med ★ de nye rutene; nederst listen over nye ruter i den retningen. Sortering etter poeng (de nye først) eller etter avstand.
@@ -1906,4 +2315,4 @@ Fanen **Panadapter** (nederst, ved siden av **Aircraft scatter**) viser den samm
 - **Klikkene utføres av YA-CONTEST**: klikk = QSY, høyreklikk = split (TX på den klikkede frekvensen; høyreklikk på den røde linjen = split av), klikk på en etikett = QSY og kallesignal i feltet som i band map. De samme reglene som i hovedprogrammet gjelder: ingen sending i fyrsegmentene, ingen kommandoer under sending.
 - **CW- og RTTY-skimmer**: kjører i modulen på I/Q-en som modulen mottar, med hvert sitt felt; kallesignalene går til band map i YA-CONTEST (SKM, fyr i rav) og kommer tilbake til panadapteren som etiketter.
 
-**IC-7610 over 50 MHz.** IC-7610 tar imot opptil 60 MHz (HF og 6 m). Fra 4 m og oppover (70, 144, 432 MHz …) trengs radioens transverter (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Innstillinger › Radio, keyer og lyd… › Transverter › På radioen)): skalaen viser da den virkelige frekvensen (MF + oscillator), og klikkene går tilbake til MF. Hvis transverteren mangler, eller oscillatoren ikke bringer båndet innenfor radioens dekning, vises i stedet for skalaen varselet «IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda …» (IC-7610 over 50 MHz: transverter trengs for båndet …) med knappen **Apri le impostazioni…** (Åpne innstillingene…) (åpner fanen Transverter i YA-CONTEST); skimmeren stopper så lenge skalaen ikke er riktig. Samme regel gjelder i panadapteren i YA-CONTEST.
+**IC-7610 over 50 MHz.** IC-7610 tar imot opptil 60 MHz (HF og 6 m). Fra 4 m og oppover (70, 144, 432 MHz …) trengs radioens transverter (**Impostazioni › Radio, keyer e audio… › Transverter › Tabella per banda…** (Innstillinger › Radio, keyer og lyd… › Transverter › Tabell per bånd…)): skalaen viser da den virkelige frekvensen (MF + oscillator), og klikkene går tilbake til MF. Hvis transverteren mangler, eller oscillatoren ikke bringer båndet innenfor radioens dekning, vises i stedet for skalaen varselet «IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda …» (IC-7610 over 50 MHz: transverter trengs for båndet …) med knappen **Apri le impostazioni…** (Åpne innstillingene…) (åpner fanen Transverter i YA-CONTEST); skimmeren stopper så lenge skalaen ikke er riktig. Samme regel gjelder i panadapteren i YA-CONTEST.

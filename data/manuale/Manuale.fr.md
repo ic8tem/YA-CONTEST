@@ -10,7 +10,7 @@ Ce qu'il fait, en bref :
 
 | Partie | Contenu |
 |---|---|
-| Concours | 303 définitions de concours dans `data/contests/` (CQ WW, WPX, ARRL, IARU, ARI DX, IOTA, WAE avec QTC, concours RTTY, VHF IARU et ARI, QSO parties…) ; on peut aussi importer les définitions UDC de N1MM |
+| Concours | 435 définitions de concours dans `data/contests/` (CQ WW, WPX, ARRL, IARU, ARI DX, IOTA, WAE avec QTC, concours RTTY, VHF IARU et ARI, QSO parties…) ; on peut aussi importer les définitions UDC de N1MM |
 | Score | en temps réel : doublons, multiplicateurs, statut de l'indicatif sur chaque bande, distances et azimuts, rate, ODX |
 | Saisie | Entrée ESM comme dans N1MM ou style CT/QARTest, check partial (Master.dta, MASTER.SCP), N+1, call history, locators, contrôle de l'échange avant l'enregistrement |
 | Radio | CAT avec Hamlib (port COM/USB avec pont interne, ou rigctld), radios en réseau Icom et Kenwood TS-890/TS-990 avec audio LAN, PTT, TUNE |
@@ -19,7 +19,7 @@ Ce qu'il fait, en bref :
 | SSB | messages vocaux WAV traités comme dans WavPTT (volume, filtre, compresseur), voix composée lettre par lettre, TCI |
 | Périphériques | amplificateurs (Italab, ACOM, SPE, Elecraft, PowerGenius XL), rotors (Hamlib, GS-232, SPID, EasyComm, Prosistel, DCU-1, UDP) |
 | Réseau | cluster telnet avec skimmer, UDP comme N1MM, WSJT-X/JTDX/MSHV, score en ligne, Club Log, QRZ.com, multi-opérateur avec interlock |
-| Exports | Cabrillo 3, ADIF, EDI (un fichier par bande), CSV, étiquettes QSL, récapitulatif ; import de Cabrillo et ADIF |
+| Exports | Cabrillo 3, ADIF, EDI (un fichier par bande), CSV, étiquettes QSL, récapitulatif ; import de Cabrillo, ADIF et EDI |
 | Sécurité du log | chaque QSO est écrit immédiatement sur le disque, annulation, copie de sauvegarde dans un dossier |
 
 **Principaux crédits.** Moteur RTTY : IonoTTY d'OK2ZAW (GPL-3). Décodeur C : DeepRTTY d'e04. Décodeur CW : CWKey d'IZ0JNY (GPL-3), co-développement IC8TEM ; DeepCW d'e04 (MIT) avec ONNX Runtime. CAT et rotors : Hamlib (LGPL). Protocoles des rotors et CALL3 issus de YA-ROT d'IC8TEM. Icom en réseau : portage de wfview. Pays : cty.dat d'AD1C. Limites des zones CQ et ITU : HB9HIL (MIT). Interface : Avalonia ; polices Inter et Roboto Mono. Inspiration : QARTest (IK3QAR), N1MM Logger+, CT (K1EA). La liste complète est au chapitre 19.
@@ -56,6 +56,8 @@ Les paquets se trouvent sur la page *Releases* du projet sur GitHub.
 
 **Windows.** Avec le zip : décompressez le dossier et lancez `YA-CONTEST.exe`. Avec l'installeur : suivez les pages (italien, anglais ou espagnol) ; vous pouvez choisir l'icône sur le bureau. L'installeur demande les droits d'administrateur, ou bien d'installer pour vous seul.
 
+**Avertissement de Windows à la première installation.** YA-CONTEST pour Windows n'a pas la signature numérique payante. La première fois, Windows peut afficher « Windows a protégé votre ordinateur » avec « éditeur inconnu ». Ne téléchargez le programme que depuis la page officielle, `https://github.com/ic8tem/YA-CONTEST/releases`. Si vous l'avez pris là, appuyez sur **Informations complémentaires** puis sur **Exécuter quand même**. Pour être sûr que le fichier est bien celui publié, ouvrez l'Invite de commandes dans le dossier du fichier et tapez `certutil -hashfile YA-CONTEST-x.y.z-win-x64-setup.exe SHA256` : le nombre doit être identique à celui qui figure à côté du nom du fichier dans `SHA256SUMS.txt`, sur la même page. S'il est différent, ne l'ouvrez pas et téléchargez-le à nouveau.
+
 **Linux.** Décompressez et lancez `./YA-CONTEST`. Pour la radio il faut le paquet `libhamlib4` ; pour les ports série votre utilisateur doit faire partie du groupe `dialout`.
 
 **macOS.** Décompressez ; l'application n'est pas signée, le système demande donc une confirmation à la première ouverture. Hamlib s'installe avec Homebrew. `.dmg` → YA-CONTEST.app → `/Applications`.
@@ -83,12 +85,13 @@ Dans le dossier du profil :
 | `diagnosi` | `errori.log`, `dettaglio.log` |
 | `cty.dat` | cty.dat téléchargé (prioritaire sur celui du programme) |
 | `regolamenti.json` | résultat de la dernière vérification des règlements |
+| `eccezioni-nominativi.txt` | les pays que vous avez vous-même attribués aux indicatifs (« … è di… » (… est de…), chapitre 5) |
 
 **Version portable.** Le paquet contient le fichier `portable.txt.esempio`. Renommez-le en `portable.txt` : dès lors, paramètres et logs sont conservés dans le dossier `profilo` à côté du programme, par exemple sur une clé USB. L'installeur ne copie pas `portable.txt`.
 
 ### Premier démarrage
 
-1. Si l'indicatif n'est pas encore défini, la fenêtre **Stazione** (Station) s'ouvre d'elle-même : saisissez indicatif et locator (chapitre 15).
+1. La première fois sur chaque PC s'ouvre **Bande di questa postazione** (Bandes de ce poste) : cochez celles que vous pouvez utiliser d'ici. Ensuite, dans une nouvelle installation, s'ouvre la **Verifica guidata** (Vérification guidée) : une étape à la fois, elle contrôle l'indicatif, la radio, l'émission, l'audio et le reste (chapitre 15). Si vous l'avez désactivée et que l'indicatif manque, la fenêtre **Stazione** (Station) s'ouvre : saisissez l'indicatif et le locator.
 2. **File › Nuovo contest…** (Fichier › Nouveau concours…) : choisissez le concours (chapitre 4).
 3. **Impostazioni › Radio, keyer e audio…** (Paramètres › Radio, manipulateur et audio…) : connexion de la radio, PTT, CW, RTTY, audio.
 4. **Impostazioni › Rete…** (Paramètres › Réseau…) : cluster, UDP, score en ligne.
@@ -97,18 +100,28 @@ Dans le dossier du profil :
 
 ### Mettre à jour les bases de données
 
-**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** télécharge `cty.dat` depuis country-files.com (AD1C) et `MASTER.SCP` depuis supercheckpartial.com. Les fichiers vont dans le profil ; le programme les relit aussitôt et rouvre le concours, de sorte que pays et points sont recalculés. Un message dans la barre du bas indique ce qui a été mis à jour.
+**Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** télécharge `cty.dat` depuis country-files.com (AD1C) et `MASTER.SCP` depuis supercheckpartial.com. Les fichiers vont dans le profil ; le programme les relit aussitôt et rouvre le concours, de sorte que pays et points sont recalculés. Un message dans la barre du bas indique ce qui a été mis à jour. Les pays que vous avez corrigés vous-même (« … è di… » (… est de…)) sont conservés.
 
-**Mises à jour du programme.** À chaque démarrage (après 15 secondes) puis toutes les 6 heures, YA-CONTEST vérifie sur GitHub s'il existe une version plus récente. Par défaut, il fait tout seul et **jamais pendant le concours** : il télécharge la nouvelle version en arrière-plan, vérifie que le fichier est identique à celui publié (SHA-256 déclaré par GitHub), le signale par un message en bas et l'installe **quand vous fermez le programme** ; la fois suivante, il s'ouvre déjà à jour. Le log, les paramètres et le profil portable sont conservés. La façon de mettre à jour dépend de la façon dont vous l'avez installé :
+**Mises à jour du programme.** À chaque démarrage (après 15 secondes) puis toutes les 6 heures, YA-CONTEST vérifie sur GitHub s'il existe une version plus récente. Par défaut, il fait tout seul et **jamais pendant le concours** : il télécharge la nouvelle version en arrière-plan, vérifie que le fichier est identique à celui publié (SHA-256 déclaré par GitHub), le signale par un message en bas et l'installe **quand vous fermez le programme** ; la fois suivante, il s'ouvre déjà à jour. Si le concours du log ouvert est en cours, ou si le dernier QSO date de moins d'une heure, il n'installe rien et attend la fermeture suivante. De même si vous êtes en train d'éteindre le PC. Si une autre copie de YA-CONTEST est ouverte depuis le même dossier, ou si le module VHF a été ouvert par vous, la mise à jour attend la fermeture suivante : dans ce cas, fermez le module avant le programme. Celui que le programme a ouvert se ferme tout seul. Le log, les paramètres et le profil portable sont conservés. Les mêmes choix se trouvent dans **Impostazioni › Rete… › Aggiornamento automatico** (Paramètres › Réseau… › Mise à jour automatique), avec le type d'installation et la date de la dernière vérification. La façon de mettre à jour dépend de la façon dont vous l'avez installé :
 
 | Installation | Mise à jour |
 |---|---|
 | Windows avec le setup | À la fermeture, le nouveau setup se lance en silence (si vous aviez installé pour tous les utilisateurs, Windows demande l'autorisation d'administrateur). |
-| Linux avec le paquet .deb | Avec apt, comme le reste du système : le paquet ajoute tout seul le dépôt signé de YA-CONTEST, la mise à jour arrive donc par **Aggiornamenti software** (Mises à jour logicielles) ou avec `sudo apt update && sudo apt upgrade` ; si le système a les mises à jour automatiques (unattended-upgrades), elle s'installe aussi toute seule. Ici, le programme ne fait que prévenir. |
-| Linux: `.rpm`, Arch, Slackware | Installé avec un paquet rpm, Arch ou Slackware : téléchargez le nouveau depuis la page de la release et installez-le par-dessus. |
-| Dossier portable (zip Windows, tar.gz Linux, zip macOS), `.AppImage`, `YA-CONTEST.app` | À la fermeture, le nouveau paquet est recopié par-dessus le dossier : vos fichiers (profil, portable.txt) ne sont pas touchés. Le dossier doit être accessible en écriture ; sinon, la page de la release s'ouvre. |
+| Linux avec le paquet .deb | Avec apt, comme le reste du système : le paquet ajoute tout seul le dépôt signé de YA-CONTEST, la mise à jour arrive donc par **Aggiornamenti software** (Mises à jour logicielles) ou avec `sudo apt update && sudo apt upgrade` ; si le système a les mises à jour automatiques (unattended-upgrades), elle s'installe aussi toute seule. En plus, le programme le fait aussi : il télécharge le nouveau paquet et l'installe à la fermeture ; le système vous demande le mot de passe. Si apt l'a déjà mis à jour, il ne demande rien. |
+| Linux: `.rpm`, Arch, Slackware | Le programme télécharge le nouveau paquet et l'installe à la fermeture ; le système vous demande le mot de passe. |
+| Dossier portable (zip Windows, tar.gz Linux, zip macOS), `.AppImage`, `YA-CONTEST.app` | À la fermeture, la nouvelle version prend la place de l'ancienne : vos fichiers (profil, portable.txt, log) ne sont pas touchés. Si quelque chose tourne mal, la version précédente revient toute seule. Le dossier doit être accessible en écriture ; sinon, la page de la release s'ouvre. |
 
-**Aiuto › Aggiornamenti del programma** (Aide › Mises à jour du programme) contient : **Controlla adesso** (Vérifier maintenant) ; **Installa ora l'aggiornamento scaricato (e riapri)** (Installer maintenant la mise à jour téléchargée (et rouvrir)) ; **Controllo automatico all'avvio e ogni 6 ore** (Vérification automatique au démarrage et toutes les 6 heures) oui/non ; **Scarica da solo e installa alla chiusura** (Télécharger tout seul et installer à la fermeture) oui/non (avec « non », une fenêtre s'ouvre et demande : **Installa ora e riapri** (Installer maintenant et rouvrir), **Alla chiusura** (À la fermeture), **Più tardi** (Plus tard), **Salta questa versione** (Ignorer cette version)) ; **Anche le versioni di prova** (Aussi les versions de test) oui/non (avec « non », seules les versions officielles arrivent).
+**Si la mise à jour du dossier s'interrompt** (coupure de courant, antivirus), au premier démarrage YA-CONTEST remet la version précédente, se rouvre et vous le dit. Si au contraire il ne s'ouvre pas, vous trouvez dans son dossier `RIPRISTINA-YA-CONTEST.cmd` (`ripristina-ya-contest.sh` sous Linux et Mac) : double-cliquez dessus et la version précédente revient. Ce fichier n'existe que tant que la nouvelle version ne s'est pas ouverte correctement.
+
+> ℹ Remarque : si le chemin de Windows contient un accent (par exemple l'utilisateur « Nicolò »), jusqu'à la 0.9.9 la mise à jour automatique ne s'installait pas : téléchargez cette version à la main, les suivantes arrivent toutes seules.
+
+**Aiuto › Aggiornamenti del programma** (Aide › Mises à jour du programme) contient : **Controlla adesso** (Vérifier maintenant) ; **Installa ora l'aggiornamento scaricato (e riapri)** (Installer maintenant la mise à jour téléchargée (et rouvrir)) ; **Torna alla versione precedente…** (Revenir à la version précédente…) ; **Controllo automatico all'avvio e ogni 6 ore** (Vérification automatique au démarrage et toutes les 6 heures) oui/non ; **Scarica da solo e installa alla chiusura** (Télécharger tout seul et installer à la fermeture) oui/non (avec « non », une fenêtre s'ouvre et demande : **Installa ora e riapri** (Installer maintenant et rouvrir), **Alla chiusura** (À la fermeture), **Più tardi** (Plus tard), **Salta questa versione** (Ignorer cette version)) ; **Anche le versioni di prova** (Aussi les versions de test) oui/non (avec « non », seules les versions officielles arrivent).
+
+**Revenir à la version précédente.** Si une nouvelle version ne vous convient pas, **Aiuto › Aggiornamenti del programma › Torna alla versione precedente…** (Aide › Mises à jour du programme › Revenir à la version précédente…) télécharge celle que vous aviez avant, la vérifie et la remet ; log et paramètres sont conservés. La version écartée ne s'installe plus toute seule : le programme attend la suivante. Il faut internet et on ne descend pas au-dessous de la 0.9.5. Si vous avez ouvert des logs avec la nouvelle version, faites-en d'abord une copie. Avec les paquets Linux, le programme télécharge le fichier et vous donne la commande à taper.
+
+**Paquets Linux.** C'est le système qui demande le mot de passe (polkit, commande `pkexec`), pas YA-CONTEST. Si vous annulez, si le mot de passe est erroné ou si le système est occupé, la version précédente reste et le programme le dit une fois ; cette version n'est plus proposée toute seule. Dans **Impostazioni › Rete… › Aggiornamento automatico** (Paramètres › Réseau… › Mise à jour automatique) vous trouvez le motif et la commande à lancer à la main ; pour réessayer : **Aiuto › Aggiornamenti del programma › Controlla adesso** (Aide › Mises à jour du programme › Vérifier maintenant). Si `pkexec` manque, le paquet est téléchargé et vous l'installez vous-même avec cette commande. Là où les paquets ne peuvent pas s'installer ainsi (par exemple Fedora Silverblue), la page de la release s'ouvre.
+
+> ℹ Remarque : Avec `.rpm`, Arch et Slackware, la mise à jour automatique commence à partir de la version qui la contient : celle-là, vous l'installez à la main, les suivantes arrivent toutes seules. L'installation des paquets Linux depuis le programme n'a pas encore été essayée sur de vrais systèmes.
 
 Pour installer sous Linux avec apt (une seule fois ; ensuite les mises à jour arrivent toutes seules) :
 
@@ -145,26 +158,26 @@ De haut en bas :
 
 | Zone | Contenu |
 |---|---|
-| Barre de menus | File (Fichier), Modifica (Édition), Impostazioni (Paramètres), Aiuto (Aide) ; à droite nom du concours, indicatif et horloge UTC |
-| Bandeau de la radio | fréquence, bouton du mode, RUN/S&P, TUNE, état de la radio ; à droite les bandes du concours |
+| Barre de menus | File (Fichier), Modifica (Édition), Visualizza (Affichage), Impostazioni (Paramètres), Aiuto (Aide) ; à droite nom du concours, indicatif et horloge UTC ; à côté, quand c'est utile, la pause en cours, les temps sur la bande et le compte à rebours de fin de concours (chapitre 5) |
+| Bandeau de la radio | fréquence, bouton du mode, RUN/S&P, TUNE, état de la radio ; à droite les bandes du concours parmi celles de ce poste |
 | Zone des panneaux | log, texte reçu, QTC, check partial, points, cluster, carte |
-| Ligne de saisie | indicatif, champs de l'échange, trois lignes d'informations ; à droite les macros F1–F12 en 3 lignes × 4 colonnes |
+| Ligne de saisie | indicatif, champs de l'échange, trois lignes d'informations et, quand c'est utile, les avertissements et les QSO « Da finire » (À terminer) ; à droite les macros F1–F12 en 3 lignes × 4 colonnes |
 | Barre d'état | QSO, points, multiplicateurs, QTC, ODX, rate ; score ; amplificateur ; à droite le texte émis et les messages |
 
 ### Bandeau de la radio
 
-- **Fréquence** en kHz, lue depuis la radio.
-- **Bouton du mode**. Clic : mode suivant parmi ceux du concours ; en HF, on passe aussi par le RTTY quand le concours ne le prévoit pas (un avertissement rappelle que les QSO valent 0 point). Clic droit : tous les modes (CW, SSB, RTTY, PSK, FT8, FT4, FM). Un mode que le règlement ne prévoit pas est marqué « non previsto dal regolamento: QSO a 0 punti » (non prévu par le règlement : QSO à 0 point).
-- **RUN / S&P**. Clic : bascule de l'un à l'autre (aussi Alt+U). En RUN le bouton est jaune.
+- **Fréquence** en kHz, lue sur la radio. Elle devient rouge, avec la mention « CAT perdu », quand la radio ne répond plus (chapitre 10). À côté peut apparaître en rouge « PTT non relâché : vérifiez la radio » (chapitre 10). Avec l'IC-9700, si le SUB est choisi sur la radio, la ligne du dessous affiche **écoute 432,200 ⇄** : log, numéros et rotor restent sur le MAIN, et un clic les échange. Avec le « ? » à la fin, le programme ne sait pas encore lequel des deux récepteurs a changé de bande (chapitre 10).
+- **Bouton du mode**. Clic : mode suivant parmi ceux du concours ; en HF, on passe aussi par le RTTY quand le concours ne le prévoit pas (un avertissement rappelle que les QSO valent 0 point). Clic droit : tous les modes (CW, SSB, RTTY, PSK, FT8, FT4, FM, MSK144, JT6M, FSK441). Un mode que le règlement ne prévoit pas est marqué « non previsto dal regolamento: QSO a 0 punti » (non prévu par le règlement : QSO à 0 point) : ces QSO ne donnent pas de multiplicateurs et la station peut être recontactée dans le bon mode. Un mode non admis uniquement sur la bande utilisée porte à côté la mention « solo un avviso » (un simple avertissement) : le QSO est enregistré quand même. FM et AM comptent comme SSB.
+- **RUN / S&P**. Clic : bascule de l'un à l'autre (aussi Alt+U). En RUN le bouton est jaune. En HF il change aussi tout seul : F1 met en RUN, et en tournant le VFO hors de la fréquence du CQ on passe en S&P. **Ctrl+Q** revient à la fréquence et au mode du CQ, en RUN (chapitre 5).
 - **TUNE** : porteuse pour l'accord (chapitre 10). Pendant l'accord le bouton change de couleur et compte les secondes.
 - **− 28 WPM +** (en CW uniquement, à côté de TUNE) : la vitesse de la CW à la souris, 1 WPM par clic ou avec la molette ; PgPréc / PgSuiv de 2.
 - **Panneau de la station** (facultatif) : une ligne sous le bandeau, seulement s'il y a un rotor (chapitre 10, « Rotors ») ou une radio distante avec IP-TRX-CTRL.
 - **État de la radio** : nom de la radio et état de la connexion, split, RIT, manipulateur et vitesse CW, azimut du rotor, éventuelles erreurs du RTTY.
-- **Bandes du concours** (à droite, 10 au maximum). La bande utilisée est mise en évidence ; pour l'indicatif que vous saisissez les autres bandes sont colorées : multiplicateur, nouveau, doublon (barré). Clic sur une bande : QSY sur la dernière fréquence utilisée sur cette bande dans le mode actuel, sinon sur une fréquence typique.
+- **Bandes du concours** (à droite, 10 au maximum), parmi celles de ce poste (chapitre 15). La bande utilisée est mise en évidence ; pour l'indicatif que vous saisissez les autres bandes sont colorées : multiplicateur, nouveau, doublon (barré). Clic sur une bande : QSY sur la dernière fréquence utilisée sur cette bande dans le mode actuel, sinon sur une fréquence typique.
 
 ### Barre d'état
 
-À gauche : `QSO`, `Punti` (Points), `Molt.` (Mult.), `QTC`, `ODX` (VHF), `Rate` sur les 10 derniers QSO ; puis le score en grand et l'état de l'amplificateur. Si elle est active, la réduction du bruit `NR 1,2 %` y figure aussi (CPU utilisé ; clic = active/désactive). À droite : le texte de la dernière émission (`TX: …` ou `▶ F1 …` en phonie) et les messages du programme, qui disparaissent après 8 secondes.
+À gauche : `QSO`, `Punti` (Points), `Molt.` (Mult.), `QTC`, `ODX` (VHF), `Rate` sur les 10 derniers QSO ; puis le score en grand et l'état de l'amplificateur. Si elle est active, la réduction du bruit `NR 1,2 %` y figure aussi (CPU utilisé ; clic = active/désactive). Avec la réécoute activée, il y a aussi **↺ 30 s** (chapitre 9). À droite : le texte de la dernière émission (`TX: …` ou `▶ F1 …` en phonie) et les messages du programme, qui disparaissent après 8 secondes.
 
 ### Disposition automatique
 
@@ -184,7 +197,11 @@ Le panneau **Testo ricevuto** (Texte reçu) n'apparaît que dans les modes numé
 
 **Bandeau du score.** Sous le bandeau de la radio, en grand : QSO, points, multiplicateurs (si le concours en a), QTC et rate. Dans le bandeau de la radio, à côté de l'état de la radio : dans les concours VHF l'**ODX** (indicatif et km), avec le score à droite dans le bandeau ; en HF le **score**. Dans le log, la dernière colonne montre les nouveaux multiplicateurs et, dans les concours avec bonus (IAC : nouveau carré), le bonus obtenu avec ce QSO (ex. «bonus +500 JN61»).
 
-**Lignes du log.** Un clic droit sur une ligne du log ouvre la fenêtre de modification de ce QSO (OK enregistre, Annuler le laisse tel quel ; le score est recalculé depuis le début dans tous les cas). Un clic droit sur la partie vide du log ouvre le menu pour choisir combien de lignes afficher (toutes, les 5, 10, 15, 20 dernières). **Visualizza › Righe del log: … — cambia** (Affichage › Lignes du log : … — changer) passe tour à tour entre toutes, les 5, 10, 15, 20 dernières. Avec un nombre, le log prend la hauteur de ces lignes et le reste de l'espace va au texte reçu et à la cascade.
+**Mode ou bande non admis.** Si le règlement ne veut pas du mode où vous êtes sur cette bande, une ligne encadrée apparaît sous les champs avec le motif, par exemple « ⚠ 2 m FM : … ». C'est un simple avertissement : le QSO est enregistré quand même. Là où la FM est admise à partir de 10 GHz, il n'avertit pas sur ces bandes. Il se désactive dans **Tasto Invio** (Touche Entrée) (chapitre 15).
+
+**Fin du concours.** Dans les 15 dernières minutes, à côté de l'horloge vous lisez « Fin dans 12 min », puis « CONCOURS TERMINÉ ». Les QSO faits après restent dans le log avec « (après la fin) » et valent 0 point. Cela n'arrive que là où les dates et la durée du concours sont certaines ; le début se corrige dans les heures d'activité (Ctrl+O). Cela se désactive dans **Tasto Invio** (Touche Entrée) (chapitre 15).
+
+**Lignes du log.** Un clic droit sur une ligne du log ouvre la fenêtre de modification de ce QSO (OK enregistre, Annuler le laisse tel quel ; le score est recalculé depuis le début dans tous les cas). Un clic droit sur la partie vide du log ouvre le menu pour choisir combien de lignes afficher (toutes, les 5, 10, 15, 20 dernières), avec les entrées pour le QSO sélectionné ; **Ctrl+clic droit** sur une ligne l'ouvre pour ce QSO. **Visualizza › Righe del log: … — cambia** (Affichage › Lignes du log : … — changer) passe tour à tour entre toutes, les 5, 10, 15, 20 dernières. Avec un nombre, le log prend la hauteur de ces lignes et le reste de l'espace va au texte reçu et à la cascade.
 
 ### Disposition par zones personnalisée
 
@@ -232,11 +249,11 @@ La police de l'interface s'applique entièrement au prochain démarrage ; la tai
 
 ### Les panneaux
 
-**Log.** Colonnes : UTC, Banda (Bande), Modo (Mode), Nominativo (Indicatif) (avec « (dupe) » pour les doublons), Inviato (Envoyé), puis un champ reçu par colonne avec les libellés du concours, Pt (points) et Molt. (nouveaux multiplicateurs ; « ×2 », « ×3 » si le QSO en apporte plus d'un). Double-clic sur une ligne : modification du QSO. Suppr : supprime le QSO sélectionné. Après un clic sur le log il suffit de taper : lettres, chiffres et Entrée reviennent dans le champ de l'indicatif.
+**Log.** Colonnes : UTC, Banda (Bande), Modo (Mode), Nominativo (Indicatif) (avec « (dupe) » pour les doublons), Inviato (Envoyé), puis un champ reçu par colonne avec les libellés du concours, Pt (points) et Molt. (nouveaux multiplicateurs ; « ×2 », « ×3 » si le QSO en apporte plus d'un). Dans la colonne Banda, « ⚠ » marque un QSO fait avec le CAT perdu ; « (à compléter) » un QSO enregistré avec l'échange incomplet ; « (après la fin) » un QSO fait une fois le concours terminé, qui vaut 0 point ; « (loc. non confirmé) » un locator proposé par le programme et jamais entendu. Double-clic sur une ligne : modification du QSO. Clic droit sur une ligne : la même chose. Suppr : supprime le QSO sélectionné, après une question. Pour les autres choix, dont **Locatore confermato** (Locator confirmé) et **… è di…** (… est de…) (le bon pays, chapitre 5), Ctrl+clic droit sur la ligne. Après un clic sur le log il suffit de taper : lettres, chiffres et Entrée reviennent dans le champ de l'indicatif.
 
 **Check partial.** Quatre groupes : indicatifs de MASTER.SCP/Master.dta qui contiennent ce que vous tapez (l'identique en couleur), **N+1** (indicatifs qui diffèrent d'un signe, triés selon l'erreur typique du mode), **Nel log** (Dans le log) (derniers QSO avec des indicatifs semblables ; en gris ceux de la bande actuelle), **Call history / locatore** (Call history / locator). Clic sur un indicatif : il va dans le champ de l'indicatif.
 
-**Multiplicateurs par bande et par mode** (**Visualizza › Moltiplicatori per banda e per modo…** (Affichage › Multiplicateurs par bande et par mode…) ou **Ctrl+M**) : une fenêtre avec un tableau pour chaque type de multiplicateur (pays, zone, IOTA, province…) ; pour chaque valeur contactée, une coche dans les colonnes des bandes et des modes (CW, SSB, DIG) où vous l'avez déjà contactée, et les totaux en bas. Elle se met à jour toute seule à chaque QSO ; la case **Cerca** (Rechercher) filtre (ex. DL, 14, EU-031). Sous chaque tableau il y a un récapitulatif : combien vous en avez contactés sur combien possibles et la liste de ceux qui manquent, quand l'ensemble est connu (provinces, États des USA, sections et les autres listes du concours ; zones CQ 1–40 et ITU 1–90) ; en IOTA, avec la liste officielle chargée, le décompte par continent (EU, AF, AS, NA, OC, SA, AN). Pour les multiplicateurs qui comptent par bande (par exemple les powiats du SP DX RTTY, 380 sigles), il y a aussi une ligne par bande, « 20 m: lavorati 12 su 380, mancano 368 » (20 m : 12 contactés sur 380, il en manque 368) : un clic l'ouvre avec la liste de ceux qui manquent sur cette bande. Sur la carte, le choix **Isole IOTA** (Îles IOTA) montre les groupes contactés en orange sur tous les groupes de la liste.
+**Multiplicateurs par bande et par mode** (**Visualizza › Moltiplicatori per banda e per modo…** (Affichage › Multiplicateurs par bande et par mode…) ou **Ctrl+M**) : une fenêtre avec un tableau pour chaque type de multiplicateur (pays, zone, IOTA, province…) ; pour chaque valeur contactée, une coche dans les colonnes des bandes et des modes (CW, SSB, DIG) où vous l'avez déjà contactée, et les totaux en bas. Là où le multiplicateur compte par bande **et** par mode, la case de la bande contient les lettres des modes : **C** = CW, **S** = SSB, **R** = RTTY (**D** = numériques, si le concours en admet plus d'un) ; pleine = fait, pâle = il manque. En passant la souris, on lit le texte complet. Les lettres figurent aussi dans l'ARI DX (C, S, R), où le multiplicateur ne compte pourtant qu'une seule fois par bande. Elle se met à jour toute seule à chaque QSO ; la case **Cerca** (Rechercher) filtre (ex. DL, 14, EU-031). Sous chaque tableau il y a un récapitulatif : combien vous en avez contactés sur combien possibles et la liste de ceux qui manquent, quand l'ensemble est connu (provinces, États des USA, sections et les autres listes du concours ; zones CQ 1–40 et ITU 1–90) ; en IOTA, avec la liste officielle chargée, le décompte par continent (EU, AF, AS, NA, OC, SA, AN). Pour les multiplicateurs qui comptent par bande (par exemple les powiats du SP DX RTTY, 380 sigles), il y a aussi une ligne par bande, « 20 m: lavorati 12 su 380, mancano 368 » (20 m : 12 contactés sur 380, il en manque 368) : un clic l'ouvre avec la liste de ceux qui manquent sur cette bande. Sur la carte, le choix **Isole IOTA** (Îles IOTA) montre les groupes contactés en orange sur tous les groupes de la liste.
 
 **Évolution du rate** (**Visualizza › Andamento del rate…** (Affichage › Évolution du rate…) ou **Ctrl+R**) : une fenêtre qui se met à jour toute seule après chaque QSO (et toutes les 30 secondes, car le rate des dernières minutes change même sans nouveaux QSO). Les doublons ne comptent pas.
 
@@ -250,7 +267,7 @@ La police de l'interface s'applique entièrement au prochain démarrage ; la tai
 
 **Punteggio (Score).** Tableau par bande avec QSO, points et une colonne pour chaque type de multiplicateur, puis les totaux, le score, la formule, (à partir de 50 MHz) les colonnes **Media pt** (Moy. pts) (points par QSO, avec le calcul du règlement) et **Media km** (Moy. km) (moyenne réelle de la distance, sans multiplicateurs ni points de bonus), les doublons, le rate sur les 10 et 100 derniers QSO et la durée.
 
-**Bandmap e cluster (Bandmap et cluster).** Les spots de la bande actuelle des 30 dernières minutes, sur une règle de fréquences cliquable (chapitre 11).
+**Bandmap e cluster (Bandmap et cluster).** Les spots de la bande actuelle (par défaut des 30 dernières minutes), sur une règle de fréquences cliquable (chapitre 11).
 
 **Mappa (Carte).** Trois vues, depuis le menu déroulant du panneau : **Locatori (VHF)** (Locators (VHF)), **Zone CQ** (Zones CQ), **Zone ITU** (Zones ITU). La vue de départ dépend du concours.
 
@@ -265,7 +282,9 @@ La police de l'interface s'applique entièrement au prochain démarrage ; la tai
 
 Au démarrage, le programme rouvre le dernier concours et le dernier log. Si un concours est ouvert sans log indiqué, le fichier est `CODICE_AAAA.yalog`.
 
-**Les données de base avant de commencer.** Une fois le concours choisi avec **Avanti** (Suivant) (ou par double-clic), une fiche s'ouvre avec les données qui iront dans le Cabrillo ou dans l'EDI : indicatif, locator, zones, puissance, antenne, adresse, celles que ce concours met dans l'échange (province, section, IOTA, numéro de membre), bandes et modes, nom, e-mail, club, opérateurs, catégorie ou section EDI. Vous y trouvez déjà les valeurs utilisées la dernière fois dans ce concours, ou bien les valeurs générales ; **Rimetti i dati di Impostazioni › Stazione** (Remettre les données de Paramètres › Station) revient à ces dernières. Si vous changez l'indicatif (par ex. EA8/IC8XYZ), les zones sont recalculées. Le nom du fichier qui sera créé s'affiche sous le locator. **Apri il contest** (Ouvrir le concours) crée le log ; avec **Annulla** (Annuler), celui d'avant reste ouvert.
+**Concours par étapes ou en soirées.** Si, au démarrage, l'étape du log ouvert est finie et qu'une autre du même concours est en cours, ou commence dans les 6 heures, le programme ouvre tout seul un nouveau log avec les mêmes données et le dit. Le log précédent reste intact : vous le retrouvez dans **File › Apri log…** (Fichier › Ouvrir un log…). Cela n'arrive pas avec un log que vous avez ouvert vous-même dans les dernières 24 heures ; en multi-opérateur, ou si les dates ne sont pas certaines, il n'y a qu'un avertissement. Cela se désactive dans **Dati e categoria** (Données et catégorie), entrée **Contest a tappe** (Concours par étapes).
+
+**Les données de base avant de commencer.** Une fois le concours choisi avec **Avanti** (Suivant) (ou par double-clic), une fiche s'ouvre avec les données qui iront dans le Cabrillo ou dans l'EDI : indicatif, locator, zones, puissance, antenne, adresse, celles que ce concours met dans l'échange (province, section, IOTA, numéro de membre), bandes et modes, nom, e-mail, club, opérateurs, catégorie ou section EDI. Vous y trouvez déjà les valeurs utilisées la dernière fois dans ce concours, ou bien les valeurs générales ; **Rimetti i dati di Impostazioni › Stazione** (Remettre les données de Paramètres › Station) revient à ces dernières. Si vous changez l'indicatif (par ex. EA8/IC8XYZ), les zones sont recalculées. Le nom du fichier qui sera créé s'affiche sous le locator. **Apri il contest** (Ouvrir le concours) crée le log ; avec **Annulla** (Annuler), celui d'avant reste ouvert. Juste après s'ouvre **Controlla i messaggi** (Vérifiez les messages) (chapitre 6).
 
 **File › Apri log…** (Fichier › Ouvrir un log…) ouvre un log `.yalog` existant : concours, indicatif, locator et catégorie redeviennent ceux avec lesquels il a été fait, car ils sont écrits dans le log.
 
@@ -280,9 +299,15 @@ Quand vous ouvrez un concours :
 
 Le log `.yalog` est un fichier texte en ajout seul : chaque saisie, modification, suppression et QTC est une ligne écrite immédiatement sur le disque. Il s'appelle `CONTEST_NOMINATIVO_LOCATORE_data_ora.yalog`, par exemple `IARUR1VHF_IC8XYZ-P_JN71AA_20270306_1355.yalog` (le « / » devient « - ») : deux logs du même concours, l'un depuis la maison et l'autre en portable, se distinguent par leur nom. Si vous corrigez l'indicatif ou le locator avec le log ouvert, le nom du fichier change aussi (pas en multi-opérateur). La première ligne contient les données de base du log. Les logs faits avec les versions précédentes gardent leur nom et reçoivent ces données la première fois que vous les ouvrez. Si le PC s'éteint, on perd au maximum le QSO en cours ; une ligne restée inachevée après un plantage est ignorée à la relecture. **File › Apri cartella dei log** (Fichier › Ouvrir le dossier des logs) ouvre le dossier.
 
+**Le même log ouvert deux fois.** Si le log est déjà ouvert dans une autre copie de YA-CONTEST, sur ce PC ou sur un autre du réseau, il s'ouvre ici en **lecture seule**, avec un bandeau rouge en haut : vous pouvez le regarder et l'exporter, mais pas enregistrer, corriger ou supprimer. Ainsi les numéros de série ne se répètent pas. Pour écrire d'ici, fermez l'autre copie et appuyez sur **Rileggi il log** (Relire le log) dans le bandeau.
+
+**Log fait avec une version plus récente.** À partir de la 1.0, chaque log porte la mention de la version de YA-CONTEST avec laquelle il a été fait. Si vous ouvrez un log d'une version plus récente, par exemple sur un second PC pas mis à jour, le programme en fait d'abord une copie à côté du log, `…_versione-1-2-0.copia-data-ora.yalog`, puis le dit dans un bandeau jaune en haut avec le chemin de la copie. Vous pouvez travailler tout de suite : les données que cette version ne connaît pas ne sont pas affichées, mais quand vous corrigez un QSO ou un QTC elles restent dans le log. Il n'y a qu'une seule copie par log et par version. Si la copie échoue, le bandeau dit pourquoi, et le log s'ouvre quand même. L'avertissement n'apparaît que lorsque le format du log a vraiment changé, pas à chaque version ; il se retire dans **Impostazioni › Rete › Backup** (Paramètres › Réseau › Sauvegarde), case **Log di una versione più nuova** (Log d'une version plus récente), mais la copie est faite de toute façon.
+
 ### Données et catégorie de ce concours
 
 **Impostazioni › Dati e categoria di questo contest…** (Paramètres › Données et catégorie de ce concours…) contient l'en-tête du Cabrillo, de l'EDI et du score en ligne. En haut, **Stazione in questo contest** (Station dans ce concours) : indicatif et locator utilisés seulement dans ce concours (par défaut ceux, généraux, de **Impostazioni › Stazione** (Paramètres › Station) ; par exemple un indicatif spécial ou un locator en portable). Dans le bandeau de la radio, avant la fréquence, apparaissent l'indicatif et le locator du concours ouvert. Ce sont les mêmes données que celles de la fiche qui s'ouvre avant un nouveau concours, et elles **appartiennent au log ouvert** : les modifier ne touche pas les autres logs ; celles qui sont identiques aux données générales suivent **Impostazioni › Stazione** si vous la modifiez.
+
+Si les watts dépassent la limite de la catégorie choisie, la fenêtre le dit : « ⚠ 1000 W dépassent la limite de la catégorie LOW (100 W) : corrigez la catégorie ou les watts, si c'est une erreur. » C'est un simple avertissement. Si vous changez la puissance, la zone ou la province alors qu'il y a déjà des QSO, un autre avertissement dit combien ont encore l'échange précédent : le log ne change pas tout seul.
 
 | Case | Fonction |
 |---|---|
@@ -297,6 +322,10 @@ Le log `.yalog` est un fichier texte en ajout seul : chaque saisie, modification
 | Stazione (Station) | FIXED, PORTABLE, MOBILE, ROVER, ROVER-LIMITED, ROVER-UNLIMITED, EXPEDITION, HQ, SCHOOL, EXPLORER |
 | Overlay | —, CLASSIC, ROOKIE, YOUTH, TB-WIRES, NOVICE-TECH, OVER-50 |
 | Tempo (Durée) | —, 6-HOURS, 8-HOURS, 12-HOURS, 24-HOURS (uniquement si le règlement les prévoit) |
+| Progressivo (Numéro de série) | se lit seulement : unique, ou à partir de 001 sur chaque bande, selon le concours et la catégorie |
+| Controllo della categoria (Contrôle de la catégorie) | **Prima dell'invio controlla i QSO fuori dalla categoria** (Avant l'envoi, vérifier les QSO hors catégorie) : activé par défaut, vaut pour tous les concours. Activé, le score déclaré dans le Cabrillo est celui de votre catégorie ; désactivé, celui de tout le log (chapitre 14) |
+| Promemoria d'invio (Rappel d'envoi) | **All'avvio ricordami i log ancora da mandare** (Au démarrage, me rappeler les logs encore à envoyer) : activé par défaut, vaut pour tous les concours (chapitre 14) |
+| Contest a tappe (Concours par étapes) | **All'avvio apri un log nuovo se ne comincia un'altra** (Au démarrage, ouvrir un nouveau log si une autre étape commence) : activé par défaut, vaut pour tous les concours par étapes ou en soirées |
 
 La catégorie sert aussi au multi-opérateur pour choisir les règles d'émission (chapitre 12). Avec l'overlay **CLASSIC** (CQ WW et CQ WPX), le programme calcule aussi tout seul le score Classic, à côté du score normal (chapitre 5, *Heures d'activité et pauses*) ; sans le mot CLASSIC dans la catégorie, il ne le calcule pas. Le Cabrillo porte la catégorie que vous avez choisie. Dans l'IOTA le mot DXPEDITION déjà enregistré est conservé.
 
@@ -314,11 +343,31 @@ Tapez l'indicatif : tout passe automatiquement en majuscules. À partir de 3 car
 2. **DOPPIO su questa banda** (DOUBLON sur cette bande) (gris), ou **Nuovo moltiplicatore: …** (Nouveau multiplicateur : …), ou **Nuovo · n punti** (Nouveau · n points). L'indicatif se colore comme dans N1MM : **vert** s'il vaut au moins deux multiplicateurs différents (par ex. zone CQ et pays), **rouge** s'il en vaut un, barré si c'est un doublon ;
 3. avec QRZ.com activé, nom, ville, locator, QSL manager et LoTW (chapitre 13).
 
-Les champs de l'échange changent selon le concours et, si le règlement le prévoit, selon l'indicatif (ex. W/VE ou DX). Dans la ligne de saisie, après l'indicatif, vient d'abord ce que vous envoyez : **RST tx** (modifiable, par exemple dans un QSO mixte CW/SSB) et en gras le **numéro** et les autres données envoyées quand le concours les prévoit ; puis ce que vous recevez (**RST rx**, numéro, locator, multiplicateur). Le champ RST se remplit tout seul avec 599 (59 en phonie) et suit le changement de mode : en passant de CW à SSB, 599 devient 59 et inversement (un report écrit par vous, autre que 59/599, reste). Les champs de zone CQ et ITU se remplissent à partir du cty.dat ; si vous corrigez la zone, votre valeur est conservée. La call history remplit les champs vides avec l'échange déjà connu. Une valeur proposée par le programme (call history, zone, IOTA, locator) est **en gris et en italique** tant que vous ne la confirmez pas avec Espace, Tab ou Entrée dans le champ, ou que vous ne la réécrivez pas : vous distinguez ainsi ce que vous avez entendu de ce que le programme attend. L'enregistrement n'est pas bloqué ; si vous changez l'indicatif, une valeur non confirmée est mise à jour ou retirée.
+Les champs de l'échange changent selon le concours et, si le règlement le prévoit, selon l'indicatif (ex. W/VE ou DX). Dans la ligne de saisie, après l'indicatif, vient d'abord ce que vous envoyez : **RST tx** (modifiable, par exemple dans un QSO mixte CW/SSB) et en gras le **numéro** et les autres données envoyées quand le concours les prévoit ; puis ce que vous recevez (**RST rx**, numéro, locator, multiplicateur). Le champ RST se remplit tout seul avec 599 (59 en phonie) et suit le changement de mode : en passant de CW à SSB, 599 devient 59 et inversement (un report écrit par vous, autre que 59/599, reste). Le programme propose l'échange déjà connu, dans cet ordre : le **log de ce concours** (le QSO le plus récent avec la station), la **call history** et, pour les zones CQ et ITU, **cty.dat**. Si vous corrigez la zone, votre valeur est conservée. Pour ceux qui se déplacent (/M, /MM, /AM, /R), la position n'est pas reproposée à partir du log. Dans l'IARU HF, les stations des associations envoient le sigle (DARC, R1…) : le champ l'accepte à la place de la zone ITU, et pour DA0HQ et les stations semblables aucune zone n'est proposée. Une valeur proposée par le programme (log, call history, zone, IOTA, locator) est **en gris et en italique** tant que vous ne la confirmez pas avec Espace, Tab ou Entrée dans le champ, ou que vous ne la réécrivez pas : vous distinguez ainsi ce que vous avez entendu de ce que le programme attend. L'enregistrement n'est pas bloqué ; si vous changez l'indicatif, une valeur non confirmée est mise à jour ou retirée.
 
-**Se déplacer entre les champs.** Espace ou Tab : champ suivant ; vers l'avant, le champ RST déjà rempli est sauté. Shift+Tab : champ précédent.
+**Se déplacer entre les champs.** Espace ou Tab : champ suivant, en passant par tous : indicatif, RST tx, RST rx, numéro, locator. Shift+Tab : champ précédent. Dans les deux reports, le deuxième chiffre est déjà sélectionné : avec `2`, 59 devient 52. Si vous préférez aller tout de suite au numéro, activez **Con Spazio: Salta i rapporti già scritti** (Avec Espace : Sauter les reports déjà écrits) dans **Impostazioni › Radio, keyer e audio… › Tasto Invio** (Paramètres › Radio, manipulateur et audio… › Touche Entrée) ; Tab passe toujours par tous les champs.
+
+**Changer le report.** Depuis n'importe quel champ, **Alt+V** va au report reçu et **Alt+Shift+V** au report envoyé, avec le deuxième chiffre déjà sélectionné ; Entrée, Espace ou Tab vous ramènent où vous étiez. À la fin du report vous pouvez écrire **s** (scatter), **a** (aurore) ou **m** (multipath) : `59s`.
+
+**Changer de station.** Si vous choisissez une autre station (un spot, un indicatif dans le texte reçu, dans le check partial), la ligne s'efface et repart de zéro ; si vous ne faites que corriger l'indicatif, l'échange déjà saisi reste. Un QSO complet et pas encore enregistré ne se perd pas d'un clic : la première fois apparaît « ⚠ QSO avec … complet mais non enregistré », et ce n'est qu'en répétant la même commande dans les 5 secondes que l'on passe à autre chose.
 
 **Chiffres abrégés.** Avec **Numeri abbreviati** (Chiffres abrégés) activé (par défaut, chapitre 15) vous pouvez taper dans le numéro de série N = 9, T ou O = 0, A = 1 : « 1TN » devient 109 pendant la frappe. Le log enregistre les chiffres.
+
+### Saisie libre : tout le QSO sur une seule ligne
+
+Si vous préférez tout écrire sur une seule ligne, comme dans TACLog, activez **Scrittura libera** (Saisie libre) dans **Impostazioni › Radio, keyer e audio… › Tasto Invio** (Paramètres › Radio, manipulateur et audio… › Touche Entrée) (désactivée par défaut). Dans le champ de l'indicatif, écrivez les éléments dans n'importe quel ordre, séparés par un espace : `IK1ABC JN45OM 59R 014`. En dessous, on lit où va chacun : en orange les douteux, en rouge ceux qui n'ont pas été compris.
+
+- **Espace** sépare les éléments ; **Tab** les met dans les champs et y passe ; **Entrée** met chaque élément dans son champ et le QSO continue comme toujours.
+- Un élément non compris reste sur la ligne et le QSO n'est pas enregistré, même avec Ctrl+Entrée. Pour corriger, réécrivez l'élément.
+- Si un élément est douteux, il faut appuyer une deuxième fois sur Entrée pour enregistrer.
+
+| Vous écrivez | Signification |
+|---|---|
+| `59R` | report reçu 59 |
+| `59SR`, `59AR`, `59MR` | report reçu, via scatter, aurore ou multipath |
+| `59SS`, `59AS`, `59MS` | report envoyé, via scatter, aurore ou multipath |
+| `59S` | report reçu, via scatter ; au-dessous de 5 GHz il est douteux, car il peut vouloir dire « envoyé » |
+| `45` | le numéro ; si c'est le report, écrivez `45R` |
 
 ### Entrée : ESM ou style CT/QARTest
 
@@ -326,30 +375,64 @@ Il se choisit dans **Impostazioni › Radio, keyer e audio… › Tasto Invio** 
 
 Pour l'activer et le désactiver pendant le trafic, il y a le bouton **ESM** à côté de RUN : vert = activé. Avec ESM activé, les boutons F qui partiront au prochain Entrée ont une bordure. Il fonctionne en CW, RTTY et phonie.
 
+**De RUN à S&P tout seul** (HF seulement ; se désactive avec **Run/S&P automatico** (Run/S&P automatique), chapitre 15). F1 met en RUN et mémorise la fréquence du CQ, une par bande. Si vous tournez le VFO de plus de 300 Hz en CW et RTTY, ou de 1 kHz en phonie, on passe en S&P ; le split ne compte pas. **Ctrl+Q**, ou un clic sur la marque **CQ** dans la band map, revient à la fréquence et au mode du CQ, en RUN. Si c'est vous qui changez, avec le bouton ou avec Alt+U, c'est vous qui décidez jusqu'à ce que vous appuyiez de nouveau sur F1. Si la fréquence change, le CQ automatique s'arrête.
+
 **ESM (comme dans N1MM)**, en RUN :
 
 | Situation | Entrée fait |
 |---|---|
 | champ de l'indicatif vide | F1 (CQ) |
-| indicatif en doublon | F6 (QSO B4) |
+| indicatif en doublon | comme les autres : souvent, celui qui rappelle ne vous a pas dans son log. Avec **Lavora i doppi in RUN** (Contacter les doublons en RUN) désactivé (chapitre 15) : la touche avec « QSO B4 » (par défaut F7) |
 | échange incomplet | F5 + F2 (son indicatif et l'échange) et focus sur le champ suivant |
 | vous avez déjà répondu à cet indicatif et le curseur est sur l'échange, encore vide | F8 (AGN) : demande de répéter |
+| comme ci-dessus, mais dans un concours avec locator il ne manque que le locator, ou que le numéro | « LOC? », ou bien la touche qui a « NR? » dans le texte ou dans le libellé (par défaut F9) : ne demande que ce qui manque |
 | échange complet | F3 (TU) et enregistre le QSO |
 | échange complet, mais vous avez corrigé l'indicatif après la réponse | F5 + F3 (indicatif correct et TU) et enregistre le QSO |
+| vous avez écrit une autre station par-dessus la précédente | F5 + F2 à la nouvelle station ; l'échange de la première est effacé |
 
 En S&P :
 
 | Situation | Entrée fait |
 |---|---|
 | champ de l'indicatif vide | rien |
-| échange incomplet | F4 (mon indicatif) et focus sur le champ suivant |
-| échange complet | F2 (échange) et enregistre |
+| curseur sur l'indicatif | F4 (mon indicatif), à chaque appui ; le curseur reste là |
+| curseur dans l'échange, encore incomplet | F4 (mon indicatif) |
+| curseur dans l'échange, complet (même seulement proposé) | F2 (échange) et enregistre |
+| Ctrl+Entrée avec l'échange complet | F2 (échange) et enregistre, depuis n'importe quel champ |
+
+Quand la station vous répond, allez dans l'échange avec Espace ou Tab. Après une réponse, on n'avance donc que si vous le décidez, et un échange proposé par le programme n'enregistre rien tout seul.
+
+**VFO tourné en S&P** (HF seulement). Si vous vous éloignez d'une station saisie mais pas encore appelée, l'indicatif est retiré du champ : vous n'enregistrez ainsi pas une station sur la fréquence d'une autre. Elle reste dans la band map, là où elle était, avec une marque pâle « non appelée ». Si vous avez déjà écrit l'échange, rien n'est touché. Cela se désactive avec **Cambio di stazione in S&P** (Changement de station en S&P) (chapitre 15).
+
+**Quand le QSO entre dans le log.** Le QSO est enregistré quand le message qui le termine part réellement. S'il ne part pas (radio déconnectée, émission non permise, Esc avant qu'il commence), les champs restent remplis et on lit « ⚠ … non enregistré, le message n'est pas parti » : appuyez de nouveau sur Entrée, ou sur **Ctrl+Entrée** pour enregistrer quand même. Avec Esc alors que le message est déjà sur l'air, le QSO est dans le log, et le programme le dit. S'il n'y a rien à émettre, il est enregistré tout de suite.
 
 En phonie, F5 + F2 sont deux messages vocaux l'un après l'autre, PTT maintenu.
 
-**Style CT/QARTest** : Entrée enregistre le QSO quand l'échange est complet ; Inser = son indicatif et l'échange ; + = F3 (TU) et enregistre.
+**LOC? et NR?** En phonie, si le message n'a pas de fichier WAV ou si aucune touche ne s'appelle « NR? », rien n'est émis et un avertissement vous dit de le demander de vive voix : « Il manque le numéro : demandez-le de vive voix ». Pour que ce soit le programme qui le demande, choisissez un fichier WAV et écrivez `NR?` dans son libellé. En CW et RTTY, AGN part si le message « LOC? » est vide ou si aucune touche n'a « NR? ». Pour avoir toujours AGN, désactivez **Manca un pezzo** (Il manque un élément) (chapitre 15).
+
+**Style CT/QARTest** : Entrée enregistre le QSO quand l'échange est complet ; Inser = son indicatif et l'échange ; + (aussi celui du pavé numérique) = F3 (TU) et enregistre. S'il manque un champ : « ⚠ il manque … : QSO non enregistré ».
 
 La touche **Inser** envoie « son indicatif + échange » également en mode ESM.
+
+**« NR? » après l'enregistrement.** Avec le champ de l'indicatif vide, F2, Inser et les autres messages contenant le numéro de série répètent l'échange du dernier QSO que vous avez enregistré, avec son numéro (F1 et F3 non). En phonie, la barre du bas vous montre le numéro à répéter de vive voix : « Je répète 123 à … ».
+
+### Indicatifs en attente (Alt+A)
+
+Vous êtes en RUN et deux stations vous appellent : écrivez le premier indicatif et appuyez sur **Alt+A** (ou **Modifica › Metti in attesa il nominativo scritto** (Édition › Mettre en attente l'indicatif saisi)). L'indicatif va sur la ligne « In attesa » (En attente), le champ se libère et vous contactez l'autre. Une fois le QSO enregistré, le premier en attente va **tout seul dans le champ** : rien n'est émis, c'est vous qui répondez avec Entrée. Cela vaut en CW, SSB et RTTY ; en CW et RTTY on peut aussi faire **Ctrl + clic** sur l'indicatif dans le texte reçu.
+
+- **Clic** sur un indicatif en attente : dans le champ tout de suite ; **clic droit** : retiré. Les couleurs sont celles de la band map.
+- Les stations déjà contactées entrent avec un avertissement ; avec **Lavora i doppi in RUN** (Contacter les doublons en RUN) désactivé (chapitre 15), elles n'entrent pas.
+- Si vous avez déjà écrit l'échange de cette station, l'indicatif reste dans le champ.
+- La ligne se vide si vous changez de mode, si vous vous déplacez de plus de 1 kHz ou si vous passez en S&P.
+
+**Un seul message.** En RTTY, avec quelqu'un en attente, l'Entrée qui termine le QSO envoie à la place de F3 un message unique qui appelle aussi le suivant : `DL1ABC TU NOW OK2XYZ 599 124 124 OK2XYZ`. En CW, cela n'arrive que si vous activez **Nominativi in attesa in CW** (Indicatifs en attente en CW) (chapitre 15) : `DL1ABC TU NOW OK2XYZ 5NN 124`. En phonie, jamais.
+
+**QSO inachevés en VHF.** À partir de 50 MHz, si vous avez déjà répondu à une station ou copié quelque chose et que le signal disparaît, **Alt+A** la met parmi les QSO **Da finire** (À terminer), sous les champs. En S&P elle y va toujours. Le numéro redevient libre : si la station rappelle, elle en aura un nouveau.
+
+- **Clic** sur un indicatif : fréquence, mode et ce que vous aviez copié reviennent à leur place, même les éléments que le programme n'avait pas compris.
+- **Clic droit** : **Gira l'antenna a …°** (Tourner l'antenne à …°), dans la direction d'alors, ou **Togli dall'elenco** (Retirer de la liste). L'antenne ne tourne que d'ici.
+- On en voit six ; les autres sont dans **altri … ▾** (… autres ▾).
+- La liste reste même si vous fermez le programme. La station en sort quand vous enregistrez le QSO sur cette bande, même avec l'indicatif corrigé ; si vous annulez cet enregistrement, elle revient dans la liste, tant que le log reste ouvert. En groupe dans l'IAC, chacun voit les siennes.
 
 ### Contrôles avant l'enregistrement
 
@@ -358,27 +441,41 @@ Avant d'enregistrer, le programme contrôle les champs :
 | Champ | Contrôle |
 |---|---|
 | Locator | 6 caractères (ou 8 ; 4 là où le règlement l'admet), valide |
-| Carré de 4 caractères | valide (ex. JN61) |
+| Carré à 4 caractères | si le concours veut le carré, valide (ex. JN61) ; s'il veut 6 caractères, le QSO ne s'enregistre qu'avec Ctrl+Entrée et vaut 0 point tant que vous ne le complétez pas. Sur 50 MHz, pour ceux qui sont hors de la Région 1, 4 suffisent |
 | Numéro de série | chiffres uniquement, 5 au maximum |
 | Zone CQ | 1–40 |
-| Zone ITU | 1–90 |
+| Zone ITU | 1–90 (dans l'IARU HF aussi le sigle d'une association) |
 | Champ avec liste | la valeur figure dans la liste admise (provinces, États, sections…) |
 
 Dans les concours UBA (UBA DX, PSK63, Spring, ON Contest), une **section UBA qui n'est pas dans la liste** ne bloque pas : le QSO est enregistré tel qu'il est écrit et sous les champs apparaît « ⚠ sezione … non in elenco — accettata come scritta » (section … pas dans la liste — acceptée telle qu'écrite) ; le QSO figure aussi parmi les QSO à revoir (File › Verifica del regolamento (Fichier › Vérification du règlement)). « XXX » (non-membres) est dans la liste : aucun avertissement, mais dans l'UBA DX il ne compte pas comme multiplicateur. Les indicatifs spéciaux belges (OR, OS, OQ, OP0…) comptent comme un préfixe à part, calculé comme dans le WPX (OR50UBA → OR50, OS0S → OS0).
 
+Il en va de même pour les États, provinces et sections dans les concours ARRL (10 m, 160 m, DX, Field Day, RTTY Roundup, Rookie Roundup, Sweepstakes), CQ 160, CQ WW RTTY, NAQP, North American Sprint, RAC, Russian DX, Winter Field Day et dans les QSO parties : un sigle hors liste est enregistré tel quel, avec l'avertissement, mais **ne donne pas le multiplicateur** tant que vous ne le corrigez pas. Les sigles qui désignent le même endroit comptent comme un seul : PQ et QC, PEI et PE, NWT et NT, et presque partout NL et NF.
+
 Si un champ n'est pas correct, le QSO n'est pas enregistré : le message indique ce qui ne va pas et le focus va sur le champ. **Ctrl+Entrée** enregistre quand même.
 
-Viennent ensuite les **avertissements souples**, les erreurs les plus fréquentes lors du contrôle des logs :
+Si l'**échange est incomplet**, avec Ctrl+Entrée s'ouvre la fenêtre « QSO incompleto » (QSO incomplet) : elle dit ce qui manque et que, tel quel, le QSO vaut 0 point. **Salvalo lo stesso (S)** (L'enregistrer quand même (S)) le met dans le log avec « (à compléter) », **Non salvarlo (N)** (Ne pas l'enregistrer (N)) l'abandonne, Esc revient aux champs. Dans **Impostazioni › Radio, keyer e audio… › QSO incompleto** (Paramètres › Radio, manipulateur et audio… › QSO incomplet) vous pouvez choisir **Salva e consuma il numero** (Enregistrer et consommer le numéro) : il est enregistré tout de suite, sans question. Dans aucun des deux cas on n'émet. Un QSO à compléter ne fait pas un doublon du bon QSO fait ensuite ; en le complétant, il retrouve ses points.
 
-- indicatif absent des bases de données, avec des indicatifs semblables présents (« forse … » (peut-être …)) ;
+**Indicatif douteux.** Si l'indicatif n'est pas dans les bases de données et qu'il en existe un semblable, dès que vous arrêtez d'écrire (ou que vous quittez le champ), « … n'est pas dans la base de données ; peut-être … » apparaît sous les champs. C'est un simple avertissement : il n'arrête pas Entrée.
+
+**Pays inconnu et portables.** Sous les champs peuvent aussi apparaître « pays inconnu : vérifiez l'indicatif », quand cty.dat ne le reconnaît pas, et « déjà contacté comme IK1ABC à 12:34 », quand la station est déjà dans le log avec ou sans /P, /QRP, /M ou /A. Ils se désactivent dans **Tasto Invio** (Touche Entrée) (chapitre 15).
+
+Il y a ensuite les **avertissements souples**, qui demandent un deuxième appui sur Entrée :
+
 - locator différent de celui connu pour cet indicatif (hors concours VHF ; en VHF voir plus bas) ;
-- numéro de série bien plus élevé que ceux reçus dans les deux dernières heures (il faut au moins 10 QSO).
+- numéro de série bien plus élevé que ceux reçus dans les deux dernières heures (il faut au moins 10 QSO) ;
+- fréquence hors de toute bande (« … kHz est hors de toute bande : dans le log, il irait sur … »).
+- report impossible (ex. 95) ;
+- indicatif resté inachevé (ex. « IK8? ») ;
 
 - IOTA : référence qui n'existe pas dans la liste, d'un autre pays DXCC que l'indicatif, ou différente de celle connue pour cet indicatif (d'après le log, la call history, un spot du cluster ou le pays).
 
 Au premier Entrée l'avertissement apparaît (en jaune, avec « Invio di nuovo per registrare » (Entrée à nouveau pour enregistrer)) ; au second Entrée le QSO est enregistré.
 
 **Concours VHF : locator à confirmer.** Dans les concours avec échange de locator (à partir de 50 MHz), si le locator reçu ne correspond pas à celui du QSO précédent avec la même station dans ce log, de la call history ou des bases de données (MasterVHF.dta, CALL3, EME/GHz, vhf.csv), une petite question apparaît avant l'enregistrement, par exemple « JN61FW atteso (call history): registro JN61FX? » (JN61FW attendu (call history) : enregistrer JN61FX ?). **Entrée** = Oui, le QSO est enregistré avec le locator écrit ; **Esc** = Non, on revient au champ du locator pour le corriger. Si la station est connue dans plusieurs carrés et que le locator écrit est l'un d'eux, il ne demande rien. Les distances inhabituelles ne sont pas signalées pendant le trafic, seulement dans la vérification du règlement.
+
+**Locator et pays.** Si l'on ne connaît pas de stations de ce pays dans ce carré, sous les champs apparaît par exemple « JN41 : ici, on ne connaît pas de stations DL ». Cela n'arrête pas Entrée ; dans les concours via la Lune, cet avertissement n'existe pas.
+
+**Locator jamais entendu.** Si vous enregistrez avec le locator encore en gris, donc proposé par le programme, le QSO reste marqué « (loc. non confirmé) ». Pour le confirmer, passez par le champ avec Espace, Tab ou Entrée avant d'enregistrer ; après, utilisez **Locatore confermato** (Locator confirmé) (Ctrl+clic droit sur le QSO) ou retirez la marque dans **Modifica QSO** (Modifier le QSO). La marque reste dans votre log : elle ne sort pas dans les fichiers à envoyer.
 
 ### IOTA : groupe et multiplicateur dans l'autre mode
 
@@ -403,31 +500,39 @@ Tapez puis appuyez sur Entrée :
 
 Le score est recalculé automatiquement à chaque QSO, modification ou suppression. Les doublons restent dans le log avec « (dupe) » et valent zéro.
 
-**Stations /MM dans le CQ WW (CW, SSB et RTTY).** Les maritimes mobiles n'ont pas de pays : elles ne valent que comme multiplicateur de zone, jamais comme pays, sans avertissement. La zone est celle que vous recevez (celle de l'indicatif d'origine n'est pas proposée et n'est pas comparée avec cty.dat) ; les points se comptent d'après le continent de cette zone (I2XYZ/MM en zone 15 vaut 1 point pour un Italien, pas zéro comme le même pays). Les zones à cheval sur deux continents (20, 28, 40) et une /MM sans zone comptent comme autre continent. Dans le WPX, /MM ne change pas le préfixe. Le numéro de série envoyé est le plus élevé déjà envoyé + 1, il ne se répète donc pas après une suppression. Unique ou à partir de 001 sur chaque bande, c'est le règlement du concours qui le décide (IARU R1 VHF/UHF/µW et presque tous les concours VHF aux km : par bande ; Field Day di Ferragosto : unique) : le choix se lit dans **Impostazioni › Dati e categoria di questo contest** (Paramètres › Données et catégorie de ce concours), ligne « Progressivo » (Numéro de série).
+**Stations /MM dans le CQ WW (CW, SSB et RTTY).** Les maritimes mobiles n'ont pas de pays : elles ne valent que comme multiplicateur de zone, jamais comme pays, sans avertissement. La zone est celle que vous recevez (celle de l'indicatif d'origine n'est pas proposée et n'est pas comparée avec cty.dat) ; les points se comptent d'après le continent de cette zone (I2XYZ/MM en zone 15 vaut 1 point pour un Italien, pas zéro comme le même pays). Les zones à cheval sur deux continents (20, 28, 40) et une /MM sans zone comptent comme autre continent. Dans le WPX, /MM ne change pas le préfixe. Le numéro de série envoyé est le plus élevé déjà envoyé + 1, il ne se répète donc pas après une suppression. Unique ou à partir de 001 sur chaque bande, c'est le règlement du concours qui le décide (IARU R1 VHF/UHF/µW et presque tous les concours VHF aux km : par bande ; Field Day di Ferragosto : unique). Dans certains concours, cela dépend de la **catégorie** : dans le CQ WPX multi-two et multi-multi, dans l'ARI DX et le Russian DX multi-multi, dans l'OK-OM DX multi-two et dans le Trans-Tasman multi-multi, il repart de 001 sur chaque bande, dans les autres catégories il est unique. Le choix se lit dans **Impostazioni › Dati e categoria di questo contest** (Paramètres › Données et catégorie de ce concours), ligne « Progressivo » (Numéro de série).
 
 ### Corriger le log
 
 | Action | Comment |
 |---|---|
 | Modifier un QSO | double-clic sur la ligne, ou **Modifica › Modifica QSO selezionato (o l'ultimo)** (Édition › Modifier le QSO sélectionné (ou le dernier)) |
-| Supprimer un QSO | Suppr sur la ligne, ou **Modifica › Cancella QSO selezionato** (Édition › Supprimer le QSO sélectionné) |
+| Supprimer un QSO | Suppr sur la ligne, ou **Modifica › Cancella QSO selezionato** (Édition › Supprimer le QSO sélectionné) ; le programme demande confirmation |
 | Annuler la dernière modification | **Ctrl+Shift+Z**, ou **Modifica › Annulla ultima modifica al log** (Édition › Annuler la dernière modification du log) |
 | Effacer la ligne de saisie | **Alt+W** |
+| Donner à un indicatif le bon pays | Ctrl+clic droit sur le QSO dans le log, **… è di…** (… est de…) |
+
+**Avant de supprimer**, une fenêtre dit de quel QSO il s'agit et ce que vous perdez (multiplicateurs et points) : **Cancella (C)** (Supprimer (C)), **Non contare, X-QSO (N)** (Ne pas compter, X-QSO (N)), **Annulla (A)** (Annuler (A)). Entrée et Esc annulent. La question se désactive dans **Modifica › Chiedi prima di cancellare** (Édition › Demander avant de supprimer).
 
 La fenêtre **Modifica QSO** (Modifier le QSO) :
 
 | Case | Fonction |
 |---|---|
 | Ora UTC (aaaa-mm-gg hh:mm:ss) (Heure UTC (aaaa-mm-jj hh:mm:ss)) | heure du QSO |
-| Frequenza (kHz) (Fréquence (kHz)) | la bande est recalculée à partir de la fréquence |
-| Modo (Mode) | mode du QSO |
+| Frequenza (Fréquence) | en kHz (14025.0) ou en MHz (14.025) ; la bande est recalculée à partir de la fréquence |
+| Modo (Mode) | mode du QSO ; en passant de CW à SSB, les reports par défaut 599 deviennent 59, et inversement, aussi dans l'échange envoyé |
 | Nominativo (Indicatif) | |
 | Ricevuto: RST, Ricevuto: Locatore, … (Reçu : RST, Reçu : Locator, …) | une case pour chaque élément de l'échange du concours (comme les champs séparés de l'ADIF : RST_RCVD, SRX, GRIDSQUARE…) ; si le QSO a des valeurs en plus, **Ricevuto: altro** (Reçu : autre) apparaît |
 | RST inviato (RST envoyé) | si vous le changez sans toucher à l'échange envoyé, l'échange est mis à jour aussi (RST_SENT dans l'ADIF) |
 | Progressivo inviato (Numéro de série envoyé) | si vous changez le numéro sans toucher à l'échange envoyé, l'échange est lui aussi mis à jour |
 | Scambio inviato (Échange envoyé) | tel qu'il apparaît dans le Cabrillo (ex. 599 015) |
+| Trasmettitore (Émetteur) | seulement dans les catégories à deux signaux : qui a fait le QSO, TX1 ou TX2 (run ou mult) ; c'est la dernière colonne du Cabrillo |
+| Registrato col CAT perso (Enregistré avec le CAT perdu) | seulement dans ces QSO : retirez la marque après avoir vérifié la bande et la fréquence |
+| Locatore non confermato (Locator non confirmé) | seulement dans ces QSO : retirez la marque si vous l'avez vraiment entendu ; si vous changez le locator, elle se retire toute seule |
 
-On modifie une copie : le QSO du log ne change qu'avec OK. L'annulation vaut pour les saisies, modifications et suppressions faites depuis l'ouverture du log. **Non contare (X-QSO)** (Ne pas compter) : la case de la fenêtre de modification (clic droit sur la ligne), ou l'entrée du menu Modifica, garde le QSO dans le log avec 0 point et sans multiplicateurs ; la ligne affiche « (non conta) » et dans le Cabrillo il sort comme `X-QSO:`, ainsi le correspondant n'est pas « absent du log ». La station peut être recontactée. Les lignes `X-QSO:` d'un Cabrillo importé ne comptent pas non plus. Dans les fichiers EDI, qui n'ont pas d'X-QSO, le QSO sort avec 0 point.
+On modifie une copie : le QSO du log ne change qu'avec OK. Si l'heure, la fréquence ou le numéro de série ne sont pas valides, la fenêtre reste ouverte et dit ce qui ne va pas ; une donnée impossible (zone 82, province qui n'existe pas) peut être conservée avec **Salva lo stesso** (Enregistrer quand même). L'annulation vaut pour les saisies, modifications et suppressions faites depuis l'ouverture du log ; une série de QTC enregistrée en une fois se retire d'un seul coup, de même qu'une importation. En multi-opérateur, elle n'annule que ce que vous avez fait sur ce PC, et elle parvient aussi aux autres postes. **Non contare (X-QSO)** (Ne pas compter) : la case de la fenêtre de modification (clic droit sur la ligne), ou l'entrée du menu Modifica, garde le QSO dans le log avec 0 point et sans multiplicateurs ; la ligne affiche « (non conta) » et dans le Cabrillo il sort comme `X-QSO:`, ainsi le correspondant n'est pas « absent du log ». La station peut être recontactée. Les lignes `X-QSO:` d'un Cabrillo importé ne comptent pas non plus. Dans les fichiers EDI, il sort comme ligne `ERROR` : 0 point, l'heure et le numéro que vous avez envoyé restent.
+
+**Cet indicatif est de…** Si cty.dat attribue à une station le mauvais pays (une expédition, un indicatif spécial), clic droit sur le spot et **… è di…** (… est de…), ou Ctrl+clic droit sur le QSO dans le log : cherchez le pays et, si nécessaire, écrivez les zones CQ et ITU. Cela vaut aussi avec /P, /M et /QRP, pour tous les concours ; points et multiplicateurs sont recalculés aussitôt. Avec **Togli l'eccezione** (Retirer l'exception), on revient à ce que dit cty.dat.
 
 ### Heures d'activité et pauses (Ctrl+O)
 
@@ -439,34 +544,54 @@ De nombreux règlements limitent les heures d'activité de l'opérateur unique :
 - la liste des intervalles sans QSO, avec ceux qui valent comme pause et ceux qui non ;
 - les conseils : à quelle heure les heures s'épuisent si vous opérez sans vous arrêter, combien de pauses restent, les heures de la journée avec le moins de QSO jusqu'ici (les meilleures pour s'arrêter).
 
-**Comment on compte.** Comme le font les log checkers, chaque minute avec au moins un QSO (ou un QTC dans le WAE) est de l'activité ; une série de minutes sans QSO n'est une pause valide que si elle atteint la durée minimale, sinon elle compte comme activité. Entre deux QSO laissez donc une minute de plus que le minimum : pour une pause de 60 minutes, après un QSO à 12:00 le suivant à 13:01 ou après (12:00 → 13:00 ne laisse que 59 minutes libres). Le temps avant le premier QSO et après le dernier est de la pause ; dans le Stew Perry ces minutes comptent aussi comme activité si le trou est plus court que 30 minutes. Dans l'ARRL RTTY Roundup seules les deux pauses les plus longues comptent. Si vous dépassez la limite, le programme indique à partir de quelle heure et combien de QSO risquent de ne pas compter (beaucoup de règlements ne comptent que les premières heures). Ce n'est qu'un avertissement : vous pouvez continuer à enregistrer et les QSO en plus restent dans le log et dans le score (même dans le Sweepstakes, 24 heures sur 30) : c'est le log checker qui décide.
+**Comment on compte.** Comme le font les log checkers, chaque minute avec au moins un QSO (ou un QTC dans le WAE) est de l'activité ; une série de minutes sans QSO n'est une pause valide que si elle atteint la durée minimale, sinon elle compte comme activité. Entre deux QSO laissez donc une minute de plus que le minimum : pour une pause de 60 minutes, après un QSO à 12:00 le suivant à 13:01 ou après (12:00 → 13:00 ne laisse que 59 minutes libres). Le temps avant le premier QSO et après le dernier est de la pause ; dans le Stew Perry ces minutes comptent aussi comme activité si le trou est plus court que 30 minutes. Dans l'ARRL RTTY Roundup seules les deux pauses les plus longues comptent. Si vous dépassez la limite, le programme indique à partir de quelle heure et combien de QSO risquent de ne pas compter (beaucoup de règlements ne comptent que les premières heures). Ce n'est qu'un avertissement, sauf dans les catégories VHF de 6 heures (ci-dessous) : vous pouvez continuer à enregistrer et les QSO en plus restent dans le log et dans le score (même dans le Sweepstakes, 24 heures sur 30) : c'est le log checker qui décide.
+
+**Catégories VHF de 6 heures** (Trofeo ARI 59 et 60, Marconi 59, IARU 6H et semblables). Le décompte part du premier QSO et ne se choisit pas : c'est la première pause assez longue qui compte, mesurée d'un QSO à l'autre. Ici, les QSO faits après les 6 heures restent dans le log mais valent 0 point. Dans le Marconi, les 6 heures sont consécutives, pauses comprises. Là où les heures se comptent bande par bande (Trofeo ARI, Marconi, IARU 6H), la fenêtre et les avertissements comptent eux aussi chaque bande à part : la fenêtre montre la bande utilisée, ou celle du dernier QSO, et indique laquelle. Dans la vérification du règlement, la bande précède la ligne, ex. « 2 m : … ».
 
 **Score Classic.** Si la catégorie contient l'overlay CLASSIC (CQ WW, CQ WPX), sous le score apparaît « Classic (prime 24 h di attività) » (Classic (24 premières heures d'activité)) avec le score des seules 24 premières heures d'activité, comptées comme ci-dessus avec des pauses d'au moins 60 minutes : le règlement dit que, si le log en a davantage, seules les 24 premières comptent. Si vous les avez dépassées, la ligne indique à partir de quelle heure les QSO ne comptent pas pour le Classic ; le score normal reste celui de tout le log. La même ligne figure dans le récapitulatif et dans la vérification du règlement.
 
 **FT4 Field Day, catégories 12 heures.** Dans « Durée », choisis 12-HOURS : le programme compte de lui-même les 12 heures d'horloge UTC qui ont le plus de points, même non consécutives ; à côté du score tu lis par exemple « (12/20 h) ».
 
-**Pauses déclarées.** « Inizio pausa » (Début de pause) et « Fine pausa » (Fin de pause) marquent la pause que vous êtes en train de faire ; « Aggiungi pausa… » (Ajouter une pause…) en écrit une à la main (`gg/mm hh:mm - gg/mm hh:mm`, ou seulement `hh:mm - hh:mm`, avec une note après le point-virgule). Le programme indique si elle est valide, trop courte ou si elle contient un QSO. Ce sont toujours les minutes sans QSO du log qui comptent : déclarer la pause sert à la suivre. Le début du concours se déduit du règlement et du premier QSO ; avec « Cambia inizio… » (Changer le début…) vous le choisissez vous-même. **QSO d'essai.** À l'heure de début, si le log contient peu de QSO (30 au maximum) faits dans les trois heures précédentes, le programme demande s'il faut les archiver et repartir de 001 ; une copie complète du log reste dans le dossier des logs, dans un fichier `.prova-….yalog`. La fenêtre ne prend pas le focus, vous pouvez donc continuer à écrire. Si le règlement n'indique pas l'heure, la question n'apparaît qu'après l'avoir choisie avec « Cambia inizio… ».
+**Pauses déclarées.** « Inizio pausa » (Début de pause) et « Fine pausa » (Fin de pause) marquent la pause que vous êtes en train de faire ; « Aggiungi pausa… » (Ajouter une pause…) en écrit une à la main (`gg/mm hh:mm - gg/mm hh:mm`, ou seulement `hh:mm - hh:mm`, avec une note après le point-virgule). Le programme indique si elle est valide, trop courte ou si elle contient un QSO. Ce sont toujours les minutes sans QSO du log qui comptent : déclarer la pause sert à la suivre. Le début du concours se déduit du règlement et du premier QSO ; avec « Cambia inizio… » (Changer le début…) vous le choisissez vous-même. Dans les concours par sessions ou en soirées, le début écrit à la main ne vaut que pour sa session, celle de ce jour-là dont l'heure est la plus proche : les autres bandes et les autres soirées gardent leur horaire. **QSO d'essai.** À l'heure de début, si le log contient peu de QSO (30 au maximum) faits dans les trois heures précédentes, le programme demande s'il faut les archiver et repartir de 001 ; une copie complète du log reste dans le dossier des logs, dans un fichier `.prova-….yalog`. La fenêtre ne prend pas le focus, vous pouvez donc continuer à écrire. Si le règlement n'indique pas l'heure, la question n'apparaît qu'après l'avoir choisie avec « Cambia inizio… ».
 
-**CQ Bande Basse Italia, 160 m.** Le règlement autorise au maximum 10 minutes à partir du premier QSO sur 160, puis 10 de pause ; un QSO sur une autre bande ferme la session. À côté de l'horloge se trouve le compte à rebours (« 160 m : jusqu'à 18:42 » ou « 160 m : pause jusqu'à 18:53 »), avec un avertissement 2 minutes avant la fin. Un QSO pendant la pause peut être enregistré, mais le programme avertit. Le numéro MDXC reçu s'écrit dans le troisième champ : il vaut 10 points (20 pour IQ et IY).
+**Pause en cours.** Dans les concours avec une limite d'heures, après 10 minutes sans QSO apparaît à côté de l'horloge par exemple « Pause 0:42, valable à 04:01 » ; quand elle compte, cela devient « déjà valable ». Si vous reprenez dans les 20 dernières minutes avant qu'elle soit valable, et que cette pause vous est utile, le programme avertit et la commande ne part pas : répétez-la pour reprendre, Esc pour rester en pause. Si vous êtes déjà en train d'appeler, il ne demande rien.
+
+**Temps sur la bande.** Si votre catégorie a la règle des 10 minutes ou un maximum de changements par heure, à côté de l'horloge vous lisez « 20 m : libre à 14:13 » et « changements 9/10 » : cela vaut aussi pour les opérateurs uniques (par exemple dans l'EUHFC, où le changement de mode compte aussi). En orange vous êtes à la limite, en rouge un QSO fait maintenant est hors règle ; si vous vous déplacez trop tôt, un avertissement dit pourquoi. Avec un seul PC, l'émission n'est pas bloquée ; avec plusieurs postes en réseau elle l'est, sauf le microphone (chapitre 12, **TX VIETATO** (TX INTERDIT)).
+
+Les deux décomptes et leurs avertissements se désactivent dans la fenêtre des heures d'activité (Ctrl+O).
+
+**CQ Bande Basse Italia, 160 m.** Le règlement autorise au maximum 10 minutes à partir du premier QSO sur 160, puis 10 de pause ; un QSO sur une autre bande ferme la session. À côté de l'horloge se trouve le compte à rebours (« 160 m : jusqu'à 18:42 » ou « 160 m : pause jusqu'à 18:53 »), avec un avertissement 2 minutes avant la fin. Un QSO pendant la pause peut être enregistré, mais le programme avertit ; il le dit aussi si vous passez sur 160 m avant que la pause soit finie. Le numéro MDXC reçu s'écrit dans le troisième champ : il vaut 10 points (20 pour IQ et IY).
 
 Quand il reste 30 puis 10 minutes d'activité, et quand elles sont épuisées, un avertissement apparaît dans la barre du bas (on le désactive dans la même fenêtre).
 
-**Horloge.** Au démarrage le programme demande l'heure à un serveur NTP (pool.ntp.org, puis time.google.com) et avertit si l'horloge du PC se trompe de plus de 2 secondes, en indiquant de combien : elle doit être corrigée dans Windows avant le concours, car les heures des QSO viennent du PC. L'heure du PC n'est pas modifiée. Le contrôle se désactive, ou se refait tout de suite, dans la fenêtre des heures d'activité ; s'il n'y a pas de réseau ou si le port UDP 123 est fermé, il ne se passe rien.
+**PC éveillé.** Pendant le concours, avec le log ouvert, le PC ne se met pas en veille et l'écran reste allumé ; une fois le concours terminé, ou le programme fermé, tout redevient comme avant. C'est activé par défaut et se désactive dans cette fenêtre. Sous Linux il faut `systemd-inhibit`, sur Mac `caffeinate`, d'habitude déjà présents ; sous Linux et Mac cela n'a pas encore été essayé.
+
+**Horloge.** Au démarrage puis toutes les heures, le programme demande l'heure à un serveur NTP (pool.ntp.org, puis time.google.com) et avertit si l'horloge du PC se trompe de plus de 2 secondes, en indiquant de combien : synchronisez l'heure dans le système d'exploitation, de préférence avant le concours, car les heures des QSO viennent du PC. L'heure du PC n'est pas modifiée. Le contrôle se désactive, ou se refait tout de suite, dans la fenêtre des heures d'activité ; s'il n'y a pas de réseau ou si le port UDP 123 est fermé, le programme le dit une fois : comparez l'heure à la main.
 
 ### Vérification du règlement et QSO à revoir
 
-**File › Verifica del regolamento** (Fichier › Vérification du règlement) contrôle le log avant l'envoi : catégorie, puissance envoyée dans l'échange au-dessus du maximum de la catégorie (ARRL DX hors W/VE : « Potenza inviata 1000 W, categoria LOW (max 100 W) » (Puissance envoyée 1000 W, catégorie LOW (max 100 W))), QSO non admis ou hors segment, heures d'activité et pauses, score Classic s'il est déclaré, règle des 10 minutes et changements de bande en multi, numéros de série qui n'augmentent pas, où et quand envoyer le log. En dessous figure la liste des **QSO da rivedere** (QSO à revoir), un par ligne avec le motif :
+**File › Verifica del regolamento** (Fichier › Vérification du règlement) contrôle le log avant l'envoi : catégorie, puissance envoyée dans l'échange au-dessus du maximum de la catégorie (ARRL DX hors W/VE : « Potenza inviata 1000 W, categoria LOW (max 100 W) » (Puissance envoyée 1000 W, catégorie LOW (max 100 W))), QSO non admis ou hors segment, heures d'activité et pauses, score Classic s'il est déclaré, règle des 10 minutes et changements de bande (comptés par émetteur, et aussi par mode là où le règlement le dit), numéros de série qui n'augmentent pas, où et quand envoyer le log. En dessous figure la liste des **QSO da rivedere** (QSO à revoir), un par ligne avec le motif :
 
 - indicatif absent de MASTER.SCP (pour /P, /MM et similaires, l'indicatif d'origine compte aussi) : « unico, non in MASTER.SCP » (unique, pas dans MASTER.SCP) si vous ne l'avez contacté qu'une fois, sinon combien de fois ;
 - sans MASTER.SCP chargé, tous les indicatifs uniques ;
 - zone CQ ou ITU différente de celle attendue : d'après la call history, ou d'après cty.dat dans les pays à zone unique (pour les USA, le Canada, la Russie d'Asie, l'Australie, le Brésil et les autres pays à plusieurs zones, seulement d'après la call history). Les /MM du CQ WW ne sont pas comparées.
-- concours VHF : distance au-delà du maximum plausible pour la bande et le mode, « spesso un locatore copiato male » (souvent un locator mal copié). Maximums en phonie et CW : 4 m 6000 km, 2 m 2000, 70 cm 1500, 23 cm 1200, 13 et 9 cm 1000, 6 et 3 cm 900, 24 GHz 600, ondes millimétriques 400–200 ; en FT8/FT4 et meteor scatter (MSK144, JT6M, FSK441) un peu plus (2 m : 2500 et 2400 km). Le 6 m (Es, F2) n'est pas contrôlé.
+- concours VHF (sauf ceux via la Lune) : distance au-delà du maximum plausible pour la bande et le mode, « spesso un locatore copiato male » (souvent un locator mal copié). Maximums en phonie et CW : 4 m 6000 km, 2 m 2000, 70 cm 1500, 23 cm 1200, 13 et 9 cm 1000, 6 et 3 cm 900, 24 GHz 600, ondes millimétriques 400–200 ; en FT8/FT4 et meteor scatter (MSK144, JT6M, FSK441) un peu plus (2 m : 2500 et 2400 km). Le 6 m (Es, F2) n'est pas contrôlé.
 - ARRL 160 m : section ARRL/RAC qui ne correspond pas à la zone de l'indicatif (par ex. W1ABC qui passe STX ; KH6 = PAC, KL7 = AK, KP4 = PR ou VI, VE3 = ONE/ONN/ONS/GH). Pendant le QSO, le même avertissement apparaît sous les champs (« — accettata come scritta » (acceptée telle qu'écrite)) et le QSO est enregistré tel quel : aux USA on peut trafiquer hors de sa propre zone, le portable « W1ABC/5 » vaut pour la zone 5.
-- valeur acceptée hors de la liste (par ex. « sezione QQQ non in elenco » (section QQQ pas dans la liste) dans les concours UBA, ou un powiat du SP DX RTTY qui n'est pas dans la liste officielle).
+- valeur acceptée hors de la liste (par ex. « sezione QQQ non in elenco » (section QQQ pas dans la liste), ou un powiat du SP DX RTTY qui n'est pas dans la liste officielle) ;
+- QSO enregistré avec le CAT perdu : « vérifiez la bande et la fréquence » ;
+- QSO fait en multi-opérateur alors que la règle interdisait d'émettre : « vérifiez les changements de bande » (chapitre 12) ;
+- mode que le concours ne prévoit pas : 0 point ;
+- bande, ou mode sur cette bande, que le règlement n'admet pas ;
+- QSO à compléter, avec ce qui manque, et QSO faits après la fin du concours ;
+- locator non confirmé, et locator qui ne concorde pas avec le pays ;
+- report impossible et indicatif incomplet ;
+- pays inconnu, et même station contactée avec et sans /P, /QRP, /M ou /A ;
 - zone, province, section, île ou locator différents de ceux que la même station a passés dans les autres QSO : « Zone 04, dans les autres QSO 05 » ;
 - indicatif contacté une seule fois et presque identique à un autre contacté plusieurs fois : « semblable à K5ZD, contacté 3 fois ».
 
 **ARRL 10 m, échange mixte.** W/VE et XE (ainsi que KH6 et KL7) passent l'État ou la province, les DX un numéro de série. Si un DX passe un sigle ou un W/VE/XE passe un nombre, le QSO est enregistré tel qu'écrit, avec un avertissement sous les champs (« … — accettato come scritto » (… — accepté tel qu'écrit)) qui ne bloque pas ; la vérification du règlement indique combien il y en a. Le QSO vaut ses points ; un nombre à la place de l'État ne donne pas de multiplicateur, alors que pour un DX le multiplicateur vient de toute façon de l'indicatif.
+
+**QTC du WAE.** La vérification et les contrôles du Cabrillo disent aussi si un QTC que vous avez envoyé diffère du QSO tel qu'il est maintenant dans le log (« envoyé « 0648 DL1ABC 12 », dans le log maintenant « 0648 DL1ABD 12 » »), ou si ce QSO n'existe plus. Dans le fichier reste le QTC tel qu'il a réellement été envoyé.
 
 Un **double-clic** sur une ligne ouvre **Modifica QSO** (Modifier le QSO) ; après OK la liste se met à jour. Les indicatifs justes restent tels quels : la liste sert à les revérifier, elle ne supprime rien.
 
@@ -476,7 +601,9 @@ Dans le WAE suit la liste des **QTC da rivedere** (QTC à revoir), une ligne par
 
 Les touches F1–F12 (ou les boutons à droite de la ligne de saisie) envoient la macro du mode actuel : CW, RTTY (aussi PSK et les autres modes numériques) ou le message vocal en SSB, FM et AM. Le libellé de la macro s'affiche sur le bouton.
 
-**Clic droit sur un bouton** : **Macro e messaggi vocali** (Macros et messages vocaux) s'ouvre directement sur le champ de cette touche et de ce mode.
+**Clic droit sur un bouton** : une petite fenêtre s'ouvre avec le message de cette touche, dans le mode et la série utilisés ; **Tutte le macro…** (Toutes les macros…) ouvre la fenêtre complète.
+
+**Messages différents en S&P.** Chaque touche peut avoir son propre message pour S&P, en CW, RTTY et phonie. C'est facultatif : s'il est vide, c'est celui de RUN qui vaut en S&P, et par défaut ils sont tous vides. Pour l'écrire, passez en S&P et faites un clic droit sur le bouton : **Messaggio di RUN…** (Message de RUN…) ouvre celui de RUN, **Togli la versione S&P** (Retirer la version S&P) revient au message commun. Les boutons avec un message S&P sont en *italique*. Si F1 a en S&P un message sans « CQ » (par exemple `QRL?`), il ne met pas en RUN. Les messages des QTC forment une seule série.
 
 ### Macros par défaut
 
@@ -487,13 +614,24 @@ Les touches F1–F12 (ou les boutons à droite de la ligne de saisie) envoient l
 | F3 | `TU *` | `TU * TEST` | TU |
 | F4 | `*` | `* *` | Mio call (Mon indicatif) |
 | F5 | `!` | `!` | Suo call (Son indicatif) |
-| F6 | `QSO B4` | `QSO B4 TU` | QSO B4 |
-| F7 | `?` | `AGN?` | ? |
+| F6 | `?` | `?` | ? |
+| F7 | `QSO B4` | `QSO B4 TU` | QSO B4 |
 | F8 | `AGN` | `AGN AGN` | AGN |
 | F9 | `NR?` | `NR? NR?` | NR? |
 | F10 | `{SPOT}` | `QRV QTC?` | Spot |
 | F11 | `{WIPE}` | `{WIPE}` | Wipe |
 | F12 | `QRZ? *` | `QRZ? *` | QRZ |
+
+**LOC?** est un message sans touche : c'est l'ESM qui l'envoie quand il ne manque que le locator. En CW et RTTY il s'écrit dans **Controlla i messaggi** (Vérifiez les messages) (ci-dessous) ou dans la fenêtre des messages, ligne **ESM: manca il locatore** (ESM : il manque le locator) ; en phonie c'est un fichier WAV, qui se choisit là.
+
+### Vérifiez les messages
+
+Chaque fois que vous commencez un nouveau concours, après les données de base s'ouvre **Controlla i messaggi** (Vérifiez les messages). Il y a un onglet pour chaque mode du concours : à gauche comment chaque message est écrit, à droite comment il partira sur l'air, avec un indicatif d'exemple. Rien n'est émis ici.
+
+- Les problèmes sont marqués par ⚠ : CQ vide ou sans votre indicatif, échange vide ou manquant, commande entre accolades non reconnue, fichier WAV qui n'existe plus.
+- En CW et RTTY, corrigez le texte sur place ; en phonie, **▶** fait entendre le fichier, sans PTT.
+- Dans les concours avec locator, la dernière ligne, **ESM**, est le message « LOC? ».
+- **Vanno bene, comincia** (C'est bon, commencer) (aussi Entrée) enregistre ; **Tutte le macro…** (Toutes les macros…) ouvre la fenêtre complète ; **Chiudi senza cambiare** (Fermer sans rien changer) laisse tout comme avant.
 
 ### Variables
 
@@ -502,12 +640,12 @@ Les touches F1–F12 (ou les boutons à droite de la ligne de saisie) envoient l
 | `*` ou `{MYCALL}` | votre indicatif |
 | `!` ou `{CALL}` | l'indicatif du champ |
 | `#` ou `{NR}` | le numéro de série à envoyer (3 chiffres) |
-| `{EXCH}` | l'échange à envoyer selon le concours |
+| `{EXCH}` | l'échange à envoyer selon le concours ; le report est celui de la case **RST tx** |
 | `{LOC}` | votre locator |
 | `{WIPE}` | n'émet pas : efface la ligne de saisie |
 | `{SPOT}` | n'émet pas : envoie au cluster le spot de l'indicatif du champ sur la fréquence actuelle |
 | `{LOG}` | enregistre le QSO après le message, en CW, RTTY et phonie. Avec un échange incomplet, il n'émet pas et avertit ; avec le champ indicatif vide, il envoie seulement le message |
-| `<` et `>` (CW uniquement) | vitesse +2 ou −2 WPM à partir de ce point ; en fin de message, retour à la vitesse précédente |
+| `<` et `>` (CW uniquement) | vitesse +2 ou −2 WPM à partir de ce point ; en fin de message, retour à la vitesse choisie avec PgPréc / PgSuiv, même si vous l'avez changée entre-temps |
 | `{CR}` (RTTY uniquement) | retour à la ligne à cet endroit |
 
 En CW, 599 devient toujours 5NN ; dans le numéro de série, les zéros et les neuf sont abrégés selon **Numeri tagliati in CW** (Chiffres abrégés en CW) (chapitre 15). Les zones et les autres champs restent toujours en chiffres : dans le CQ WW on envoie « 5NN 15 », même quand le numéro de série du QSO est le même nombre que la zone. Dans l'ARRL DX hors W/VE, la puissance est envoyée exactement comme vous l'écrivez dans *Potenza (W)* (Puissance (W)) des données de la station (« 5NN 100 », « 5NN 1000 ») : pas de 1K ou KW automatique ni de nombres abrégés ; si vous préférez « KW » ou « 1TT », écrivez-les dans les macros.
@@ -520,7 +658,7 @@ Dans la section RTTY de la fenêtre des macros se trouve **A capo automatico —
 
 ### Importer les macros de N1MM
 
-**File › Importa › Macro N1MM (.mc)…** (Fichier › Importer › Macros N1MM (.mc)…) lit un ou plusieurs fichiers `.mc`. Les touches F1–F12 de la première section (RUN) sont utilisées ; les macros S&P qui suivent ne sont pas lues. Le groupe est déterminé ainsi : fichiers avec WAV ou « SSB » dans le nom → messages vocaux ; « Digi » ou « RTTY » dans le nom, ou `{TX}` dans le texte → RTTY ; sinon CW. Les variables de N1MM sont converties (`{SENTRST}` → 599, `#` → `{NR}`) ; celles que YA-CONTEST ne connaît pas sont supprimées.
+**File › Importa › Macro N1MM (.mc)…** (Fichier › Importer › Macros N1MM (.mc)…) lit un ou plusieurs fichiers `.mc`. Les touches F1–F12 des deux sections, RUN et S&P, sont utilisées ; les touches S&P identiques à celles de RUN ne sont pas copiées. Le groupe est déterminé ainsi : fichiers avec WAV ou « SSB » dans le nom → messages vocaux ; « Digi » ou « RTTY » dans le nom, ou `{TX}` dans le texte → RTTY ; sinon CW. Les variables de N1MM sont converties (`{SENTRST}` → 599, `#` → `{NR}`) ; celles que YA-CONTEST ne connaît pas sont supprimées.
 
 ## 7. CW
 
@@ -531,14 +669,14 @@ Le manipulateur se choisit dans **Impostazioni › Radio, keyer e audio › Mani
 | Choix | Mode d'émission |
 |---|---|
 | none | aucun manipulateur |
-| winkeyer | WinKeyer sur le port choisi ; vitesse, poids et temporisations du PTT viennent de YA-CONTEST |
+| winkeyer | WinKeyer sur le port choisi ; vitesse, poids et temporisations du PTT (de la bande utilisée) viennent de YA-CONTEST |
 | dtr / rts | ligne DTR ou RTS d'un port série (y compris celui du CAT, avec le pont interne) |
 | audio | tonalité CW vers l'entrée audio de la radio, qui reste en USB/AM/FM |
 | cat | la CW est générée par la radio via CAT, si Hamlib le permet |
 
 Avec DTR/RTS, si le PTT utilise la même ligne que le manipulateur, aucun PTT séparé n'est utilisé.
 
-**Vitesse.** PgPréc / PgSuiv : ±2 WPM, appliqué immédiatement au manipulateur aussi (de 10 à 60 WPM). La vitesse est enregistrée. Dans les macros, `<` et `>` la modifient sur une portion.
+**Vitesse.** PgPréc / PgSuiv : ±2 WPM, appliqué immédiatement au manipulateur aussi (de 10 à 60 WPM). La vitesse est enregistrée. Dans les macros, `<` et `>` la modifient sur une portion ; si vous appuyez sur PgPréc ou PgSuiv pendant cette portion, la différence reste.
 
 **CW via CAT.** La vitesse de YA-CONTEST va aussi au manipulateur de la radio, s'il accepte la commande ; sinon, c'est celle réglée sur la radio qui reste. Les **Yaesu** (ex. FTDX10, FT-891) n'émettent que des mots entiers : ce que vous tapez sur le clavier CW part à l'espace, ou après une courte pause, et chaque mot attend la fin du précédent. Les Icom, Kenwood et Elecraft acceptent aussi une lettre à la fois. **Clavier CW via CAT** (Paramètres › Radio, manipulateur et audio) permet de choisir : automatique, lettre par lettre, par mots entiers. Si quelque chose ne va pas, activez **Journal détaillé** : le fichier `dettaglio.log` dans le dossier de diagnostic indique ce qui est parti, quand et avec quelle erreur.
 
@@ -586,7 +724,7 @@ Le texte décodé n'affiche pas les heures ; avec les heures UTC, il est écrit 
 
 **Indicatifs depuis le décodeur.** Le programme lit le texte décodé et en tire l'indicatif même quand il arrive « collé », comme avec les vrais signaux : dans « CQCQW3RJ W3R J W3RJ » il détache le CQ collé devant, recolle les morceaux coupés (« W3R J » → W3RJ) et garde la forme répétée le plus souvent. Un indicatif est valable s'il est arrivé deux fois ou après CQ, TEST, DE ou QRZ ; le MASTER.SCP, la call history et le log le confirment (un indicatif que les bases ne connaissent pas doit être à la fois répété et après CQ). Quand il est reconnu, l'indicatif devient **vert** dans le texte reçu (le clic sur « CQCQW3RJ » met W3RJ dans le champ), sous le champ et en haut du check partial apparaît **« Dal decodificatore: W3RJ (CQ) »** (Depuis le décodeur) (clic = dans le champ) et dans la bandmap naît un spot **SKM** sur sa fréquence. En **S&P**, si le champ indicatif est vide, l'indicatif y va tout seul (case **Nominativo dal decodificatore** (Indicatif depuis le décodeur), activée par défaut ; jamais pour un doublon) ; en **RUN** le champ n'est pas touché : un clic suffit. Après un QSY de plus de 150 Hz tout recommence.
 
-**Skimmer audio (bande passante du récepteur).** Avec la case activée (par défaut), le même audio de la radio va aussi à un skimmer qui décode **ensemble toutes les CW dans le filtre** (de 200 à 3200 Hz de note, jusqu'à 8 signaux, les plus forts d'abord, séparés même de 70 Hz seulement), pas seulement celle sur le pitch. Les indicatifs qui lancent **CQ ou TEST** (par ex. « CQ IZ0JNY », « TEST IZ0JNY ») ou qui se répètent vont dans la bandmap comme spots **SKM** (losange bleu clair, « SKM nn wpm »), à la vraie fréquence : dial + (note − pitch), inversé en CW-R. Pour en voir davantage, mieux vaut un filtre large (2,4–3 kHz) : le filtre dédié par défaut en CW est de 600 Hz, on l'élargit avec Ctrl+Shift+F ou dans les paramètres (chapitre 10) ; pendant l'émission le skimmer n'écoute pas et il repart à chaque QSY. La ligne d'état du panneau indique combien de canaux sont ouverts et combien de spots il a donnés. Il tient bien les signaux propres à partir d'environ 5 dB au-dessus du bruit dans 500 Hz (environ 10 dB dans son canal de 31 Hz), même à 38 WPM ; avec du QRM, un fort QSB ou une manipulation manuelle irrégulière il peut perdre ou mal lire des caractères, c'est pourquoi seul compte ce qui se répète ou suit CQ/TEST.
+**Skimmer audio (bande passante du récepteur).** Avec la case activée (par défaut), le même audio de la radio va aussi à un skimmer qui décode **ensemble toutes les CW dans le filtre** (de 200 à 3200 Hz de note, jusqu'à 8 signaux, les plus forts d'abord, séparés même de 70 Hz seulement), pas seulement celle sur le pitch. Les indicatifs qui lancent **CQ ou TEST** (par ex. « CQ IZ0JNY », « TEST IZ0JNY ») ou qui se répètent vont dans la bandmap comme spots **SKM** (losange bleu clair, « SKM nn wpm »), à la vraie fréquence : dial + (note − pitch), inversé en CW-R. En HF, celui qui répond à une autre station n'y va pas ; cela se change dans **Filtri › Skimmer: anche chi è in QSO** (Filtres › Skimmer : aussi ceux qui sont en QSO) (chapitre 11). Pour en voir davantage, mieux vaut un filtre large (2,4–3 kHz) : le filtre dédié par défaut en CW est de 600 Hz, on l'élargit avec Ctrl+Shift+F ou dans les paramètres (chapitre 10) ; pendant l'émission le skimmer n'écoute pas et il repart à chaque QSY. La ligne d'état du panneau indique combien de canaux sont ouverts et combien de spots il a donnés. Il tient bien les signaux propres à partir d'environ 5 dB au-dessus du bruit dans 500 Hz (environ 10 dB dans son canal de 31 Hz), même à 38 WPM ; avec du QRM, un fort QSB ou une manipulation manuelle irrégulière il peut perdre ou mal lire des caractères, c'est pourquoi seul compte ce qui se répète ou suit CQ/TEST.
 
 **Décodage guidé par MASTER.SCP et la call history.** Avec la case activée par défaut (Impostazioni › Radio, keyer e audio (Paramètres › Radio, manipulateur et audio), valable pour la CW et le RTTY), les indicatifs du décodeur et des skimmers sont comparés avec ceux qu'on s'attend à entendre : MASTER.SCP/Master.dta, call history, indicatifs déjà dans le log et ceux de la band map (ces deux derniers pèsent davantage). La comparaison tient compte des erreurs typiques du mode : en CW points et traits inversés, perdus ou en trop (E↔T, S↔H, H↔5), un E ou un T parasite devant ou derrière, un caractère coupé en deux ou deux fusionnés (W → AT), un caractère non reconnu « * » ; en RTTY le changement lettres/chiffres perdu (DLQABC → DL1ABC) et les bits erronés du code ; dans les deux, les mots collés par l'espace perdu (« DL1ABCTEST »). Plusieurs copies du même indicatif avec des erreurs différentes s'additionnent. Les règles : un indicatif lu qui est déjà dans une liste **n'est pas changé** sauf preuves beaucoup plus fortes ; un indicatif de forme correcte mais absent de toute liste (une **nouvelle station**) reste tel quel, avec le **« ? »**, et n'est corrigé que si le candidat est déjà dans le log ou dans la band map ; un texte qui n'est pas un indicatif (« TDL1ABC », « W*WP ») n'est corrigé que si le candidat est clairement le plus probable. Le **texte reçu n'est jamais réécrit** : la fenêtre garde le texte décodé ; la proposition « Dal decodificatore: DL1ABC (CQ · letto TDL1ABC) » (Depuis le décodeur : DL1ABC (CQ · lu TDL1ABC)) montre le texte lu à côté ; un indicatif **incertain** apparaît avec le **« ? »** et plus pâle, et en S&P il ne va tout seul dans le champ que s'il est arrivé identique plusieurs fois sans corrections (nouvelle station), jamais s'il s'agit d'une correction incertaine ; dans la band map un spot SKM incertain est en italique avec « ? » et « forse … » (peut-être …, l'alternative la plus probable), un spot corrigé porte « letto … » (lu …) dans le commentaire. En RTTY, les indicatifs appelés après CQ/TEST/DE/QRZ ou répétés (y compris dans les mots { } du Repeat Match) sont mis en évidence et proposés comme en CW, mais le champ ne se remplit pas tout seul. Dans les concours qui interdisent les bases de données (par ex. WRTC), seuls les indicatifs du log sont utilisés. Mesures au banc (`YaBench calls`, audio synthétique avec de vrais indicatifs de MASTER.SCP, un sur cinq retiré de la liste comme nouvelle station) : indicatifs justes en CW de 52 à 55 % (58 % avec la band map), en RTTY avec DeepRTTY de 66 à 68 % (73 % avec la band map ; à −12 dB de 24 à 34 %, 48 % avec la band map), aucun indicatif juste changé en faux et aucune nouvelle station abîmée ; détails dans tools/bench/README.md.
 
@@ -607,9 +745,9 @@ Le texte décodé n'affiche pas les heures ; avec les heures UTC, il est écrit 
 
 **FSK sur DTR/RTS et port partagé.** Le port FSK est celui choisi dans **Porta FSK** (Port FSK) ; s'il est vide, celui du PTT sur ligne, sinon celui de la CW sur DTR/RTS (ex. une interface sur COM2), sinon celui du CAT. Ainsi FSK, CW et PTT peuvent partager le même port. Si le FSK est choisi mais que la ligne ou le port ne sont pas disponibles, le programme **n'émet pas** et le signale : avec la radio en RTTY, l'audio AFSK ne donnerait que le mark.
 
-**Ritardo PTT → RTTY** (Délai PTT → RTTY) (par défaut 150 ms) : avant le premier caractère. En AFSK on émet la tonalité du mark, en FSK le PTT reste activé sur le mark ; le correspondant s'accroche et ne perd pas les premières lettres.
+**Ritardo PTT → RTTY** (Délai PTT → RTTY) (par défaut 150 ms) : avant le premier caractère. En AFSK on émet la tonalité du mark, en FSK le PTT reste activé sur le mark ; le correspondant s'accroche et ne perd pas les premières lettres. Sur une bande avec le préamplificateur en tête de mât, le délai ne descend pas au-dessous du minimum choisi (chapitre 10). En FSK, la radio émet dès que le PTT se ferme : il faut alors un séquenceur.
 
-Le texte émis apparaît en rouge dans le panneau **Testo ricevuto** (Texte reçu), sur une nouvelle ligne, **au fur et à mesure de l'émission** : en FSK caractère par caractère tel que le manipulateur l'envoie, en AFSK en suivant les temps de l'émission (délais du PTT, tonalité du mark, environ 165 ms par caractère à 45,45 bauds). Avec **Esc**, l'écho s'arrête là où l'émission s'est arrêtée. Dans le fichier `decodifica_AAAAMMGG.txt` il est marqué `[TX]`.
+Le texte émis apparaît en rouge dans le panneau **Testo ricevuto** (Texte reçu), sur une nouvelle ligne, **au fur et à mesure de l'émission** : en FSK caractère par caractère tel que le manipulateur l'envoie, en AFSK en suivant les temps de l'émission (délais du PTT, tonalité du mark, environ 165 ms par caractère à 45,45 bauds). Un message AFSK lancé pendant qu'un autre est sur l'air attend son tour. Avec **Esc**, tout s'arrête, messages en attente compris, et l'écho s'arrête là où l'émission s'est arrêtée. Dans le fichier `decodifica_AAAAMMGG.txt` il est marqué `[TX]`.
 
 ### Texte libre RTTY
 
@@ -661,7 +799,7 @@ Mesures au banc d'essai (décembre 2026, erreurs sur les caractères) : avec du 
 
 Fréquence à l'horizontale. En haut le spectre (10 dB par division), en dessous la cascade avec la ligne la plus récente en haut. Les lignes orange sont le mark (continue) et le space (pointillée), avec une bande de ±0,8 baud ; les triangles verts montrent où l'AFC suit réellement le signal (quand il est accroché et que le SNR est d'au moins 6 dB). Sous la souris, deux lignes pointillées montrent où iront mark et space au clic, ainsi que la fréquence en Hz. En bas à droite : AFC, SNR, REV si le signal est inversé, largeur.
 
-**Largeur.** Avec une carte son ou l'audio LAN, la fenêtre fait **600 Hz autour de la paire** (molette : 600, 500, 350 Hz) : la radio a déjà filtré, les filtres RTTY sont étroits. Toute la bande 0–3000 Hz servira avec un SDR, qui n'est pas encore aujourd'hui une source de réception.
+**Largeur.** Avec une carte son ou l'audio LAN, la fenêtre fait **600 Hz autour de la paire** (molette : 600, 500, 350 Hz) : la radio a déjà filtré, les filtres RTTY sont étroits. Aujourd'hui, en RTTY, le SDR ne sert qu'au skimmer (chapitre 10), pas à cette cascade.
 
 | Souris | Effet |
 |---|---|
@@ -694,7 +832,7 @@ Les mots convertis par clic droit apparaissent en orange.
 
 **Effacer le texte.** En CW le **clic droit** sur le Texte reçu, et en RTTY le clic droit loin des mots, ouvre le menu **Effacer le texte**.
 
-**Indicatifs en attente.** Pendant que vous contactez une station, **Ctrl + clic** sur un autre indicatif le met en attente, sur une ligne au-dessus du texte libre, avec les couleurs de la band map. En RUN, une fois le QSO enregistré, le suivant va tout seul dans le champ ; avec Entrée (ESM), un seul message part à la place de F3 : `DL1ABC TU NOW OK2XYZ 599 124 124 OK2XYZ`. Clic sur un indicatif en attente : dans le champ tout de suite ; clic droit : retiré. Les stations déjà contactées n'entrent pas ; un changement de mode, ou de fréquence de plus de 1 kHz, vide la ligne.
+**Indicatifs en attente.** Pendant que vous contactez une station, **Ctrl + clic** sur l'indicatif d'une autre la met en attente ; en RTTY la ligne est au-dessus du texte libre. Le fonctionnement est décrit au chapitre 5, « Indicatifs en attente (Alt+A) ».
 
 **Échange de toute la ligne.** Un clic sur l'échange remplit tous les champs d'un coup, en prenant une seule fois les valeurs répétées : « 599 123 123 » → 599 et 123 ; « 599 KR KR » → 599 et KR ; « 599 05 MA 05 MA » → 599, 05 et MA. Les indicatifs, TU, DE, BK et les autres mots de service sont ignorés. Si les répétitions ne coïncident pas (« 599 123 128 »), la valeur la plus probable va dans le champ (celle de la liste, puis la plus répétée, puis la plus proche du numéro déjà reçu de la même station) et sous les champs apparaît **« scambio incerto: Nr 123/128 — controlla »** (échange incertain : Nr 123/128 — vérifier), jusqu'à ce que vous changiez les champs. Valable dans tous les concours RTTY et dans les autres modes numériques.
 
@@ -747,7 +885,16 @@ Le bouton F affiche en bas à droite `▶ Fn etichetta` (libellé) pendant l'ém
 
 Dans **Paramètres › Radio, manipulateur et audio… › Audio**, **Enregistreur de QSO** sauvegarde un extrait audio pour chaque QSO : par défaut de 10 secondes avant à 15 secondes après son enregistrement dans le log. Il est désactivé tant que vous ne l'activez pas. Il prend l'audio de l'entrée choisie dans la même section, ou du réseau pour les radios en réseau.
 
-Les fichiers WAV sont dans un dossier à côté du log, environ 0,4 Mo par QSO. Au-delà de l'espace maximal (par défaut 2 Go par log), les plus anciens sont supprimés. Pour réécouter : clic droit sur le QSO dans le log, **▶ Réécouter ce QSO**. La réécoute va au casque du PC, jamais à la radio, et s'arrête si vous émettez.
+Les fichiers WAV sont dans un dossier à côté du log, environ 0,4 Mo par QSO. Au-delà de l'espace maximal (par défaut 2 Go par log), les plus anciens sont supprimés. Pour réécouter : Ctrl+clic droit sur le QSO dans le log, **▶ Réécouter ce QSO**. La réécoute va au casque du PC, jamais à la radio, et s'arrête si vous émettez ; si elle ne démarre pas, choisissez l'**Uscita per l'ascolto** (Sortie d'écoute) (ci-dessous).
+
+### Réécoute des 30 dernières secondes
+
+Vous n'avez pas compris l'indicatif ou le numéro ? Avec **Riascolto degli ultimi 30 secondi** (Réécoute des 30 dernières secondes) activé, dans **Impostazioni › Radio, keyer e audio… › Audio** (Paramètres › Radio, manipulateur et audio… › Audio) (désactivé par défaut), **Alt+Y** vous fait réentendre ce que vous venez de recevoir ; un nouvel appui l'arrête. **Alt+Shift+Y** l'enregistre dans un fichier. La même chose depuis la marque **↺ 30 s** dans la barre du bas : clic pour réécouter, clic droit pour enregistrer.
+
+- L'audio reste seulement en mémoire tant que vous ne l'enregistrez pas. Les fichiers, `ascolto_…wav` avec date, heure, indicatif, bande et mode, vont dans le dossier audio à côté du log et ne s'effacent pas tout seuls.
+- Vos émissions n'y figurent pas. Si vous émettez, la réécoute s'arrête.
+- On l'entend par l'**Uscita per l'ascolto** (Sortie d'écoute), c'est-à-dire dans le casque du PC : choisissez-la dans la même section **Audio**. La réécoute ne démarre pas si cette sortie et l'**Uscita (verso la radio)** (Sortie (vers la radio)) sont toutes les deux sur « par défaut », si elles sont la même carte ou portent le même nom, ou si la carte choisie n'existe plus. Le message « Réécoute arrêtée : … » en donne le motif. Cela vaut aussi pour les enregistrements audio des QSO.
+- Avec l'IF à 12 kHz, aucun audio à réécouter n'arrive de la carte.
 
 ### Réduction du bruit en réception (RNNoise)
 
@@ -760,7 +907,7 @@ Le chemin est : audio de la radio (la même **Ingresso (dalla radio)** (Entrée 
 | Case (Impostazioni › Radio, keyer e audio › Audio) | Par défaut | Fonction |
 |---|---|---|
 | Riduzione del rumore in SSB (rete neurale RNNoise) (Réduction du bruit en SSB (réseau neuronal RNNoise)) | désactivée | active l'écoute nettoyée dans le casque du PC |
-| Uscita per l'ascolto (cuffie del PC) (Sortie d'écoute (casque du PC)) | par défaut | la carte son ou le casque du PC ; **pas** la carte son reliée à la radio (celle-là sert à émettre) |
+| Uscita per l'ascolto (cuffie del PC) (Sortie d'écoute (casque du PC)) | par défaut | la carte son ou le casque du PC ; **pas** la carte son reliée à la radio (celle-là sert à émettre). Pour la réécoute, il faut la choisir, pas la laisser par défaut |
 | Miscela (% di audio ripulito) (Mélange (% d'audio nettoyé)) | 70 | 100 = audio nettoyé seul ; 70 = 70 % nettoyé et 30 % original ; 0 = original seul |
 | Riserva audio (ms) (Réserve audio (ms)) | 30 | marge entre entrée et sortie : plus haut = moins de trous mais plus de retard (avec l'audio réseau de la radio au moins 60) |
 
@@ -806,11 +953,11 @@ La station dont vous recevez, ou à laquelle vous envoyez, est celle du champ **
 | Tutto AGN (Tout AGN) | redemande toute la série |
 | Roger | confirme la ligne ; en CW et SSB il part tout seul avec Entrée sur le numéro |
 | OK | en RTTY : la ligne jaune est bonne telle quelle |
-| Salva (Enregistrer) | met les QTC dans le log |
+| Salva (Enregistrer) | met les QTC dans le log et ferme |
 
 En **CW** et **SSB**, tapez la ligne dictée et appuyez sur **Entrée** sur le numéro : le roger part (en CW, le seul `R`) et le curseur passe à la ligne suivante. En SSB, le roger se dit de vive voix, ou bien c'est un fichier WAV, choisi par clic droit sur le bouton, qui le dit. En **RTTY**, les lignes se remplissent toutes seules à partir du texte reçu (voir le chapitre RTTY).
 
-**Émettre.** À l'ouverture, les lignes sont déjà prêtes, avec les QSO les plus anciens pas encore transmis : au maximum 10 par station, jamais les QSO de la station elle-même.
+**Émettre.** À l'ouverture, les lignes sont déjà prêtes, avec les QSO les plus anciens pas encore transmis : au maximum 10 par station, jamais les QSO de la station elle-même. Un QSO déjà envoyé comme QTC n'est pas renvoyé, même si vous en corrigez ensuite l'indicatif, l'heure ou le numéro ; dans les logs faits avec d'anciennes versions et dans les logs importés, une correction peut le faire revenir parmi ceux à envoyer : là, vérifiez.
 
 | Bouton | Fonction |
 |---|---|
@@ -833,13 +980,20 @@ QTC 1/10 QTC 1/10
 QSL?? BK DE IC8TEM K
 ```
 
-**Enregistrer.** C'est seulement avec « Salva » que les QTC entrent dans le log et que le score augmente : 1 point par QTC, pour chacun des deux. Avant cela, on contrôle indicatif, série, heures, numéros, doublons et limite de 10 par station. S'il y a moins de lignes que ce qui a été annoncé, le programme avertit ; appuyez encore une fois sur « Salva » pour garder celles que vous avez copiées. Dans le Cabrillo, elles sortent comme lignes `QTC:`.
+**Enregistrer les QTC reçus.** Quand vous appuyez sur « Salva » (Enregistrer), que vous fermez le panneau ou que vous passez à une autre station, le programme examine la série :
+
+- si elle est **complète et lisible** (autant de lignes que l'annonce l'en-tête, rien en jaune), elle est enregistrée toute seule ;
+- s'il **manque quelque chose**, il demande, par exemple « 5 lignes reçues sur 10 de W1AW : les enregistrer ou les supprimer ? », avec les motifs : **Salva** (Enregistrer) garde les lignes complètes, **Cancella** (Supprimer) les jette, **Continua a copiare** (Continuer à copier) (aussi Entrée et Esc) revient à la série.
+
+Les lignes appartiennent toujours à la station qui les envoie : si vous corrigez son indicatif, elles le suivent ; si vous écrivez une autre station, on règle d'abord celles-là. Si le programme se ferme avec une série ouverte, les lignes ne se perdent pas : à la réouverture vous lisez « … lignes QTC de … pas encore enregistrées : Ctrl+Z pour les reprendre ».
+
+Les QTC n'entrent dans le log, et le score n'augmente, que lorsqu'ils sont enregistrés : 1 point par QTC, pour chacun des deux. En émission, « Salva » contrôle indicatif, série, heures, numéros et limite de 10 par station. Une direction que le règlement n'admet pas est signalée, mais pas interdite. Dans le Cabrillo, ils sortent comme lignes `QTC:`.
 
 Les textes de roger, AGN, prêt et clôture se modifient par clic droit sur leur bouton.
 
-**QTC dans le log.** Chaque QTC a sa propre ligne dans le log, dans l'ordre chronologique et d'une autre couleur : dans la colonne Modo (Mode) il y a « RQTC » (reçu) ou « SQTC » (envoyé), comme dans N1MM, dans Nominativo (Indicatif) la station avec laquelle vous l'avez échangé, dans les colonnes de l'échange la série, l'heure, l'indicatif et le numéro, et à la fin « QTC ricevuto » (QTC reçu) ou « QTC mandato » (QTC envoyé). Double-clic ou clic droit pour le corriger, Suppr pour le supprimer ; Ctrl+Shift+Z annule.
+**QTC dans le log.** Chaque QTC a sa propre ligne dans le log, dans l'ordre chronologique et d'une autre couleur : dans la colonne Modo (Mode) il y a « RQTC » (reçu) ou « SQTC » (envoyé), comme dans N1MM, dans Nominativo (Indicatif) la station avec laquelle vous l'avez échangé, dans les colonnes de l'échange la série, l'heure, l'indicatif et le numéro, et à la fin « QTC ricevuto » (QTC reçu) ou « QTC mandato » (QTC envoyé). Double-clic ou clic droit pour le corriger, Suppr pour le supprimer (demande confirmation) ; Ctrl+Shift+Z annule, et retire d'un seul coup une série enregistrée en une fois.
 
-**Fenêtre QTC (Alt+Q).** Ouvre une fenêtre séparée pour l'indicatif du champ ou, s'il est vide, pour le dernier QSO. Pour un Européen elle s'ouvre en **Ricezione** (Réception) : la série a déjà le nombre de lignes possibles (par ex. « /10 », ou « /3 » si vous en avez déjà reçu 7) et le curseur sur le numéro de la série, que donne celui qui l'envoie ; les lignes au-delà de la limite de 10 QTC par station sont désactivées. En CW et SSB, tapez les lignes dictées (Entrée sur le numéro = ligne suivante) ; en RTTY, cliquez sur les lignes du texte reçu ou collez-les dans le champ « Riga » (Ligne). **Ctrl+Entrée** enregistre la série. Hors d'Europe (ou quand vous choisissez « Invio » (Envoi)), la fenêtre prépare la prochaine série à partir de la **file** des QSO pas encore transmis : au maximum 10, jamais les QSO de la station elle-même, dans la limite des QTC qui restent avec elle, avec le numéro de série qui suit le dernier envoyé ; **Trasmetti serie** (Transmettre la série) l'envoie (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** (Marquer comme transmis) l'enregistre et prépare la suivante.
+**Fenêtre QTC (Alt+Q).** Ouvre une fenêtre séparée pour l'indicatif du champ ou, s'il est vide, pour le dernier QSO. Pour un Européen elle s'ouvre en **Ricezione** (Réception) : la série a déjà le nombre de lignes possibles (par ex. « /10 », ou « /3 » si vous en avez déjà reçu 7) et le curseur sur le numéro de la série, que donne celui qui l'envoie ; les lignes au-delà de la limite de 10 QTC par station sont désactivées. En CW et SSB, tapez les lignes dictées (Entrée sur le numéro = ligne suivante) ; en RTTY, cliquez sur les lignes du texte reçu ou collez-les dans le champ « Riga » (Ligne). **Ctrl+Entrée** enregistre la série ; à la fermeture de la fenêtre, les mêmes règles que pour le panneau s'appliquent. Hors d'Europe (ou quand vous choisissez « Invio » (Envoi)), la fenêtre prépare la prochaine série à partir de la **file** des QSO pas encore transmis : au maximum 10, jamais les QSO de la station elle-même, dans la limite des QTC qui restent avec elle, avec le numéro de série qui suit le dernier envoyé ; **Trasmetti serie** (Transmettre la série) l'envoie (`QTC 3/10 3/10 1234 DL1ABC 567 …`), **Segna come passati** (Marquer comme transmis) l'enregistre et prépare la suivante.
 
 **Rappel.** Après un QSO avec une station qui peut encore vous donner des QTC apparaît « QTC? 3 ancora possibili con W1AW » (QTC ? encore 3 possibles avec W1AW) ; **Shift+Alt+Q** envoie « QTC? » en CW ou RTTY (en phonie on demande de vive voix). En tapant un indicatif, la ligne sous les champs indique « QTC: 7 ricevuti, 3 ancora possibili » (QTC : 7 reçus, encore 3 possibles).
 
@@ -864,7 +1018,20 @@ Tout se règle dans **Impostazioni › Radio, keyer e audio…** (Paramètres �
 
 La liste des radios provient de la bibliothèque Hamlib chargée (sinon de `data/hamlib_rigs.csv`) : Icom, Kenwood, Yaesu, Elecraft, FlexRadio, Apache en tête, puis les autres marques. Tapez les premières lettres pour rechercher. Le nombre entre parenthèses est le modèle Hamlib.
 
-Si la radio ne répond pas, le programme réessaie de lui-même. La fréquence lue s'affiche dans le bandeau ; le mode de la radio change le mode du programme (dans un concours uniquement FT8/FT4, ou avec WSJT-X actif, DATA/USB vaut FT8/FT4). Le programme mémorise la dernière fréquence sur chaque bande et chaque mode.
+Si la radio ne répond pas, le programme réessaie de lui-même. La fréquence lue s'affiche dans le bandeau ; le mode de la radio change le mode du programme (dans un concours uniquement FT8/FT4, ou avec WSJT-X actif, DATA/USB vaut FT8/FT4). Le programme mémorise la dernière fréquence sur chaque bande et chaque mode. Si la radio refuse une fréquence (bande qu'elle n'a pas, limite dépassée), l'écran et le log reviennent à la vraie fréquence.
+
+**DATA signifie.** Beaucoup de radios utilisent le mode DATA (USB-D, LSB-D) aussi bien pour le RTTY que pour les messages vocaux depuis le PC. Dans **Impostazioni › Radio, keyer e audio…** (Paramètres › Radio, manipulateur et audio…), choisissez ce qu'il signifie pour le log : **secondo il contest** (selon le concours) (par défaut), **RTTY** ou **SSB**. « Selon le concours » vaut SSB dans les concours avec phonie et sans RTTY ni modes numériques, RTTY dans les autres. Avec SSB, la radio reste en DATA.
+
+**CAT perdu.** Si la radio ne répond plus, la fréquence devient rouge avec la mention « CAT perdu » et le log continue avec la dernière lue. Au premier QSO, une fenêtre demande « Sur quelle bande était le QSO avec … ? » : ← → change la bande, ↑ ↓ le mode, Entrée confirme, Esc laisse tel quel ; ensuite elle ne demande plus rien tant que le CAT n'est pas revenu. Les QSO faits ainsi ont « ⚠ » dans la colonne Banda (Bande) et finissent parmi ceux à revoir (chapitre 5). Quand le CAT revient, l'écran se réaligne sur la radio. Cela se désactive avec **Se il CAT cade** (Si le CAT tombe) (chapitre 15).
+
+**IC-9700 : MAIN et SUB.** Le programme travaille avec le MAIN, d'où l'on émet. Quand vous changez de bande depuis la façade de la radio, et à la connexion, **écoute 432,200 ?** peut apparaître : on ne sait pas encore si vous avez choisi le SUB ou si c'est le MAIN qui a changé de bande.
+
+- **Il le vérifie tout seul** avant d'émettre, de donner un numéro ou d'enregistrer : il passe un instant au MAIN et revient au SUB.
+- Si le MAIN est sur une autre bande, le message ne part pas et le QSO n'est pas enregistré. Log, numéro et rotor passent sur cette bande : regardez le numéro et répétez.
+- Si la radio est déjà en émission, ou ne répond pas, on n'émet pas et on n'enregistre pas : relâchez le PTT et répétez.
+- **Un clic sur « écoute »** en décide tout de suite : à partir de là, le MAIN est sur la fréquence que vous écoutez.
+
+> ⚠ Attention : Avec le PTT à la main, le programme ne peut pas vérifier avant. Après un changement de bande depuis la façade, cliquez sur **ascolto** (écoute), puis émettez : jusque-là, amplificateur et rotor restent sur la bande d'avant.
 
 **RIT.** Ctrl+PgPréc / Ctrl+PgSuiv : RIT ±100 Hz (jusqu'à ±9900 Hz), affiché dans l'état de la radio.
 
@@ -978,9 +1145,9 @@ Comme dans NBMODES-IC8TEM, un récepteur SDRplay (RSP1A, RSPdx, RSPduo…) peut 
 
 À l'ouverture, la cascade se remplit par le haut : en dessous, il y a la couleur la plus basse de la palette tant que l'historique n'arrive pas en bas. Avec la case **Toujours visible**, le panadapter se rouvre tout seul avec le programme, à la même place, et reste au-dessus de la fenêtre principale. **Affichage › Log en haut, spectre en bas** dispose les deux fenêtres l'une au-dessus de l'autre sur tout l'écran (il faut un écran d'au moins 1000 points de haut).
 
-**Skimmer CW.** En HF comme en VHF, dans les concours qui comportent le CW et avec chacune des quatre sources I/Q, tant que le SDR reçoit (panadapter ouvert ou réception CW depuis le SDR), YA-CONTEST décode tout seul le CW de toute la bande reçue : il trouve les porteuses étroites au-dessus du bruit (les plus fortes d'abord, jusqu'à 24 à la fois par défaut), décode chacune avec le décodeur classique et en tire les indicatifs. **Pas besoin que la station appelle CQ :** les indicatifs lus au cours d'une liaison sont signalés aussi, même si, avec l'antenne tournée ailleurs, vous n'entendez qu'un des deux correspondants. Vous pouvez ainsi tourner l'antenne et essayer d'en contacter un. Celui qui appelle a le losange **plein** et la mention « CQ » ; celui qui est en liaison a le losange **vide** et « in QSO » (en QSO) (on ne sait pas toujours lequel des deux émet : « IK1ABC 599012 », c'est le correspondant d'IK1ABC qui le dit). Chaque indicatif est **vérifié** : s'il est connu (MASTER.SCP, archives des locators, log, band map, chat ON4KST), il entre tout de suite ; s'il est inconnu, il n'entre que s'il a été lu deux fois ou s'il appelle CQ, et il porte le « ? » tant qu'on ne l'a pas réentendu plus d'une minute après. Les copies erronées d'une station déjà vérifiée sur la même fréquence sont écartées. Le locator transmis juste après va à côté (SKM JN45). Les spots du skimmer ont un **losange bleu clair** (plein ou vide) devant l'indicatif et «SKM» avec la vitesse à droite ; dans le panadapter, l'étiquette a un cadre pointillé et dans la colonne latérale le sigle SKM. La fréquence est la vraie fréquence de la porteuse (avec les transverters). Les indicatifs qui se terminent par **/B** sont des **balises**, de même que tous les décodages dans les segments des balises (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz) : en **ambre**, en italique, avec la mention «beacon» ; ils ne sont ni nouveaux ni multiplicateurs, Ctrl+Haut/Bas les saute et le clic amène seulement la radio à les écouter, sans indicatif dans le champ. S'il est désactivé, il **s'active tout seul** quand des signaux CW sont visibles sur le spectre (**Skimmer CW automatique** dans les réglages) ; si vous le désactivez à la main, il reste désactivé jusqu'au prochain démarrage. La case **Skimmer CW** dans la barre du panadapter l'active ou le désactive (à côté : canaux ouverts et indicatifs trouvés) ; dans **Impostazioni › Radio, keyer e audio… › Panadapter** (Paramètres › Radio, manipulateur et audio… › Panadapter) se trouvent aussi le nombre de **canaux** et le **SNR minimum** (10 dB par défaut, mesuré dans le canal d'environ 100 Hz). Le décodage tient bien les signaux à partir d'environ 6 dB au-dessus du bruit dans 500 Hz ; en dessous, ou avec un QSB fort et une manipulation manuelle irrégulière, il peut perdre des caractères ou se tromper : un indicatif avec «?» dans la band map est peut-être faux (il n'est pas dans le MASTER.SCP mais un indicatif semblable, oui).
+**Skimmer CW.** En HF comme en VHF, dans les concours qui comportent le CW et avec chacune des quatre sources I/Q, tant que le SDR reçoit (panadapter ouvert ou réception CW depuis le SDR), YA-CONTEST décode tout seul le CW de toute la bande reçue : il trouve les porteuses étroites au-dessus du bruit (les plus fortes d'abord, jusqu'à 24 à la fois par défaut), décode chacune avec le décodeur classique et en tire les indicatifs. **En VHF, pas besoin que la station appelle CQ :** les indicatifs lus au cours d'une liaison sont signalés aussi, même si, avec l'antenne tournée ailleurs, vous n'entendez qu'un des deux correspondants. Vous pouvez ainsi tourner l'antenne et essayer d'en contacter un. En HF, celui qui répond à une autre station n'entre pas dans la band map. Le choix se fait dans **Filtri › Skimmer: anche chi è in QSO** (Filtres › Skimmer : aussi ceux qui sont en QSO) (chapitre 11). Celui qui appelle a le losange **plein** et la mention « CQ » ; celui qui est en liaison a le losange **vide** et « in QSO » (en QSO) (on ne sait pas toujours lequel des deux émet : « IK1ABC 599012 », c'est le correspondant d'IK1ABC qui le dit). Chaque indicatif est **vérifié** : s'il est connu (MASTER.SCP, archives des locators, log, band map, chat ON4KST), il entre tout de suite ; s'il est inconnu, il n'entre que s'il a été lu deux fois ou s'il appelle CQ, et il porte le « ? » tant qu'on ne l'a pas réentendu plus d'une minute après. Les copies erronées d'une station déjà vérifiée sur la même fréquence sont écartées. Le locator transmis juste après va à côté (SKM JN45). Les spots du skimmer ont un **losange bleu clair** (plein ou vide) devant l'indicatif et « SKM » avec la vitesse à droite ; dans le panadapter, l'étiquette a un cadre pointillé et dans la colonne latérale le sigle SKM. La fréquence est la vraie fréquence de la porteuse (avec les transverters). Les indicatifs qui se terminent par **/B** sont des **balises**, de même que tous les décodages dans les segments des balises (144,400–144,500, 432,400–432,490, 1296,800–1296,994 MHz) : en **ambre**, en italique, avec la mention « beacon » ; ils ne sont ni nouveaux ni multiplicateurs, Ctrl+Haut/Bas les saute et le clic amène seulement la radio à les écouter, sans indicatif dans le champ. Il en va de même pour les balises qui arrivent du cluster : on les reconnaît à /B, au segment ou au mot « beacon » dans le commentaire. S'il est désactivé, il **s'active tout seul** quand des signaux CW sont visibles sur le spectre (**Skimmer CW automatique** dans les réglages) ; si vous le désactivez à la main, il reste désactivé jusqu'au prochain démarrage. La case **Skimmer CW** dans la barre du panadapter l'active ou le désactive (à côté : canaux ouverts et indicatifs trouvés) ; dans **Impostazioni › Radio, keyer e audio… › Panadapter** (Paramètres › Radio, manipulateur et audio… › Panadapter) se trouvent aussi le nombre de **canaux** et le **SNR minimum** (10 dB par défaut, mesuré dans le canal d'environ 100 Hz). Le décodage tient bien les signaux à partir d'environ 6 dB au-dessus du bruit dans 500 Hz ; en dessous, ou avec un QSB fort et une manipulation manuelle irrégulière, il peut perdre des caractères ou se tromper : un indicatif avec « ? » dans la band map est peut-être faux (il n'est pas dans le MASTER.SCP mais un indicatif semblable, oui).
 
-**Voix en SSB.** Avec le panadapter ouvert, dans les concours qui comportent la SSB, le programme reconnaît d'après le spectre où quelqu'un parle, sans écouter la voix, et place **SSB?** sur la band map à cette fréquence. Si la largeur occupée atteint 1500 Hz, la fréquence est attribuée à la SSB : la marque devient **SSB**, avec la largeur à côté, et la portion occupée se voit sur le spectre. Un clic (ou Ctrl+Haut/Bas) y amène la radio, sans rien écrire dans le champ. La marque ne dit pas qui c'est : elle apparaît aussi sur la fréquence d'une station déjà contactée, car il peut s'agir d'une autre. Elle disparaît 20 secondes après la dernière voix et revient si quelqu'un reparle. On la désactive dans **Filtres › Signaler les voix vues sur le panadapter (SSB?)** ; les secondes se changent dans **Paramètres › Réseau… › Band map**. Il faut des signaux d'environ 6–10 dB au-dessus du bruit et un spectre d'au moins 12 kHz de large ; la fréquence est juste à environ 100–200 Hz près. Cela fonctionne aussi depuis le panadapter du module VHF.
+**Voix en SSB.** Avec le panadapter ouvert, dans les concours qui comportent la SSB, le programme reconnaît d'après le spectre où quelqu'un parle, sans écouter la voix, et place **SSB?** sur la band map à cette fréquence. Si la largeur occupée atteint 1500 Hz, la fréquence est attribuée à la SSB : la marque devient **SSB**, avec la largeur à côté, et la portion occupée se voit sur le spectre. Un clic (ou Ctrl+Haut/Bas) y amène la radio, sans rien écrire dans le champ. La marque ne dit pas qui c'est. À moins de 500 Hz d'une station déjà contactée en S&P et vue il y a moins d'une demi-heure, elle devient grise, « peut-être IK2ABC » : Ctrl+Haut/Bas la saute, un clic y va quand même, car il peut s'agir d'une autre. Le gris se désactive dans le menu **Filtri** (Filtres). La marque disparaît 20 secondes après la dernière voix et revient si quelqu'un reparle. On la désactive dans **Filtres › Signaler les voix vues sur le panadapter (SSB?)** ; les secondes se changent dans **Paramètres › Réseau… › Band map**. Il faut des signaux d'environ 6–10 dB au-dessus du bruit et un spectre d'au moins 12 kHz de large ; la fréquence est juste à environ 100–200 Hz près. Cela fonctionne aussi depuis le panadapter du module VHF.
 
 **Skimmer RTTY.** Avec les quatre mêmes sources, dans les concours qui comportent le RTTY, il trouve les paires de tons espacés de 170 Hz et décode jusqu'à 8 stations à la fois à 45,45 Bd. Les indicatifs vont dans la band map avec les mêmes règles que pour le skimmer CW et le commentaire « RTTY ». La fréquence du spot est celle du **mark** : d'un clic, la radio va au bon endroit aussi bien en FSK qu'en AFSK sur LSB. Il s'active et se désactive séparément avec la case **Skimmer RTTY**, dans la barre du panadapter ou dans les paramètres.
 
@@ -1017,7 +1184,7 @@ Comme dans NBMODES-IC8TEM, un récepteur SDRplay (RSP1A, RSPdx, RSPduo…) peut 
 
 ### IC-7610 : I/Q par le port USB 3 pour le panadapter et le skimmer
 
-L'IC-7610 a à l'arrière une prise **USB 3** qui envoie l'I/Q du récepteur : 1,92 million d'échantillons par seconde, soit environ **±960 kHz** autour de la fréquence de la radio. YA-CONTEST peut l'utiliser à la place d'un SDRplay comme source du **panadapter** et des **skimmers CW et RTTY** : même spectre, cascade, étiquettes des spots, clic = QSY, bouton droit = split, zoom. En HF on voit presque une bande entière ; en VHF, avec la radio sur la FI d'un transverter, l'échelle montre les vraies fréquences (144 MHz, pas 28 MHz) grâce au transverter de la radio (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Paramètres › Radio, manipulateur et audio… › Transverter › Sur la radio)). Avec l'IC-7610, les skimmers travaillent sur environ ±200 kHz autour de la fréquence de la radio (leur I/Q est réduit à 480 kS/s pour ne pas charger le PC). Le canal CW en diversity reste réservé au SDRplay.
+L'IC-7610 a à l'arrière une prise **USB 3** qui envoie l'I/Q du récepteur : 1,92 million d'échantillons par seconde, soit environ **±960 kHz** autour de la fréquence de la radio. YA-CONTEST peut l'utiliser à la place d'un SDRplay comme source du **panadapter** et des **skimmers CW et RTTY** : même spectre, cascade, étiquettes des spots, clic = QSY, bouton droit = split, zoom. En HF on voit presque une bande entière ; en VHF, avec la radio sur la FI d'un transverter, l'échelle montre les vraies fréquences (144 MHz, pas 28 MHz) grâce au transverter de la radio (**Impostazioni › Radio, keyer e audio… › Transverter › Tabella per banda…** (Paramètres › Radio, manipulateur et audio… › Transverter › Tableau par bande…)). Avec l'IC-7610, les skimmers travaillent sur environ ±200 kHz autour de la fréquence de la radio (leur I/Q est réduit à 480 kS/s pour ne pas charger le PC). Le canal CW en diversity reste réservé au SDRplay.
 
 **Ce qu'il faut.**
 
@@ -1053,10 +1220,28 @@ Puis `sudo udevadm control --reload-rules && sudo udevadm trigger`, vérifiez qu
 
 Dans **Impostazioni › Radio, keyer e audio… › Transverter** (Paramètres › Radio, manipulateur et audio… › Transverter) :
 
-- **Sulla radio** (Sur la radio) : la radio travaille sur la fréquence intermédiaire (ex. 28 MHz) et le transverter amène dans la bande (ex. 144 MHz avec un oscillateur à 116 MHz). Le programme affiche, enregistre et envoie au cluster la vraie fréquence ; quand vous changez de fréquence (bandmap, champ indicatif, macros) la radio reçoit la bonne fréquence intermédiaire.
+- **Tabella per banda…** (Tableau par bande…) : indique sur quelles bandes la radio travaille avec le transverter, et avec quel oscillateur (ci-dessous). La radio travaille sur la fréquence intermédiaire (ex. 28 MHz) et le transverter amène dans la bande (ex. 144 MHz avec un oscillateur à 116 MHz). Le programme affiche, enregistre et envoie au cluster la vraie fréquence ; quand vous changez de fréquence (bandmap, champ indicatif, macros) la radio reçoit la bonne fréquence intermédiaire.
 - **SDR sulla IF della radio** (SDR sur la FI de la radio) (activé par défaut) : le SDR branché sur la fréquence intermédiaire du transverter de la radio fait la même soustraction, RF − oscillateur : avec 144,350 MHz et un oscillateur à 116 MHz le SDR va sur 28,350 MHz, pas sur 144,350.
 - **Sull'SDR** (Sur le SDR) : un SDR qui reçoit derrière son propre transverter (prioritaire sur la case ci-dessus).
-- **Oscillatore sopra** (Oscillateur au-dessus) : pour les transverters où la vraie fréquence est oscillateur moins FI.
+- **Oscillatore sopra** (Oscillateur au-dessus) : pour les transverters où la vraie fréquence est oscillateur moins FI. Dans le tableau par bande, c'est la case **sopra** (au-dessus).
+
+### Tableau par bande : transverter, amplificateur et PTT
+
+**Impostazioni › Radio, keyer e audio… › Transverter › Tabella per banda…** (Paramètres › Radio, manipulateur et audio… › Transverter › Tableau par bande…) a une ligne pour chaque bande. Quand vous changez de bande, la bonne ligne s'applique toute seule. Une bande que vous ne touchez pas fonctionne comme toujours : radio directe, amplificateur et temps du PTT généraux.
+
+| Colonne | Fonction |
+|---|---|
+| Radio | directe, ou avec le transverter |
+| Oscillatore (MHz) (Oscillateur (MHz)) | l'oscillateur du transverter de cette bande (ex. 116 pour le 144 MHz depuis 28 MHz) |
+| sopra (au-dessus) | l'oscillateur est au-dessus : la vraie fréquence est oscillateur moins FI |
+| ampli | décochée = sur cette bande l'amplificateur ne travaille pas |
+| W max | puissance maximale à la sortie de la radio : un rappel quand vous arrivez sur la bande, depuis le programme ou depuis la façade de la radio, et à la connexion. Le programme ne la règle pas |
+| ritardo PTT (ms) (délai PTT (ms)), coda PTT (ms) (traîne PTT (ms)) | vides = ceux généraux |
+| preampl. sul palo (préampli en tête de mât) | le PTT reste fermé au moins pendant le **Ritardo minimo col preamplificatore** (Délai minimal avec le préamplificateur) avant le signal |
+
+Le **Ritardo minimo col preamplificatore** (Délai minimal avec le préamplificateur) est en haut de la même fenêtre : 200 ms par défaut, de 50 à 1000. Il vaut pour CW, voix, RTTY et modes numériques. Si, avec cet oscillateur, la radio devait aller sur une fréquence impossible, le programme le dit, n'émet pas et ne change rien : fréquence, mode et indicatif restent ceux d'avant. Cela vaut aussi pour les spots, les skeds et les QSO « Da finire » (À terminer).
+
+**Deux bandes avec la même fréquence intermédiaire** (par exemple 432 avec un oscillateur à 404 et 1296 avec 1268, toutes les deux depuis 28 MHz) : en passant de l'une à l'autre, la radio ne bouge pas, mais l'amplificateur et le boîtier SO2R suivent la vraie bande. Si l'amplificateur doit passer en STBY, les antennes et transverters commandés par le boîtier SO2R ne changent qu'après la confirmation. Si la confirmation n'arrive pas, vous lisez « L'amplificateur ne confirme pas le STBY : antennes et transverter (SO2R) restent sur la bande d'avant. N'émettez pas ».
 
 ### Balises
 
@@ -1076,6 +1261,14 @@ Dans **Impostazioni › Radio, keyer e audio…** (Paramètres › Radio, manipu
 | Ritardo PTT → RTTY (Délai PTT → RTTY) | 150 ms | tonalité du mark (AFSK) ou PTT activé sur le mark (FSK) avant le premier caractère |
 | Ritardo PTT → voce (Délai PTT → voix) | 100 ms | dans la fenêtre des macros ; seule compte la partie que le PTT n'a pas déjà attendue |
 | Coda del PTT (Traîne du PTT) | 30 ms | le PTT reste activé après la fin du message |
+
+Le délai et la traîne peuvent se changer bande par bande dans la **Tabella per banda…** (Tableau par bande…) ; là où il y a un préamplificateur en tête de mât, le délai ne descend pas au-dessous du minimum choisi.
+
+**PTT non relâché.** La radiofréquence dans le câble USB, ou le CAT qui tombe pendant que vous émettez, peut laisser la radio en émission. Si le programme demande de revenir en réception et n'a pas de confirmation, à côté de la fréquence apparaît en rouge **« PTT non relâché : vérifiez la radio »** et la commande se répète chaque seconde jusqu'à ce que la radio réponde ; **Esc** réessaie tout de suite. La mention disparaît toute seule. Si cela arrive souvent, mettez des ferrites sur les câbles.
+
+**Durée maximale d'émission** (par défaut 120 secondes, chapitre 15) : si un message ou le PTT commandé par le programme reste sur l'air plus longtemps, l'émission s'arrête, CQ automatique compris ; un avertissement arrive 10 secondes avant. Le décompte repart à chaque message et à chaque caractère tapé en direct. Le microphone et le manipulateur de la radio ne sont pas concernés.
+
+> ⚠ Attention : Ces protections n'ont pas été essayées avec de vraies radios, et elles ne peuvent rien si la radio n'écoute plus le PC : gardez à portée de main l'interrupteur de la radio ou de l'amplificateur.
 
 ### TUNE
 
@@ -1109,7 +1302,7 @@ L'état apparaît dans la barre du bas : OPER/STBY/TX, bande, puissance, ROS, te
 
 #### Bandes de l'amplificateur
 
-L'amplificateur ne travaille que sur les bandes **autorisées** : celles que le modèle couvre, moins celles que vous excluez dans **Impostazioni › Radio, keyer e audio… › Amplificatore › Bande escluse per l'ampli** (Paramètres › Radio, manipulateur et audio… › Amplificateur › Bandes exclues pour l'ampli) (par exemple le 6 m sans antenne, ou le 60 m si vous ne voulez pas l'ampli là : sur l'Italab le 60 m passe par le filtre du 40 m et c'est votre choix).
+L'amplificateur ne travaille que sur les bandes **autorisées** : celles que le modèle couvre, moins celles que vous excluez dans **Impostazioni › Radio, keyer e audio… › Amplificatore › Bande escluse per l'ampli** (Paramètres › Radio, manipulateur et audio… › Amplificateur › Bandes exclues pour l'ampli) (par exemple le 6 m sans antenne, ou le 60 m si vous ne voulez pas l'ampli là : sur l'Italab le 60 m passe par le filtre du 40 m et c'est votre choix). Une bande sans la coche **ampli** dans la **Tabella per banda…** (Tableau par bande…) est exclue elle aussi.
 
 | Modèle | Bandes couvertes |
 |---|---|
@@ -1127,7 +1320,7 @@ Avec **Rimetti OPER** (Remettre OPER) l'ampli repasse tout seul en OPER au retou
 
 Les bandes du contest ne **bloquent jamais** l'amplificateur : hors contest on trafique aussi pour les diplômes, WARC et 60 m compris. Avec **Avvisa quando la banda non è del contest aperto** (Avertir quand la bande n'est pas celle du contest ouvert) seul un avertissement apparaît.
 
-> ⚠ Attention : Le programme ne contrôle que les émissions qui passent par lui. Le PTT au pied, le VOX ou un manipulateur branché sur la radio, et les amplificateurs qui suivent la radio tout seuls (CAT, BCD, Flex), échappent au contrôle : le programme peut seulement mettre l'ampli en STBY. Pour un blocage sûr il faut du matériel (par exemple la ligne INHIBIT du KPA500 et du KPA1500).
+> ⚠ Attention : Le programme ne contrôle que les émissions qui passent par lui. Le PTT au pied, le VOX ou un manipulateur branché sur la radio, et les amplificateurs qui suivent la radio tout seuls (CAT, BCD, Flex), échappent au contrôle : le programme peut seulement mettre l'ampli en STBY. Après un changement de bande, attendez de lire STBY avant d'appuyer sur le PTT. Pour un blocage sûr il faut du matériel (par exemple la ligne INHIBIT du KPA500 et du KPA1500).
 
 #### ACOM 2000A : préchauffage, haute tension et « ne répond pas »
 
@@ -1199,26 +1392,28 @@ D'un à quatre rotors, dans **Paramètres › Rotors d'antenne…**. Le rotor co
 | PstRotator | commandes UDP (par défaut 127.0.0.1:12000) |
 | Format N1MM | UDP, port 12040 |
 
-**Pour chaque rotor** : nom, couleur (aiguille et lobe sur la carte), **bandes desservies** (aucune case cochée = toutes), largeur du lobe, antenne bidirectionnelle, correction de la lecture, **décalage** pour quand ils tournent ensemble (180 = antenne montée à l'envers), élévation (si le rotor en dispose). La **rampe** fait démarrer et s'arrêter le rotor en douceur : 50 % de la vitesse, puis 75 %, puis 100 %, et l'inverse avant d'arriver, avec les secondes de chaque phase au choix. Elle fonctionne avec le Yaesu GS-232B et avec rotctld (YA-ROT server) : les autres contrôleurs n'ont pas de commande de vitesse.
+**Pour chaque rotor** : nom, couleur (aiguille et lobe sur la carte), **bandes desservies** (aucune case cochée = toutes), largeur du lobe, antenne bidirectionnelle, correction de la lecture, **décalage** pour quand ils tournent ensemble (180 = antenne montée à l'envers), élévation (si le rotor en dispose). La **rampe** fait démarrer et s'arrêter le rotor en douceur : 50 % de la vitesse, puis 75 %, puis 100 %, et l'inverse avant d'arriver, avec les secondes de chaque phase au choix. Elle fonctionne avec le Yaesu GS-232B et avec rotctld (YA-ROT server) : les autres contrôleurs n'ont pas de commande de vitesse. La largeur du lobe sert pour la carte, pour l'avertissement « hors du lobe » et pour la rotation automatique ; à partir de 50 MHz, avec le module VHF ouvert, c'est la largeur par bande indiquée dans le module qui vaut.
 
-**Panneau.** Une ligne sous le bandeau de la radio : à gauche le rotor commandé (**Tous** = ceux de la bande utilisée), les degrés à taper à la main (avec l'élévation : `120/35`), **±°** (pas de 1, 2, 5 et 10 degrés dans les deux sens : les clics successifs s'additionnent), **→ DX**, **LP** (long path), **⟲** et **⟳** (rotation libre) et **STOP** ; puis un cadre par rotor avec la rose des vents, la position, la destination et, s'il y en a plusieurs, ses propres **→ DX** et **STOP**. Il se désactive dans l'onglet **Options**. Avec la **rotation libre**, l'antenne tourne dans ce sens jusqu'à ce que vous appuyiez sur STOP, ou jusqu'à la butée ou au bord d'un secteur interdit ; il faut un rotor qui indique sa position. À partir de 50 MHz, à côté de STOP, apparaît l'avertissement quand la station saisie est hors du lobe, ou la direction conseillée par le module VHF : **Tourner** y amène l'antenne. Avec **Vent fort** activé dans les options (désactivé par défaut), le programme lit le vent depuis Open-Meteo tous les quarts d'heure et, au-delà du seuil, propose de mettre l'antenne dans le lit du vent ; il ne la bouge pas tout seul.
+**Panneau.** Une ligne sous le bandeau de la radio : à gauche le rotor commandé (**Tous** = ceux de la bande utilisée ; quand vous changez de bande, on revient sur Tous et aucune antenne ne bouge), les degrés à taper à la main (avec l'élévation : `120/35`), **±°** (pas de 1, 2, 5 et 10 degrés dans les deux sens : les clics successifs s'additionnent), **→ DX**, **LP** (long path), **⟲** et **⟳** (rotation libre) et **STOP** ; puis un cadre par rotor avec la rose des vents, la position, la destination et, s'il y en a plusieurs, ses propres **→ DX** et **STOP**. Si aucun rotor ne dessert la bande utilisée, le panneau le dit. Il se désactive dans l'onglet **Options**. Avec la **rotation libre**, l'antenne tourne dans ce sens jusqu'à ce que vous appuyiez sur STOP, ou jusqu'à la butée ou au bord d'un secteur interdit ; il faut un rotor qui indique sa position. À partir de 50 MHz, à côté de STOP, apparaît l'avertissement quand la station saisie est hors du lobe, ou la direction conseillée par le module VHF : **Tourner** y amène l'antenne. Avec **Vent fort** activé dans les options (désactivé par défaut), le programme lit le vent depuis Open-Meteo tous les quarts d'heure et, au-delà du seuil, propose de mettre l'antenne dans le lit du vent ; il ne la bouge pas tout seul. Si le tour d'écoute du module VHF s'arrête parce que vous avez tourné l'antenne autrement, **Tour en pause** apparaît avec **Reprendre** et **Revenir à …°** : l'antenne ne bouge que d'un clic.
 
 | Touche | Fonction |
 |---|---|
 | Alt+L / Alt+Shift+L | tourne les rotors de la bande vers la station du champ de l'indicatif / long path |
 | Ctrl+Shift+B | **arrête tous les rotors** |
 
-**Secteurs interdits.** Ils s'écrivent en degrés, dans le sens horaire et séparés par « ; » : `300-20; 90-110`. Le rotor n'y va pas et, s'il est commandé directement, choisit un chemin qui ne les traverse pas ; s'il n'y en a pas, il ne bouge pas et le programme le signale. Avec YA-ROT, PstRotator, le format N1MM et le serveur distant, seule la destination est contrôlée, car ce sont eux qui décident du chemin.
+**Secteurs interdits.** Ils s'écrivent un par ligne, en degrés et dans le sens horaire, avec un nom si vous voulez : `120-150 tetto del vicino`. Un second intervalle sur la même ligne, ou un nom contenant deux nombres reliés par un trait d'union (`casa 12-14`), est refusé. L'ancienne façon, sans noms et avec le point-virgule (`300-20; 90-110`), convient toujours. On les voit en rouge sur les roses et sur la carte (ils se retirent dans l'onglet **Options**), et le tour d'écoute saute les étapes qui tombent dedans. Le rotor n'y va pas et, s'il est commandé directement, choisit un chemin qui ne les traverse pas ; s'il n'y en a pas, il ne bouge pas et le programme dit quel secteur l'en empêche. Avec YA-ROT, PstRotator, le format N1MM et le serveur distant, seule la destination est contrôlée, car ce sont eux qui décident du chemin.
 
 **Sécurité.** Si le rotor est commandé mais que la position ne change pas pendant 10 secondes, ou s'il tourne depuis plus de 120 secondes, le programme l'arrête et avertit (**Rotor bloqué** et **Rotation la plus longue**, 0 = contrôle désactivé). Il faut un rotor qui indique sa position.
+
+Après un arrêt de sécurité, rotation automatique, Lune et tour d'écoute ne bougent plus ce rotor tant que vous ne l'avez pas tourné vous-même à la main une première fois ; le STOP ne suffit pas. Le programme le rappelle : « Rotor … : arrêté par sécurité. Essayez d'abord de le tourner à la main ».
 
 Si le rotor ne démarre pas du tout, la commande s'est peut-être perdue : le programme la répète deux fois, avec un avertissement, avant d'arrêter le rotor. Le délai total avant l'arrêt reste le même.
 
 > ⚠ Important : Le STOP et les contrôles du programme ne remplacent pas les butées du rotor.
 
-**Rotation automatique** (onglet **Options**) : se choisit séparément pour la HF, pour 50 et 70 MHz et à partir de 144 MHz, entre **jamais**, **seulement si hors du lobe** et **toujours**. En HF la valeur par défaut est **jamais**, et ceux qui l'avaient activée la retrouvent à partir de 50 MHz. Quand le locator de la station dans le champ de l'indicatif est connu (tapé, issu de la call history ou du chat KST), après 1,2 seconde sans frappe le rotor tourne vers elle ; il ne bouge pas pour des écarts inférieurs à 3°. Dans les concours via la Lune, il ne tourne jamais tout seul : il y a là **Lune**, dans le panneau des rotors. D'un clic, l'antenne suit la Lune, en azimut et, si le rotor en dispose, en élévation, en se déplaçant tous les 2° (le pas et l'élévation minimale sont dans les options) ; si la Lune est basse, elle attend qu'elle monte. STOP, ou toute autre commande au rotor, arrête la poursuite. Le bouton apparaît dans les concours dont le nom contient EME ou MOON, comme l'ARRL EME.
+**Rotation automatique** (onglet **Options**) : se choisit séparément pour la HF, pour 50 et 70 MHz et à partir de 144 MHz, entre **jamais**, **seulement si hors du lobe** et **toujours**. En HF la valeur par défaut est **jamais**, et ceux qui l'avaient activée la retrouvent à partir de 50 MHz. Quand le locator de la station dans le champ de l'indicatif est connu (tapé, issu de la call history ou du chat KST), après 1,2 seconde sans frappe le rotor tourne vers elle ; il ne bouge pas pour des écarts inférieurs à 3°. Pendant que vous appelez CQ (RUN), il ne tourne jamais tout seul, sur aucune bande : « hors du lobe » apparaît avec **Tourner** (en HF seulement si la rotation automatique est activée pour cette bande). Pendant que vous émettez, même avec le PTT pressé à la main, il ne part pas. Après un STOP ou une commande à la main (degrés, **→ DX**, rotation libre), l'antenne ne repart pas toute seule pour cette station, même si vous en corrigez l'indicatif : le panneau écrit « … est à 45° : hors du lobe » avec **Tourner**, et la rotation automatique reprend avec la station suivante. Elle ne part pas non plus pour une station reprise des QSO « Da finire » (À terminer). À partir de 50 MHz, sans locator, la direction reste inconnue. Dans les concours via la Lune, il ne tourne jamais tout seul : il y a là **Lune**, dans le panneau des rotors. D'un clic, l'antenne suit la Lune, en azimut et, si le rotor en dispose, en élévation, en se déplaçant tous les 2° (le pas et l'élévation minimale sont dans les options) ; si la Lune est basse, elle attend qu'elle monte. STOP, ou toute autre commande au rotor, arrête la poursuite. Le bouton apparaît dans les concours dont le nom contient EME ou MOON, comme l'ARRL EME.
 
-**Course et overlap.** Par défaut, la course va de 0 à 360°. Certains rotors tournent au-delà d'un tour complet, jusqu'à 450° (ex. Yaesu G-450/G-800/G-1000 avec le GS-232, beaucoup de SPID) : avec la **Fin de la course** au-delà de 360, le programme prend le **chemin le plus court** depuis la position actuelle. Si l'antenne est à 400° (c'est-à-dire 40° dans l'overlap) et que vous demandez 30°, le rotor va à 390° au lieu de revenir de 370° ; de 350° vers 10° il passe par le nord et s'arrête à 370°. Valable pour GS-232, SPID, EasyComm et Hamlib (vérifiez que le modèle accepte plus de 359°). **Butée au Sud** est pour les rotors qui traversent le nord. YA-ROT, PstRotator et le serveur distant gèrent eux-mêmes la course.
+**Course et overlap.** Par défaut, la course va de 0 à 360°. Certains rotors tournent au-delà d'un tour complet, jusqu'à 450° (ex. Yaesu G-450/G-800/G-1000 avec le GS-232, beaucoup de SPID) : avec la **Fin de la course** au-delà de 360, le programme prend le **chemin le plus court** depuis la position actuelle. Si l'antenne est à 400° (c'est-à-dire 40° dans l'overlap) et que vous demandez 30°, le rotor va à 390° au lieu de revenir de 370° ; de 350° vers 10° il passe par le nord et s'arrête à 370°. Valable pour GS-232, SPID, EasyComm et Hamlib (vérifiez que le modèle accepte plus de 359°). **Passage par le Nord (butée au Sud)** est pour les rotors qui traversent le nord ; leur overlap se trouve au Sud et s'écrit dans **Overlap au Sud** (SPID, EasyComm et Hamlib ; pas le GS-232). La vérification guidée demande butées, overlap et secteurs pour chaque rotor, et a **Essai : tourner de 10°**, qui ne part que d'un clic. YA-ROT, PstRotator et le serveur distant gèrent eux-mêmes la course.
 
 ### SO2R : boîtier OTRSP
 
@@ -1258,32 +1453,43 @@ En concours, le flux RBN représente des centaines de spots par minute : mieux v
 
 ### La bandmap
 
-Le panneau **Bandmap e cluster** (Bandmap et cluster) affiche les spots de la bande actuelle des 30 dernières minutes (200 au maximum) à leur fréquence, sur une règle verticale comme dans QARTest :
+Le panneau **Bandmap e cluster** (Bandmap et cluster) affiche les spots de la bande actuelle à leur fréquence, sans limite de nombre (un spot ne disparaît que lorsqu'il expire, par défaut après 30 minutes), sur une règle verticale comme dans QARTest :
 
 - **règle à gauche** avec les fréquences ; **clic sur la règle** : la radio va sur cette fréquence (l'info-bulle sous la souris indique où) ;
 - **ligne orange** : la fréquence de la radio ; la bandmap la suit ;
+- **marque « CQ »** avec une ligne pointillée (HF seulement) : là où vous appeliez ; un clic y revient en RUN, comme Ctrl+Q ;
+- **marque pâle « non appelée »** : une station saisie en S&P et abandonnée avant de l'appeler (chapitre 5). Elle ne va pas au cluster ;
 - **molette** : fait défiler la bande ; **Ctrl + molette** ou les boutons **+ / −** dans le titre : zoom (le choix est conservé) ;
 - les étiquettes voisines ne se chevauchent pas : elles descendent d'une ligne, avec un trait qui pointe vers la vraie fréquence ;
 - dans toutes les dispositions automatiques la bandmap est la première colonne à gauche ;
 - **Ctrl+A** : fait apparaître ou disparaître la bandmap (dans la disposition large la colonne se ferme et le log s'élargit) ;
-- dans **Impostazioni › Rete…** (Paramètres › Réseau…), section **Band map** : l'**ordre** (fréquences croissantes ou décroissantes de haut en bas) et les **espaces libres** : si la case est cochée, les zones de la bande éloignées d'au moins 500 Hz (CW, RTTY, numériques) ou 3,5 kHz (SSB, AM, FM) de tout spot sont colorées avec la couleur choisie (par défaut vert transparent, #3338B000) ; les deux valeurs se modifient là. Ils sont calculés uniquement à partir des spots reçus : un espace sans spot n'est pas forcément libre sur l'air ;
+- dans **Impostazioni › Rete…** (Paramètres › Réseau…), section **Band map** : l'**ordre** (fréquences croissantes ou décroissantes de haut en bas) et les **espaces libres** : si la case est cochée, les zones de la bande éloignées d'au moins 500 Hz (CW, RTTY, numériques) ou 3,5 kHz (SSB, AM, FM) de tout spot sont colorées avec la couleur choisie (par défaut vert transparent, #3338B000) ; les deux valeurs se modifient là. Ils sont calculés uniquement à partir des spots reçus : un espace sans spot n'est pas forcément libre sur l'air. En VHF et UHF restent exclus les segments des balises, ce qui est au-delà de la bande (146 MHz sur 2 m) et, en phonie, la partie basse de CW et EME (au-dessous de 144,150). À partir de 50 MHz, en phonie, la distance dépend de la force vue sur le spectre : 3 kHz par rapport aux voix faibles, jusqu'à 10 kHz par rapport aux très fortes. Si le CQ automatique démarre près de la fréquence d'appel (ex. 144,300), un avertissement apparaît, mais le CQ part quand même. Dans la même section, choisissez **combien de temps restent les spots**, de 5 à 240 minutes : une durée pour ceux écrits par des personnes (cluster et chat) et une pour les automatiques (RBN et skimmer), par défaut 30 et 30. La même durée vaut pour le panadapter. Si, avec le RBN, la band map est trop pleine, baissez la seconde ;
 
 - couleurs comme dans N1MM : en vert les stations qui valent au moins deux multiplicateurs différents, en rouge celles qui en valent un, en bleu clair les nouveaux, en gris barré les doublons ; en gris pâle (non barrées) les stations que le règlement ne vous permet pas de contacter (ARRL DX depuis l'Italie : celles qui ne sont pas W/VE). Elles restent visibles, comptent comme fréquences occupées dans les créneaux libres pour le CQ et Ctrl+Haut/Bas les saute ; l'état est recalculé par rapport au log à chaque changement, par bande et par mode ; Les multiplicateurs sont mis en évidence : indicatif sur fond plein vert ou rouge.
 - **le commentaire du spot compte** : le programme y lit les valeurs de l'échange utiles au concours ouvert et s'en sert pour dire si le spot est un multiplicateur. Il reconnaît les références IOTA (« IOTA EU-123 », « EU123 », « EU-123 Isle of X »), les locators (« JN61FW » ; avec deux locators sous la forme « IO91<ES>JN70 » c'est le second qui compte, celui de la station spottée), les zones CQ (« Z14 », « zone 14 », « CQZ 14 ») et ITU (« ITU 28 »), les codes des listes du concours (provinces, États des USA, provinces VE, sections…) quand il n'y en a qu'un dans le commentaire ou que le mot-clé est présent (« PROV NA », « STATE IN », « DOK P03 »). Les mots courants qui ressemblent à des codes (IN, OR, ME, NA, TO…) ne comptent qu'après le mot-clé. Ce qu'un spot a dit reste connu pour la station même quand arrive ensuite un spot sans commentaire (par ex. du RBN) ; si le commentaire ne dit rien, valent le log, la call history, le pays (IOTA) et les locators connus ;
 - dans les concours IOTA la référence lue figure à côté de l'indicatif ; si le multiplicateur est déjà contacté dans le mode du spot mais manque dans l'autre mode sur la même bande, **→SSB** (ou **→CW**) apparaît, et à l'arrivée du spot un bref message en bas (« Spot … IOTA EU-005 lavorata in CW su 20 m, manca in SSB »). Cela vaut pour tous les concours dont les multiplicateurs comptent par mode ;
 - les spots des bandes hors concours ne sont pas pris ; les spots des modes hors concours ne sont pas affichés (le mode est celui déclaré par le spot, sinon il est déduit de la fréquence) ;
-- **clic** sur un spot : QSY, indicatif dans le champ et passage en S&P, comme dans N1MM ;
-- **Ctrl+↑ / Ctrl+↓** : spot précédent ou suivant sur la bande, en sautant les doublons et les spots masqués par les filtres ;
-- **pendant l'émission** (message CW, RTTY ou vocal, clavier CW, PTT fermé, ou la radio qui dit être en TX) le clic sur les spots et sur la règle, Ctrl+↑/↓, le clic sur les étiquettes et sur le spectre du panadapter et les QSY demandés par le module VHF **ne déplacent pas la radio** : seul apparaît l'avertissement « In trasmissione: QSY bloccato » (En émission : QSY bloqué). Ainsi un clic distrait ne change pas la fréquence (ni la bande de l'ampli ou du décodeur de bande) pendant que la RF sort.
+- **une seule place** : d'une station, seul le dernier spot reste par bande et par mode ; si deux spots sont à moins de 1 kHz, c'est la fréquence la plus précise qui vaut. Les spots incertains (« peut-être … ») n'ont pas le fond plein des multiplicateurs ;
+- **clic** sur un spot : QSY, indicatif dans le champ et passage en S&P, comme N1MM. La radio prend aussi le **mode du spot**, si le spot l'indique, si le concours n'a qu'un seul mode, ou si la fréquence est dans une portion claire de la bande (20 m : CW jusqu'à 14070, SSB à partir de 14112 ; 144, 432 et 1296 MHz : CW au-dessous de ,150, SSB à partir de là), et seulement si le concours le prévoit ; dans les portions incertaines, le mode ne change pas ;
+- **split et RIT** se désactivent quand vous allez sur un spot, écrivez une fréquence ou changez de bande ; quand vous tournez le VFO, ils restent. Si le commentaire dit où écoute la station (« UP 2 », « DN 1 », « QSX 14205 »), le spot l'affiche, et **un second clic sur le même spot active le split** sur cette fréquence. « UP » sans nombre vaut 1 kHz en CW et modes numériques, 5 kHz en phonie ;
+- **Ctrl+↑ / Ctrl+↓** : spot précédent ou suivant sur la bande, en sautant les doublons, les spots « peut-être … » et ceux masqués par les filtres ;
+- **clic droit** sur un spot : le retirer, ou **… è di…** (… est de…) pour donner à la station le bon pays (chapitre 5) ;
+- **pendant l'émission** (message CW, RTTY ou vocal, clavier CW, PTT fermé, ou la radio qui dit être en TX, même avec le PTT du microphone ou la pédale) le clic sur les spots et sur la règle, Ctrl+↑/↓, le clic sur les étiquettes et sur le spectre du panadapter et les QSY demandés par le module VHF **ne déplacent pas la radio** : seul apparaît l'avertissement « In trasmissione: QSY bloccato » (En émission : QSY bloqué). Ainsi un clic distrait ne change pas la fréquence (ni la bande de l'ampli ou du décodeur de bande) pendant que la RF sort. Le tour d'écoute et la rotation automatique s'arrêtent aussi. Si la radio apparaît toujours en émission, désactivez **Trasmissione letta dalla radio** (Émission lue depuis la radio) (chapitre 15).
 
 **Filtres.** Le bouton **Filtri** (Filtres) dans le titre de la band map ouvre un menu ; les choix sont conservés d'un démarrage à l'autre et valent aussi pour les étiquettes du panadapter (et du panadapter du module VHF) et pour Ctrl+↑/↓ :
 
 - **Afficher les stations contactées sur leur fréquence** : les stations contactées en S&P restent sur la band map là où vous les avez contactées, pendant la durée choisie dans **Garder les stations contactées pendant** (1 heure par défaut). Si un spot du cluster les donne ailleurs, elles sont aussitôt déplacées. Les QSO faits en Run ne sont pas marqués : là, la fréquence est la vôtre ;
 - **Signaler les voix vues sur le panadapter (SSB?)** : voir le panadapter ;
+- **Voci dove c'è un collegato: in grigio («forse…») e saltate con Ctrl+Su/Giù** (Voix là où se trouve une station contactée : en gris (« peut-être… ») et sautées avec Ctrl+↑/↓) : activé par défaut ;
 - **Écarter les spots FT8 et FT4** : activé par défaut, supprime les spots que les skimmers FT8 de certains clusters envoient par dizaines sur la même fréquence. On les reconnaît au mode, au commentaire ou à la fréquence. Ne s'applique pas si vous trafiquez en FT8 ou FT4 ou dans un concours uniquement numérique ;
 - **Nascondi i doppi** (Masquer les doublons) ;
 - **Nascondi i già collegati (banda e modo)** (Masquer les déjà contactés (bande et mode)) : aussi les stations que le règlement permettrait de recontacter ;
 - **Solo moltiplicatori** (Multiplicateurs seulement) ;
+- **Nascondi oltre 800 km (dai 50 MHz in su)** (Masquer au-delà de 800 km (à partir de 50 MHz)) : désactivé par défaut ; les km se changent dans **Impostazioni › Rete…** (Paramètres › Réseau…). Ceux qui n'ont pas de locator connu restent, tout comme ceux qui vous ont écrit dans le chat ou ont un sked avec vous ;
+- **Un posto solo per stazione, banda e modo; salta gli spot «forse…»** (Une seule place par station, bande et mode ; sauter les spots « peut-être… ») : activé par défaut ;
+- **Andando su uno spot metti la radio nel suo modo (CW, SSB, RTTY)** (En allant sur un spot, mettre la radio dans son mode (CW, SSB, RTTY)) : activé par défaut ;
+- **Cambiando stazione spegni split e RIT, e proponi lo split degli spot «UP»** (En changeant de station, désactiver split et RIT, et proposer le split des spots « UP ») : activé par défaut ;
+- **Skimmer: anche chi è in QSO** (Skimmer : aussi ceux qui sont en QSO) : s'il faut afficher aussi les stations que le skimmer de ce PC entend répondre à une autre, sans appeler CQ. Se choisit séparément **en HF** (désactivé par défaut) et **à partir de 50 MHz** (activé par défaut) ;
 - **Punti minimi** (Points minimum) : seulement les spots qui vaudraient au moins ces points (les stations non contactables disparaissent) ;
 - les **sources** : spots du cluster, RBN et skimmers du cluster, skimmer de ce PC, chat ON4KST (panadapter seulement) ;
 - **Mostra tutto** (Tout afficher) enlève les filtres.
@@ -1293,15 +1499,15 @@ Avec un filtre actif, le bouton est en gras et indique combien de spots il masqu
 
 Sans cluster, le panneau indique « Cluster non collegato: Impostazioni › Rete. » (Cluster non connecté : Paramètres › Réseau.).
 
-**Envoyer un spot.** La macro `{SPOT}` (par défaut CW F10) envoie `DX frequenza nominativo` (DX fréquence indicatif) pour l'indicatif du champ.
+**Envoyer un spot.** La macro `{SPOT}` (par défaut CW F10) envoie `DX frequenza nominativo` pour l'indicatif du champ. **Alt+F3** fait la même chose ; avec le champ vide, elle envoie le dernier QSO fait ici, avec **sa** fréquence, s'il a moins de 10 minutes. **Ctrl+Alt+F3** vous signale vous-même : dans les concours où le programme sait que c'est interdit, il demande d'abord confirmation (**Manda lo stesso** (Envoyer quand même) ou **Annulla (Esc)** (Annuler (Échap))) ; dans les autres, c'est à vous de vérifier le règlement.
 
 ### Ouvertures de bande (d'après les spots)
 
-**Affichage › Ouvertures de bande (d'après les spots)…** montre, pour chaque bande HF et continent, combien de stations différentes ont été entendues depuis votre continent au cours des 10 dernières minutes et l'évolution des 3 dernières heures. Avec au moins 5 stations, la bande est mise en évidence : elle est ouverte. Un clic sur la bande y amène la radio. Il faut le cluster connecté, de préférence avec le RBN.
+**Affichage › Ouvertures de bande (d'après les spots)…** montre, pour chaque bande HF de ce poste et chaque continent, combien de stations différentes ont été entendues depuis votre continent au cours des 10 dernières minutes et l'évolution des 3 dernières heures. Avec au moins 5 stations, la bande est mise en évidence : elle est ouverte. Un clic sur la bande y amène la radio. Il faut le cluster connecté, de préférence avec le RBN.
 
 ### Où l'on m'entend (RBN)
 
-**Affichage › Où l'on m'entend (RBN)…** montre quels skimmers entendent votre CQ : pour chaque bande et continent, combien il y en a sur les 15 dernières minutes, l'intensité médiane et l'évolution des 3 dernières heures. En dessous figure la liste des skimmers, du plus fort au plus faible. Cela sert à choisir la bande et l'antenne, ou à voir s'il vaut mieux changer de fréquence. Les skimmers n'entendent que la CW et le RTTY, et il faut un nœud du cluster qui envoie les spots RBN.
+**Affichage › Où l'on m'entend (RBN)…** montre quels skimmers entendent votre CQ : pour chaque bande de ce poste et chaque continent, combien il y en a sur les 15 dernières minutes, l'intensité médiane et l'évolution des 3 dernières heures. En dessous figure la liste des skimmers, du plus fort au plus faible. Cela sert à choisir la bande et l'antenne, ou à voir s'il vaut mieux changer de fréquence. Les skimmers n'entendent que la CW et le RTTY, et il faut un nœud du cluster qui envoie les spots RBN.
 
 ## 12. Multi-opérateur
 
@@ -1310,11 +1516,37 @@ Plusieurs copies de YA-CONTEST en réseau partagent le log, avec l'interlock d'�
 1. Tous les postes ouvrent le même concours.
 2. Sur un poste : **Collega più postazioni** (Relier plusieurs postes) activé, **Questa postazione** (Ce poste) = principale (principal).
 3. Sur les autres : secondaria (secondaire), avec l'**Indirizzo della principale** (Adresse du poste principal) (ex. 192.168.1.10).
-4. **Nome della postazione** (Nom du poste) différent sur chacun (ex. RUN1, MULT ; vide = nom du PC).
+4. **Nome della postazione** (Nom du poste) différent sur chacun (ex. RUN1, MULT ; vide = nom du PC). Si deux PC ont le même nom, le second est refusé avec un message qui dit de le changer.
 5. Même **Porta TCP** (Port TCP) (par défaut 12070) et même **Parola segreta** (Mot secret) sur tous.
 6. **Trasmettitore** (Émetteur) : 1 (run) ou 2 (mult / TX2).
 
-Les QSO de chaque poste arrivent dans le log des autres ; les modifications et suppressions aussi. Un log déjà rempli démarre avec la première synchronisation. L'état de la connexion et les messages de chat reçus apparaissent dans la barre du bas. À côté du log se trouve le fichier `.multiop.json` avec l'état du partage. Dans les contests à numéro de série, le numéro est **réservé auprès de la station principale** quand vous transmettez l'échange (en phonie, quand vous passez de l'indicatif à l'échange) : c'est celui qui va dans le log, et deux opérateurs n'envoient jamais le même. Si le QSO n'aboutit pas, le numéro reste un trou dans la série. Si la station principale ne répond pas, un avis indique que le compteur de ce PC est utilisé.
+Les QSO et les QTC de chaque poste arrivent dans le log des autres ; les modifications et suppressions aussi. Un log déjà rempli démarre avec la première synchronisation. L'état de la connexion apparaît dans la barre du bas. À côté du log se trouve le fichier `.multiop.json` avec l'état du partage. Dans les concours à numéro de série, le numéro est **réservé auprès du poste principal** quand vous transmettez l'échange (en phonie, quand vous passez de l'indicatif à l'échange) : c'est celui qui va dans le log et, tant que le réseau fonctionne, deux opérateurs n'envoient jamais le même. Si le QSO n'aboutit pas, le numéro reste un trou dans la série. Si le poste principal ne répond pas, un avertissement indique que le compteur de ce PC est utilisé.
+
+**Log différent.** Si le log d'un poste secondaire a un autre indicatif, ou des QSO éloignés de plus de 3 heures de ceux du réseau, aucun QSO n'est échangé tant que vous n'avez pas choisi : **Log nuovo vuoto** (Nouveau log vide) (il se remplit avec les QSO du réseau ; celui de maintenant reste en archive), **Unisci** (Fusionner) (les deux logs n'en font plus qu'un, pour tous) ou **Annulla** (Annuler) (le poste reste déconnecté ; **Collega** (Connecter), dans le bandeau en haut, réessaie). Un log d'essai fait peu avant le concours peut sembler identique : c'est à vous de vérifier.
+
+**Heure des PC.** Si l'horloge d'un poste et celle du poste principal diffèrent de plus de 2 secondes, un avertissement apparaît. Les horloges ne sont pas modifiées : synchronisez-les dans le système d'exploitation.
+
+**CLEARLOG et suppressions.** En réseau, le log est unique. **CLEARLOG** ne peut être donné que depuis le poste principal et vide le log de tous, après en avoir fait une copie (chapitre 16). Un QSO supprimé avec Suppr disparaît lui aussi de tous les postes : s'il a été fait par un autre poste, la question dit lequel.
+
+### Postes en réseau et messages (Alt+J)
+
+**Visualizza › Postazioni in rete e messaggi…** (Affichage › Postes en réseau et messages…) (**Alt+J** ou **Alt+I**, qui la ferment aussi) ouvre une fenêtre qui dit ce que fait chaque poste : opérateur, bande, fréquence, mode, RUN ou S&P, QSO faits, dernier QSO et les bandes qu'il peut utiliser (colonne **Sue bande** (Ses bandes)). Votre ligne est mise en évidence ; le point jaune est pour celui qui émet. Si un autre poste a choisi des bandes qui sont aussi les vôtres, un bandeau le dit en haut : **Va bene così** (C'est bon ainsi) le retire. Cela ne bloque rien.
+
+- **Messages.** Écrivez en bas et appuyez sur **Entrée** : le curseur revient sur l'indicatif. **Alt+G** amène tout de suite à la saisie. Dans **A:** (À :) choisissez **tutti** (tous) ou un seul poste, aussi d'un clic sur sa ligne. L'astérisque marque les messages écrits à vous seul.
+- **Passa nominativo** (Passer l'indicatif) envoie au poste choisi l'indicatif du champ, la fréquence et le mode. Celui qui le reçoit trouve le bouton **Vai a …** (Aller à …) et le spot dans sa band map.
+- Quand un message arrive, la fenêtre apparaît toute seule et le curseur reste sur l'indicatif. Si vous décochez **Compare da sola quando arriva un messaggio** (Apparaît toute seule quand un message arrive), quand la fenêtre est fermée le message se lit dans la barre du bas.
+
+Les messages restent tant que le programme est ouvert.
+
+### Si le poste principal s'arrête
+
+Après 5 secondes sans réponse, le bandeau « Réseau coupé depuis … » apparaît en haut sur les postes secondaires. Chacun continue à enregistrer sur son PC.
+
+1. Sur **un seul PC**, appuyez sur **Diventa principale** (Devenir principal) et confirmez : à partir de là, c'est lui qui donne les numéros de série et les autorisations d'émettre.
+2. Les autres postes du même réseau local s'y connectent tout seuls et les QSO sont fusionnés, sans doublons. Avec un VPN, ou si le pare-feu bloque les annonces (UDP, même numéro que le port TCP), changez à la main l'**Indirizzo della principale** (Adresse du poste principal) dans **Impostazioni › Rete…** (Paramètres › Réseau…).
+3. Quand l'ancien poste principal revient, il demande quoi faire : **Diventa secondaria** (Devenir secondaire) ou **Resta principale** (Rester principal).
+
+Les numéros de série envoyés par deux postes pendant que le réseau était coupé sont signalés (**Vedi** (Voir) montre la liste), jamais modifiés : les correspondants ont copié ceux-là. Le bandeau du réseau coupé se désactive dans **Impostazioni › Rete… › Rete caduta** (Paramètres › Réseau… › Réseau coupé).
 
 ### Règles d'émission
 
@@ -1322,20 +1554,66 @@ Avec **Regole di trasmissione** (Règles d'émission) sur « Automatica (dal con
 
 | Catégorie | Concours | Règles |
 |---|---|---|
-| single-op | tous | Multi-Single (10 minutes) : un signal à la fois |
-| MULTI-OP, LIMITED ou UNLIMITED | tous | sans limites (multi-multi) : un signal par bande |
-| MULTI-OP, TWO | CQ WW, CQ WPX | Multi-Two du concours : deux signaux sur des bandes différentes, 8 changements de bande par heure d'horloge et par émetteur |
-| MULTI-OP, TWO | autres | Multi-Two générique (8 changements/heure par TX) |
-| MULTI-OP, ONE | CQ WW, CQ WPX, ARRL DX | Multi-Single avec station mult sur une autre bande uniquement pour les nouveaux multiplicateurs, règle des 10 minutes |
-| MULTI-OP, ONE | IARU HF, WAE, All Asian | un signal à la fois, 10 minutes par bande, pas de station mult |
+| single-op | tous | un signal à la fois ; les changements de bande seulement si la catégorie les limite (ex. EUHFC : 10 changements de bande et de mode par heure) |
+| MULTI-OP, LIMITED ou UNLIMITED | tous | un signal par bande |
+| MULTI-OP, TWO | CQ WW, CQ WPX, WW Digi, Russian DX, OK-OM DX | deux signaux sur des bandes différentes, 8 changements de bande par heure et par émetteur au maximum |
+| MULTI-OP, TWO | ARRL DX | comme ci-dessus, avec 6 changements par heure |
+| MULTI-OP, TWO | IARU HF | deux signaux sur des bandes différentes |
+| MULTI-OP, ONE | CQ WW CW et SSB, All Asian, ARI DX, Russian DX, SAC | run plus station mult sur une autre bande, seulement de nouveaux multiplicateurs ; 10 minutes par bande |
+| MULTI-OP, ONE | CQ WW RTTY | run plus station mult sur une autre bande, seulement de nouveaux multiplicateurs ; 8 changements de bande par heure et par émetteur au maximum |
+| MULTI-OP | WAE | run plus stations mult sur d'autres bandes, seulement de nouveaux multiplicateurs ; 10 minutes par bande seulement pour la run |
+| MULTI-OP, ONE | CQ WPX, ARRL DX | un signal à la fois, 10 changements de bande par heure au maximum |
+| MULTI-OP, ONE | IARU HF | un signal à la fois, 10 minutes par bande |
 | MULTI-OP, ONE | WW Digi | un signal à la fois, 8 changements de bande par heure au maximum |
-| MULTI-OP, ONE | autres | Multi-Single (10 minutes) |
+| MULTI-OP, ONE | ARRL 10 m | un signal à la fois |
 
-La fenêtre indique quelle règle s'applique au concours ouvert. Les autres entrées de la liste imposent un règlement.
+Les autres concours suivent leur définition. La fenêtre indique quelle règle s'applique au concours ouvert. Les autres entrées de la liste imposent un règlement.
 
-Avant chaque émission (macro, voix, TUNE, clavier CW) le poste demande l'autorisation ; si les règles ne le permettent pas, l'émission ne part pas et la barre du bas en indique la raison. Le poste TX2 n'émet que si l'indicatif en cours est un nouveau multiplicateur, là où la règle l'exige.
+Avant chaque émission (macro, voix, TUNE, clavier CW) le poste demande l'autorisation ; si les règles ne le permettent pas, l'émission ne part pas et la barre du bas en indique la raison. La station mult n'émet que si l'indicatif en cours est un nouveau multiplicateur, là où la règle l'exige.
 
-> ⚠ Attention : Les règles d'ARRL DX, WAE, All Asian et WW Digi sont marquées dans le code comme à vérifier d'après le règlement en vigueur.
+**TX INTERDIT.** Quand la règle ne laisse pas émettre, un cadre rouge clignote au-dessus du log avec la mention jaune **TX VIETATO** (TX INTERDIT), le motif et le temps restant : « 20 m libre à 18:32 · encore 4:10 », « changements épuisés : libre à … », « station mult : seulement de nouveaux multiplicateurs », « c'est la bande de la run », ou quel poste est en émission. CW, RTTY, modes numériques, messages vocaux et TUNE sont bloqués, même si le réseau tombe ; **le microphone, non** : en phonie, c'est vous qui décidez. Un QSO fait alors que la règle l'interdisait reste dans le log et finit parmi ceux à revoir (chapitre 5). Le cadre se désactive dans **Impostazioni › Rete… › TX VIETATO** (Paramètres › Réseau… › TX INTERDIT) ; le blocage reste.
+
+**Un opérateur, deux PC et deux radios.** Le message d'un QSO arrête le CQ de l'autre radio, même le CQ automatique ; pour le reprendre, appuyez sur F1. Si l'autre est en train d'envoyer le message d'un QSO, le vôtre attend et part tout seul quand il finit, pendant 30 secondes au maximum ; **Esc** le retire. Ici, le signal de l'autre radio ne fait pas apparaître **TX VIETATO** (TX INTERDIT).
+
+**Plusieurs opérateurs sur la même bande.** Le QSO l'emporte sur le CQ. Si un autre poste est en QSO, votre CQ automatique s'arrête, la ligne de l'émission dit qui l'on attend (« CQ : j'attends, POSTO2 est en QSO avec DL1ABC »), puis il reprend tout seul. Le QSO de l'autre compte tant qu'il a l'indicatif dans le champ, et pendant 45 secondes après sa dernière émission. F1 pressé à la main, sans CQ automatique, part tout de suite. Cela se désactive dans **Impostazioni › Rete… › CQ automatico e QSO degli altri** (Paramètres › Réseau… › CQ automatique et QSO des autres).
+
+**Qui a fait le QSO.** Écrivez **RUN** ou **MULT** dans le champ de l'indicatif pour dire si ce PC est l'émetteur 1 ou 2. Même avec un seul PC, cela vaut pour les QSO qui suivent, si la catégorie a deux signaux. Le numéro va dans la dernière colonne du Cabrillo et se corrige dans **Modifica QSO** (Modifier le QSO).
+
+> ⚠ Attention : Les règles proviennent des définitions des concours et les règlements changent d'une année à l'autre : vérifiez-les avant le concours. Le multi-opérateur n'a été essayé qu'avec des essais simulés, pas avec deux vrais PC en réseau : faites un essai avant le concours.
+
+### IAC en groupe : plusieurs opérateurs, chacun avec son indicatif
+
+Dans l'IAC, chaque indicatif n'est utilisé que par son titulaire. Un groupe peut opérer avec un seul log, depuis le même PC ou depuis plusieurs PC en réseau : chaque opérateur a ses doublons, ses bonus, ses points et ses fichiers EDI. Avec un indicatif de section (IQ), le log reste unique, avec les opérateurs dans le champ des opérateurs.
+
+**Les opérateurs.** Dans **Impostazioni › Operatori, ognuno col suo nominativo…** (Paramètres › Opérateurs, chacun avec son indicatif…), appuyez sur **Aggiungi un operatore** (Ajouter un opérateur) et saisissez indicatif, locator, watts, nom, e-mail, PClub (le code de la section ARI, 3 caractères) et, si nécessaire, la sous-catégorie. Locator et watts vides sont ceux du titulaire du log. En haut figurent les règles à connaître avant de commencer. Si vous corrigez un indicatif, il change aussi dans les QSO qu'il a déjà faits, ici et sur les autres postes. C'est le titulaire qui commence un nouveau log.
+
+**Changer d'opérateur.** Cliquez sur l'indicatif à côté de **Operatore:** (Opérateur :), sous les champs, et choisissez qui opère maintenant ; ou bien tapez **OPON** puis Entrée. À partir de là, indicatif, locator et puissance sont les siens dans les messages, dans les QSO et dans le score. Dans le log, la colonne **Operatore** (Opérateur) dit à qui appartient chaque QSO. À la réouverture du log, on repart de celui qui opérait.
+
+**Plusieurs PC en réseau.** Chaque QSO reste à celui qui l'a fait. Mais **les données des opérateurs ne passent pas par le réseau** : indicatif, locator et le reste doivent être saisis sur chaque PC. Si un QSO arrive d'un opérateur absent de ce PC, la ligne **Operatore** (Opérateur) affiche **⚠ NOMINATIVO: da completare** (⚠ INDICATIF : à compléter) : cliquez, vérifiez l'indicatif et le locator, puis **OK**. Ses QSO ne comptent pas pour les autres ; tant que le locator est vide, les km se comptent à partir de celui du titulaire. Si « ? » figure à la place de l'indicatif, écrivez qui a fait ces QSO.
+
+**Copia dal log precedente** (Copier du log précédent). Prépare une liste, **n'enregistre pas de QSO** : le règlement veut que chaque opérateur fasse réellement le sien.
+
+- La liste montre les stations contactées par l'opérateur précédent, ou par un autre que vous choisissez, sur cette bande et dans cette session.
+- Un clic sur une station, ou **Alt+D** pour la première, met dans les champs l'indicatif et le locator, à confirmer. La fréquence ne change pas et rien n'est émis.
+- Appelez la station et faites le QSO : il entre dans le log avec Entrée, avec son report et son heure. Ensuite, la station disparaît de la liste.
+
+**Un EDI par opérateur et par bande.** **File › Prepara i log EDI per l'invio…** (Fichier › Préparer les logs EDI pour l'envoi…) les écrit tous ensemble ; avec **File di:** (Fichiers de :) choisissez de qui regarder le contrôle. Chacun envoie les siens. La sous-catégorie (NEWBIE, PORTATILE) va dans les notes du fichier. Si vous importez le fichier EDI, Cabrillo ou ADIF d'un opérateur absent du log, il entre dans le groupe avec ses QSO ; pour Cabrillo et ADIF, le programme demande d'abord (**Aggiungi e importa** (Ajouter et importer)). Vérifiez ensuite ses données parmi les opérateurs.
+
+**Ce qui sort, et avec quel indicatif.** Un QSO ne sort qu'avec l'indicatif de celui qui l'a fait. Là où le service n'accepte qu'un seul indicatif, les autres QSO restent dehors et un avertissement dit combien ils sont.
+
+| Sortie | QSO qui partent | Indicatif |
+|---|---|---|
+| LoTW, et QRZ depuis la fenêtre d'envoi | ceux de celui qui opère maintenant ; pour les autres, changez d'opérateur et répétez | celui qui opère, avec sa Station Location et sa clé QRZ |
+| QRZ, pendant que vous opérez | ceux du titulaire | titulaire |
+| Club Log | ceux d'un seul opérateur | celui écrit dans **Nominativo del log** (Indicatif du log) ; s'il est vide, le titulaire |
+| QLog, ADIF, CSV, étiquettes QSL | tous | chacun le sien |
+| Voies d'envoi UDP | tous ; si la voie a un **nominativo di stazione** (indicatif de station), seulement les siens | chacun le sien |
+| Cabrillo et récapitulatif | ceux de celui qui opère maintenant | celui qui opère |
+| EDI | tous, un fichier par opérateur et par bande | chacun le sien |
+| Score en ligne | le score de celui qui opère maintenant | celui qui opère |
+| Copie dans le log de station | ceux de l'indicatif de ce log | celui du log de station |
+
+> ℹ Remarque : Un avertissement apparaît si votre indicatif a /QRP, /P ou /M, ou si en groupe vous êtes en CW ou en mode numérique : le règlement les interdit, le programme ne bloque pas. Jamais deux opérateurs en émission en même temps. La ligne **Operatore** (Opérateur) se désactive avec **Operatori in gruppo** (Opérateurs en groupe) (chapitre 15).
 
 ## 13. Réseau : Club Log, QRZ, QLog, score en ligne, WSJT-X
 
@@ -1357,11 +1635,11 @@ Tout se trouve dans **Impostazioni › Rete…** (Paramètres › Réseau…) ; 
 | WSJT-X ADIF | logs de station qui reçoivent les QSO de WSJT-X (ex. Log4OM sur le 2237), autres instances de log | comme le message « Logged ADIF » de WSJT-X |
 | ADIF | logs qui acceptent un QSO en ADIF par UDP | texte ADIF pur |
 
-Le **nominativo di stazione** (indicatif de station) d'une voie remplace le vôtre sur cette voie : il sert pour un Award sur HamAward, qui veut l'indicatif de la station spéciale. Par défaut il y a deux voies : HamConnect/N1MM et le log de station sur le 2237 (désactivée).
+Le **nominativo di stazione** (indicatif de station) d'une voie remplace le vôtre sur cette voie : il sert pour un Award sur HamAward, qui veut l'indicatif de la station spéciale. En groupe dans l'IAC, en revanche, la voie n'envoie que les QSO de cet indicatif (chapitre 12). Par défaut il y a deux voies : HamConnect/N1MM et le log de station sur le 2237 (désactivée).
 
 > ⚠ Attention : N'envoyez pas une voie sur le port où YA-CONTEST reçoit de WSJT-X : deux programmes sur la même machine ne peuvent pas écouter le même port (sauf en multicast). Les QSO de YA-CONTEST qui reviennent sont de toute façon ignorés.
 
-**WSJT-X / JTDX / MSHV / NBMODES** (désactivé par défaut, port 2237) : les décodages apparaissent dans le Testo ricevuto (Texte reçu), les QSO enregistrés par WSJT-X entrent d'eux-mêmes dans le log (« Registrato da … » (Enregistré par …)), avec le locator décodé si l'échange ne le contient pas ; le même QSO arrivé deux fois est écarté. Le mode suit WSJT-X. Si le port est déjà utilisé par un autre programme (JTAlert, GridTracker, un autre logiciel de log), utilisez l'**Indirizzo multicast** (Adresse multicast) 224.0.0.1, la même dans WSJT-X (Settings › Reporting › UDP Server) : ainsi tout le monde reçoit.
+**WSJT-X / JTDX / MSHV / NBMODES** (désactivé par défaut, port 2237) : les décodages apparaissent dans le Testo ricevuto (Texte reçu), les QSO enregistrés par WSJT-X entrent d'eux-mêmes dans le log (« Registrato da … » (Enregistré par …)), avec le locator décodé si l'échange ne le contient pas ; le même QSO arrivé deux fois est écarté. Le mode ne suit WSJT-X que si la radio est en DATA ou s'il n'y a pas de CAT ; en CW, SSB et FM il reste celui de la radio. Dans les concours sans phonie, il le suit aussi en SSB. Sans CAT, c'est WSJT-X qui indique la bande : 28,074 MHz, ce sont les 10 mètres, ou bien 144 MHz si la **Tabella per banda…** (Tableau par bande…) contient ce transverter et que le concours est uniquement VHF. Si le concours n'admet pas ce mode, le QSO n'entre pas dans le log : il reste dans celui de WSJT-X, et un message le dit. Si le port est déjà utilisé par un autre programme (JTAlert, GridTracker, un autre logiciel de log), utilisez l'**Indirizzo multicast** (Adresse multicast) 224.0.0.1, la même dans WSJT-X (Settings › Reporting › UDP Server) : ainsi tout le monde reçoit.
 
 ### Score en ligne
 
@@ -1394,27 +1672,31 @@ Certains concours ont des noms différents d'un serveur à l'autre, et YA-CONTES
 
 **Erreurs et nouvelles tentatives.** La barre affiche un avertissement seulement quand le résultat change. Les avertissements sont en italien : indicatif ou mot de passe non acceptés, concours fermé ou non reconnu, catégorie refusée, serveur injoignable. Sans réseau, ou avec le serveur momentanément hors service, l'envoi est retenté après 1, 2, 4… minutes, jamais plus souvent que l'intervalle choisi. Les erreurs qui ne se résolvent pas d'elles-mêmes, comme un mot de passe erroné ou un concours fermé, ne sont retentées qu'à l'intervalle suivant. Seul le dernier score compte : les scores intermédiaires non envoyés sont abandonnés. **Ultimo invio** (Dernier envoi) affiche le résultat et **Invia ora** (Envoyer maintenant) envoie tout de suite, avec les réglages déjà enregistrés.
 
+**Quand il part.** Le score part tout seul pendant le concours et jusqu'à 6 heures après la fin. Si vous rouvrez le log plus tard pour le corriger, plus rien ne part ; **Invia ora** (Envoyer maintenant) l'envoie quand même, une fois. Si le programme ne connaît pas les dates du concours, il part toujours.
+
 > ℹ Remarque : Par rapport aux versions précédentes l'envoi est passé au format documenté par contestonlinescore.com : XML brut avec indicatif et mot de passe. Avant, on envoyait un champ de formulaire sans authentification. Si vous aviez activé **Invia il punteggio** (Envoyer le score), le choix reste et vaut pour tous les concours. Au premier démarrage un avertissement rappelle de saisir l'indicatif et le mot de passe COSB. Si vous ne l'aviez pas activé, il reste désactivé.
 
 > ⚠ Attention : Certains règlements limitent ce qu'une station NON-ASSISTED peut regarder pendant le concours. ContestScope, par exemple, masque les détails par bande selon la catégorie déclarée. Vérifiez le règlement du concours.
 
 ### Sauvegarde
 
-**Cartella di copia (anche cloud)** (Dossier de copie (cloud aussi)) : par exemple le dossier OneDrive ou Dropbox. Le log est copié tous les 10 QSO et toutes les 10 minutes.
+**Cartella di copia (anche cloud)** (Dossier de copie (cloud aussi)) : par exemple le dossier OneDrive ou Dropbox, ou une clé USB. Le log est copié tous les 10 QSO et toutes les 10 minutes dans un nouveau fichier, `… .copia-data-ora.yalog` ; les 5 dernières copies de chaque log sont conservées.
+
+Si le dossier manque, quand vous ouvrez un nouveau concours un bandeau jaune en haut le propose : **Scegli la cartella…** (Choisir le dossier…), **Non chiedermelo più** (Ne plus me le demander) ou **Chiudi** (Fermer) (case **Senza cartella** (Sans dossier)). Si la copie cesse de réussir, par exemple parce que la clé USB s'est débranchée, le bandeau le dit avec le motif jusqu'à ce qu'elle reprenne ; le log ouvert n'est pas touché.
 
 ### Club Log
 
-Avec **Invia i QSO a Club Log** (Envoyer les QSO à Club Log) chaque QSO qui vient d'être enregistré part vers clublog.org dans le concours **DXpedition** ; avec **Anche nei contest** (Aussi en concours) dans tous les concours. Sans réseau, les QSO restent en file d'attente et partent quand il revient. Il faut **E-mail**, **Password** (de préférence l'« Application Password » de Club Log), **Nominativo del log** (Indicatif du log) (vide = celui de la station) et la **Chiave API** (Clé API), que Club Log fournit sur demande à son helpdesk.
+Avec **Invia i QSO a Club Log** (Envoyer les QSO à Club Log) chaque QSO qui vient d'être enregistré part vers clublog.org dans le concours **DXpedition** ; avec **Anche nei contest** (Aussi en concours) dans tous les concours. Sans réseau, les QSO restent en file d'attente et partent quand il revient. Il faut **E-mail**, **Password** (de préférence l'« Application Password » de Club Log), **Nominativo del log** (Indicatif du log) (vide = celui du concours ouvert) et la **Chiave API** (Clé API), que Club Log fournit sur demande à son helpdesk.
 
-**File › Invia tutto il log a Club Log** (Fichier › Envoyer tout le log à Club Log) envoie tout le log en un fichier : pour le premier envoi ou après une longue absence de réseau.
+**File › Invia tutto il log a Club Log** (Fichier › Envoyer tout le log à Club Log) envoie tout le log en un fichier : pour le premier envoi ou après une longue absence de réseau. En groupe dans l'IAC, seuls les QSO d'un indicatif partent (chapitre 12).
 
 ### QRZ.com
 
-**Cerca i nominativi su QRZ** (Rechercher les indicatifs sur QRZ) : après une courte pause de frappe, nom, ville, locator, QSL manager et LoTW apparaissent sous le champ. Données complètes avec l'abonnement XML de QRZ ; sans lui, seulement une partie. **Invia i QSO al logbook QRZ** (Envoyer les QSO au logbook QRZ) (DXpedition, ou aussi en concours) avec la **Chiave API del logbook** (Clé API du logbook), qui se copie depuis les paramètres du logbook sur qrz.com.
+**Cerca i nominativi su QRZ** (Rechercher les indicatifs sur QRZ) : après une courte pause de frappe, nom, ville, locator, QSL manager et LoTW apparaissent sous le champ. Données complètes avec l'abonnement XML de QRZ ; sans lui, seulement une partie. **Invia i QSO al logbook QRZ** (Envoyer les QSO au logbook QRZ) (DXpedition, ou aussi en concours) avec la **Chiave API del logbook** (Clé API du logbook), qui se copie depuis les paramètres du logbook sur qrz.com. En groupe dans l'IAC, seuls les QSO du titulaire partent tout seuls (chapitre 12).
 
 > ℹ Remarque : Dans les concours qui interdisent les bases de données d'indicatifs (WRTC), le check partial n'utilise que les indicatifs déjà contactés ; le N+1 et QRZ sont désactivés.
 
-**LoTW et QRZ une fois le concours terminé.** **File › Invia i QSO a LoTW e QRZ…** (Fichier › Envoyer les QSO à LoTW et QRZ…) envoie aux deux plateformes les QSO du log ouvert que vous n'avez pas encore envoyés. Cela vaut pour tous les concours et pour le log de station. Cochez où envoyer et appuyez sur **Invia** (Envoyer) ; le résultat apparaît sous chaque entrée, et le log garde la trace de ce qui est déjà parti.
+**LoTW et QRZ une fois le concours terminé.** **File › Invia i QSO a LoTW e QRZ…** (Fichier › Envoyer les QSO à LoTW et QRZ…) envoie aux deux plateformes les QSO du log ouvert que vous n'avez pas encore envoyés. Cela vaut pour tous les concours et pour le log de station. Cochez où envoyer et appuyez sur **Invia** (Envoyer) ; le résultat apparaît sous chaque entrée, et le log garde la trace de ce qui est déjà parti. En groupe dans l'IAC, seuls les QSO de l'opérateur en service partent (chapitre 12).
 
 - **LoTW** passe par **TQSL** de l'ARRL, que vous devez avoir installé avec votre certificat. Choisissez la **Station Location** (elle doit correspondre à l'indicatif utilisé dans le log). Le mot de passe du certificat, s'il y en a un, est demandé par TQSL.
 - **QRZ.com** demande la **Chiave API del logbook** (Clé API du logbook), dans les paramètres du logbook sur qrz.com. Les QSO partent un par un, environ deux par seconde : 1000 QSO prennent une dizaine de minutes. **Ferma** (Arrêter) interrompt ; la fois suivante, on repart de là où vous en étiez.
@@ -1438,9 +1720,9 @@ Menu **File › Esporta** (Fichier › Exporter) :
 
 | Entrée | Fichier |
 |---|---|
-| Cabrillo… | `NOMINATIVO_LOCATORE_CONTEST_DATA.log` (DATA = jour du premier QSO), Cabrillo 3 avec l'en-tête et la catégorie du concours, le score déclaré et les QTC |
+| Cabrillo… | `NOMINATIVO_LOCATORE_CONTEST_DATA.log` (DATA = jour du premier QSO), Cabrillo 3 avec l'en-tête et la catégorie du concours, le score déclaré et les QTC. La même fenêtre que **Prepara il Cabrillo per l'invio** (Préparer le Cabrillo pour l'envoi) s'ouvre |
 | ADIF… | `NOMINATIVO_LOCATORE_CONTEST_DATA.adi` |
-| EDI (VHF)… | un fichier par bande (REG1TEST), jamais des bandes différentes dans le même fichier : `NOMINATIVO_LOCATORE_DATA_145MHz.edi`, `…_435MHz.edi`, `…_1_3GHz.edi`…, dans le dossier que vous choisissez ; le mode de chaque QSO en SSB/CW se déduit des deux reports (2 chiffres = phonie, 3 chiffres = CW) : 1 SSB, 2 CW, 3 émis en SSB et reçu en CW, 4 émis en CW et reçu en SSB. Pour un QSO mixte, il suffit de corriger le report reçu |
+| EDI (VHF)… | un fichier par bande (REG1TEST), jamais des bandes différentes dans le même fichier : `NOMINATIVO_LOCATORE_DATA_145MHz.edi`, `…_435MHz.edi`, `…_1_3GHz.edi`…, dans le dossier que vous choisissez ; si le règlement veut un nom à lui, c'est celui-là qui est utilisé (Romagna : `NOMINATIVO_432F.edi`) ; le mode de chaque QSO en SSB/CW se déduit des deux reports (2 chiffres = phonie, 3 chiffres = CW) : 1 SSB, 2 CW, 3 émis en SSB et reçu en CW, 4 émis en CW et reçu en SSB. Pour un QSO mixte, il suffit de corriger le report reçu. Les reports qui se terminent par s, a ou m (59s, 55a) restent tels que vous les avez écrits et ne changent pas le mode |
 | CSV (Excel)… | `NOMINATIVO_LOCATORE_CONTEST_DATA.csv` |
 | Etichette QSL (CSV per la stampa)… (Étiquettes QSL (CSV pour l'impression)…) | `NOMINATIVO_LOCATORE_CONTEST_DATA_QSL.csv` |
 | Riepilogo punteggio… (Récapitulatif du score…) | `NOMINATIVO_LOCATORE_CONTEST_DATA_riepilogo.txt` : QSO, points et multiplicateurs par bande, doublons, QTC, ODX, score |
@@ -1451,16 +1733,39 @@ Particularités du Cabrillo, selon les règlements :
 - RST dans l'échange uniquement si le concours le prévoit ;
 - numéro de série reçu sur 3 chiffres (« 7 » → « 007 ») ;
 - références IOTA sous la forme avec tiret (EU-031) dans les concours avec un champ IOTA ;
-- colonne de l'émetteur pour WRTC et multi-two ;
+- colonne de l'émetteur pour WRTC, pour les multi-two et pour les multi-single qui admettent la station mult ;
 - CQ WW RTTY : « DX » pour les stations hors USA et Canada ; IOTA : CATEGORY-DXPEDITION.
 
-**Importer.** **File › Importa › Log Cabrillo o ADIF…** (Fichier › Importer › Log Cabrillo ou ADIF…) ajoute les QSO au concours ouvert, en sautant ceux déjà présents (même indicatif, bande, mode et heure). Dans les concours WAE, le Cabrillo (y compris celui de N1MM) apporte aussi les **QTC**, reçus et envoyés, sans répéter ceux qui y sont déjà. **File › Importa › Definizione di contest N1MM (.udc)…** (Fichier › Importer › Définition de concours N1MM (.udc)…) ajoute un concours (enregistré dans `contest` dans le profil) : vérifiez points et multiplicateurs, l'UDC ne les décrit pas tous.
+**Importer.** **File › Importa › Log Cabrillo, ADIF o EDI…** (Fichier › Importer › Log Cabrillo, ADIF ou EDI…) ajoute les QSO au concours ouvert, en sautant ceux déjà présents (même indicatif, bande, mode et minute ; si le fichier en contient deux dans la même minute et le log un seul, l'autre entre). Dans les concours WAE, le Cabrillo (y compris celui de N1MM) apporte aussi les **QTC**, reçus et envoyés, sans répéter ceux qui y sont déjà. **File › Importa › Definizione di contest N1MM (.udc)…** (Fichier › Importer › Définition de concours N1MM (.udc)…) ajoute un concours (enregistré dans `contest` dans le profil) : vérifiez points et multiplicateurs, l'UDC ne les décrit pas tous.
+
+**Importer un fichier EDI.** Un aperçu apparaît d'abord : combien de QSO sont nouveaux, combien sont déjà dans le log (même station et même bande à moins de 10 minutes ; là où le mode compte pour les doublons, CW et phonie sont deux QSO), et un avertissement si le fichier est d'un autre concours ou d'un autre indicatif. Les lignes `ERROR` restent dehors. Les QSO n'entrent qu'avec le bouton **Unisci** (Fusionner), et **Modifica › Annulla ultima modifica al log** (Édition › Annuler la dernière modification du log) les retire tous ensemble.
 
 L'envoi du log à l'organisateur se fait depuis son site ou par e-mail, avec le fichier Cabrillo (ou EDI) exporté.
 
+### Préparer le Cabrillo pour l'envoi
+
+**File › Prepara il Cabrillo per l'invio…** (Fichier › Préparer le Cabrillo pour l'envoi…) revérifie le log et prépare le fichier, dans une seule fenêtre :
+
+- la **catégorie** choisie et les autres possibles, avec QSO, points, multiplicateurs et score de chacune et combien de QSO resteraient dehors ; **Passa a questa** (Passer à celle-ci) la change ;
+- le **score déclaré** : celui de votre catégorie, pas de tout le log (si par exemple vous êtes en 20 m, ce sont les 20 m qui comptent) ;
+- **où l'envoyer** et la date limite, calculée d'après le règlement : vérifiez-la sur le site du concours ;
+- les **signalements** : données manquantes (nom, e-mail, opérateurs), échanges incomplets, zones à 00, QSO hors horaire, bandes ou modes non prévus, et ce que trouve la vérification du règlement. Double-clic sur une ligne : corriger le QSO.
+
+**Salva il Cabrillo…** (Enregistrer le Cabrillo…) écrit le fichier ; on peut l'enregistrer même s'il reste des signalements. **Ricontrolla** (Revérifier) refait le calcul. **Log inviato** (Log envoyé) marque dans le log que vous l'avez envoyé, et se retire en appuyant de nouveau ; il figure aussi dans la fenêtre des logs EDI.
+
+**File › Quale categoria?…** (Fichier › Quelle catégorie ?…) montre seulement la comparaison entre les catégories, même pendant le concours. Le contrôle se désactive là ou dans **Dati e categoria** (Données et catégorie) : le score déclaré est alors celui de tout le log.
+
+**Logs encore à envoyer.** Au démarrage, une fenêtre rappelle les logs de concours terminés et pas encore marqués comme envoyés, avec la date limite et le temps qui reste (jusqu'à 7 jours après) : **Apri il log** (Ouvrir le log), **Log inviato** (Log envoyé) ou **Ricordamelo la prossima volta** (Me le rappeler la prochaine fois). Elle se désactive dans la même fenêtre ou dans **Dati e categoria** (Données et catégorie).
+
 ### Préparer les logs EDI pour l'envoi
 
-**File › Prepara i log EDI per l'invio…** (Fichier › Préparer les logs EDI pour l'envoi…) écrit tout de suite un fichier EDI pour chaque bande contactée dans `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (avec **Cambia cartella…** (Changer de dossier…) vous en choisissez un autre), plus le rapport `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, et les contrôle comme le font les robots de correction (robot IARU/ARI, VHFcc, rapports UBN). En haut, le récapitulatif par bande : QSO, doublons, points, score, ODX, section et catégorie. En dessous, les signalements, bande par bande et les erreurs d'abord : locators manquants, non valides ou à 4 caractères ; locator différent de celui des bases de données (call history, MasterVHF, CALL3, vhf.csv : les deux sont affichés) ou de celui donné par la même station sur une autre bande ; locator identique au vôtre ; fréquence hors de la bande du fichier ; doublons non marqués ; QSO hors des dates ou plus longs que la durée du concours ; RST et numéros de série manquants, non numériques, répétés ou avec des trous ; code de mode qui ne correspond pas aux RST ; indicatifs non valides ; en-tête incomplet (PCall, PWWLo, PSect, PBand, RName, e-mail dans RHBBS, opérateurs pour le multi-opérateur, TName) ; points, totaux et ODX recalculés ; distances inhabituelles sur les hyperfréquences. En Europe, le locator ne change pas pendant le concours : un QSO envoyé avec un autre locator, ou des fichiers de bandes différentes avec des PWWLo différents, sont des erreurs. Un clic sur un signalement sélectionne le QSO dans le log (double-clic sur le log pour le corriger) ; puis **Ricontrolla e riscrivi** (Recontrôler et réécrire). Si la section du règlement n'a pas été choisie, la fenêtre le dit et **Dati e categoria…** (Données et catégorie…) permet de la choisir. **Apri cartella** (Ouvrir le dossier) montre les fichiers prêts à être chargés sur le site du concours.
+**File › Prepara i log EDI per l'invio…** (Fichier › Préparer les logs EDI pour l'envoi…) écrit tout de suite un fichier EDI pour chaque bande contactée dans `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (dans la version portable, dans `profilo/EDI` ; avec **Cambia cartella…** (Changer de dossier…) vous en choisissez un autre), plus le rapport `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, et les contrôle comme le font les robots de correction (robot IARU/ARI, VHFcc, rapports UBN). En haut, le récapitulatif par bande : QSO, doublons, points, score, ODX, section et catégorie. En dessous, les signalements, bande par bande et les erreurs d'abord : locators manquants, non valides ou à 4 caractères ; locator différent de celui des bases de données (call history, MasterVHF, CALL3, vhf.csv : les deux sont affichés) ou de celui donné par la même station sur une autre bande ; locator identique au vôtre ; fréquence hors de la bande du fichier ; doublons non marqués ; QSO hors des dates ou plus longs que la durée du concours ; RST et numéros de série manquants, non numériques, répétés ou avec des trous ; code de mode qui ne correspond pas aux RST ; indicatifs non valides ; en-tête incomplet (PCall, PWWLo, PSect, PBand, RName, e-mail dans RHBBS, opérateurs pour le multi-opérateur, TName) ; points, totaux et ODX recalculés ; distances inhabituelles sur les hyperfréquences. En Europe, le locator ne change pas pendant le concours : un QSO envoyé avec un autre locator, ou des fichiers de bandes différentes avec des PWWLo différents, sont des erreurs. Un clic sur un signalement sélectionne le QSO dans le log (double-clic sur le log pour le corriger) ; puis **Ricontrolla e riscrivi** (Recontrôler et réécrire). Si la section du règlement n'a pas été choisie, la fenêtre le dit et **Dati e categoria…** (Données et catégorie…) permet de la choisir. **Apri cartella** (Ouvrir le dossier) montre les fichiers prêts à être chargés sur le site du concours.
+
+**Où l'envoyer.** En haut figurent l'adresse à laquelle envoyer les logs, la date limite et les notes du règlement, avec **Apri** (Ouvrir) pour aller sur le site ou à la messagerie. Le programme n'envoie rien tout seul. Si les bandes ont des dates limites différentes, la colonne **Entro il** (Avant le), à côté de chaque bande, indique la sienne ; en haut et dans le rappel au démarrage figure la plus proche. En groupe dans l'IAC, il y a un fichier pour chaque opérateur et pour chaque bande (chapitre 12).
+
+**Section et données de la station.** La section se choisit bande par bande dans le tableau. **Stazione per banda…** (Station par bande…) conserve la puissance, l'antenne, la hauteur et la radio de chaque bande, et vaut pour tous les concours ; une case vide prend la donnée unique de la station. Si les opérateurs inscrits dans le fichier ne sont pas ceux qui ont fait les QSO, une ligne le dit et **Usa chi ha fatto i QSO** (Utiliser ceux qui ont fait les QSO) les corrige ; **Elenco della stazione** (Liste de la station) revient à la liste précédente. Les choix faits bande par bande ne valent que pour ce log ; si vous changez la section ou les opérateurs dans **Dati e categoria** (Données et catégorie), ce sont les nouveaux qui valent sur toutes les bandes.
+
+**QSO à 0 point.** Les QSO « Non contare » (Ne pas compter) sortent comme ligne `ERROR`. Ceux faits après la fin, au-delà des 6 heures de la catégorie, sans locator ou avec un locator à 4 caractères là où il en faut 6 restent dans le fichier avec 0 point, hors des totaux.
 
 La vérification signale aussi : indicatif jamais vu et presque identique à un indicatif connu depuis le même locator, locator différent de celui habituel d'une station, indicatifs de plus de 14 caractères, lignes de plus de 75 caractères, lettres accentuées, entrées répétées ou dans le désordre dans l'en-tête.
 
@@ -1506,6 +1811,42 @@ La première commande n'a besoin que de `--statistiche`, la seconde de deux logs
 
 ## 15. Paramètres, fenêtre par fenêtre
 
+### Bandes de ce poste
+
+Cette fenêtre s'ouvre toute seule la première fois sur chaque PC, jamais pendant un concours, et se rouvre depuis **Impostazioni › Bande di questa postazione…** (Paramètres › Bandes de ce poste…) (aussi depuis le menu **Aiuto** (Aide)). Cochez les bandes que vous pouvez utiliser d'ici : les autres disparaissent des boutons, des avertissements de spots et des tableaux, mais ne sont pas bloquées.
+
+- Si la radio va sur une bande non choisie, le programme la suit, enregistre et le dit une fois, avec **Aggiungila** (L'ajouter) ou **Nascondi** (Masquer).
+- Les QSO déjà dans le log sont affichés et comptent toujours.
+- Si vous fermez la fenêtre sans répondre, toutes les bandes restent.
+- Pour toujours tout voir, désactivez **Impostazioni › Nascondi le bande che questa postazione non usa** (Paramètres › Masquer les bandes que ce poste n'utilise pas).
+
+### Vérification guidée
+
+Dans une nouvelle installation, elle s'ouvre toute seule au premier démarrage ; ceux qui mettent à jour voient à la place, une seule fois, un guide court avec les seules **nouvelles options**. Elle ne s'ouvre pas pendant un concours. Elle se rouvre quand vous voulez depuis **Aiuto › Verifica guidata delle impostazioni…** (Aide › Vérification guidée des paramètres…), et le guide court depuis **Aiuto › Opzioni nuove di questa versione…** (Aide › Nouvelles options de cette version…). On ne voit que les étapes utiles à vos bandes et à vos appareils ; **Mostra tutto** (Tout afficher) les montre toutes les 16 :
+
+| Étape | Ce qu'elle contrôle |
+|---|---|
+| Lingua (Langue) | langue des menus et des fenêtres |
+| Stazione (Station) | indicatif et locator |
+| Bande di questa postazione (Bandes de ce poste) | les bandes que vous utilisez depuis ce PC, et si le module VHF s'ouvre tout seul |
+| Radio | connexion CAT, avec l'essai « lire la fréquence et le mode » (lecture seulement) |
+| Trasmissione (Émission) | PTT, CW et RTTY, avec un essai sur l'air |
+| Audio | carte son de la radio, avec la mesure du niveau (écoute seule) |
+| Messaggi F1–F6 (Messages F1–F6) | les six premiers messages |
+| Avvisi in gara (Avertissements en concours) | mode ou bande non admis, fin du concours, voix déjà contactées en gris |
+| Contest VHF (Concours VHF) | locators, QSO inachevés, espace pour le CQ, et la procédure guidée du module VHF |
+| Cluster e rete (Cluster et réseau) | cluster, score en ligne et les autres services |
+| Rotore e amplificatore (Rotor et amplificateur) | seulement si vous les commandez depuis le PC : bandes de chaque rotor, butées, secteurs interdits et l'essai de 10° |
+| Banche dati e ora (Bases de données et heure) | cty.dat, MASTER.SCP et l'horloge du PC |
+| Copia di sicurezza (Copie de sécurité) | le dossier des copies du log |
+| Aggiornamenti (Mises à jour) | s'il faut les chercher et les installer automatiquement |
+| Funzioni facoltative (Fonctions facultatives) | saisie libre, Espace qui saute les reports, réécoute des 30 dernières secondes, spots lointains masqués : toutes désactivées par défaut |
+| Riepilogo (Récapitulatif) | ce qui reste à vérifier |
+
+À côté de chaque étape il y a ✓ (en ordre), **!** (à vérifier) ou **–** (non utilisé). **Avanti** (Suivant) (aussi Entrée) et **Indietro** (Précédent) permettent de se déplacer ; **Salta questo passo** (Sauter cette étape) passe outre et le récapitulatif vous le rappelle ; **Finisci dopo** (Finir plus tard) (ou Esc) ferme, et au prochain démarrage on repart de là ; **Non mostrarla più** (Ne plus l'afficher) la désactive. Les choix sont ceux des fenêtres de ce chapitre : le guide ouvre les mêmes fenêtres. Au premier démarrage, elle se désactive aussi depuis **Impostazioni › Verifica guidata al primo avvio** (Paramètres › Vérification guidée au premier démarrage). Dans le guide court, **Finisci dopo** (Finir plus tard) mémorise l'étape, mais il ne se rouvre pas tout seul : vous le retrouvez dans **Aiuto** (Aide). Il se désactive depuis **Impostazioni › Opzioni nuove dopo un aggiornamento** (Paramètres › Nouvelles options après une mise à jour).
+
+> ⚠ Attention : À l'étape **Trasmissione** (Émission), le bouton TUNE émet vraiment, pendant les secondes choisies. Branchez d'abord une charge fictive, ou mettez la puissance au minimum sur une fréquence libre de la bande de votre antenne. Il ne part que d'un clic ou avec la barre d'espace, jamais avec Entrée ; Esc l'arrête. À l'étape **Rotore e amplificatore** (Rotor et amplificateur), le bouton **Prova: gira di 10°** (Essai : tourner de 10°) fait vraiment bouger l'antenne, seulement d'un clic ; **STOP** l'arrête.
+
 ### Stazione (Station)
 
 | Case | Fonction |
@@ -1542,15 +1883,42 @@ Avec OK le concours est rouvert et les points sont recalculés.
 | Porta condivisa (ponte interno) (Port partagé (pont interne)) | activée | nécessaire quand CAT, PTT et manipulation sont sur le même port |
 | Indirizzo rigctld (Adresse rigctld) | 127.0.0.1:4532 | |
 | Cartella di Hamlib (Dossier de Hamlib) | vide | vide = libhamlib dans le dossier du programme et dans les chemins standard |
+| DATA significa (DATA signifie) | secondo il contest (selon le concours) | ce que signifie le mode DATA de la radio : selon le concours, RTTY ou SSB (chapitre 10) |
+| Se il CAT cade (Si le CAT tombe) | activé | fréquence en rouge, confirmation de la bande au premier QSO et QSO marqués à revoir (chapitre 10) |
+
+**Tasto Invio** (Touche Entrée) (chapitre 5)
+
+| Case | Par défaut | Fonction |
+|---|---|---|
+| Con Invio (Avec Entrée) | ESM | ESM comme N1MM, ou style CT/QARTest |
+| Scrittura libera (Saisie libre) | désactivée | tout le QSO dans le champ de l'indicatif, dans n'importe quel ordre (chapitre 5) |
+| Con Spazio (Avec Espace) | désactivé | Espace saute les reports déjà écrits (59, 599) ; Tab passe toujours par tous les champs |
+| Run/S&P automatico (Run/S&P automatique) | activé | F1 met en RUN, en tournant le VFO hors du CQ on passe en S&P ; HF seulement |
+| Cambio di stazione in S&P (Changement de station en S&P) | activé | en tournant le VFO, l'indicatif pas encore appelé est retiré du champ ; HF seulement, au-delà de 300 Hz en CW et RTTY et de 1 kHz en phonie |
+| Paese sconosciuto (Pays inconnu) | activé | avertit si cty.dat ne connaît pas l'indicatif |
+| Con e senza /P (Avec et sans /P) | activé | avertit si la station est déjà dans le log avec ou sans /P, /QRP, /M, /A |
+| Manca un pezzo (Il manque un élément) | activé | avec ESM en RUN, dans les concours avec locator, Entrée ne demande que ce qui manque : LOC? ou NR? |
+| Doppi in RUN (Doublons en RUN) | activé | avec ESM, Entrée contacte aussi les doublons ; désactivé, elle envoie la touche avec « QSO B4 » (par défaut F7) |
+| Modo o banda non ammessi (Mode ou bande non admis) | activé | avertissement sous les champs, selon la bande utilisée ; le QSO est enregistré quand même |
+| Fine della gara (Fin du concours) | activé | décompte dans les 15 dernières minutes ; les QSO faits après valent 0 |
+| QSO a metà in VHF (QSO inachevés en VHF) | activé | à partir de 50 MHz, Alt+A les met dans la liste « Da finire » (À terminer) |
+| Operatori in gruppo (Opérateurs en groupe) | activé | dans l'IAC, la ligne « Operatore » (Opérateur) sous les champs et les stations à refaire (chapitre 12) |
+| Locatore mai sentito (Locator jamais entendu) | activé | marque les QSO avec le locator proposé et non confirmé |
+| Locatore e paese (Locator et pays) | activé | avertit si l'on ne connaît pas de stations de ce pays dans ce carré ; pas dans les concours via la Lune |
+| Nominativi in attesa in CW (Indicatifs en attente en CW) | désactivé | en RUN, avec un indicatif en attente, Entrée termine le QSO et appelle le suivant en un seul message |
+| QSO incompleto (QSO incomplet) | avertit que le QSO n'est pas valide | avec Ctrl+Entrée : demande, ou bien enregistre et consomme le numéro |
 
 **Trasmissione** (Émission)
 
 | Case | Par défaut | Fonction |
 |---|---|---|
 | PTT | cat | cat, dtr, rts, vox |
-| Ritardo PTT → CW (ms) (Délai PTT → CW (ms)) | 50 | 0–1000 |
+| Ritardo PTT → CW (ms) (Délai PTT → CW (ms)) | 50 | 0–1000 ; se change par bande dans le Tableau par bande |
 | Ritardo PTT → RTTY (ms) (Délai PTT → RTTY (ms)) | 150 | 0–2000 |
-| Coda del PTT (ms) (Traîne du PTT (ms)) | 30 | 0–2000 |
+| Coda del PTT (ms) (Traîne du PTT (ms)) | 30 | 0–2000 ; se change par bande dans le Tableau par bande |
+| Trasmissione letta dalla radio (Émission lue depuis la radio) | activée | demande à la radio si elle est en émission, même avec le PTT du microphone ou la pédale ; désactivez-la si la radio apparaît toujours en émission |
+| IC-9700: MAIN e SUB (IC-9700 : MAIN et SUB) | activé | log, numéros et rotor restent sur le MAIN (chapitre 10) ; désactivé, ils suivent le récepteur choisi sur la radio |
+| Tempo massimo di trasmissione (s) (Durée maximale d'émission (s)) | 120 | 0–3600 ; arrête les messages et le PTT du programme restés sur l'air. 0 = aucune limite, au-dessous de 15 vaut 15 (chapitre 10) |
 | Porta PTT (DTR/RTS) (Port PTT (DTR/RTS)) | vide | chapitre 10 |
 | Manipolazione CW (Manipulation CW) | none | none, winkeyer, dtr, rts, audio, cat |
 | Porta CW / Winkeyer (Port CW / Winkeyer) | vide | vide = port du PTT si le PTT est sur DTR/RTS d'un autre port (interface à deux lignes : DTR = CW, RTS = PTT), sinon port du CAT |
@@ -1564,6 +1932,8 @@ Avec OK le concours est rouvert et les points sont recalculés.
 | Porta FSK (Port FSK) | vide | chapitre 8 |
 | Tono mark (Hz) (Tonalité mark (Hz)) | 2125 | 300–3000 |
 | Shift (Hz) | 170 | 50–1000 |
+
+**Transverter** : Beacon (Balises) (activé par défaut), le bouton **Tabella per banda…** (Tableau par bande…) (transverter, amplificateur, temps du PTT et préamplificateur de chaque bande), SDR sur la FI de la radio et le transverter du SDR : chapitre 10.
 
 **Filtri della radio** (Filtres de la radio)
 
@@ -1590,7 +1960,7 @@ Avec OK le concours est rouvert et les points sont recalculés.
 | Canali dello skimmer audio (Canaux du skimmer audio) | 8 | signaux décodés ensemble (1–16) |
 | SNR minimo dello skimmer audio (dB) (SNR minimal du skimmer audio (dB)) | 10 | 4–30 ; plus bas = plus de signaux faibles mais plus d'erreurs |
 
-**Audio** : **Ingresso (dalla radio)** (Entrée (depuis la radio)) et **Uscita (verso la radio)** (Sortie (vers la radio)), par défaut les cartes son par défaut. Ensuite la **riduzione del rumore in SSB** (réduction du bruit en SSB) (RNNoise, désactivée par défaut), la **Uscita per l'ascolto** (Sortie d'écoute) (le casque ou les haut-parleurs **du PC** : l'audio nettoyé ne s'entend que là, pas sur la radio), la **Miscela** (Mélange) (70 %) et la **Riserva audio** (Réserve audio) (30 ms) : chapitre 9.
+**Audio** : **Ingresso (dalla radio)** (Entrée (depuis la radio)) et **Uscita (verso la radio)** (Sortie (vers la radio)), par défaut les cartes son par défaut. Ensuite la **riduzione del rumore in SSB** (réduction du bruit en SSB) (RNNoise, désactivée par défaut), la **Uscita per l'ascolto** (Sortie d'écoute) (le casque ou les haut-parleurs **du PC** : l'audio nettoyé ne s'entend que là, pas sur la radio ; pour la réécoute il faut la choisir), la **Miscela** (Mélange) (70 %) et la **Riserva audio** (Réserve audio) (30 ms), la **Riascolto degli ultimi 30 secondi** (Réécoute des 30 dernières secondes) (désactivée par défaut) et le **Registratore dei QSO** (Enregistreur de QSO) : chapitre 9.
 
 **Schermo** (Écran) : **Disegno software** (Rendu logiciel) en cas de fenêtre noire, de scintillement ou de blocages avec d'anciens pilotes vidéo ; s'applique au prochain démarrage.
 
@@ -1598,51 +1968,54 @@ Avec OK le concours est rouvert et les points sont recalculés.
 
 **SO2R (dispositivo OTRSP)** (SO2R (boîtier OTRSP)) : Dispositivo (Boîtier, par défaut aucun), Porta COM del dispositivo (Port COM du boîtier), Velocità (Vitesse) (9600), Cuffie (Casque, par défaut seulement la radio qui a le focus), Banda al dispositivo (Bande vers le boîtier) (désactivée) et le bouton **Prova manuale…** (Test manuel…). Détails au chapitre 10, « SO2R : boîtier OTRSP ».
 
-**Rotors d'antenne** : fenêtre à part (**Paramètres › Rotors d'antenne…**), avec l'onglet Options et quatre onglets Rotor (chapitre 10).
+**Rotors d'antenne** : fenêtre à part (**Paramètres › Rotors d'antenne…**), avec l'onglet Options (rotation automatique, avertissement hors du lobe, secteurs interdits en rouge) et quatre onglets Rotor (chapitre 10).
 
 ### Rete (Réseau)
 
 | Section | Cases |
 |---|---|
 | Cluster / RBN / skimmer | Cluster (liste ou adresse personnelle), Indirizzo tuo n. 1 e n. 2 (Adresse personnelle n° 1 et n° 2), Connetti all'avvio (Connecter au démarrage) |
+| Band map | ordre, espaces libres avec couleur et distances ; Tieni gli spot scritti da persone (Garder les spots écrits par des personnes) (30 minutes) et Tieni gli spot automatici (Garder les spots automatiques) (30 minutes), de 5 à 240 ; distance du CQ à partir de 50 MHz, par rapport à une voix faible (3000 Hz) et à une très forte (10000 Hz) ; Frequenza di chiamata (Fréquence d'appel) (avertissement, activé) ; Distanza per «Nascondi oltre… km» (Distance pour « Masquer au-delà de… km ») (800) (chapitre 11) |
 | Altri programmi (Autres programmes) | Messaggi UDP come N1MM (Messages UDP comme N1MM), Destinazione (Destination) et RadioInfo subito oltre (Hz) (RadioInfo immédiat au-delà de (Hz)) ; WSJT-X / JTDX / MSHV / NBMODES, Porta UDP (Port UDP), Indirizzo multicast (Adresse multicast) |
 | Punteggio online (Score en ligne) | Questo contest (Ce concours), Tutti i contest (Tous les concours), Ogni (minuti) (Toutes les (minutes)), contestonlinescore.com avec Nominativo et Password COSB (Indicatif et mot de passe COSB), contestscope.com, contest.run avec Utente (Utilisateur) et Password, Altri server (Autres serveurs) avec Utente et Password, Ultimo invio (Dernier envoi) et Invia ora (Envoyer maintenant) |
-| Backup (Sauvegarde) | Cartella di copia (Dossier de copie) |
+| Aggiornamento automatico (Mise à jour automatique) | Cerca da solo le versioni nuove (Chercher automatiquement les nouvelles versions) ; Versione nuova (Nouvelle version) (la télécharger et l'installer quand je ferme le programme) ; Questa installazione (Cette installation) : type, dernière vérification et éventuelle commande à la main (chapitre 2) |
+| Backup (Sauvegarde) | Cartella di copia (Dossier de copie) ; Senza cartella (Sans dossier) (le proposer quand j'ouvre un nouveau concours) ; Log di una versione più nuova (Log d'une version plus récente) (avertissement, activé) |
 | Club Log | Invia i QSO (Envoyer les QSO), Anche nei contest (Aussi en concours), E-mail, Password, Nominativo del log (Indicatif du log), Chiave API (Clé API) |
 | QRZ.com | Cerca i nominativi (Rechercher les indicatifs), Utente (Utilisateur), Password, Invia i QSO al logbook (Envoyer les QSO au logbook), Anche nei contest (Aussi en concours), Chiave API del logbook (Clé API du logbook) |
 | QLog | Invia i QSO a QLog (Envoyer les QSO à QLog), Metodo (Méthode : Database ou UDP), File qlog.db et Sfoglia (Parcourir), Copia di sicurezza (Copie de sécurité), Schemi più recenti (Schémas plus récents), Indirizzo UDP di QLog (Adresse UDP de QLog), Prova (Tester) |
-| Multi-operatore (Multi-opérateur) | Collega più postazioni (Relier plusieurs postes), Questa postazione (Ce poste), Nome (Nom), Indirizzo della principale (Adresse du poste principal), Porta TCP (Port TCP), Parola segreta (Mot secret), Regole di trasmissione (Règles d'émission), Trasmettitore (Émetteur) |
+| Multi-operatore (Multi-opérateur) | Collega più postazioni (Relier plusieurs postes), Questa postazione (Ce poste), Nome (Nom), Indirizzo della principale (Adresse du poste principal), Porta TCP (Port TCP), Parola segreta (Mot secret), Regole di trasmissione (Règles d'émission), Trasmettitore (Émetteur) ; Rete caduta (Réseau coupé) (bandeau en haut, activé) ; TX VIETATO (TX INTERDIT) (cadre rouge au-dessus du log, activé) ; CQ automatico e QSO degli altri (CQ automatique et QSO des autres) (activé) |
 
 La signification est donnée aux chapitres 11, 12 et 13.
 
 ### Macro e messaggi vocali (Macros et messages vocaux)
 
-Sections **Macro CW** (Macros CW) et **Macro RTTY** (Macros RTTY) (12 lignes chacune ; dans la section RTTY aussi **A capo automatico** (Retour à la ligne automatique)) et **Fonia (SSB)** (Phonie (SSB)) : chapitres 6 et 9. La fenêtre s'ouvre aussi par un clic droit sur un bouton F.
+Sections **Macro CW** (Macros CW) et **Macro RTTY** (Macros RTTY) (12 lignes chacune ; dans la section RTTY aussi **A capo automatico** (Retour à la ligne automatique)) et **Fonia (SSB)** (Phonie (SSB)), chacune aussi **in S&P** (en S&P) (facultative : vide = le même message qu'en RUN) : chapitres 6 et 9. Un clic droit sur un bouton F permet de changer un seul message.
 
 ### Les menus en bref
 
 | Menu | Entrées |
 |---|---|
-| File (Fichier) | Nouveau concours, Ouvrir un log, Ouvrir le dossier des logs ; **Esporta** (Exporter : Cabrillo, ADIF, EDI, CSV, étiquettes QSL, récapitulatif du score) ; **Importa** (Importer : log Cabrillo ou ADIF, définition N1MM, macros N1MM) ; Envoyer tout le log à Club Log ; Envoyer tout le log à QLog ; Préparer les logs EDI pour l'envoi ; Vérification du règlement ; Quitter (Alt+E); Statistiques et vérification des logs |
-| Modifica (Édition) | Annuler la dernière modification du log (Ctrl+Shift+Z) ; Modifier le QSO sélectionné ou le dernier (Ctrl+Shift+S) ; Supprimer le QSO sélectionné (Suppr) ; Ne pas compter / compter à nouveau le QSO sélectionné (X-QSO) ; Note pour le QSO en cours (Alt+N) |
-| Visualizza (Affichage) | Multiplicateurs par bande et par mode (Ctrl+M) ; Heures d'activité et pauses (Ctrl+O) ; Évolution du rate (Ctrl+R) ; Score (Alt+S) ; Bandmap afficher/masquer (Ctrl+A) ; Panadapter (SDRplay / IC-7610) ; Filtre de la radio étroit / large (Ctrl+Shift+F) ; Carte dans les concours VHF oui/non ; Lignes du log (toutes, les 5, 10, 15, 20 dernières) ; Disposition des panneaux ; Polices et taille ; **Tema** (Thème : les six thèmes de NBMODES plus Arancione, Verde et Rosso); Ouvertures de bande (d'après les spots); Où l'on m'entend (RBN) |
-| Impostazioni (Paramètres) | Station ; Données et catégorie de ce concours ; Radio, manipulateur et audio ; Réseau ; Macros et messages vocaux (avec le bouton pour le dossier `voce`) ; **Banche dati** (Bases de données : télécharger cty.dat et MASTER.SCP, ouvrir le dossier `dati`, liste IOTA : page de téléchargement et dossier, recharger les bases de données) |
-| Aiuto (Aide) | Manuel d'utilisation (Shift+F1; recherche dans le texte Ctrl+F, occurrence suivante F3), Manuel en PDF, Raccourcis clavier (Alt+H) ; Règlements modifiés, Vérifier les règlements maintenant ; Mises à jour du programme (Vérifier maintenant, Installer maintenant, vérification automatique, installation à la fermeture, versions de test) ; fichier de diagnostic ; À propos et crédits; Journal détaillé |
+| File (Fichier) | Nouveau concours, Ouvrir un log, Log de station, Ouvrir le dossier des logs ; **Esporta** (Exporter : Cabrillo, ADIF, EDI, CSV, étiquettes QSL, récapitulatif du score) ; **Importa** (Importer : log Cabrillo, ADIF ou EDI, définition N1MM, macros N1MM) ; Envoyer les QSO à LoTW et QRZ ; Copier ce concours dans le log de station ; Envoyer tout le log à Club Log ; Envoyer tout le log à QLog ; Préparer les logs EDI pour l'envoi ; Préparer le Cabrillo pour l'envoi ; Quelle catégorie ? ; Vérification du règlement ; Quitter (Alt+E) ; Statistiques et vérification des logs |
+| Modifica (Édition) | Annuler la dernière modification du log (Ctrl+Shift+Z) ; Modifier le QSO sélectionné ou le dernier (Ctrl+Shift+S) ; Supprimer le QSO sélectionné (Suppr) ; Ne pas compter / compter à nouveau le QSO sélectionné (X-QSO) ; Demander avant de supprimer oui/non ; Mettre en attente l'indicatif saisi (Alt+A) ; Note pour le QSO en cours (Alt+N) ; Changer le report reçu (Alt+V) ; Changer le report envoyé (Alt+Shift+V) |
+| Visualizza (Affichage) | Multiplicateurs par bande et par mode (Ctrl+M) ; Heures d'activité et pauses (Ctrl+O) ; Évolution du rate (Ctrl+R) ; Postes en réseau et messages (Alt+J) ; Écrire un message aux postes (Alt+G) ; Score (Alt+S) ; Bandmap afficher/masquer (Ctrl+A) ; Panadapter (SDRplay / IC-7610) ; Log en haut, spectre en bas ; Ouvrir le module VHF ; Réduction du bruit en SSB (Ctrl+Shift+N) ; Filtre de la radio étroit / large (Ctrl+Shift+F) ; Carte dans les concours VHF oui/non ; Lignes du log (toutes, les 5, 10, 15, 20 dernières) ; Disposition des panneaux ; Polices et taille ; **Tema** (Thème : les six thèmes de NBMODES plus Arancione, Verde et Rosso) ; Ouvertures de bande (d'après les spots) ; Où l'on m'entend (RBN) |
+| Impostazioni (Paramètres) | Station ; Données et catégorie de ce concours ; Opérateurs, chacun avec son indicatif ; Vérification guidée au premier démarrage oui/non ; Nouvelles options après une mise à jour oui/non ; Bandes de ce poste ; Masquer les bandes que ce poste n'utilise pas oui/non ; Module VHF automatique dans les concours VHF oui/non ; Radio, manipulateur et audio ; Rotors d'antenne ; Réseau ; Macros et messages vocaux (avec le bouton pour le dossier `voce`) ; **Banche dati** (Bases de données : télécharger cty.dat et MASTER.SCP, ouvrir le dossier `dati`, liste IOTA : page de téléchargement et dossier, recharger les bases de données) |
+| Aiuto (Aide) | Manuel d'utilisation (Shift+F1 ; recherche dans le texte Ctrl+F, occurrence suivante F3), Manuel en PDF, Raccourcis clavier (Alt+H) ; Vérification guidée des paramètres ; Nouvelles options de cette version ; Bandes de ce poste ; Règlements modifiés, Vérifier les règlements maintenant ; Mises à jour du programme (Vérifier maintenant, Installer maintenant, Revenir à la version précédente, vérification automatique, installation à la fermeture, versions de test) ; fichier de diagnostic ; À propos et crédits ; Journal détaillé |
 
 ## 16. Raccourcis clavier
 
 | Touche | Fonction |
 |---|---|
 | Entrée | ESM ou enregistrement style CT (chapitre 5) ; après un clic sur le log, revient au champ de l'indicatif |
-| Ctrl+Entrée | enregistre même si un champ ne passe pas le contrôle |
-| Espace, Tab | champ suivant (saute le RST déjà rempli) |
+| Ctrl+Entrée | enregistre même si un champ ne passe pas le contrôle ; avec l'échange incomplet, il demande (chapitre 5) |
+| Espace, Tab | champ suivant, reports compris ; avec la saisie libre, dans l'indicatif Espace sépare les éléments |
 | Shift+Tab | champ précédent |
-| Inser | son indicatif + échange (en phonie F5 + F2) |
-| + | style CT : F3 (TU) et enregistre |
+| Alt+V / Alt+Shift+V | va au report reçu / envoyé, avec le deuxième chiffre déjà sélectionné |
+| Inser | son indicatif + échange (en phonie F5 + F2) ; avec le champ vide, répète l'échange du dernier QSO |
+| + (aussi du pavé numérique) | style CT : F3 (TU) et enregistre |
 | F1–F12 | macros CW/RTTY ou messages vocaux |
 | Esc | arrête l'émission (aussi TUNE et la file des messages vocaux), où que soit le focus |
 | Ctrl+F1 / Ctrl+F2 | mode suivant / précédent parmi ceux du contest (comme QARTest) |
-| Alt+F1 / Alt+F2 | bande suivante / précédente parmi celles du contest |
+| Alt+F1 / Alt+F2 | bande suivante / précédente parmi celles du concours et de ce poste |
 | Alt+F9 / Alt+F10 | vitesse CW −2 / +2 WPM |
 | Ctrl+T | tune (seulement en CW) |
 | Ctrl+Origine / Ctrl+Fin | premier / dernier QSO du log |
@@ -1652,8 +2025,8 @@ Sections **Macro CW** (Macros CW) et **Macro RTTY** (Macros RTTY) (12 lignes cha
 | Ctrl+B / Ctrl+Shift+B | tourne les rotors de la bande vers la station / arrête tous les rotors |
 | Ctrl+Shift+F | filtre de la radio étroit / large en CW, RTTY et SSB (chapitre 10) |
 | Ctrl+Shift+N | réduction du bruit en SSB (RNNoise) activée / désactivée ; ne s'entend que dans le casque branché au PC (chapitre 9) |
-| Alt+F3 | spot au cluster de l'indicatif du champ (ou du dernier QSO) |
-| Ctrl+Alt+F3 (AltGr+F3) | self-spot : son propre indicatif sur la fréquence actuelle (vérifier que le règlement l'autorise) |
+| Alt+F3 | spot au cluster de l'indicatif du champ ; avec le champ vide, du dernier QSO avec sa fréquence, s'il a moins de 10 minutes |
+| Ctrl+Alt+F3 (AltGr+F3) | self-spot : son propre indicatif sur la fréquence actuelle (demande confirmation là où le programme sait que c'est interdit ; dans les autres concours, c'est à vous de vérifier) |
 | Alt+T | commande au cluster |
 | Alt+N | note pour le QSO en cours (reste dans le log) |
 | Ctrl+Shift+S | modifie le QSO sélectionné ou le dernier (numéro de série envoyé) |
@@ -1662,17 +2035,24 @@ Sections **Macro CW** (Macros CW) et **Macro RTTY** (Macros RTTY) (12 lignes cha
 | Ctrl+M | fenêtre des multiplicateurs par bande et par mode |
 | Alt+W | efface la ligne de saisie |
 | Alt+U | RUN / S&P |
+| Ctrl+Q | revient à la fréquence et au mode du CQ, en RUN |
+| Alt+A | en RUN, met en attente l'indicatif saisi et libère le champ ; à partir de 50 MHz, si vous lui avez déjà répondu, le met parmi les QSO à terminer |
+| Alt+D | en groupe dans l'IAC, avec **Copia dal log precedente** (Copier du log précédent) ouvert : la première station à refaire va dans les champs (chapitre 12) |
+| Alt+O / Alt+P / Alt+X | avec un avertissement du module VHF à l'écran, sur la première ligne : Aller, Répondre, Déplacer, Réessayer ou Écrire dans le chat / attendre 5 minutes (sked seulement) / fermer |
+| Alt+Y / Alt+Shift+Y | réécoute les 30 dernières secondes reçues / les enregistre dans un fichier (chapitre 9) |
+| Alt+J, Alt+I | multi-opérateur : postes en réseau et messages, ouvre et ferme (chapitre 12) |
+| Alt+G | multi-opérateur : écrit un message à tous les postes ou à un seul |
 | Ctrl+Shift+Z | annule la dernière modification du log |
 | Ctrl+Z | session QTC (concours WAE) : réception, puis émission, puis fermée |
 | Alt+Q | fenêtre QTC du WAE : réception, ou envoi de la série hors d'Europe |
 | Shift+Alt+Q | demande « QTC? » en CW ou RTTY |
 | Ctrl+K, Alt+K | en CW le clavier CW ; en RTTY la zone de texte libre |
-| Ctrl+↑ / Ctrl+↓ | spot précédent / suivant non doublon et non masqué par les filtres (passe en S&P ; pas en émission) |
+| Ctrl+↑ / Ctrl+↓ | spot précédent / suivant non doublon, non incertain et non masqué par les filtres (passe en S&P ; pas en émission) |
 | PgPréc / PgSuiv | vitesse CW ±2 WPM |
 | Ctrl+PgPréc / Ctrl+PgSuiv | RIT ±100 Hz |
 | Alt+L | rotor vers la station |
 | Alt+Shift+L | rotor, long path |
-| Suppr (sur le log) | supprime le QSO sélectionné |
+| Suppr (sur le log) | supprime le QSO sélectionné, après confirmation |
 | Alt+H | fenêtre des raccourcis clavier (aussi **Aiuto › Tasti rapidi** (Aide › Raccourcis clavier)) |
 
 **Comandi nel campo nominativo** (Commandes dans le champ indicatif) (comme dans QARTest : on les tape et on confirme avec Entrée) :
@@ -1681,30 +2061,37 @@ Sections **Macro CW** (Macros CW) et **Macro RTTY** (Macros RTTY) (12 lignes cha
 |---|---|
 | CW, SSB, RTTY, FT8, FT4, PSK | change de mode |
 | BM | fait apparaître ou disparaître la bandmap (= Ctrl+A) |
-| RPT / NORPT | CQ automatique activé / désactivé : avec RPT activé, en RUN, F1 (ou Entrée avec le champ vide) lance le CQ, qui se répète tout seul après une pause de 3 s à la fin du message ; il s'arrête dès qu'on tape un indicatif, avec Échap, avec une autre macro, en passant en S&P ou avec NORPT |
+| RPT / NORPT | CQ automatique activé / désactivé : avec RPT activé, en RUN, F1 (ou Entrée avec le champ vide) lance le CQ, qui se répète tout seul après une pause de 3 s à la fin du message ; il s'arrête dès qu'on tape un indicatif, si vous changez de fréquence, avec Échap, avec une autre macro, en passant en S&P, si le message ne part pas ou avec NORPT |
 | RPTn | comme RPT avec une pause de n secondes (ex. RPT5), qui reste comme réglage |
 | CWABBREV ou CWA | chiffres abrégés dans le numéro de série CW, chaque commande passe à l'étape suivante : aucun → 0 = T → 0 = T et 9 = N |
 | NOCWABBREV ou NOCWA | numéro de série CW en chiffres (599 reste 5NN) |
 | LEADINGZERO ou LZ / NOLEADINGZERO ou NOLZ | numéro de série CW avec ou sans zéros initiaux (001 / 1) |
-| IMPORTCAB | importe un log Cabrillo ou ADIF |
-| RUN / MULT | multi-opérateur : ce PC est RUN (TX1) ou MULT (TX2) |
-| OPON | change l'opérateur actuel (va dans les QSO) |
-| CLEARLOG | efface tous les QSO du log, après avoir tapé CANCELLA pour confirmer |
-| SAVELOGX | copie du log à la racine du lecteur X (Windows seulement), ex. SAVELOGE |
+| IMPORTCAB | importe un log Cabrillo, ADIF ou EDI |
+| RUN / MULT | ce PC est RUN (TX1) ou MULT (TX2) ; avec un seul PC, vaut pour les QSO qui suivent, si la catégorie a deux signaux |
+| OPON | change l'opérateur actuel (il va dans les QSO, aussi dans ceux de WSJT-X) ; à l'ouverture d'un autre log, on revient à celui de la station. Dans l'IAC, il choisit l'opérateur du groupe, qui apporte son indicatif |
+| CLEARLOG | efface tous les QSO et les QTC du log, après avoir tapé CANCELLA pour confirmer. Il en fait d'abord une copie à côté du log (les 5 dernières restent) : si la copie échoue, il n'efface rien. En multi-opérateur, seulement depuis le poste principal |
+| SAVELOGX | copie du log à la racine du lecteur X (Windows seulement), ex. SAVELOGE ; en cas d'échec, il le dit |
 | un nombre | QSY : fréquence en kHz (ou seulement les kHz dans la bande actuelle) |
 
 | Souris | Où | Fonction |
 |---|---|---|
 | clic / clic droit | bouton du mode | mode suivant (en HF aussi le RTTY) / tous les modes |
-| clic droit | bouton F | ouvre la macro de cette touche |
+| clic droit | bouton F | ouvre la macro de cette touche, dans la série utilisée (RUN ou S&P) |
 | clic | bande dans le bandeau | QSY sur cette bande |
 | clic / Ctrl+clic | état de l'ampli | OPER/STBY / réinitialisation des alarmes |
 | double-clic | ligne du log | modifie le QSO |
+| clic / clic droit | station parmi les QSO « Da finire » (À terminer) | remet fréquence, mode et champs / tourne l'antenne ou la retire |
+| clic / clic droit | « ↺ 30 s » dans la barre du bas | réécoute les 30 dernières secondes / les enregistre dans un fichier |
 | clic | indicatif dans le Check partial | dans le champ de l'indicatif |
-| clic | spot | QSY, indicatif, S&P |
+| clic | spot | QSY, mode du spot, indicatif, S&P ; un second clic sur un spot « UP 2 » active le split |
+| clic | marque « CQ » dans la band map | revient au CQ, comme Ctrl+Q |
 | clic / Shift+clic / clic droit | Testo ricevuto (Texte reçu) | indicatif / échange / lettres ↔ chiffres |
+| Ctrl+clic | indicatif dans le Testo ricevuto (Texte reçu) (CW et RTTY) | en attente (chapitre 5) |
 | clic droit | Texte reçu en CW, ou loin des mots en RTTY | menu « Effacer le texte » |
-| clic droit | bandmap | retire le spot sous la souris, ceux de la bande ou tous |
+| clic droit | bandmap | retire le spot sous la souris, ceux de la bande ou tous ; « … è di… » (… est de…) |
+| clic droit | ligne du log | modifie le QSO |
+| Ctrl+clic droit | ligne du log | menu de ce QSO : modifier, ne pas compter, supprimer, « … è di… » (… est de…), réécouter ; et lignes affichées |
+| clic droit | partie vide du log | lignes affichées ; pour le QSO sélectionné : modifier, ne pas compter, supprimer, « … è di… » (… est de…), réécouter |
 | clic sur − et +, molette | vitesse CW à côté de TUNE | ±1 WPM |
 | clic, molette | cascades | chapitres 7 et 8 |
 
@@ -1712,7 +2099,7 @@ Sections **Macro CW** (Macros CW) et **Macro RTTY** (Macros RTTY) (12 lignes cha
 
 ### Concours inclus
 
-Les définitions sont 303 fichiers JSON dans `data/contests/` ; la liste complète, avec code Cabrillo, modes et état des règles, se trouve dans `docs/CONTEST.md`. Chaque définition provient du règlement officiel ; celles marquées « da verificare » (à vérifier) (une cinquantaine) doivent être comparées au règlement avant l'épreuve. Les listes des valeurs admises (provinces, États, sections, comtés…) sont dans `data/lists/` ; dans le même dossier on peut ajouter les fichiers `.sec` de N1MM et `.mlt` de QARTest.
+Les définitions sont 435 fichiers JSON dans `data/contests/` ; la liste complète, avec code Cabrillo, modes et état des règles, se trouve dans `docs/CONTEST.md`. Chaque définition provient du règlement officiel ; celles marquées « da verificare » (à vérifier) (une cinquantaine) doivent être comparées au règlement avant l'épreuve. Les listes des valeurs admises (provinces, États, sections, comtés…) sont dans `data/lists/` ; dans le même dossier on peut ajouter les fichiers `.sec` de N1MM et `.mlt` de QARTest.
 
 ### Vérification mensuelle
 
@@ -1753,6 +2140,8 @@ Si le programme ne s'ouvre pas, lancez-le avec `--verboso` : il enregistre tout 
 |---|---|
 | « Hamlib non trovata » (Hamlib introuvable) | Windows : Hamlib est dans le paquet ; Linux : installez `libhamlib4` ; macOS : Hamlib depuis Homebrew ; ou bien saisissez le **Cartella di Hamlib** (Dossier de Hamlib) |
 | « La porta del CAT è aperta da Hamlib » (Le port du CAT est ouvert par Hamlib) | activez **Porta condivisa (ponte interno)** (Port partagé (pont interne)) pour utiliser DTR/RTS sur le même port |
+| « CAT perdu », fréquence en rouge | la radio ne répond pas : vérifiez le câble, l'alimentation et le port. Le log continue ; confirmez la bande au premier QSO (chapitre 10) |
+| « PTT non relâché : vérifiez la radio » | regardez si la radio est encore en émission et, si nécessaire, éteignez-la ; Esc réessaie. C'est souvent de la radiofréquence dans le câble USB (chapitre 10) |
 | le port série ne s'ouvre pas sous Linux | ajoutez l'utilisateur au groupe `dialout` |
 | le RTTY en FSK n'émet pas | vérifiez le port et la ligne FSK, ou choisissez l'AFSK |
 | « WSJT-X non collegato » (WSJT-X non connecté) | le port 2237 est utilisé par un autre programme : utilisez l'adresse multicast 224.0.0.1 |
@@ -1801,9 +2190,9 @@ YA-CONTEST est un logiciel libre : GNU General Public License v3.0 ou ultérieur
 
 ## 20. Module VHF : chat ON4KST et aircraft scatter
 
-Le module VHF est un second programme, **YA-CONTEST-VHF**, conçu pour un second écran pendant les contests VHF/UHF. Il s'installe avec YA-CONTEST (dans le menu Démarrer : « YA-CONTEST VHF ») mais ne démarre que si YA-CONTEST est déjà lancé : sinon un avertissement et il se ferme. Ainsi le programme principal reste léger.
+Le module VHF est un second programme, **YA-CONTEST-VHF**, conçu pour un second écran pendant les contests VHF/UHF. Il s'installe avec YA-CONTEST (dans le menu Démarrer : « YA-CONTEST VHF ») mais ne démarre que si YA-CONTEST est déjà lancé : sinon un avertissement et il se ferme. Ainsi le programme principal reste léger. Dans les concours VHF qui utilisent une des bandes de ce poste, il s'ouvre tout seul, sans prendre le clavier, et se ferme avec le programme. Dans les concours qui ont aussi des bandes HF, il ne s'ouvre que lorsque la radio va sur une de ces bandes à partir de 50 MHz. Si c'est vous qui le fermez, il ne revient pas tant que vous ne changez pas de concours. Il s'ouvre aussi depuis **Visualizza › Apri il modulo VHF** (Affichage › Ouvrir le module VHF) ; il se désactive depuis **Impostazioni › Modulo VHF da solo nei contest VHF** (Paramètres › Module VHF automatique dans les concours VHF).
 
-> ℹ Remarque : La liaison entre les deux programmes est locale (127.0.0.1, port 12071). Elle s'active dans **Impostazioni › Rete e cluster… › Collegamento modulo VHF** (Paramètres › Réseau et cluster… › Liaison du module VHF) (activée par défaut).
+> ℹ Remarque : La liaison entre les deux programmes est locale (127.0.0.1, port 12071). Elle s'active dans **Impostazioni › Rete… › Collegamento modulo VHF** (Paramètres › Réseau… › Liaison du module VHF) (activée par défaut).
 
 ### Ce qu'il prend de YA-CONTEST
 
@@ -1812,15 +2201,28 @@ Le module VHF est un second programme, **YA-CONTEST-VHF**, conçu pour un second
 - la bande de la radio ;
 - l'indicatif que vous écrivez dans le champ : s'il est dans le chat, il devient la station choisie.
 
-Depuis le module vous pouvez envoyer à YA-CONTEST l'indicatif choisi (**Metti nel campo** (Mettre dans le champ), ou double clic sur l'utilisateur) et faire tourner le rotor vers lui (**Gira il rotore** (Tourner le rotor)) ; depuis les skeds aussi la fréquence et le mode (voir **Sked** plus bas).
+Depuis le module vous pouvez envoyer à YA-CONTEST l'indicatif choisi (**Metti nel campo** (Mettre dans le champ), ou double clic sur l'utilisateur) et faire tourner le rotor vers lui (**Gira il rotore** (Tourner le rotor)) ; depuis les skeds aussi la fréquence et le mode (voir **Sked** plus bas). Le locator entre comme valeur proposée, à confirmer. Si les champs contiennent un QSO complet non enregistré, la première commande avertit et la deuxième passe ; en émission, la commande n'est pas exécutée.
+
+### Procédure guidée du module VHF
+
+**Procedura guidata** (Procédure guidée), à côté de **Impostazioni…** (Paramètres…), règle le module une page à la fois : liaison, chat, avertissements, avions, antenne, tour d'écoute, terrain et tropo, panadapter, fonctions facultatives. Elle ne montre que les pages utiles aux bandes du concours et aux appareils connectés ; **Mostra tutto** (Tout afficher) les montre toutes.
+
+- **Avanti** (Suivant) confirme et enregistre la page ; **Salta** (Passer) la laisse comme elle était.
+- **Finisci dopo** (Finir plus tard) (ou Esc) quitte et garde ce que vous avez confirmé ; **Annulla** (Annuler) remet tout comme avant.
+- **Prova la chat** (Essayer le chat) et **Prova le fonti** (Essayer les sources) ne partent que d'un clic.
+- La première fois, une ligne en haut la propose, jamais pendant un concours : **Comincia** (Commencer) l'ouvre, **Togli questa riga** (Retirer cette ligne) la retire pour toujours.
 
 ### Chat ON4KST
 
-Il faut un compte sur on4kst.org (indicatif et mot de passe). Saisissez-les dans les **Impostazioni…** (Paramètres…) du module ; le mot de passe circule en clair, utilisez-en donc un réservé au chat. Le salon est choisi tout seul selon la bande (50/70 MHz, 144/432 MHz, hyperfréquences…) ou à la main.
+Il faut un compte sur on4kst.org (indicatif et mot de passe). Saisissez-les dans la **Procedura guidata** (Procédure guidée) ou dans les **Impostazioni…** (Paramètres…) du module ; le mot de passe circule en clair, utilisez-en donc un réservé au chat. Le salon est choisi tout seul selon la bande (50/70 MHz, 144/432 MHz, hyperfréquences…) ou à la main, et il est toujours indiqué dans la barre d'état. Si vous changez de bande et qu'il en faut un autre, **Passa a …** (Passer à …) apparaît : on ne change que si vous appuyez dessus.
 
 - À gauche les messages : en orange ceux qui vous sont adressés, en jaune ceux de la station choisie, en gris les vôtres.
 - À droite les utilisateurs avec locator, distance IARU en km, azimut, prochaine fenêtre d'aircraft scatter (✈) et bandes déjà contactées. En **vert** ceux à contacter sur la bande actuelle, en **gris** ceux déjà contactés ; en italique les absents. **Nascondi già collegati** (Masquer les déjà contactés) les retire de la liste. Beaucoup écrivent leurs bandes dans le nom (« Ronny 2m-9cm », « 23/13/6/3 », « SWL ») : le module les affiche après un « + », et en **bleu clair** ceux qui ne déclarent que d'autres bandes. Au-dessus de la liste, vous choisissez l'ordre (indicatif, azimut, distance), la distance maximale en km, **Nascondi assenti** (Masquer les absents) et **Solo questa banda** (Cette bande seulement) ; qui ne déclare aucune bande reste toujours dans la liste.
-- **Entrée** envoie le message ; avec **Diretto alla stazione scelta** (Direct à la station choisie) il devient un « /cq INDICATIF … » pour elle seule.
+- **Entrée** envoie le message ; avec **Diretto a …** (Direct à …) activé, il devient un « /cq INDICATIF … » pour la seule station écrite à côté. Cet indicatif, c'est vous qui le changez en choisissant une station ; pendant que vous écrivez, il ne change pas tout seul, même si vous mettez un autre indicatif dans le champ de YA-CONTEST.
+- Les **boutons des messages prêts** (Sked maintenant, Je t'appelle, Attends, Merci…) écrivent le texte sur la ligne : c'est vous qui le relisez et l'envoyez. Ils se changent dans **Impostazioni…** (Paramètres…), un par ligne, « libellé | texte », 12 au maximum ; dans le texte on peut utiliser `{CALL}`, `{FREQ}`, `{MODE}`, `{TIME}` et `{TIME+10}`. Liste vide = aucun bouton.
+- En concours, si le message contient les données du QSO (report avec numéro ou locator), un avertissement le dit, car beaucoup de règlements interdisent de les passer dans le chat ; pour l'envoyer, il faut un deuxième appui sur Entrée.
+- Si vous êtes en train de lire les anciens messages, la liste ne se déplace pas : **↓ N nuovi** (↓ N nouveaux) mène à la fin.
+- Quand quelqu'un vous écrit, ou que le chat tombe, un bandeau jaune apparaît aussi dans YA-CONTEST : **Rispondi** (Répondre) (Alt+O) prépare la réponse. Si la case contient déjà un message pour une autre station, il y reste, et le module le dit : envoyez-le ou effacez-le, puis répondez.
 
 > ⚠ Attention : Le module n'écrit jamais dans le chat tout seul : chaque message part de vous.
 
@@ -1834,9 +2236,12 @@ Sous les utilisateurs se trouve le panneau **Sked**. Le module lit les messages 
 | confermato (confirmé) | un « ok », « cfm », « rr », « va bene »… est arrivé (même dans le message de la proposition) |
 | fatto (fait) | le QSO avec cette station sur cette bande est dans le log de YA-CONTEST, ou « tnx qso » est arrivé dans le chat |
 | scaduto (expiré) | 15 minutes sont passées depuis l'heure fixée sans QSO |
+| annullato (annulé) | l'un des deux a renoncé dans le chat |
 
-- Une minute avant l'heure la ligne devient **orange**, à l'heure **violette** (pendant deux minutes) ; un avertissement apparaît au-dessus de la liste et dans la ligne des messages de YA-CONTEST. Avec **Suono** (Son) on entend aussi le son d'avertissement du système.
-- **Vai** (Aller) (ou double clic sur la ligne, ou Entrée) : YA-CONTEST va sur la fréquence du sked (la vraie : le programme s'occupe du transverter), règle le mode, met l'indicatif et le locator dans le champ et, avec **Gira il rotore** (Tourner le rotor) actif et un rotor configuré, tourne l'antenne vers la station. **Shift+clic** sur Vai (ou l'entrée du menu au bouton droit) tourne par le chemin long.
+- Trois minutes avant (cela se change dans **Impostazioni…** (Paramètres…)) et à l'heure, un bandeau jaune apparaît, ici et dans YA-CONTEST, et reste jusqu'à ce que vous répondiez : **Vai** (Aller) (Alt+O), **Aspetta** (Attendre) 2, 5 (Alt+P) ou 10 minutes, ou bien ✕ (Alt+X). La ligne du sked devient **orange**, et à l'heure **violette** pendant deux minutes. Avec **Suono** (Son) on entend aussi le son d'avertissement du système.
+- Avertissent les skeds confirmés et les propositions des autres, pas vos invitations sans réponse : celles-ci restent en jaune et sont retirées 5 minutes après l'heure.
+- Un avertissement apparaît aussi si deux skeds sont à moins de 5 minutes l'un de l'autre, ou si après 5 minutes le QSO n'y est pas : **Sposta …** (Déplacer …) et **Riprova…** (Réessayer…) préparent le message, c'est vous qui l'envoyez.
+- **Vai** (Aller) (ou double clic sur la ligne, ou Entrée) : YA-CONTEST va sur la fréquence du sked (la vraie : le programme s'occupe du transverter), règle le mode, met l'indicatif et le locator dans le champ et, avec **Gira il rotore** (Tourner le rotor) actif et un rotor configuré, tourne l'antenne vers la station. **Shift+clic** sur Vai (ou l'entrée du menu au bouton droit) tourne par le chemin long. En émission, **Vai** (Aller) ne fait rien et l'avertissement reste.
 - **Nuovo…** (Nouveau…), **Modifica…** (Modifier…) et **Elimina** (Supprimer) (ou la touche Suppr) servent pour les skeds pris à la voix, par téléphone ou dans un autre chat. Au bouton droit vous pouvez aussi changer l'état.
 - Les skeds sont enregistrés par session, dans le dossier `sked` du profil : en rouvrant le même log vous retrouvez la liste.
 
@@ -1844,9 +2249,13 @@ Sous les utilisateurs se trouve le panneau **Sked**. Le module lit les messages 
 
 ### Aircraft scatter
 
-Une station choisie, le module cherche les avions qui, dans les 15 prochaines minutes, passent au-dessus de l'horizon radio des deux stations, près du trajet (couloir de 25 km). Pour chacun il affiche le début, la durée, le vol, le niveau de vol, la distance au trajet et l'élévation vue de chez vous et du DX. En violet les fenêtres ouvertes maintenant, en rouge celles qui s'ouvrent dans les 3 minutes. **Testo AS in chat** (Texte AS dans le chat) prépare un message avec la prochaine fenêtre, à relire et envoyer.
+Une station choisie, le module cherche les avions qui, dans les 15 prochaines minutes, passent au-dessus de l'horizon radio des deux stations, près du trajet (couloir de 25 km). Pour chacun il affiche le début, la durée, le vol, le niveau de vol, la distance au trajet et l'élévation vue de chez vous et du DX. En violet les fenêtres ouvertes maintenant, en rouge celles qui s'ouvrent dans les 3 minutes. **Testo AS in chat** (Texte AS dans le chat) prépare un message avec l'heure de la réflexion la plus forte entre 2 et 15 minutes, à relire et envoyer ; la ligne **Da proporre** (À proposer) dit quel avion et à quelle heure.
+
+**Avertissement de la réflexion.** Une minute avant la réflexion la plus forte vers la station choisie, un avertissement apparaît, sans son : **Scrivi in chat…** (Écrire dans le chat…) (Alt+O) prépare le message. L'antenne et la radio ne bougent pas. Il se désactive dans **Impostazioni…** (Paramètres…), section **Avvisi** (Avertissements).
 
 **Zona forte** dit pendant combien de secondes l'avion passe tout près de la ligne entre les deux stations, là où la réflexion est bien plus forte : au milieu d'un trajet de 650 km, environ 5 km de chaque côté à 144 MHz et 1,7 km à 432 MHz. **Riflessi laterali (beta)**, à activer dans les réglages, sert quand une montagne bouche la ligne directe : il liste les avions hors de la ligne vus par les deux stations. Vous devez tous les deux pointer l'avion, pas l'autre station ; un clic sur la ligne tourne votre antenne. La perte a deux estimations, une optimiste et une prudente, car les mesures manquent encore. Les montagnes ne comptent qu'avec le relief Copernicus ; avec AirScout actif, la liste n'apparaît pas.
+
+**Rain scatter et FM.** En hyperfréquences, quand le signal rebondit sur la pluie, la voix en SSB arrive souvent pâteuse : en FM, on la comprend d'habitude mieux. Le règlement IARU Région 1 admet CW, SSB et FM ; d'autres concours limitent la FM à certaines bandes, et le programme n'avertit que là où elle n'est pas admise (dans le Contest Romagna, elle vaut à partir de 10 GHz). Le report d'un signal réfléchi peut se terminer par « s », par exemple 59s ; par « a » s'il arrive via aurore.
 
 Les sources des avions, essayées dans cet ordre :
 
@@ -1865,13 +2274,13 @@ Si vous utilisez AirScout de DL2ALF, activez son serveur dans les options d'AirS
 
 ### Terrain (Copernicus)
 
-Sans AirScout le module peut aussi vérifier la visibilité optique sur le terrain, la vôtre et celle du DX vers l'avion, avec le modèle numérique Copernicus (GLO-90, environ 90 m ; GLO-30 sur demande). Les tuiles ne se téléchargent que si vous activez **Scarica il terreno Copernicus** (Télécharger le terrain Copernicus) et seulement le long du trajet ; elles restent dans le dossier `dem` du profil. Dans les **Impostazioni…** (Paramètres…) vous choisissez aussi la hauteur de votre antenne et le facteur k (4/3 par défaut).
+Sans AirScout le module peut aussi vérifier la visibilité optique sur le terrain, la vôtre et celle du DX vers l'avion, avec le modèle numérique Copernicus (GLO-90, environ 90 m ; GLO-30 sur demande). Les tuiles ne se téléchargent que si vous activez **Scarica il terreno Copernicus** (Télécharger le terrain Copernicus) et seulement le long du trajet ; elles restent dans le dossier `dem` du profil. La hauteur de votre antenne s'écrit dans la **Procedura guidata** (Procédure guidée) ou dans les **Impostazioni…** (Paramètres…), où se trouve aussi le facteur k (4/3 par défaut).
 
 > ℹ Remarque : Copernicus DEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
 
 ### Outils VHF : Tropo, Dans le lobe, Multibande, MS / EME
 
-En bas, à côté de l'onglet **Aircraft scatter**, il y a cinq onglets d'aide pour le concours. Les réglages se trouvent à la fin de **Impostazioni…** (Paramètres…) du module, dans la partie « Strumenti VHF » (Outils VHF). Le premier, **Pointage**, dit où il vaut la peine de tourner l'antenne : il additionne les kilomètres des stations restant à contacter dans chaque direction (chat ON4KST, cluster, skeds des 10 prochaines minutes et, avec un faible poids, les bases de locators) et fait descendre les directions écoutées récemment. **Tourner**, ou un clic sur la rose, y amène l'antenne. Le **Tour d'écoute** passe d'une direction à l'autre avec les durées que vous saisissez (azimut/secondes, ex. `325/60, 0/60`), avec celles prises **Des meilleures directions** ou **Des sous-carrés les plus peuplés** : il attend pendant que vous émettez ou qu'un indicatif est dans le champ, et se met en pause si vous tournez l'antenne autrement. À côté de chaque étape figurent la ville et les sous-carrés à 6 caractères comptant le plus de stations dans cette direction (ex. «Roma JN61FU 23, JN61GV 23»), comptés dans la base de données du robot IARU (iaru.oevsv.at) à moins de 750 km de vous ; la distance se change dans **Sous-carrés jusqu'à km**. **Tous les sous-carrés** ouvre la liste complète, carré par carré et pour tous les pays : un clic y tourne l'antenne. En dessous se trouvent les pas de **±1, ±2, ±5 et ±10** degrés, la **rotation libre** dans les deux sens et le **STOP**. Avec **Tenir compte de la prévision tropo**, les stations à plus de 200 km pèsent davantage là où la tropo est ouverte. Valable à partir de 144 MHz ; sur 50 et 70 MHz avec sa case ; en HF il est désactivé. Sans rotor, il reste un pense-bête pour tourner à la main.
+En bas, à côté de l'onglet **Aircraft scatter**, il y a cinq onglets d'aide pour le concours. Les réglages se trouvent à la fin de **Impostazioni…** (Paramètres…) du module, dans la partie « Strumenti VHF » (Outils VHF). Le premier, **Pointage**, dit où il vaut la peine de tourner l'antenne : il additionne les kilomètres des stations restant à contacter dans chaque direction (chat ON4KST, cluster, skeds des 10 prochaines minutes et, avec un faible poids, les bases de locators) et fait descendre les directions écoutées récemment. **Tourner**, ou un clic sur la rose, y amène l'antenne. Le **Tour d'écoute** passe d'une direction à l'autre avec les durées que vous saisissez (azimut/secondes, ex. `325/60, 0/60`), avec celles prises **Des meilleures directions** ou **Des sous-carrés les plus peuplés** : il attend pendant que vous émettez ou qu'un indicatif est dans le champ, et se met en pause si vous tournez l'antenne autrement. Les étapes situées dans les secteurs interdits sont sautées. Pendant que vous appelez CQ, l'antenne ne bouge pas toute seule, même pendant les pauses, et le tour repart une minute après le dernier CQ. Avec **Tourner aussi pendant que j'appelle CQ, tous les N CQ** (désactivé par défaut, N = 3), il fait N CQ par direction, écoute toute la pause après le dernier, puis tourne ; le CQ automatique attend que l'antenne soit arrivée, une minute et demie au maximum. Si c'est vous qui appuyez sur F1, le CQ part tout de suite. À côté de chaque étape figurent la ville et les sous-carrés à 6 caractères comptant le plus de stations dans cette direction (ex. « Roma JN61FU 23, JN61GV 23 »), comptés dans la base de données du robot IARU (iaru.oevsv.at) à moins de 750 km de vous ; la distance se change dans **Sous-carrés jusqu'à km**. **Tous les sous-carrés** ouvre la liste complète, carré par carré et pour tous les pays : un clic y tourne l'antenne. En dessous se trouvent les pas de **±1, ±2, ±5 et ±10** degrés, la **rotation libre** dans les deux sens et le **STOP**. Avec **Tenir compte de la prévision tropo**, les stations à plus de 200 km pèsent davantage là où la tropo est ouverte. Valable à partir de 144 MHz ; sur 50 et 70 MHz avec sa case ; en HF il est désactivé. Sans rotor, il reste un pense-bête pour tourner à la main.
 
 **Tropo** — prévision de la propagation troposphérique pour les 72 prochaines heures, calculée avec le moteur de **LIVETROPOVHF** d'IC8TEM (GPL-3.0, github.com/ic8tem/LIVETROPOVHF) : les cartes de l'indice tropo de William Hepburn (dxinfocentre.com) et de F5LEN (tropo.f5len.org) sont lues couleur par couleur et échantillonnées le long du grand cercle depuis votre locator vers les principaux pays (I, 9A, S5, OE, HA, YU, OK, OM, SP, YO, LZ, SV, HB9, F, DL, G, EA, CT, 9H, Afrique du Nord…). Dans la case à côté de **Actualiser**, on choisit la source : les deux cartes ou une seule, ou bien **propre (GFS)**, la prévision « Propre » de LIVETROPOVHF calculée par le module à partir des profils du modèle GFS (NOAA). Elle couvre environ 1000 km autour de votre carré à 4 caractères, toutes les 3 heures pendant 3 jours, avec le même indice de 0 à 10, pour le 144 MHz. Elle télécharge environ 1,5 Mo en une minute et demie, seulement si vous la choisissez, à chaque nouveau calcul du modèle (quatre par jour) ; si la NOAA ne répond pas, elle essaie Open-Meteo. Les conduits minces près du sol peuvent lui échapper.
 
@@ -1883,7 +2292,7 @@ En bas, à côté de l'onglet **Aircraft scatter**, il y a cinq onglets d'aide p
 
 > ℹ Remarque : L'indice est une prévision issue d'un modèle : confirmez toujours avec les balises et avec les spots du cluster.
 
-**Nel fascio** (Dans le lobe) — qui se trouve en ce moment dans le lobe de l'antenne. L'azimut vient du rotor de YA-CONTEST (avec **Segui il rotore** (Suivre le rotor)) ; sans rotor vous le choisissez à la main. La largeur du lobe par bande se règle dans **Impostazioni…** (Paramètres…) (par défaut 30° sur 144, 20° sur 432, 12° sur 1296).
+**Nel fascio** (Dans le lobe) — qui se trouve en ce moment dans le lobe de l'antenne. L'azimut vient du rotor de YA-CONTEST (avec **Segui il rotore** (Suivre le rotor)) ; sans rotor vous le choisissez à la main. La largeur du lobe par bande se règle dans **Impostazioni…** (Paramètres…) (par défaut 30° sur 144, 20° sur 432, 12° sur 1296). Tant que le module est ouvert, elle vaut aussi pour l'avertissement « hors du lobe » de YA-CONTEST.
 
 - Sources : utilisateurs du chat ON4KST (en gras), spots du cluster à partir de 50 MHz avec locator (du commentaire ou des bases de données), bases de données des locators (MasterVHF.dta, CALL3.TXT, vhf.csv, EME/GHz, call history, des mêmes dossiers que YA-CONTEST).
 - En gris ceux que vous avez déjà contactés sur la bande actuelle, en orange avec ★ les nouveaux carrés ; en bas la liste des nouveaux carrés dans cette direction. Tri par points (les nouveaux d'abord) ou par distance.
@@ -1906,4 +2315,4 @@ L'onglet **Panadapter** (en bas, à côté de **Aircraft scatter**) montre le m�
 - **Les clics sont exécutés par YA-CONTEST** : clic = QSY, clic droit = split (TX sur la fréquence cliquée ; clic droit sur la ligne rouge = split désactivé), clic sur une étiquette = QSY et indicatif dans le champ comme dans la bandmap. Les mêmes règles que dans le programme principal s'appliquent : pas d'émission dans les segments des balises, aucune commande pendant l'émission.
 - **Skimmers CW et RTTY** : ils tournent dans le module sur l'I/Q que le module reçoit, avec une case chacun ; les indicatifs vont dans la bandmap de YA-CONTEST (SKM, balises en ambre) et reviennent sur le panadapter comme étiquettes.
 
-**IC-7610 au-dessus de 50 MHz.** L'IC-7610 reçoit jusqu'à 60 MHz (HF et 6 m). À partir de 4 m (70, 144, 432 MHz…) il faut le transverter de la radio (**Impostazioni › Radio, keyer e audio… › Transverter › Sulla radio** (Paramètres › Radio, manipulateur et audio… › Transverter › Sur la radio)) : l'échelle montre alors la vraie fréquence (FI + oscillateur) et les clics reviennent sur la FI. Si le transverter manque, ou si son oscillateur n'amène pas la bande dans la couverture de la radio, à la place de l'échelle apparaît l'avertissement « IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda … » (IC-7610 au-dessus de 50 MHz : il faut le transverter … pour la bande …) avec le bouton **Apri le impostazioni…** (Ouvrir les réglages…) (il ouvre l'onglet Transverter dans YA-CONTEST) ; le skimmer s'arrête tant que l'échelle n'est pas vraie. La même règle vaut dans le panadapter de YA-CONTEST.
+**IC-7610 au-dessus de 50 MHz.** L'IC-7610 reçoit jusqu'à 60 MHz (HF et 6 m). À partir de 4 m (70, 144, 432 MHz…) il faut le transverter de la radio (**Impostazioni › Radio, keyer e audio… › Transverter › Tabella per banda…** (Paramètres › Radio, manipulateur et audio… › Transverter › Tableau par bande…)) : l'échelle montre alors la vraie fréquence (FI + oscillateur) et les clics reviennent sur la FI. Si le transverter manque, ou si son oscillateur n'amène pas la bande dans la couverture de la radio, à la place de l'échelle apparaît l'avertissement « IC-7610 sopra i 50 MHz: serve il transverter (Impostazioni › Radio › Transverter) per la banda … » (IC-7610 au-dessus de 50 MHz : il faut le transverter … pour la bande …) avec le bouton **Apri le impostazioni…** (Ouvrir les réglages…) (il ouvre l'onglet Transverter dans YA-CONTEST) ; le skimmer s'arrête tant que l'échelle n'est pas vraie. La même règle vaut dans le panadapter de YA-CONTEST.

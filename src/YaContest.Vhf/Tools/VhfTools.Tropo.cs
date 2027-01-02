@@ -183,7 +183,7 @@ public sealed partial class VhfTools
             if (own)
             {
                 // senza la propria restano le mappe già sul disco, mai scaricate apposta
-                if (!await RefreshOwnAsync(lt) && !_tropo.HasData && !(await LiveTropoMapsAsync(lt)).Any)
+                if (!await RefreshOwnAsync(lt, force) && !_tropo.HasData && !(await LiveTropoMapsAsync(lt)).Any)
                     await Task.Run(() => _tropo.LoadCache(TropoCacheDir));
                 return;
             }
@@ -225,16 +225,28 @@ public sealed partial class VhfTools
     }
 
     /// <summary>Previsione propria: mostra subito la griglia salvata, poi scarica se serve (circa un minuto e mezzo, fuori dal thread della finestra).</summary>
-    async Task<bool> RefreshOwnAsync(string? liveTropo)
+    async Task<bool> RefreshOwnAsync(string? liveTropo, bool force)
     {
         var loc = MyLoc;
         if (!LocOk(loc)) { _tropoStatus.Text = NoLocator; return false; }
         _tropoCts?.Cancel(); _tropoCts = new CancellationTokenSource();
         var ct = _tropoCts.Token;
+        await LoadOwnAsync(liveTropo, loc);
+        if (OwnReady) RecomputeTropo();
+        if (!_s.TropoDownload && !force) return _own.Covers(loc, DateTime.UtcNow);   // scaricamento spento nelle impostazioni
+        return await DownloadOwnAsync(loc, ct);
+    }
+
+    /// <summary>Griglia salvata sul disco, se quella in memoria non va bene per adesso.</summary>
+    Task LoadOwnAsync(string? liveTropo, string loc)
+    {
         // climatologia ITU-R P.453 dei condotti: solo se l'utente l'ha scaricata con LIVETROPOVHF (o messa in tropo/P453)
         var p453 = new[] { liveTropo ?? "", TropoCacheDir }.Where(d => d.Length > 0).Select(d => Path.Combine(d, "P453")).FirstOrDefault(Directory.Exists);
-        await Task.Run(() => { P453.Use(p453); if (!_own.Covers(loc, DateTime.UtcNow)) _own.LoadCache(TropoCacheDir, loc); });
-        if (OwnReady) RecomputeTropo();
+        return Task.Run(() => { P453.Use(p453); if (!_own.Covers(loc, DateTime.UtcNow)) _own.LoadCache(TropoCacheDir, loc); });
+    }
+
+    async Task<bool> DownloadOwnAsync(string loc, CancellationToken ct)
+    {
         using var http = NewHttp();
         http.Timeout = TimeSpan.FromSeconds(90);   // il singolo ritaglio ha il suo limite di 60 s
         return await Task.Run(() => _own.UpdateAsync(http, TropoCacheDir, loc, ct));

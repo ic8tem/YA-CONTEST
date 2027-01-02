@@ -23,10 +23,13 @@ internal sealed record DuctReport(DateTime CheckedUtc, DateTime RunUtc, string S
         return l.Count > 0 ? l : new List<string> { "2", "70cm", "23cm" };
     }
 
+    /// <summary>Gli istanti del modello da adesso alle prossime 24 ore.</summary>
+    public static List<DateTime> Times(OwnForecast.Snapshot s, DateTime nowUtc) => s.Times.Where(t => t >= nowUtc.AddMinutes(-90) && t <= nowUtc.AddHours(Hours)).ToList();
+
     /// <summary><paramref name="ground"/> = quota del terreno alla stazione (null = non si sa: vale il suolo del modello).</summary>
     public static DuctReport Build(OwnForecast.Snapshot s, GeoPoint me, IReadOnlyList<string> bands, double? ground, double antennaAgl, DateTime nowUtc, CancellationToken ct)
     {
-        var when = Enumerable.Range(0, s.Times.Length).Where(t => s.Times[t] >= nowUtc.AddMinutes(-90) && s.Times[t] <= nowUtc.AddHours(Hours)).ToList();
+        var when = Times(s, nowUtc).Select(t => Array.IndexOf(s.Times, t)).ToList();
         double ant = ground is double g ? g + antennaAgl : double.NaN;
         Func<double, double, DuctCell?> At(int t) => (la, lo) => OwnForecast.Cell(s, t, la, lo);
         DuctPeriod Over(Func<int, DuctNow> one) { ct.ThrowIfCancellationRequested(); return DuctCheck.Period(when.Select(one).ToList()); }
@@ -71,7 +74,23 @@ internal static class DuctText
     /// <summary>Quote del condotto sul mare, arrotondate a 10 m.</summary>
     public static string Height(DuctNow n) => double.IsNaN(n.Base) ? "–" : $"{Math.Round(n.Base / 10) * 10:0}–{Math.Round(n.Top / 10) * 10:0} m";
 
-    public static string Antenna(DuctNow n) => double.IsNaN(n.Gap) ? "–" : n.Gap == 0 ? "dentro" : n.Gap > 0 ? $"sotto di {n.Gap:0} m" : $"sopra di {-n.Gap:0} m";
+    static string Bands(DuctReport r, IReadOnlyDictionary<string, DuctPeriod> p)
+    {
+        var l = r.Bands.Where(b => p[b].Best.Verdict >= DuctVerdict.Possible).Select(TropoOutlook.BandLabel).ToList();
+        return l.Count == 0 ? "" : " · " + string.Join(", ", l) + " MHz";
+    }
+
+    static string Body(DuctPeriod p, DuctReport r, IReadOnlyDictionary<string, DuctPeriod> all, string band, DateTime nowUtc)
+    {
+        var n = p.Best; var why = Why(n.Reason);
+        if (n.Verdict == DuctVerdict.NoData) return "dati insufficienti: " + why;
+        if (n.Verdict == DuctVerdict.No) return $"nessun condotto a {TropoOutlook.BandLabel(band)} MHz: {why}";
+        string ant = n.Gap == 0 ? "l'antenna è dentro" : n.Gap > 0 ? $"l'antenna è sotto di {n.Gap:0} m" : $"l'antenna è sopra di {-n.Gap:0} m";
+        return $"condotto {Verdict(n.Verdict)} fra {Height(n).Replace("–", " e ")} sul mare · {ant} · {When(p, nowUtc)}{Bands(r, all)}{(why.Length > 0 ? " · " + why : "")}";
+    }
+
+    public static string Row(DuctRow x, DuctReport r, string band, DateTime nowUtc) => $"{x.Target.Prefix} {x.Target.Name}, {x.Az:0}°, {x.Km:0} km: {Body(x.Bands[band], r, x.Bands, band, nowUtc)}";
+    public static string Zone(DuctReport r, string band, DateTime nowUtc) => "Zona della stazione: " + Body(r.Zone[band], r, r.Zone, band, nowUtc);
 
     /// <summary>Ore in cui vale, UTC; col giorno quando non è oggi.</summary>
     public static string When(DuctPeriod p, DateTime nowUtc)

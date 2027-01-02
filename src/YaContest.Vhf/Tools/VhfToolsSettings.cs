@@ -30,7 +30,10 @@ public static class VhfToolsSettings
         var maxKm = new NumericUpDown { Value = (decimal)s.BeamMaxKm, Minimum = 100, Maximum = 5000, Increment = 100, FormatString = "0" };
         var useDb = new CheckBox { Content = "Anche le stazioni delle banche dati dei locatori (MasterVHF, CALL3, vhf.csv…)", IsChecked = s.BeamUseDb };
 
-        var dl = new CheckBox { Content = "Scarica le mappe tropo Hepburn e F5LEN (ogni 6 ore, come LIVETROPOVHF)", IsChecked = s.TropoDownload };
+        var dl = new CheckBox { Content = "Scarica i dati tropo: profili GFS e mappe Hepburn e F5LEN (al massimo ogni 6 ore)", IsChecked = s.TropoDownload };
+        var mapOn = new CheckBox { Content = "Pulsante «Mappa tropo» in alto nella finestra", IsChecked = s.TropoMap };
+        var ductAuto = new CheckBox { Content = "Aprendo la mappa tropo cerca da solo i condotti", IsChecked = s.TropoDuctAuto };
+        var ground = new TextBox { Text = s.TropoGroundM?.ToString("0", System.Globalization.CultureInfo.InvariantCulture) ?? "", Watermark = "vuoto = dal terreno scaricato o dal modello" };
         var regs = new WrapPanel();
         var regBoxes = new Dictionary<string, CheckBox>();
         var on = s.TropoRegions.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToHashSet();
@@ -62,9 +65,9 @@ public static class VhfToolsSettings
             Children =
             {
                 H("Strumenti VHF: nel fascio"), new TextBlock { Text = "Larghezza del fascio a −3 dB (gradi)" }, beams, L("Distanza massima (km)", maxKm), useDb,
-                H("Strumenti VHF: previsione tropo"), dl, regs, L("Indice", src), ltRow,
+                H("Strumenti VHF: previsione tropo"), dl, regs, L("Indice", src), mapOn, ductAuto, L("Quota del terreno (m sul mare)", ground), ltRow,
                 N("Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente."),
-                N("«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo)."),
+                N("«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS. Serve anche alla mappa tropo e alla ricerca dei condotti. Il modulo scarica da NOMADS (NOAA) i profili di circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo)."),
                 H("Strumenti VHF: multibanda"), L("Messaggio di QSY", tpl), L("Frequenze di QSY", qsy), L("Sked fra (minuti)", skMin),
                 N("Nel messaggio: {freq} = frequenza in MHz, {call} = nominativo, {band} = banda."),
                 H("Strumenti VHF: EME"), L("Elevazione minima Luna (°)", emeEl),
@@ -76,6 +79,8 @@ public static class VhfToolsSettings
             s.BeamMaxKm = (double)(maxKm.Value ?? 1500); s.BeamUseDb = useDb.IsChecked == true;
             s.TropoDownload = dl.IsChecked == true;
             s.TropoRegions = string.Join(",", regBoxes.Where(kv => kv.Value.IsChecked == true).Select(kv => kv.Key));
+            s.TropoMap = mapOn.IsChecked == true; s.TropoDuctAuto = ductAuto.IsChecked == true;
+            s.TropoGroundM = double.TryParse((ground.Text ?? "").Trim(), System.Globalization.NumberStyles.AllowLeadingSign, System.Globalization.CultureInfo.InvariantCulture, out var gm) && gm is >= -100 and <= 5000 ? gm : null;
             s.TropoSource = srcItems[Math.Max(0, src.SelectedIndex)].Item1;
             s.LiveTropoDir = (ltDir.Text ?? "").Trim();
             s.QsyTemplate = (tpl.Text ?? "").Trim(); s.QsyFreqs = (qsy.Text ?? "").Trim();

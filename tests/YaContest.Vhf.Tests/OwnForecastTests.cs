@@ -289,6 +289,7 @@ public class OwnForecastTests
         // i condotti di ogni cella vanno e tornano dal disco: inversione a est, niente a ovest
         int ti = OwnForecast.TimeIndex(own.Current!, Now);
         DuctCell e1 = OwnForecast.Cell(own.Current!, ti, 41, 20)!, e2 = OwnForecast.Cell(again.Current!, ti, 41, 20)!;
+        for (int f = 0; f < OwnForecast.Freqs.Length; f++) Assert.Equal(OwnForecast.Value(own.Current!, 44.3, 14.6, Now, f), OwnForecast.Value(again.Current!, 44.3, 14.6, Now, f));
         Assert.NotEmpty(e1.Ducts);
         Assert.Equal(e1.Ducts, e2.Ducts);
         Assert.Equal(e1.Elev, e2.Elev);

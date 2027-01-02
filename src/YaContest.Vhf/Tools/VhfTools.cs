@@ -33,9 +33,10 @@ public sealed partial class VhfTools : IDisposable
     readonly VhfData _data = new();
     public IReadOnlyList<TabItem> Tabs { get; }
 
-    public VhfTools(VhfSettings s, MainLink link, Func<IReadOnlyCollection<KstUser>> users, IKstClient kst, SkedPanel sked, Func<IReadOnlyList<string>> contestBands)
+    public VhfTools(VhfSettings s, MainLink link, Func<IReadOnlyCollection<KstUser>> users, IKstClient kst, SkedPanel sked, Func<IReadOnlyList<string>> contestBands, Func<double, double, double?>? elevation = null)
     {
-        _s = s; _link = link; _users = users; _kst = kst; _sked = sked; _contestBands = contestBands;
+        _s = s; _link = link; _users = users; _kst = kst; _sked = sked; _contestBands = contestBands; _elevation = elevation;
+        MapButton = BuildMapButton();
         _aimTab = new TabItem { Header = "Puntamento", Content = BuildPointing() };
         Tabs = new[]
         {
@@ -65,7 +66,7 @@ public sealed partial class VhfTools : IDisposable
     {
         RenderBeam();
         RenderPointing(); RenderTour();
-        TropoClock();
+        TropoClock(); MapClock();
         if (string.IsNullOrEmpty(_msTitle.Text)) RenderMsEme();
     }
 
@@ -85,13 +86,15 @@ public sealed partial class VhfTools : IDisposable
         else if (_tick % 60 == 0 && _s.TropoSource == OwnSource && !_tropoBusy && _own.NeedsUpdate(MyLoc, DateTime.UtcNow)) _ = RefreshTropoAsync(false);
         PointingTick();
         if (_tick % 5 == 0) RenderBeam();
-        if (_tick % 60 == 0) { RenderMoonNow(); TropoClock(); }
+        if (_tick % 60 == 0) { RenderMoonNow(); TropoClock(); MapClock(); }
     }
 
     public void SettingsChanged()
     {
         _tropo.RegionEnabled = RegionOn;
         _ = RefreshTropoAsync(false, reload: true);
+        MapButton.IsVisible = _s.TropoMap; if (!_s.TropoMap) _map?.Close();
+        MapClock();
         RenderBeam();
     }
 
@@ -101,7 +104,7 @@ public sealed partial class VhfTools : IDisposable
         if (LocOk(loc) && _msLoc.Text != loc) { _msLoc.Text = loc; RenderMsEme(); }
     }
 
-    public void Dispose() { _tropoCts?.Cancel(); _http.Dispose(); }
+    public void Dispose() { _tropoCts?.Cancel(); _ductCts?.Cancel(); _map?.Close(); _http.Dispose(); }
 
     internal static void OpenFolderOrFile(string path)
     {

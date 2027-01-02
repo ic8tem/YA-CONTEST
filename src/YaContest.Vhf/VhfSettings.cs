@@ -71,12 +71,24 @@ public sealed class VhfSettings : YaContest.Panadapter.IPanadapterSettings
     public int TourKm { get; set; } = 750;
     /// <summary>La previsione tropo pesa sulla direzione consigliata.</summary>
     public bool PointingTropo { get; set; } = true;
-    /// <summary>Scaricare le mappe tropo (Hepburn, F5LEN) come fa LIVETROPOVHF.</summary>
+    /// <summary>Scaricare i dati tropo: profili GFS della previsione propria, mappe Hepburn e F5LEN.</summary>
     public bool TropoDownload { get; set; } = true;
     /// <summary>Regioni delle mappe (chiavi di LIVETROPOVHF, separate da virgola).</summary>
     public string TropoRegions { get; set; } = "hep_eur,f5_eu";
-    /// <summary>"media", "hepburn", "f5len" (come in LIVETROPOVHF) o "propria" (calcolata dal GFS, si scarica solo se scelta).</summary>
-    public string TropoSource { get; set; } = "media";
+    /// <summary>"media", "hepburn", "f5len" (come in LIVETROPOVHF) o "propria" (calcolata qui dal GFS: è quella di base).</summary>
+    public string TropoSource { get; set; } = "propria";
+    /// <summary>La sorgente di base è diventata la previsione propria: chi aveva «media», la base di prima, ci passa una volta sola.</summary>
+    public bool TropoOwnBase { get; set; }
+    /// <summary>Pulsante «Mappa tropo» in alto nella finestra.</summary>
+    public bool TropoMap { get; set; } = true;
+    /// <summary>Aprendo la mappa tropo i condotti si verificano da soli.</summary>
+    public bool TropoDuctAuto { get; set; } = true;
+    /// <summary>Quota del terreno alla stazione (m sul mare) per i condotti; null = dal terreno già scaricato o dal modello.</summary>
+    public double? TropoGroundM { get; set; }
+    public double TropoMapWidth { get; set; } = 700;
+    public double TropoMapHeight { get; set; } = 860;
+    public int TropoMapX { get; set; } = int.MinValue;
+    public int TropoMapY { get; set; } = int.MinValue;
     /// <summary>Cartella di un LIVETROPOVHF installato (portatile): se ha mappe recenti in Dati si usano quelle.</summary>
     public string LiveTropoDir { get; set; } = "";
     /// <summary>Messaggio di QSY dell'aiuto multibanda ({freq} in MHz, {call}, {band}).</summary>
@@ -124,9 +136,16 @@ public sealed class VhfSettings : YaContest.Panadapter.IPanadapterSettings
 
     public static VhfSettings Load()
     {
-        try { if (File.Exists(FilePath)) return JsonSerializer.Deserialize<VhfSettings>(File.ReadAllText(FilePath), Opts) ?? new(); }
+        try { if (File.Exists(FilePath)) return Parse(File.ReadAllText(FilePath)); }
         catch { }
-        return new();
+        return Parse("{}");
+    }
+
+    internal static VhfSettings Parse(string json)
+    {
+        var s = JsonSerializer.Deserialize<VhfSettings>(json, Opts) ?? new();
+        if (!s.TropoOwnBase) { s.TropoOwnBase = true; if (s.TropoSource == "media") s.TropoSource = Tools.VhfTools.OwnSource; }
+        return s;
     }
 
     public void Save()

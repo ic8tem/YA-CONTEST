@@ -125,7 +125,8 @@ public sealed class VhfWindow : Window
         Grid.SetRow(right, 1); Grid.SetColumn(right, 2); grid.Children.Add(right);
         var hs = new GridSplitter { Height = 4, Background = Panel, HorizontalAlignment = HorizontalAlignment.Stretch }; Grid.SetRow(hs, 2); Grid.SetColumnSpan(hs, 3); grid.Children.Add(hs);
         // in basso: aircraft scatter, panadapter (SDRplay o IC-7610, preso in prestito da YA-CONTEST) e gli strumenti VHF
-        _tools = new Tools.VhfTools(_s, _link, () => _users.Values.ToList(), _kst, _sked, () => ContestBands().Select(b => b.Name).ToList());
+        _tools = new Tools.VhfTools(_s, _link, () => _users.Values.ToList(), _kst, _sked, () => ContestBands().Select(b => b.Name).ToList(), _dem.Elevation);
+        btns.Children.Insert(1, _tools.MapButton);
         _pan = new VhfPanadapter(_s, _link);
         var bottomTabs = new TabControl { Margin = new Thickness(10, 0, 10, 10) };
         air.Margin = new Thickness(0);

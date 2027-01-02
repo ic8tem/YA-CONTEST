@@ -58,6 +58,8 @@ public sealed class ContestHeader
     public string? Province { get; set; }
     public string? AriAsc { get; set; }
     public string? IotaRef { get; set; }
+    /// <summary>Log «Attivazione»: le mie referenze («IT-1234, IFF-0001»); valgono per i QSO da adesso in poi.</summary>
+    public string? MyRefs { get; set; }
     public string? MemberNr { get; set; }
     public double? PowerW { get; set; }
     public string? Antenna { get; set; }

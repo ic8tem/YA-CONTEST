@@ -570,8 +570,12 @@ public sealed class ScoringEngine
         return country + d;
     }
 
+    string? _ownRefs;
+    /// <summary>Log «Attivazione»: le mie referenze di adesso. Cambiando parco la stessa stazione non è più un doppio.</summary>
+    public string? OwnRefs { get => _ownRefs; set { if (value == _ownRefs) return; _ownRefs = value; _state = null; } }
+
     /// <summary>Chiave dei doppi; con DupePeriodMinutes la stessa stazione torna lavorabile in ogni periodo (AGB: 15 minuti).</summary>
-    string DupeKey(Qso q) => DupeKeyBase(q) + RoverGrid(q) + (Def.DupePeriodMinutes is int pm && pm > 0 ? $"|{(long)(q.TimeUtc - DateTime.UnixEpoch).TotalMinutes / pm}" : "");
+    string DupeKey(Qso q) => DupeKeyBase(q) + RoverGrid(q) + (Activation.Is(Def) ? "|" + (q.MyRefs ?? OwnRefs) : "") + (Def.DupePeriodMinutes is int pm && pm > 0 ? $"|{(long)(q.TimeUtc - DateTime.UnixEpoch).TotalMinutes / pm}" : "");
 
     /// <summary>Turno di DupePeriodMinutes in cui cade l'ora (0 se il contest non ha turni).</summary>
     static long PeriodOf(ContestDefinition def, DateTime utc) => def.DupePeriodMinutes is int pm && pm > 0 ? (long)(utc - DateTime.UnixEpoch).TotalMinutes / pm : 0;

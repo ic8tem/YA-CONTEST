@@ -1,6 +1,6 @@
 # Contest supportati da YA-CONTEST
 
-432 contest: **292 HF** (anche quelli che hanno in più i 6 m o le VHF) e **140 VHF/UHF/microonde**. Elenco generato da `tools/gen_contest_list.py` dai file in `data/contests/`; oltre ai contest ci sono i profili generici DX e DXpedition.
+432 contest: **292 HF** (anche quelli che hanno in più i 6 m o le VHF) e **140 VHF/UHF/microonde**. Elenco generato da `tools/gen_contest_list.py` dai file in `data/contests/`; oltre ai contest ci sono i profili generici DX, DXpedition e Attivazione (POTA, SOTA, WWFF, castelli).
 
 «Regolamento» porta al regolamento ufficiale usato per la definizione (l'anno è quello dell'edizione letta). «Regolamento completo» vuol dire che il programma conosce anche QSO ammessi, categorie, tempi, segmenti e invio del log (File › Verifica del regolamento); «da verificare» vuol dire che punti o moltiplicatori vanno confrontati col regolamento prima della gara.
 

@@ -383,6 +383,7 @@ public sealed partial class MainWindow : Window
                 Item("Cabrillo…", () => _ = Services!.ExportAsync("cabrillo")),
                 Item("ADIF…", () => _ = Services!.ExportAsync("adif")),
                 Item("EDI (VHF)…", () => _ = Services!.ExportAsync("edi")),
+                Item("File per POTA, SOTA, WWFF e castelli…", ShowActivationFiles),
                 Item("CSV (Excel)…", () => _ = Services!.ExportAsync("csv")),
                 Item("Etichette QSL (CSV per la stampa)…", () => _ = Services!.ExportAsync("qsl")),
                 Item("Riepilogo punteggio…", () => _ = Services!.ExportAsync("summary"))),
@@ -449,6 +450,7 @@ public sealed partial class MainWindow : Window
             Item("Filtro della radio: stretto / largo", () => Services?.ToggleRigFilter(), G(Key.F, KeyModifiers.Control | KeyModifiers.Shift)),
             new Separator(),
             mapItem = Item(MapLabel(), () => { _s.ShowVhfMap = !_s.ShowVhfMap; _s.Save(); mapItem!.Header = MapLabel(); RelayoutNow(); }),
+            ActivationToggle(),
             _rowsItem = rowsItem = Item(RowsLabel(), () =>
             {
                 int[] opts = LogRowOptions;
@@ -1694,7 +1696,7 @@ public sealed partial class MainWindow : Window
         UpdateSentInfo();
         foreach (var f in fields)
         {
-            var tb = new TextBox { FontFamily = Ui.Mono, FontSize = 20, Height = 38, Width = f.Kind switch { "rst" => 64, "serial" => 76, "locator" => 112, "iota" => 100, "ituzone" when f.Hq => 88, "cqzone" or "ituzone" => 64, _ => 96 }, Tag = f.Id };
+            var tb = new TextBox { FontFamily = Ui.Mono, FontSize = 20, Height = 38, Width = f.Kind switch { "rst" => 64, "serial" => 76, "locator" => 112, "iota" => 100, "ituzone" when f.Hq => 88, "cqzone" or "ituzone" => 64, "ref" => 170, _ => 96 }, Tag = f.Id };
             StyleInput(tb);
             if (f.Kind == "serial")
                 tb.TextChanged += (_, _) => InLine(line, () =>
@@ -1764,7 +1766,7 @@ public sealed partial class MainWindow : Window
         BuildExchangeFields(call);
         if (!_visiting) { _check.Update(call); if (_qtc.Active) _qtc.Refresh(); }
         _qrzCts?.Cancel(); _qrzCts = null; _info3.Text = "";
-        if (call.Length < 3) { _info1.Text = ""; _info2.Text = ""; _lastEv = null; if (!_visiting) { SetBandStatus(null); _map.SetCurrent(0, 0); } _call.Res(TextBox.ForegroundProperty, "YaText"); return; }
+        if (call.Length < 3) { _info1.Text = ActivationLine(); _info2.Text = ""; _lastEv = null; if (!_visiting) { SetBandStatus(null); _map.SetCurrent(0, 0); } _call.Res(TextBox.ForegroundProperty, "YaText"); return; }
         PrefillZones(call);
         var ev = _session.Engine.Evaluate(Candidate(), _session.Log);
         var parts = new List<string>();

@@ -40,7 +40,7 @@ public sealed class KnownExchange
 
     /// <summary>Campi che cambiano a ogni QSO, o da un QSO all'altro per chi si sposta (/M, /MM, /AM, /R).</summary>
     static bool Changes(string call, ExchangeField f) =>
-        f.Kind is "rst" or "serial" || f.Id is "time" or "temp" or "sfx" || f.Kind == "text" && f.Label.StartsWith("Nr (+", StringComparison.Ordinal)
+        f.Kind is "rst" or "serial" or "ref" || f.Id is "time" or "temp" or "sfx" || f.Kind == "text" && f.Label.StartsWith("Nr (+", StringComparison.Ordinal)
         || f.Kind is "qth" or "state" or "province" or "section" or "cqzone" or "ituzone" && Regex.IsMatch(call.Trim(), "/(M|MM|AM|R)$", RegexOptions.IgnoreCase);
 
     /// <summary>«N. socio / progressivo» (INORC, Marconi Club…): chi non è socio manda un numero nuovo ogni volta. Un locatore di 4 caratteri non riempie un campo da 6.</summary>

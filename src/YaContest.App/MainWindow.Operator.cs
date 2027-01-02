@@ -449,6 +449,7 @@ public sealed partial class MainWindow
                 if (desc != null && !iotas.HasList) desc += " (nome del gruppo: manca l'elenco IOTA, Impostazioni › Banche dati)";
                 warn.AddRange(iotas.Warnings(call, vals[ii], Services.ExpectedIota(call)));
             }
+            if (Activation.Is(_session.Def) && vals.Length > Activation.TheirField) desc = TheirRefs(vals[Activation.TheirField], warn);
             warn.AddRange(CallWarnings(call));
             if (VhfLocatorField(call) is >= 0 and var li && li < vals.Length && LocatorCountries.Applies(_session.Def) && Services.LocCountries?.Warning(call, vals[li]) is { } foreign) warn.Add(foreign);
             warn.AddRange(ZoneWarnings(call, fields, vals));

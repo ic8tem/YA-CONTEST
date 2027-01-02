@@ -102,7 +102,7 @@ public static class InterlockDefinition
     /// <param name="matched">La categoria della definizione, se è già stata trovata; senza, si cerca quella che somiglia di più.</param>
     public static InterlockRules For(ContestDefinition def, string category, CategoryRule? matched = null)
     {
-        if (def.IsStationLog || def.Id == "DXPEDITION")   // non sono contest: nessuna regola sui trasmettitori
+        if (def.IsStationLog || def.Id is "DXPEDITION" or Activation.ContestId)   // non sono contest: nessuna regola sui trasmettitori
             return InterlockPresets.Unlimited with { Name = $"{def.Name}: un segnale per banda", Source = "Fuori dai contest: un segnale per banda." };
         var words = (category ?? "").ToUpperInvariant().Split(new[] { ' ', ',', ';' }, StringSplitOptions.RemoveEmptyEntries).ToHashSet();
         bool multi = words.Any(w => w.StartsWith("MULTI", StringComparison.Ordinal));

@@ -213,7 +213,7 @@ public sealed class ExchangeField
 {
     public string Id { get; set; } = "";
     public string Label { get; set; } = "";
-    /// <summary>rst | serial | cqzone | ituzone | locator | locator4 | section | state | province | asc | iota | power | year | text | number | qth</summary>
+    /// <summary>rst | serial | cqzone | ituzone | locator | locator4 | section | state | province | asc | iota | power | year | text | number | qth | ref (referenza di POTA, SOTA, WWFF o castelli: <see cref="Activation"/>)</summary>
     public string Kind { get; set; } = "text";
     /// <summary>Nome di un elenco di valori ammessi (es. "it_prov", "asc", "arrl_sections").</summary>
     public string? List { get; set; }

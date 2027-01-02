@@ -65,7 +65,7 @@ public sealed class ContestSession
         Engine = new ScoringEngine(def, me, cty);
         var t = System.Diagnostics.Stopwatch.StartNew();
         if (File.Exists(filePath)) Replay();
-        SetGroup();
+        Engine.OwnRefs = Header?.MyRefs; SetGroup();
         FillMissingSent();
         Rescore();
         Diagnostics.Trace(LogTopic.Contest, "Log", $"aperto {def.Id}, {Path.GetFileName(filePath)}: {Log.Count} QSO, {Qtcs.Count} QTC in {t.ElapsedMilliseconds} ms");
@@ -196,7 +196,8 @@ public sealed class ContestSession
     {
         // dati uguali ma non ancora sul disco (la scrittura di prima non è riuscita): si riprova
         if (ReadOnly || _headToWrite == null && Header != null && JsonSerializer.Serialize(Header) == JsonSerializer.Serialize(h)) return;
-        bool first = Header == null, rules = first || RulesOf(Header!) != RulesOf(h); Header = h.Clone(); SetGroup();
+        KeepRefs(h.MyRefs);
+        bool first = Header == null, rules = first || RulesOf(Header!) != RulesOf(h); Header = h.Clone(); Engine.OwnRefs = Header.MyRefs; SetGroup();
         if (rules) Rescore();   // categoria o sezione cambiano le ore che contano: anche nei log vecchi, aperti senza dati
         _headToWrite = new Rec { Op = "head", C = Def.Id, H = Header };
         if (!File.Exists(FilePath)) return;
@@ -205,7 +206,17 @@ public sealed class ContestSession
         if (first) try { File.SetLastWriteTimeUtc(FilePath, when); } catch (Exception) { }   // vecchio log solo aperto: resta la data dell'ultimo QSO
     }
 
-    static string RulesOf(ContestHeader h) => JsonSerializer.Serialize(new { h.Category, h.EdiSection, h.EdiSections, h.Group });
+    static string RulesOf(ContestHeader h) => JsonSerializer.Serialize(new { h.Category, h.EdiSection, h.EdiSections, h.Group, h.MyRefs });
+
+    /// <summary>Log «Attivazione»: cambiando parco i QSO già fatti tengono scritte le referenze di prima. Se erano vuote prendono quelle nuove.</summary>
+    void KeepRefs(string? now)
+    {
+        if (!Activation.Is(Def) || Header?.MyRefs is not { Length: > 0 } was || was == now) return;
+        var l = Log.Where(q => q.MyRefs == null).ToList(); if (l.Count == 0) return;
+        foreach (var q in l) q.MyRefs = was;
+        try { Append(l.Select(q => new Rec { Op = "upd", Q = q }).ToList()); }
+        catch { foreach (var q in l) q.MyRefs = null; throw; }
+    }
 
     /// <summary>Crea subito il file di un log nuovo, coi suoi dati.</summary>
     public static void Create(string file, string contestId, ContestHeader h)
@@ -402,7 +413,7 @@ public sealed class ContestSession
     /// <summary>Opzioni ADIF di questo log: nel log di stazione niente nome di contest né scambio.</summary>
     public YaContest.Core.Export.AdifOptions AdifOptions(string version) => new()
     {
-        ContestId = Def.Cabrillo, ProgramVersion = version, StationLog = Def.IsStationLog,
+        ContestId = Activation.Is(Def) ? "" : Def.Cabrillo, ProgramVersion = version, StationLog = Def.IsStationLog, OwnRefs = Activation.Is(Def) ? Header?.MyRefs : null,
         StationOf = Engine.Group is { } g ? q => (Engine.OperatorOf(q), g.LocatorOf(Engine.OperatorOf(q))) : null,
     };
 
@@ -423,7 +434,7 @@ public sealed class ContestSession
             add.Add(new Qso
             {
                 TimeUtc = q.TimeUtc, FreqKHz = q.FreqKHz, Band = q.Band, Mode = q.Mode, Call = q.Call, SentRst = q.SentRst, SentExch = q.SentRst, RcvdRst = rst,
-                RcvdExch = new[] { rst, "", "", loc }, Operator = q.Operator, Station = q.Station,
+                RcvdExch = new[] { rst, "", "", loc }, Operator = q.Operator, Station = q.Station, MyRefs = q.MyRefs,
                 Comment = YaContest.Core.Export.AdifReader.ContestNote(from.Def.Name, q.SentExch, string.Join(" ", q.RcvdExch), q.Comment),
             });
         }
@@ -500,6 +511,7 @@ public sealed class ContestSession
     {
         if (Refuse()) return q;
         q.Id = _nextId++;
+        if (!_remote && Activation.Is(Def) && Header?.MyRefs is { Length: > 0 } refs) q.MyRefs ??= refs;
         Log.Add(q); Meet(new[] { q });
         Append(new Rec { Op = "add", Q = q });
         Push(new("del", q.Id));

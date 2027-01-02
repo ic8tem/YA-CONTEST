@@ -11,7 +11,7 @@ VHF_ORDER = ["6", "4", "2", "1.25m", "70cm", "33cm", "23cm", "13cm", "9cm", "6cm
 VHF_LABEL = {"6": "50", "4": "70", "2": "144", "1.25m": "222", "70cm": "432", "33cm": "902", "23cm": "1,3G", "13cm": "2,3G",
              "9cm": "3,4G", "6cm": "5,7G", "3cm": "10G", "1.2cm": "24G", "6mm": "47G", "4mm": "76G", "2.5mm": "122G",
              "2mm": "134G", "1.2mm": "241G"}
-GENERIC = {"DX", "DXPEDITION", "STATION"}
+GENERIC = {"DX", "DXPEDITION", "STATION", "ATTIVAZIONE"}
 
 
 def cell(s):
@@ -79,7 +79,7 @@ head = "| Contest | Sponsor | Bande | Modi | Regolamento | Regole nel programma 
 out = [
     "# Contest supportati da YA-CONTEST", "",
     f"{len(hf_rows) + len(vu_rows)} contest: **{len(hf_rows)} HF** (anche quelli che hanno in più i 6 m o le VHF) e **{len(vu_rows)} VHF/UHF/microonde**. "
-    "Elenco generato da `tools/gen_contest_list.py` dai file in `data/contests/`; oltre ai contest ci sono i profili generici DX e DXpedition.", "",
+    "Elenco generato da `tools/gen_contest_list.py` dai file in `data/contests/`; oltre ai contest ci sono i profili generici DX, DXpedition e Attivazione (POTA, SOTA, WWFF, castelli).", "",
     "«Regolamento» porta al regolamento ufficiale usato per la definizione (l'anno è quello dell'edizione letta). "
     "«Regolamento completo» vuol dire che il programma conosce anche QSO ammessi, categorie, tempi, segmenti e invio del log "
     "(File › Verifica del regolamento); «da verificare» vuol dire che punti o moltiplicatori vanno confrontati col regolamento prima della gara.", "",

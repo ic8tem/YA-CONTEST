@@ -1000,7 +1000,7 @@ public sealed partial class MainWindow : Window
         var w = new MacroCheckWindow(_s, s.Def.Name, groups, MacroGroup(), _s.EsmAskMissing && IsLocatorContest(s.Def), (m, t) => Expand(t, "DL1ABC", 1, Rst(m), m), m => Expand("{EXCH}", "DL1ABC", 1, Rst(m), m));
         await w.ShowDialog(this);
         GuideMacrosSaved();
-        if (w.WantAll is { } g) { await new MacroDialog(_s, g, 1).ShowDialog<bool>(this); GuideMacrosSaved(); }
+        if (w.WantAll is { } g) { await new MacroDialog(_s, g, 1, from: w.Target).ShowDialog<bool>(this); GuideMacrosSaved(); }
         _call.Focus();
     }
 
@@ -1290,6 +1290,7 @@ public sealed partial class MainWindow : Window
     DispatcherTimer? _autoRotTimer;
     void RefreshRadio()
     {
+        FollowMessages();
         // il progressivo da inviare dipende dalla banda (VHF) e dal modo (RST): si aggiorna solo quando cambiano
         _meInfo.Text = _session == null ? "" : $"{_session.Me.Call} {_session.Me.Locator}".Trim().ToUpperInvariant();
         var sk = CurrentBand + "|" + _mode + "|" + (_session?.Log.Count ?? 0);
@@ -1302,7 +1303,7 @@ public sealed partial class MainWindow : Window
         ShowCat();
         _modeBtn.Content = _mode.ToString();
         _runBtn.Content = _run ? "RUN" : "S&P";
-        _wpmText.Text = $"{_s.CwWpm} WPM";
+        _wpmText.Text = $"{_s.WpmNow} WPM";
         if (_wpmBox.IsVisible != (_mode == Mode.CW)) { _wpmBox.IsVisible = _mode == Mode.CW; _fitStrip(); }
         _tuneBtn.IsEnabled = Services?.CanTune ?? true;
         // TUNE: conto alla rovescia sul pulsante mentre la portante è accesa
@@ -1416,19 +1417,21 @@ public sealed partial class MainWindow : Window
         _ = w.ShowDialog(this);
     }
 
-    void OpenMacros(int key, bool run = true) => _ = new MacroDialog(_s, key > 0 ? MacroGroup() : null, key, run).ShowDialog<bool>(this).ContinueWith(_ => Dispatcher.UIThread.Post(RefreshRadio));
+    void OpenMacros(int key, bool run = true, MessageSource from = MessageSource.General) => _ = new MacroDialog(_s, key > 0 ? MacroGroup() : null, key, run, from).ShowDialog<bool>(this).ContinueWith(_ => Dispatcher.UIThread.Post(RefreshRadio));
 
     /// <summary>Tasto destro su una macro: popup di quella sola macro, nella serie in uso; «Tutte le macro…» apre la finestra completa.</summary>
     async void OpenMacroPopup(int key)
     {
         bool run = _run || key > 12;   // i messaggi dei QTC sono una serie sola
+        var from = SourceOf(key, run);   // si apre la serie da cui viene il messaggio
         while (true)
         {
-            var p = new MacroPopup(_s, MacroGroup(), key, run);
+            var p = new MacroPopup(_s, MacroGroup(), key, run, from);
             await p.ShowDialog(this);
             RefreshRadio();
+            if (p.WantFrom is { } other) { from = other; continue; }
             if (p.WantRun) { run = true; continue; }
-            if (p.WantAll) OpenMacros(key, run);
+            if (p.WantAll) OpenMacros(key, run, from);
             return;
         }
     }
@@ -2253,7 +2256,7 @@ public sealed partial class MainWindow : Window
                 var d = new TextPromptDialog("Operatore", "Nominativo dell'operatore che inizia adesso (vuoto = quello della stazione):", _s.CurrentOperator);
                 _ = d.ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() =>
                 {
-                    if (d.Result != null) { _s.CurrentOperator = d.Result.ToUpperInvariant(); _s.Save(); Toast("Operatore: " + (_s.CurrentOperator.Length > 0 ? _s.CurrentOperator : _s.Station.Call)); }
+                    if (d.Result != null) { _s.CurrentOperator = d.Result.ToUpperInvariant(); _s.Save(); Toast("Operatore: " + (_s.CurrentOperator.Length > 0 ? _s.CurrentOperator : _s.Station.Call) + ProfileNote()); RefreshRadio(); }
                     _call.Focus();
                 }));
                 return true;

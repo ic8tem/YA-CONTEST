@@ -24,6 +24,11 @@ public sealed partial class MainWindow
             Diagnostics.Write("Impostazioni: " + bad, null);
             await new NoticeDialog("Impostazioni non lette", bad).ShowDialog(this);
         }
+        if (Settings.MessagesProblem() is { } lost)
+        {
+            Diagnostics.Write("Messaggi: " + lost, null);
+            await new NoticeDialog("Messaggi non letti", lost).ShowDialog(this);
+        }
         if (gone) { if (await AskMissingLog()) StageAtStart(); }
         else if (_s.MissingLog.Length > 0 && File.Exists(_s.MissingLog)) await LogIsBack();
     }

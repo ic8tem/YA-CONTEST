@@ -3,12 +3,12 @@ using System.Text.Json;
 using YaContest.Core.Data;
 using YaContest.Core.Model;
 using MacroActions = YaContest.Core.Contest.MacroActions;
-using MacroSeries = YaContest.Core.Contest.MacroSeries;
+using VoiceMessage = YaContest.Core.Contest.VoiceMessage;
 
 namespace YaContest.App;
 
 /// <summary>Un unico profilo di configurazione, salvato in JSON ed esportabile.</summary>
-public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
+public sealed partial class Settings : YaContest.Panadapter.IPanadapterSettings
 {
     public static string ConfigDir
     {
@@ -537,12 +537,7 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     // Messaggi vocali: "F1" → percorso WAV, etichetta, testo
     public Dictionary<string, VoiceMessage> Voice { get; set; } = new();
 
-    // serie S&P facoltativa: «SP.CW.F2», «SP.RTTY.F2», «SP.F2»; un tasto vuoto è quello di RUN
-    /// <summary>Macro CW o RTTY in uso.</summary>
-    public string MacroFor(string group, int k, bool run) => Macros.GetValueOrDefault(MacroSeries.Key($"{group}.F{k}", run, x => !string.IsNullOrWhiteSpace(Macros.GetValueOrDefault(x)))) ?? "";
-    /// <summary>Numero del tasto vocale in uso (oltre 100 = versione S&amp;P), per <see cref="VoiceFor"/> e PlayVoice.</summary>
-    public int VoiceKey(int k, bool run) => !run && VoiceFor(k + MacroSeries.SpVoice) is { IsEmpty: false } ? k + MacroSeries.SpVoice : k;
-    public VoiceMessage? VoiceFor(int k) => Voice.GetValueOrDefault(MacroSeries.VoiceName(k));
+    // quale si usa, con le serie dei contest e i profili degli operatori: Settings.Messages.cs
     // Fonia come in WavPTT: volume logaritmico 0..100 (1000^(v/100)), filtro, compressore, ritardo PTT → voce
     public int VoiceVolume { get; set; } = 1;          // ×1: il file così com'è
     public int VoiceFilter { get; set; } = 1;          // 0 nessuno, 1 = 300–2700, 2 = 500–2400, 3 = 500–2100 Hz
@@ -592,7 +587,7 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     }
 
     /// <summary>Il salvataggio non riesce; arriva da un altro thread, una volta sola finché non riprende.</summary>
-    public static event Action<Exception>? SaveFailed { add => Disk.Failed += value; remove => Disk.Failed -= value; }
+    public static event Action<Exception>? SaveFailed { add { Disk.Failed += value; MsgDisk.Failed += value; } remove { Disk.Failed -= value; MsgDisk.Failed -= value; } }
 
     /// <summary>Intestazione del log e categoria di ogni contest (chiave = id del contest): cambiano da un contest all'altro.</summary>
     public Dictionary<string, ContestHeader> ContestHeaders { get; set; } = new();
@@ -659,6 +654,7 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
         try
         {
             if (ReadOnly) return;
+            SaveMessages(wait);
             var text = JsonSerializer.Serialize(this, Opts);
             if (!wait) Disk.Save(text);
             else if (Disk.SaveNow(text) is { } ex) Diagnostics.Write("Salvataggio impostazioni", ex);
@@ -740,16 +736,4 @@ public sealed class OperatorQrz
 {
     public string Call { get; set; } = "";
     public string LogbookKey { get; set; } = "";
-}
-
-public sealed class VoiceMessage
-{
-    public string Label { get; set; } = "";
-    public string Text { get; set; } = "";
-    public string WavPath { get; set; } = "";
-    /// <summary>Se vero, il messaggio è composto con la voce registrata lettera per lettera (es. il nominativo).</summary>
-    public bool Composed { get; set; }
-    /// <summary>Niente da mandare né da registrare: in S&amp;P vale il messaggio di RUN.</summary>
-    [System.Text.Json.Serialization.JsonIgnore]
-    public bool IsEmpty => WavPath.Trim().Length == 0 && Text.Trim().Length == 0 && !Composed;
 }

@@ -30,6 +30,9 @@ public sealed partial class AppServices
         }
     }
 
+    /// <summary>Un messaggio è in aria o in coda (non il microfono col pedale): i messaggi e la velocità di un altro operatore aspettano la fine.</summary>
+    public bool SendingMessage { get { try { return _txOn || _cwKbd || _cw?.IsSending == true || _fsk?.IsSending == true; } catch { return false; } } }
+
     long _ownTxAt = long.MinValue / 2;   // ultima volta che trasmetteva il programma
 
     /// <summary>

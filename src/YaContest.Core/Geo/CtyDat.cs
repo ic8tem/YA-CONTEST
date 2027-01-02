@@ -26,16 +26,25 @@ public sealed class CtyDat
 {
     /// <summary>Eccezioni dell'operatore («questo nominativo è di…»): valgono prima di cty.dat.</summary>
     public CallExceptions? Exceptions { get; set; }
-    readonly Dictionary<string, (CtyEntity E, int? Cq, int? Itu, string? Cont, double? Lat, double? Lon)> _prefix = new(StringComparer.OrdinalIgnoreCase);
-    readonly Dictionary<string, (CtyEntity E, int? Cq, int? Itu, string? Cont, double? Lat, double? Lon)> _exact = new(StringComparer.OrdinalIgnoreCase);
-    int _maxLen;
-    public List<CtyEntity> Entities { get; } = new();
+    /// <summary>Il contenuto del file: dopo la lettura non cambia, si sostituisce tutto insieme. Lo leggono anche altri thread.</summary>
+    sealed class Table
+    {
+        public readonly Dictionary<string, (CtyEntity E, int? Cq, int? Itu, string? Cont, double? Lat, double? Lon)> Prefix = new(StringComparer.OrdinalIgnoreCase), Exact = new(StringComparer.OrdinalIgnoreCase);
+        public int MaxLen;
+        public readonly List<CtyEntity> Entities = new();
+    }
+    volatile Table _t = new();
+    public List<CtyEntity> Entities => _t.Entities;
+
+    /// <summary>Prende i paesi di un cty.dat più nuovo. Chi usa già questo elenco (il log aperto, le altre finestre) vede subito quelli nuovi, senza
+    /// riaprire niente; le eccezioni dell'operatore restano.</summary>
+    public void TakeFrom(CtyDat newer) => _t = newer._t;
 
     public static CtyDat Load(string path) => Parse(File.ReadAllText(path));
 
     public static CtyDat Parse(string text)
     {
-        var cty = new CtyDat();
+        var cty = new CtyDat(); var t = cty._t;
         var records = text.Split(';');
         foreach (var rec in records)
         {
@@ -53,7 +62,7 @@ public sealed class CtyDat
                 Lon = -Num(parts[5]),
                 Prefix = parts[7].Trim(),
             };
-            cty.Entities.Add(ent);
+            t.Entities.Add(ent);
             var aliases = string.Join(":", parts.Skip(8)).Replace("\r", "").Replace("\n", "");
             foreach (var raw in aliases.Split(','))
             {
@@ -64,14 +73,14 @@ public sealed class CtyDat
                 int? zcq = null, zitu = null; string? cont = null; double? lat = null, lon = null;
                 string core = ParseOverrides(a, ref zcq, ref zitu, ref cont, ref lat, ref lon);
                 var v = (ent, zcq, zitu, cont, lat, lon);
-                if (exact) cty._exact[core] = v;
-                else { cty._prefix[core] = v; cty._maxLen = Math.Max(cty._maxLen, core.Length); }
+                if (exact) t.Exact[core] = v;
+                else { t.Prefix[core] = v; t.MaxLen = Math.Max(t.MaxLen, core.Length); }
             }
             // il prefisso principale vale anch'esso come alias
             if (!ent.IsWaeOnly || true)
             {
                 var mp = ent.MainPrefix;
-                if (!cty._prefix.ContainsKey(mp)) { cty._prefix[mp] = (ent, null, null, null, null, null); cty._maxLen = Math.Max(cty._maxLen, mp.Length); }
+                if (!t.Prefix.ContainsKey(mp)) { t.Prefix[mp] = (ent, null, null, null, null, null); t.MaxLen = Math.Max(t.MaxLen, mp.Length); }
             }
         }
         return cty;
@@ -112,25 +121,25 @@ public sealed class CtyDat
     public CtyMatch? Lookup(string call)
     {
         if (string.IsNullOrWhiteSpace(call)) return null;
-        call = call.Trim().ToUpperInvariant();
-        if (Exceptions?.For(call) is { } mine && Entities.FirstOrDefault(e => e.MainPrefix.Equals(mine.Prefix, StringComparison.OrdinalIgnoreCase)) is { } ent)
+        call = call.Trim().ToUpperInvariant(); var t = _t;
+        if (Exceptions?.For(call) is { } mine && t.Entities.FirstOrDefault(e => e.MainPrefix.Equals(mine.Prefix, StringComparison.OrdinalIgnoreCase)) is { } ent)
         {
             // stesso paese di cty.dat: le zone non scritte restano quelle del nominativo (W6 zona 3), altrimenti quelle del paese nuovo
-            var m = LookupFile(call) is { } f && f.Entity == ent ? f : Make((ent, null, null, null, null, null));
+            var m = LookupFile(t, call) is { } f && f.Entity == ent ? f : Make((ent, null, null, null, null, null));
             return m with { CqZone = mine.CqZone ?? m.CqZone, ItuZone = mine.ItuZone ?? m.ItuZone, MyCq = mine.CqZone != null, MyItu = mine.ItuZone != null };
         }
-        return LookupFile(call);
+        return LookupFile(t, call);
     }
 
-    CtyMatch? LookupFile(string call)
+    static CtyMatch? LookupFile(Table t, string call)
     {
-        if (_exact.TryGetValue(call, out var ex)) return Make(ex);
+        if (t.Exact.TryGetValue(call, out var ex)) return Make(ex);
         string key = EffectiveCall(call);
-        if (_exact.TryGetValue(key, out ex)) return Make(ex);
+        if (t.Exact.TryGetValue(key, out ex)) return Make(ex);
         // KG4 è Guantanamo solo con due lettere dopo il numero (KG4AB) o come prefisso portatile (W1AW/KG4): KG4W e KG4ABC sono USA
         if (key.Length > 3 && key.Length != 5 && key.StartsWith("KG4", StringComparison.Ordinal)) key = "K4" + key[3..];
-        for (int len = Math.Min(_maxLen, key.Length); len > 0; len--)
-            if (_prefix.TryGetValue(key[..len], out var v)) return Make(v);
+        for (int len = Math.Min(t.MaxLen, key.Length); len > 0; len--)
+            if (t.Prefix.TryGetValue(key[..len], out var v)) return Make(v);
         return null;
     }
 

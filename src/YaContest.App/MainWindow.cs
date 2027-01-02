@@ -212,11 +212,16 @@ public sealed partial class MainWindow : Window
     public QtcPanel Qtc => _qtc;
     public MapPanel Map => _map;
 
-    /// <summary>Rilegge cty.dat (dopo un aggiornamento) e riapre il contest per ricalcolare paesi e punti.</summary>
+    /// <summary>È arrivato un cty.dat nuovo, anche in gara: paesi e punti si ricalcolano nel log aperto, che non si riapre. Restano l'Annulla, la
+    /// rete fra le postazioni, il QSO che aspetta la trasmissione e ciò che si sta scrivendo.</summary>
     public void ReloadCty()
     {
-        LoadData();
-        if (_session != null) OpenContest(_session.Def.Id, _session.FilePath);
+        if (_cty is not { } cty) { LoadData(); if (_session is { } s) OpenContest(s.Def.Id, s.FilePath); return; }   // prima non ce n'era nessuno
+        try { cty.TakeFrom(CtyDat.Load(Path.Combine(Settings.ConfigDir, "cty.dat"))); }
+        catch (Exception ex) { Diagnostics.Write("cty.dat", ex); return; }
+        _session?.Rescore();
+        Services?.CountriesChanged();
+        RefreshAll();
     }
 
     public void AddDefinition(ContestDefinition d)

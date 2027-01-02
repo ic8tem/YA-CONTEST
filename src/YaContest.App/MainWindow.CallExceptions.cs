@@ -52,7 +52,7 @@ public sealed partial class MainWindow
 public sealed partial class AppServices
 {
     /// <summary>Un nominativo ha cambiato paese: proposte e stato degli spot si rifanno.</summary>
-    public void CountriesChanged() { InvalidateSpotHints(); BandmapFiltersChanged(); }
+    public void CountriesChanged() { ResetLocCountries(); InvalidateSpotHints(); BandmapFiltersChanged(); }
 }
 
 /// <summary>Scelta del paese di un nominativo, con le zone facoltative.</summary>

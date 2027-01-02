@@ -135,7 +135,7 @@ public sealed partial class MainWindow : Window
         t.Tick += (_, _) => { var bs = Services?.BandSessionText() ?? ""; _clock.Text = (bs.Length > 0 ? bs + "   " : "") + DateTime.UtcNow.ToString("HH:mm:ss") + " UTC"; NoteManualTx(); TimesTick(); Services?.Tick(); };
         t.Start();
         SizeChanged += (_, e) => ApplyLayout(e.NewSize.Width);
-        Opened += (_, _) =>
+        Opened += async (_, _) =>
         {
             // su schermi piccoli la finestra non deve uscire dallo schermo
             // (non con la finestra ingrandita: Windows la tiene di proposito 8 px oltre i bordi; spostarla scopre una striscia di desktop)
@@ -155,19 +155,21 @@ public sealed partial class MainWindow : Window
             }
             if (Environment.GetEnvironmentVariable("YA_FULLSCREEN_TEST") == "1" && Screens.ScreenFromWindow(this) is { } ts)
             { var wa = ts.WorkingArea.Size.ToSize(ts.Scaling); Width = wa.Width; Height = wa.Height; Position = new PixelPoint(0, 0); }
-            if (OpenContest(_s.LastContest, _s.LastLogFile)) StageAtStart();
+            bool gone = LastLogGone();   // il log dell'ultima volta non si trova: se ne parla appena la finestra è pronta
+            if (!gone && OpenContest(_s.LastContest, _s.LastLogFile)) StageAtStart();
             ApplyLayout(Bounds.Width);
             Services = new AppServices(this, _s);
             Services.TxFinished += OnTxFinished;
             _station.Attach(Services);
             Services.Start();
+            using (HoldNotices()) await AskAtStart(gone);
             void NoCall() { if (string.IsNullOrWhiteSpace(_s.Station.Call)) _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(HeaderChanged)); }
             if (!GuideAtStart(NoCall)) NoCall();
             _call.Focus();
             RemindLogs();
             OpenKeptPanadapter();
         };
-        Closing += (_, e) => { Services?.RunPendingUpdate(false, UpdateHold(e)); Services?.Dispose(); _s.Save(); ReleaseLog(); };   // l'aggiornamento scaricato parte dopo la chiusura
+        Closing += (_, e) => { if (!MayClose(e)) return; Services?.RunPendingUpdate(false, UpdateHold(e)); Services?.Dispose(); if (_session?.Log.Count > 0) _s.LastLogSeen = true; _s.SaveNow(); ReleaseLog(); };   // l'aggiornamento scaricato parte dopo la chiusura
     }
 
     public AppServices? Services { get; private set; }
@@ -210,11 +212,16 @@ public sealed partial class MainWindow : Window
     public QtcPanel Qtc => _qtc;
     public MapPanel Map => _map;
 
-    /// <summary>Rilegge cty.dat (dopo un aggiornamento) e riapre il contest per ricalcolare paesi e punti.</summary>
+    /// <summary>È arrivato un cty.dat nuovo, anche in gara: paesi e punti si ricalcolano nel log aperto, che non si riapre. Restano l'Annulla, la
+    /// rete fra le postazioni, il QSO che aspetta la trasmissione e ciò che si sta scrivendo.</summary>
     public void ReloadCty()
     {
-        LoadData();
-        if (_session != null) OpenContest(_session.Def.Id, _session.FilePath);
+        if (_cty is not { } cty) { LoadData(); if (_session is { } s) OpenContest(s.Def.Id, s.FilePath); return; }   // prima non ce n'era nessuno
+        try { cty.TakeFrom(CtyDat.Load(Path.Combine(Settings.ConfigDir, "cty.dat"))); }
+        catch (Exception ex) { Diagnostics.Write("cty.dat", ex); return; }
+        _session?.Rescore();
+        Services?.CountriesChanged();
+        RefreshAll();
     }
 
     public void AddDefinition(ContestDefinition d)
@@ -924,7 +931,7 @@ public sealed partial class MainWindow : Window
         _session.Changed += () => Dispatcher.UIThread.Post(RefreshAll);
         // OPON vale per il log in cui è stato scritto: in un altro si ricomincia dal nominativo della stazione
         if (_s.CurrentOperator.Length > 0 && ContestStages.OtherLog(_s.LastLogFile, file)) { Toast($"Log cambiato: l'operatore non è più {_s.CurrentOperator} (OPON per indicarne uno)"); _s.CurrentOperator = ""; }
-        _s.LastContest = def.Id; _s.LastLogFile = file; _s.Save();
+        _s.LastContest = def.Id; _s.LastLogFile = file; _s.LastLogSeen = File.Exists(file); _s.Save();
         if (!def.Modes.Contains(ModeGroup(_mode)) && def.Modes.Count > 0) _mode = ParseMode(def.Modes[0]);
         if (def.Bands.Count > 0 && !def.Bands.Contains(CurrentBand) && Band.FromName(StationBands.First(def.Bands, ChosenBands)!) is { } nb)
         {
@@ -1006,7 +1013,7 @@ public sealed partial class MainWindow : Window
     /// <summary>I dati di base sono cambiati dalle impostazioni: si scrivono nel log aperto, che si riapre (e cambia nome con loro).</summary>
     void HeaderChanged()
     {
-        if (_session is not { } s) { OpenContest(_s.LastContest, _s.LastLogFile); return; }
+        if (_session is not { } s) { if (LastLogGone()) _ = AskMissingLog(); else OpenContest(_s.LastContest, _s.LastLogFile); return; }
         var file = s.FilePath;
         if (s.ReadOnly) { if (OpenContest(s.Def.Id, file)) Refused(); return; }   // i dati scritti nel log non si possono cambiare da qui
         if (!s.Def.IsStationLog)
@@ -1078,7 +1085,11 @@ public sealed partial class MainWindow : Window
     {
         var files = await StorageProvider.OpenFilePickerAsync(new Avalonia.Platform.Storage.FilePickerOpenOptions { Title = Lang.T("Apri log YA-CONTEST"), SuggestedStartLocation = await StorageProvider.TryGetFolderFromPathAsync(Settings.LogDir), FileTypeFilter = new[] { new Avalonia.Platform.Storage.FilePickerFileType("Log YA-CONTEST") { Patterns = new[] { "*.yalog" } } } });
         var f = files.FirstOrDefault()?.TryGetLocalPath();
-        if (f == null) return;
+        if (f != null) OpenLog(f);
+    }
+
+    void OpenLog(string f)
+    {
         var ids = _defs.Select(d => d.Id).ToList();
         var id = ContestSession.ReadHeader(f) is { } h && ids.Contains(h.Contest) ? h.Contest : LogNames.ContestOf(f, ids);
         if (id == null) { Toast($"{Path.GetFileName(f)}: non riconosco di quale contest è questo log"); return; }

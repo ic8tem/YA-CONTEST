@@ -86,6 +86,16 @@ public static class LogCompare
     {
         var name = mult.StartsWith("Extra ", StringComparison.Ordinal) ? "" : mult;
         var r = def.Mults.Where(m => name.StartsWith((m.Label.Length > 0 ? m.Label : m.Id) + " ", StringComparison.Ordinal)).OrderByDescending(m => m.Label.Length).FirstOrDefault();
-        return r?.Per switch { "band" => q.Band, "bandmode" => q.Band + " " + RateStats.ModeKey(q.Mode), "mode" => RateStats.ModeKey(q.Mode), _ => "" };
+        return r?.Per switch { "band" => q.Band, "bandmode" => q.Band + " " + ModeName(def, q.Mode), "mode" => ModeName(def, q.Mode), _ => "" };
+    }
+
+    /// <summary>I modi come li conta il punteggio: fonia, CW e i digitali tutti insieme (chi l'ha fatto in PSK non l'ha perso in RTTY). Se il contest ha
+    /// un digitale solo si scrive quello.</summary>
+    static string ModeName(ContestDefinition def, Mode m)
+    {
+        var g = ScoringEngine.ModeGroup(m);
+        if (g != "DIG") return ScoringEngine.ModeGroupName(g);
+        var digital = def.Modes.Where(x => x.ToUpperInvariant() is not ("CW" or "SSB" or "PH" or "FM" or "AM")).ToList();
+        return digital.Count == 1 ? digital[0].ToUpperInvariant() : ScoringEngine.ModeGroupName(g);
     }
 }

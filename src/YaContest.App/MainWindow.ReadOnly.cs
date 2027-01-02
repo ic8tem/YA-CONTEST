@@ -31,6 +31,7 @@ public sealed partial class MainWindow
     {
         if (!ReferenceEquals(taken, _logLock)) { ReleaseLog(); _logLock = taken; }
         if (_session is not { } s) return;
+        _s.ReadOnly = s.ReadOnly;
         if (_roBanner != null) _roBanner.IsVisible = s.ReadOnly;
         if (!s.ReadOnly) return;
         s.WriteRefused += () => Dispatcher.UIThread.Post(() => Refused());   // dopo il messaggio di chi credeva di aver scritto
@@ -38,7 +39,8 @@ public sealed partial class MainWindow
             Dispatcher.UIThread.Post(() => _ = new NoticeDialog("Log già aperto",
                 $"Il log {Path.GetFileName(s.FilePath)} è già aperto in un'altra copia di YA-CONTEST, su questo PC o su un altro della rete.\n\n"
                 + "Qui si apre in sola lettura: puoi guardarlo ed esportarlo, ma non registrare, modificare o cancellare QSO. Così i progressivi non si ripetono e non si perde niente.\n\n"
-                + "Per scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.").ShowDialog(this));
+                + "Per scrivere da qui chiudi l'altra copia e premi «Rileggi il log» nella striscia rossa in alto.\n\n"
+                + "Anche le impostazioni cambiate da qui non si salvano.").ShowDialog(this));
     }
 
     void ReleaseLog() { _logLock?.Dispose(); _logLock = null; }

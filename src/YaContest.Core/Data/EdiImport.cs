@@ -15,6 +15,8 @@ public sealed class EdiImport
     public string Contest { get; init; } = "";
     public string Band { get; init; } = "";
     public List<Qso> New { get; init; } = new();
+    /// <summary>Tutti i QSO del file, anche quelli già nel log.</summary>
+    public List<Qso> All { get; init; } = new();
     public int Present { get; init; }
     /// <summary>Righe ERROR: senza nominativo non si possono unire.</summary>
     public int Errors { get; init; }
@@ -41,7 +43,7 @@ public sealed class EdiImport
         foreach (var q in all) { Fit(his, q); if (own) q.Operator = f.Call.ToUpperInvariant(); else if (ops.Count == 1) q.Operator = ops[0]; }
         bool isNew = own && !(engine.Group?.Calls ?? new[] { owner }).Contains(f.Call, StringComparer.OrdinalIgnoreCase);
         var add = NotNear(def, log, all, own ? q => q.Operator.Length > 0 ? q.Operator : owner : null);
-        var r = new EdiImport { Call = f.Call, Contest = f.ContestName, Band = all.FirstOrDefault()?.Band ?? "", New = add, Present = all.Count - add.Count, Errors = f.Qsos.Count - all.Count, NewOperator = isNew ? f.Call.ToUpperInvariant() : "", Locator = Six(f.Me.Locator).ToUpperInvariant() };
+        var r = new EdiImport { Call = f.Call, Contest = f.ContestName, Band = all.FirstOrDefault()?.Band ?? "", New = add, All = all, Present = all.Count - add.Count, Errors = f.Qsos.Count - all.Count, NewOperator = isNew ? f.Call.ToUpperInvariant() : "", Locator = Six(f.Me.Locator).ToUpperInvariant() };
         r.Warnings.AddRange(f.Errors);
         if (all.Count == 0) { r.Warnings.Add("Nel file non c'è nessun QSO."); return r; }
         if (own) { if (isNew) r.Warnings.Add($"Il file è di «{f.Call}», che in questo log non c'è: entra come un altro operatore, coi suoi QSO e i suoi punti."); }
@@ -50,12 +52,19 @@ public sealed class EdiImport
         if (!def.IsStationLog)
         {
             if (!SameName(f.ContestName, def)) r.Warnings.Add($"Il file è del contest «{(f.ContestName.Length > 0 ? f.ContestName : "senza nome")}», questo log è di «{def.Name}».");
-            if (def.Bands.Count > 0 && all.Where(q => q.Band.Length > 0 && !def.Bands.Contains(q.Band, StringComparer.OrdinalIgnoreCase)).Select(q => q.Band).Distinct().ToList() is { Count: > 0 } b) r.Warnings.Add($"Questo contest non si fa su {string.Join(", ", b.Select(EdiWriter.PBandName))}.");
-            // la gara del log aperto, o quella del file se il log è vuoto: fuori di lì i QSO non sono di questa edizione
-            int outside = all.Count(q => ContestPeriod.ForQso(def, category, log, q, startOverrideUtc) is { } p && (q.TimeUtc < p.Start || q.TimeUtc >= p.End));
-            if (outside > 0) r.Warnings.Add($"{outside} QSO su {all.Count} sono fuori dall'orario della gara ({all.Min(q => q.TimeUtc):dd/MM/yyyy HH:mm}–{all.Max(q => q.TimeUtc):dd/MM/yyyy HH:mm} UTC).");
         }
+        CheckPlace(r.Warnings, def, category, log, all, startOverrideUtc);
         return r;
+    }
+
+    /// <summary>Bande che il contest non ha e QSO fuori dall'orario della gara, per ogni tipo di file.</summary>
+    internal static void CheckPlace(List<string> warnings, ContestDefinition def, string category, IReadOnlyList<Qso> log, List<Qso> all, DateTime? startOverrideUtc)
+    {
+        if (def.IsStationLog) return;
+        if (def.Bands.Count > 0 && all.Where(q => q.Band.Length > 0 && !def.Bands.Contains(q.Band, StringComparer.OrdinalIgnoreCase)).Select(q => q.Band).Distinct().ToList() is { Count: > 0 } b) warnings.Add($"Questo contest non si fa su {string.Join(", ", b.Select(EdiWriter.PBandName))}.");
+        // la gara del log aperto, o quella del file se il log è vuoto: fuori di lì i QSO non sono di questa edizione
+        int outside = all.Count(q => ContestPeriod.ForQso(def, category, log, q, startOverrideUtc) is { } p && (q.TimeUtc < p.Start || q.TimeUtc >= p.End));
+        if (outside > 0) warnings.Add($"{outside} QSO su {all.Count} sono fuori dall'orario della gara ({all.Min(q => q.TimeUtc):dd/MM/yyyy HH:mm}–{all.Max(q => q.TimeUtc):dd/MM/yyyy HH:mm} UTC).");
     }
 
     static string Six(string l) => l.Length > 6 ? l[..6] : l;

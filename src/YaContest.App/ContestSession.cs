@@ -30,7 +30,7 @@ public sealed class ContestSession
     public void MovedTo(string file) => FilePath = file;
     public ScoreResult Score { get; private set; } = new();
     /// <summary>Un passo dell'annulla: cosa fare, su quale QSO o QTC, com'era prima. Ids: i QTC di una serie salvata insieme.</summary>
-    sealed record Step(string Op, long Id, string Json = "") { public List<long> Ids { get; } = new(); }
+    sealed record Step(string Op, long Id, string Json = "") { public List<long> Ids { get; } = new(); public List<long> Qtcs { get; } = new(); }   // Qtcs: entrati con un'importazione
     readonly List<Step> _undo = new();
     bool _remote;
     long _nextId = 1, _nextQtcId = 1;
@@ -487,7 +487,10 @@ public sealed class ContestSession
     }
 
     /// <summary>Aggiunge molti QSO (importazione) scrivendo il diario e ricalcolando il punteggio una volta sola.</summary>
-    public void AddRange(IEnumerable<Qso> qsos)
+    public void AddRange(IEnumerable<Qso> qsos) => Import(qsos, Array.Empty<Qtc>());
+
+    /// <summary>Importazione: QSO e QTC entrano insieme, e un solo Annulla li toglie tutti.</summary>
+    public void Import(IEnumerable<Qso> qsos, IEnumerable<Qtc> qtcs)
     {
         if (Refuse()) return;
         var recs = new List<Rec>();
@@ -499,6 +502,7 @@ public sealed class ContestSession
             recs.Add(new Rec { Op = "add", Q = q });
         }
         Meet(recs.Select(r => r.Q!).ToList());
+        foreach (var t in qtcs) { t.Id = _nextQtcId++; t.QsoId = 0; Qtcs.Add(t); step.Qtcs.Add(t.Id); recs.Add(new Rec { Op = "qtc", T = t }); }
         Append(recs);
         if (recs.Count > 0) Push(step);   // un'importazione si annulla tutta insieme
         Rescore();
@@ -541,17 +545,6 @@ public sealed class ContestSession
         RescoreAppended();
     }
 
-    /// <summary>Aggiunge molti QTC (importazione) scrivendo il diario e ricalcolando una volta sola.</summary>
-    public void AddQtcs(IEnumerable<Qtc> list)
-    {
-        if (Refuse()) return;
-        var recs = new List<Rec>();
-        foreach (var t in list) { t.Id = _nextQtcId++; t.QsoId = 0; Qtcs.Add(t); recs.Add(new Rec { Op = "qtc", T = t }); }
-        if (recs.Count == 0) return;
-        Append(recs);
-        Rescore();
-    }
-
     void ReplaceQtc(int i, Qtc t)
     {
         Qtcs[i] = t;
@@ -574,7 +567,7 @@ public sealed class ContestSession
         var t = Qtcs.FirstOrDefault(x => x.Id == id); if (t == null) return;
         if (_remote)
         {
-            foreach (var s in _undo) s.Ids.Remove(id);
+            foreach (var s in _undo) (s.Op == "delmany" ? s.Qtcs : s.Ids).Remove(id);
             _undo.RemoveAll(s => s.Op == "qtcdel" && s.Ids.Count == 0 || s.Op is "qtcupd" or "qtcadd" && s.Id == id);
         }
         Push(new("qtcadd", id, JsonSerializer.Serialize(t, J)));
@@ -653,8 +646,10 @@ public sealed class ContestSession
         {
             case "delmany":
                 var ids = step.Ids.ToHashSet(); UndoneMany = Log.Where(x => ids.Contains(x.Id)).ToList();
-                Log.RemoveAll(x => ids.Contains(x.Id)); Append(UndoneMany.Select(x => new Rec { Op = "del", Id = x.Id }).ToList());
-                LastUndo = $"importazione di {UndoneMany.Count} QSO"; break;
+                var goneT = Qtcs.Where(x => step.Qtcs.Contains(x.Id)).ToList(); Qtcs.RemoveAll(goneT.Contains);
+                Log.RemoveAll(x => ids.Contains(x.Id));
+                Append(UndoneMany.Select(x => new Rec { Op = "del", Id = x.Id }).Concat(goneT.Select(x => new Rec { Op = "qtcdel", Id = x.Id })).ToList());
+                LastUndo = $"importazione di {UndoneMany.Count} QSO" + (goneT.Count > 0 ? $" e {goneT.Count} QTC" : ""); break;
             case "del":
                 if (Log.FirstOrDefault(x => x.Id == sid) is { } gone) { Log.Remove(gone); Undone = (true, gone); }
                 Append(new Rec { Op = "del", Id = sid }); LastUndo = "inserimento di " + (Undone?.Q.Call ?? "QSO"); break;
@@ -717,12 +712,17 @@ public sealed class ContestSession
     public bool SerialPerBand => Def.IsSerialPerBandIn(Header?.Category);
 
     /// <summary>Prima di svuotare il log: una copia accanto all'originale, riletta per contare che i QSO ci siano tutti. Eccezione se non riesce.</summary>
-    public string CopyBeforeClear()
+    public string CopyBeforeClear() => CheckedCopy("svuotato");
+
+    /// <summary>Prima di un'importazione: la stessa copia; vuoto se il log non ha ancora niente. Eccezione se non riesce.</summary>
+    public string CopyBeforeImport() => Log.Count + Qtcs.Count == 0 ? "" : CheckedCopy("prima-importazione");
+
+    string CheckedCopy(string tag)
     {
         var dir = Path.GetDirectoryName(Path.GetFullPath(FilePath))!;
         // senza il file del multi-operatore: riaprendola i QSO devono tornare, non sparire di nuovo perché in rete risultano cancellati
-        LogBackup.Copy(FilePath, dir, "svuotato", DateTime.UtcNow, share: false);
-        var copy = LogBackup.Copies(FilePath, dir, "svuotato").FirstOrDefault() ?? throw new IOException("il log non è su disco");
+        LogBackup.Copy(FilePath, dir, tag, DateTime.UtcNow, share: false);
+        var copy = LogBackup.Copies(FilePath, dir, tag).FirstOrDefault() ?? throw new IOException("il log non è su disco");
         var c = new ContestSession(Def, Me, null, copy, readOnly: true);
         if (c.Log.Count != Log.Count) throw new IOException($"nella copia ci sono {c.Log.Count} QSO su {Log.Count}");
         return c.Qtcs.Count == Qtcs.Count ? copy : throw new IOException($"nella copia ci sono {c.Qtcs.Count} QTC su {Qtcs.Count}");

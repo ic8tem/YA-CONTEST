@@ -75,6 +75,9 @@ public sealed class PeerLog
     /// <summary>Quante volte è cambiata la postazione principale di questo log: serve a capire quale di due è quella buona.</summary>
     public long Term { get; set; }
 
+    /// <summary>La postazione che manda i QTC di questo log (<see cref="QtcTurn"/>); vuoto = non ancora scelta. Si salva: chi diventa principale la sa già.</summary>
+    public string QtcSender { get; set; } = "";
+
     /// <summary>Uguale nelle postazioni che si sono già scambiate i QSO: chi si ricollega non viene più controllato (<see cref="LogCheck"/>).</summary>
     public string LogId { get; set; } = Guid.NewGuid().ToString("N");
 
@@ -270,6 +273,7 @@ public sealed class PeerLog
         public Dictionary<string, long>? QtcLocal { get; set; }
         public long Term { get; set; }
         public string? LogId { get; set; }
+        public string? QtcSender { get; set; }
         public List<string>? Pending { get; set; }
     }
 
@@ -281,7 +285,7 @@ public sealed class PeerLog
     void SaveNow(string path)
     {
         FileImage img;
-        lock (_lock) img = new FileImage { Station = Station, Term = Term, LogId = LogId, Records = _byGid.Values.Select(r => r.Clone()).ToList(), Local = new(_localOfGid), Pending = _pending.Count > 0 ? _pending.ToList() : null };
+        lock (_lock) img = new FileImage { Station = Station, Term = Term, LogId = LogId, QtcSender = QtcSender.Length > 0 ? QtcSender : null, Records = _byGid.Values.Select(r => r.Clone()).ToList(), Local = new(_localOfGid), Pending = _pending.Count > 0 ? _pending.ToList() : null };
         if (Qtcs.Image() is { Records.Count: > 0 } t) { img.Qtcs = t.Records; img.QtcLocal = t.Local; }
         var dir = Path.GetDirectoryName(Path.GetFullPath(path));
         if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
@@ -303,7 +307,7 @@ public sealed class PeerLog
             _pending.UnionWith((img.Pending ?? new()).Where(_byGid.ContainsKey));
             foreach (var kv in img.Local) { _localOfGid[kv.Key] = kv.Value; _gidOfLocal[kv.Value] = kv.Key; }
         }
-        Term = Math.Max(Term, img.Term); LogId = img.LogId ?? LogId;
+        Term = Math.Max(Term, img.Term); LogId = img.LogId ?? LogId; QtcSender = img.QtcSender ?? QtcSender;
         Qtcs.Load(img.Qtcs, img.QtcLocal);
     }
 }

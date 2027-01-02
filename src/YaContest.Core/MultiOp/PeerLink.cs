@@ -29,6 +29,8 @@ public sealed class PeerLinkOptions
     public bool SerialPerBand { get; set; }
     /// <summary>Il contest ha i QTC (WAE): si avvisa se dall'altra parte c'è una versione che non li scambia.</summary>
     public bool UsesQtc { get; set; }
+    /// <summary>I QTC li manda una postazione sola, scelta sulla principale (<see cref="QtcTurn"/>). Le secondarie seguono la principale.</summary>
+    public bool QtcOneStation { get; set; }
     /// <summary>Nominativo scritto nel log, per il controllo di <see cref="LogCheck"/>.</summary>
     public string LogCall { get; set; } = "";
     /// <summary>La chiave di questo PC e i PC di fiducia (<see cref="PeerTrust"/>); null = come le versioni vecchie, conta solo la parola.</summary>
@@ -229,7 +231,7 @@ public sealed partial class PeerLink : IDisposable
     {
         Options = options ?? throw new ArgumentNullException(nameof(options));
         Log = log ?? new PeerLog(options.Station);
-        _self = new StationStatus { Station = Log.Station, Operator = options.Operator, Version = options.Version, TimeUtc = DateTime.UtcNow };
+        _self = new StationStatus { Station = Log.Station, Operator = options.Operator, Version = options.Version, QtcTo = "", TimeUtc = DateTime.UtcNow };
         if (options.IsMaster)
         {
             Interlock = new TransmitInterlock(options.Rules, Log.TxEntries) { LeaseTimeout = options.TxLeaseTimeout };
@@ -368,7 +370,7 @@ public sealed partial class PeerLink : IDisposable
     public void UpdateStatus(StationStatus st)
     {
         var s = st.Clone();
-        s.Station = Station; s.Version = Options.Version; s.TimeUtc = DateTime.UtcNow;
+        s.Station = Station; s.Version = Options.Version; s.TimeUtc = DateTime.UtcNow; s.QtcTo ??= "";
         if (s.Operator.Length == 0) s.Operator = Options.Operator;
         lock (_lock) _self = s;
         if (IsMaster) Broadcast(PeerProtocol.Status, s, null);
@@ -606,12 +608,12 @@ public sealed partial class PeerLink : IDisposable
             {
                 _clients.TryGetValue(station, out old);
                 _clients[station] = conn;
-                _peers[station] = new StationStatus { Station = station, Operator = hello.Operator, Version = hello.Version, TimeUtc = DateTime.UtcNow };
+                _peers[station] = new StationStatus { Station = station, Operator = hello.Operator, Version = hello.Version, QtcTo = hello.QtcTurn ? "" : null, TimeUtc = DateTime.UtcNow };
             }
             old?.Dispose();   // la stessa stazione si è ricollegata
-            await conn.SendAsync(PeerProtocol.Welcome, new PeerProtocol.WelcomeBody { Station = Station, Contest = Options.ContestId, Rules = Options.Rules.Name, Peers = Peers.ToList(), Qtc = true, RuleSet = Options.Rules, Term = Log.Term, Log = Log.Summary(Options.LogCall), Sig = sig }).ConfigureAwait(false);
+            await conn.SendAsync(PeerProtocol.Welcome, new PeerProtocol.WelcomeBody { Station = Station, Contest = Options.ContestId, Rules = Options.Rules.Name, Peers = Peers.ToList(), Qtc = true, RuleSet = Options.Rules, Term = Log.Term, Log = Log.Summary(Options.LogCall), Sig = sig, QtcTurn = TurnBody() }).ConfigureAwait(false);
             await conn.SendAsync(PeerProtocol.TxState, new PeerProtocol.TxStateBody { Holders = Interlock!.Holders.ToList() }).ConfigureAwait(false);
-            SetState($"{station} collegato" + (Options.UsesQtc && !hello.Qtc ? OldQtc : "") + (hello.Log == null ? OldLog : ""));
+            SetState($"{station} collegato" + (Options.UsesQtc && !hello.Qtc ? OldQtc : QtcTurnRule == QtcTurnRule.One && !hello.QtcTurn ? OldQtcTurn : "") + (hello.Log == null ? OldLog : ""));
             BroadcastPeers();
             if (status != null) await HandleFromClientAsync(conn, station, status).ConfigureAwait(false);
 
@@ -814,7 +816,7 @@ public sealed partial class PeerLink : IDisposable
         int changes0 = _changes;
         var merged = new Dictionary<string, SharedQso>();   // QSO uniti qui: una principale con la versione vecchia non lo fa da sola
         bool welcomed = false; var nonce = System.Security.Cryptography.RandomNumberGenerator.GetBytes(16); PeerProtocol.KeyBody? chal = null;
-        await conn.SendAsync(PeerProtocol.Hello, new PeerProtocol.HelloBody { Key = Options.Identity?.PublicKey, Nonce = Options.Identity == null ? null : nonce, Station = Station, Operator = Options.Operator, Version = Options.Version, Contest = Options.ContestId, Instance = Options.Instance, Qtc = true, Term = Log.Term, Master = _masterStation, Log = Log.Summary(Options.LogCall) }).ConfigureAwait(false);
+        await conn.SendAsync(PeerProtocol.Hello, new PeerProtocol.HelloBody { Key = Options.Identity?.PublicKey, Nonce = Options.Identity == null ? null : nonce, Station = Station, Operator = Options.Operator, Version = Options.Version, Contest = Options.ContestId, Instance = Options.Instance, Qtc = true, QtcTurn = true, Term = Log.Term, Master = _masterStation, Log = Log.Summary(Options.LogCall) }).ConfigureAwait(false);
         StationStatus self;
         lock (_lock) self = _self.Clone();
         await conn.SendAsync(PeerProtocol.Status, self).ConfigureAwait(false);
@@ -851,7 +853,8 @@ public sealed partial class PeerLink : IDisposable
                             if (!MasterKeyOk(w, chal, nonce)) return synced;
                             if (w.Term < Log.Term) { _refused = $"{w.Station} non è più la postazione principale, lo è diventata un'altra"; return synced; }
                             Log.Term = w.Term ?? Log.Term;
-                            _masterStation = w.Station; _masterRules = w.RuleSet; _noQtc = Options.UsesQtc && !w.Qtc ? OldQtc : "";
+                            _masterStation = w.Station; _masterRules = w.RuleSet; _noQtc = !Options.UsesQtc ? "" : !w.Qtc ? OldQtc : w.QtcTurn == null && Options.QtcOneStation ? OldQtcMaster : "";
+                            TakeQtcTurn(w.QtcTurn);
                             SetPeers(w.Peers);
                             lock (_lock) { _downSince = null; _why = ""; }
                             _oldLog = w.Log == null ? OldLog : "";
@@ -901,6 +904,9 @@ public sealed partial class PeerLink : IDisposable
                     case PeerProtocol.QtcMsg:
                     case PeerProtocol.QtcSync:
                         if (_joined) ApplyQtcs(e.Body<PeerProtocol.QtcBody>(), null);
+                        break;
+                    case PeerProtocol.QtcTurn:
+                        if (e.Body<PeerProtocol.QtcTurnBody>() is { } turn) TakeQtcTurn(turn);
                         break;
                     case PeerProtocol.Serial:
                         if (e.Body<PeerProtocol.SerialBody>() is { } s && _serialWait.TryGetValue(s.Id, out var st)) st.TrySetResult(s.Nr);

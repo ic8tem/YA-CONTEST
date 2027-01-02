@@ -115,7 +115,7 @@ public sealed partial class MainWindow
         int left = QtcRules.Remaining(_session.Engine, _session.Qtcs, q.Call);
         if (left <= 0) return;
         if (rx) Toast($"QTC? {left} ancora possibil{(left == 1 ? "e" : "i")} con {q.Call} — Ctrl+Z riceve, Maiusc+Alt+Q chiede «QTC?»");
-        else if (tx && QtcRules.Pending(_session.Engine, _session.Log, _session.Qtcs).Any(x => x.Call != q.Call))
+        else if (tx && Services?.QtcTurnNow().Allowed != false && QtcRules.Pending(_session.Engine, _session.Log, _session.Qtcs).Any(x => x.Call != q.Call))
             Toast($"QTC: puoi passarne {left} a {q.Call} — Ctrl+Z prepara la serie");
     }
 

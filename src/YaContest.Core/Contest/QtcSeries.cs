@@ -113,6 +113,40 @@ public static class QtcSeries
     }
 
     /// <summary>
+    /// Serie già trasmessa, tutta o in parte (<see cref="QtcRowData.AtUtc"/> = quando è partita la riga), e non ancora nel log: se si chiude o si passa
+    /// a un'altra stazione si chiede sempre, perché solo chi ha sentito il roger sa se è arrivata. Entrano solo le righe partite.
+    /// </summary>
+    /// <param name="voice">In fonia le righe si possono leggere senza segnarle: se nessuna è segnata valgono tutte.</param>
+    public static QtcCheck CheckSent(string station, string group, IReadOnlyList<QtcRowData> rows, bool voice)
+    {
+        station = QtcRules.Norm(station);
+        var filled = Enumerable.Range(0, rows.Count).Where(i => !rows[i].Empty).ToList();
+        var gone = filled.Where(i => rows[i].AtUtc != default).ToList();
+        bool read = voice && gone.Count == 0;
+        var good = (read ? filled : gone).Where(i => RowError(rows[i]) == null).ToList();
+        string? error = station.Length < 3 ? "Scrivi la stazione nel campo «Nominativo» in basso a sinistra" : filled.Count == 0 ? "Nessuna riga QTC compilata" : null;
+        var why = new List<string>();
+        if (read) why.Add("nessuna riga è segnata come mandata: salvando entrano tutte");
+        else if (gone.Count < filled.Count) why.Add(gone.Count == 1 ? $"mandata 1 riga su {filled.Count}: salvando entra solo quella" : $"mandate {gone.Count} righe su {filled.Count}: salvando entrano solo quelle");
+        var q = $"La serie QTC {GroupFor(group, filled.Count)} mandata a {(station.Length < 3 ? "una stazione non scritta" : station)} non è ancora nel log: salvarla o cancellarla?"
+            + string.Concat(why.Select(x => "\n• " + x)) + (good.Count == 0 ? "\nNessuna riga è completa: non c'è niente da salvare." : "")
+            + "\nCancellandola, i suoi QSO tornano fra quelli da mandare.";
+        return new(error, why, null, good, filled.Count, q);
+    }
+
+    /// <summary>
+    /// Più postazioni: da quando la serie è pronta un'altra ha registrato lo stesso numero, o uno di questi QSO? Il motivo, o null.
+    /// </summary>
+    public static string? TakenMeanwhile(IEnumerable<Qtc> qtcs, string group, IReadOnlyList<QtcRowData> rows)
+    {
+        var sent = qtcs.Where(q => q.Sent).ToList();
+        if (QtcRules.ParseGroup(group) is { Serial: var n } && sent.FirstOrDefault(q => QtcRules.ParseGroup(q.Group)?.Serial == n) is { } same)
+            return $"la serie {n} è già stata mandata a {QtcRules.Norm(same.ReceiverCall)}";
+        var done = sent.Select(q => QtcRules.Norm(q.QsoCall) + "|" + (q.QsoTime ?? "").Trim()).ToHashSet();
+        return rows.FirstOrDefault(r => !r.Empty && done.Contains(QtcRules.Norm(r.Call) + "|" + r.Time)) is { } twice ? $"il QSO {twice.Time} {twice.Call} è già stato mandato" : null;
+    }
+
+    /// <summary>
     /// Il nominativo nel campo è ancora quello della stazione che manda la serie, scritto meglio? Se con lei c'è già un QSO
     /// (<paramref name="worked"/>) il nominativo era giusto: solo /P e simili restano lei, W2AW dopo W1AW è un'altra.
     /// </summary>

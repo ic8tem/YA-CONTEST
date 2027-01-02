@@ -895,7 +895,7 @@ public sealed class NetworkDialog : FormDialog
     readonly TextBox _bmColor;
     readonly NumericUpDown _bmNarrow, _bmWide, _bmVhfMin, _bmVhfMax, _bmFar, _ssbSec, _bmPeople, _bmAuto;
     readonly CheckBox _updOn, _updAuto;
-    readonly CheckBox _auto, _n1mm, _vhfLink, _wsjt, _wsjtOther, _upload, _upThis, _upCosb, _upRun, _upScope, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn, _moBan, _moYield, _moDown;
+    readonly CheckBox _auto, _n1mm, _vhfLink, _wsjt, _wsjtOther, _upload, _upThis, _upCosb, _upRun, _upScope, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn, _moBan, _moYield, _moQtc, _moDown;
     readonly ComboBox _moRole, _moRules, _moTx;
     readonly NumericUpDown _moPort;
     readonly NumericUpDown _wport, _mins, _riThr;
@@ -1088,6 +1088,8 @@ public sealed class NetworkDialog : FormDialog
             "Dice il motivo e quanto manca. In fonia il microfono resta a te; messaggi, CW, RTTY e TUNE restano bloccati anche senza il riquadro.");
         _moYield = Row("CQ automatico e QSO degli altri", new CheckBox { IsChecked = s.CqYields, Content = "Il CQ automatico aspetta il QSO di un'altra postazione sulla stessa banda" },
             "Il QSO vince sul CQ: quello in aria si ferma, la riga della trasmissione dice chi si aspetta, e riprende da solo. Il QSO dell'altra postazione vale finché ha il nominativo nel campo, e per 45 secondi dall'ultima trasmissione. Con un operatore solo su due PC il CQ si ferma comunque e lo riprendi tu.");
+        _moQtc = Row("QTC del WAE", new CheckBox { IsChecked = s.QtcOneStation, Content = "Li manda una postazione sola, scelta sulla principale" },
+            "Vale quello della postazione principale. Le altre possono riceverli, non mandarli: così due postazioni non usano lo stesso numero di serie né gli stessi QSO. Si sceglie in «Postazioni in rete» (Alt+J).");
     }
     protected override void Apply()
     {
@@ -1114,7 +1116,7 @@ public sealed class NetworkDialog : FormDialog
         _s.MultiOpStation = (_moStation.Text ?? "").Trim().ToUpperInvariant(); _s.MultiOpHost = (_moHost.Text ?? "").Trim();
         _s.MultiOpPort = (int)(_moPort.Value ?? 12070); _moTrust.Save();
         _s.MultiOpRules = _moRules.SelectedItem as string ?? _s.MultiOpRules; _s.MultiOpTx = (_moTx.SelectedItem as string ?? "1").StartsWith("2") ? 2 : 1;
-        _s.TxBanBanner = _moBan.IsChecked == true; _s.CqYields = _moYield.IsChecked == true; _s.NetDownBar = _moDown.IsChecked == true;
+        _s.TxBanBanner = _moBan.IsChecked == true; _s.CqYields = _moYield.IsChecked == true; _s.QtcOneStation = _moQtc.IsChecked == true; _s.NetDownBar = _moDown.IsChecked == true;
         _s.Save();
     }
 }

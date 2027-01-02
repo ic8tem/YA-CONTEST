@@ -26,6 +26,8 @@ public sealed class NetWindow : Window
     readonly TextBox _text = new() { Watermark = "Messaggio (Invio manda)" };
     readonly Button _pass = new() { Content = "Passa nominativo" };
     readonly TextBlock _note = Ui.Text("", 12, false, "YaMuted");
+    readonly TextBlock _qtc = Ui.Text("", 12);
+    readonly Button _qtcPick = new() { Content = "Chi manda i QTC…", FontSize = 12, Padding = new Thickness(8, 1) };
     readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(1) };
     string _shown = "";
     int _lines;
@@ -52,9 +54,15 @@ public sealed class NetWindow : Window
         var foot = new DockPanel { Margin = new Thickness(10, 0, 10, 6) };
         DockPanel.SetDock(auto, Dock.Left); foot.Children.Add(auto); _note.HorizontalAlignment = HorizontalAlignment.Right; foot.Children.Add(_note);
 
+        // WAE: chi manda i QTC (solo se la regola c'è); la scelta è della principale
+        _qtcPick.Click += (_, _) => _w.Services?.ChooseQtcSender();
+        _qtc.TextWrapping = TextWrapping.Wrap; _qtc.VerticalAlignment = VerticalAlignment.Center;
+        var qtc = new DockPanel { Margin = new Thickness(10, 0, 10, 4) };
+        DockPanel.SetDock(_qtcPick, Dock.Right); qtc.Children.Add(_qtcPick); qtc.Children.Add(_qtc);
+
         var root = new DockPanel();
-        DockPanel.SetDock(_table, Dock.Top); DockPanel.SetDock(foot, Dock.Bottom); DockPanel.SetDock(row, Dock.Bottom);
-        root.Children.Add(_table); root.Children.Add(foot); root.Children.Add(row);
+        DockPanel.SetDock(_table, Dock.Top); DockPanel.SetDock(qtc, Dock.Bottom); DockPanel.SetDock(foot, Dock.Bottom); DockPanel.SetDock(row, Dock.Bottom);
+        root.Children.Add(_table); root.Children.Add(foot); root.Children.Add(qtc); root.Children.Add(row);
         root.Children.Add(new Border { Child = _scroll, BorderThickness = new Thickness(0, 1) }.Res(Border.BorderBrushProperty, "YaBorder"));
         Content = root;
 
@@ -88,6 +96,7 @@ public sealed class NetWindow : Window
     // ------------------------------------------------------------------ tabella e messaggi
     void Fill()
     {
+        _qtc.Text = _w.Services?.QtcSenderLine ?? ""; _qtc.IsVisible = _qtc.Text.Length > 0; _qtcPick.IsVisible = _w.Services?.CanChooseQtcSender == true;
         var rows = _w.Services?.Stations() ?? new();
         var others = rows.Where(r => !r.Mine).Select(r => r.Status.Station).ToList();
         var key = string.Join("\n", rows.Select(r => $"{r.Mine}|{r.OnAir}|{r.Status.Station}|{r.Status.Operator}|{r.Status.Band}|{r.Freq}|{r.Status.Mode}|{r.RunText}|{r.Qsos}|{r.Last}|{r.BandsText}"));

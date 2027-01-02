@@ -1,5 +1,5 @@
 // YA-CONTEST — GPL-3.0-or-later
-// QTC ricevuti e non ancora salvati, per il riquadro (Ctrl+Z) e la finestra (Alt+Q): di quale stazione sono, che cosa farne
+// QTC ricevuti, o mandati, e non ancora salvati, per il riquadro (Ctrl+Z) e la finestra (Alt+Q): di quale stazione sono, che cosa farne
 // quando si chiude o si passa a un'altra, e la loro copia accanto al log se il programma si chiude a serie aperta.
 using Avalonia;
 using Avalonia.Controls;
@@ -19,9 +19,9 @@ public sealed class QtcKeepDialog : Window
 {
     public QtcChoice Choice { get; private set; }
 
-    public QtcKeepDialog(string question, bool canSave)
+    public QtcKeepDialog(string question, bool canSave, bool sent = false)
     {
-        Title = "QTC ricevuti"; Width = 480; SizeToContent = SizeToContent.Height; WindowStartupLocation = WindowStartupLocation.CenterOwner; CanResize = false;
+        Title = sent ? "QTC mandati" : "QTC ricevuti"; Width = 480; SizeToContent = SizeToContent.Height; WindowStartupLocation = WindowStartupLocation.CenterOwner; CanResize = false;
         this.Res(BackgroundProperty, "YaPanel");
         Button B(string text, QtcChoice c)
         {
@@ -30,7 +30,7 @@ public sealed class QtcKeepDialog : Window
             return b;
         }
         var save = B("Salva", QtcChoice.Save); save.IsEnabled = canSave;
-        var go = B("Continua a copiare", QtcChoice.Continue); go.IsDefault = go.IsCancel = true;
+        var go = B(sent ? "Continua a mandare" : "Continua a copiare", QtcChoice.Continue); go.IsDefault = go.IsCancel = true;
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10, HorizontalAlignment = HorizontalAlignment.Right };
         buttons.Children.Add(save); buttons.Children.Add(B("Cancella", QtcChoice.Delete)); buttons.Children.Add(go);
         var sp = new StackPanel { Margin = new Thickness(14), Spacing = 12 };
@@ -42,6 +42,7 @@ public sealed class QtcKeepDialog : Window
     }
 }
 
+/// <summary>Una serie aperta: quella che si riceve, o (con «picks») quella già trasmessa.</summary>
 sealed class QtcReceipt
 {
     readonly MainWindow _w;
@@ -51,6 +52,8 @@ sealed class QtcReceipt
     readonly Func<string> _with;
     readonly Action _clear, _moved;
     readonly Action<string> _put;
+    readonly Func<List<QtcPick>>? _picks;   // serie mandata: i QSO delle righe
+    bool Sent => _picks != null;
     readonly DispatcherTimer _save = new() { Interval = TimeSpan.FromSeconds(1) }, _settle = new() { Interval = TimeSpan.FromSeconds(1.2) };
     ContestSession? _session;
     string _from = "", _band = "";
@@ -62,19 +65,20 @@ sealed class QtcReceipt
     public QtcDraft? Parked { get; private set; }
     /// <summary>Si sta decidendo di chi sono le righe, o che cosa farne: il testo che arriva aspetta.</summary>
     public bool Busy => _asking || _settle.IsEnabled;
-    /// <summary>Stazione che manda le righe nelle caselle; "" se non ce ne sono.</summary>
+    /// <summary>Stazione delle righe nelle caselle: chi le manda, o a chi sono state mandate; "" se non ce ne sono.</summary>
     public string From => Draft() == null ? "" : _from;
     /// <summary>Finita la domanda, o decisa la stazione.</summary>
     public Action? Resume { get; set; }
 
-    /// <param name="read">Serie e righe nelle caselle; null se non si sta ricevendo.</param>
+    /// <param name="read">Serie e righe nelle caselle; null se non si sta ricevendo (serie mandata: se non è ancora partito niente).</param>
     /// <param name="with">Nominativo nel campo.</param>
     /// <param name="clear">Svuota le caselle.</param>
     /// <param name="moved">Righe di prima sistemate: si comincia con la stazione nuova.</param>
     /// <param name="put">Rimette nel campo la stazione di prima.</param>
-    public QtcReceipt(MainWindow w, Window owner, string ext, Func<(string, List<QtcRowData>)?> read, Func<string> with, Action clear, Action moved, Action<string> put)
+    /// <param name="picks">Solo per la serie mandata: i QSO messi nelle righe.</param>
+    public QtcReceipt(MainWindow w, Window owner, string ext, Func<(string, List<QtcRowData>)?> read, Func<string> with, Action clear, Action moved, Action<string> put, Func<List<QtcPick>>? picks = null)
     {
-        _w = w; _owner = owner; _ext = ext; _read = read; _with = with; _clear = clear; _moved = moved; _put = put;
+        _w = w; _owner = owner; _ext = ext; _read = read; _with = with; _clear = clear; _moved = moved; _put = put; _picks = picks;
         _save.Tick += (_, _) => Flush();
         _settle.Tick += (_, _) => { Settle(); if (!_asking) Resume?.Invoke(); };
     }
@@ -134,18 +138,21 @@ sealed class QtcReceipt
         Leave(_moved, () => _put(from));
     }
 
+    /// <summary>Il nominativo della serie, corretto se nel campo è stato scritto meglio.</summary>
+    public string Follow() { Corrected(); return From; }
+
     /// <summary>Nominativo nel campo corretto: le righe lo seguono. Se invece è di un'altra stazione, restituisce quella delle righe.</summary>
     string? Corrected()
     {
         if (Draft() is not { Station: var from } || _with() is not { Length: >= 3 } with || with == from) return null;
         if (!QtcSeries.SameSender(from, with, _w.Session?.Log.Any(q => q.Call == from) == true)) return from;
         _from = with; Touch();
-        _w.Toast($"Le righe QTC ricevute sono ora di {with}");
+        _w.Toast(Sent ? $"La serie QTC mandata è ora di {with}" : $"Le righe QTC ricevute sono ora di {with}");
         return null;
     }
 
     /// <summary>
-    /// Prima di lasciare le righe ricevute: serie completa e leggibile = salvata, altrimenti si chiede. Poi <paramref name="then"/>;
+    /// Prima di lasciare le righe: ricevute, serie completa e leggibile = salvata, altrimenti si chiede; mandate, si chiede sempre. Poi <paramref name="then"/>;
     /// <paramref name="back"/> se si continua a copiare.
     /// </summary>
     public void Leave(Action then, Action? back = null)
@@ -154,10 +161,12 @@ sealed class QtcReceipt
         _settle.Stop(); Corrected();
         if (_w.Session is not { } s || Draft() is not { } d) { then(); return; }
         if (s.ReadOnly) { _clear(); then(); return; }
-        var c = QtcSeries.Check(s.Engine, s.Qtcs, false, d.Station, d.Group, d.Rows);
-        if (c.Complete) { Finish(s, d, c, true, then); return; }
+        bool voice = d.Mode is Mode.SSB or Mode.FM or Mode.AM;
+        var c = Sent ? QtcSeries.CheckSent(d.Station, d.Group, d.Rows, voice) : QtcSeries.Check(s.Engine, s.Qtcs, false, d.Station, d.Group, d.Rows);
+        if (Sent && !voice && d.Rows.All(r => r.AtUtc == default)) { _clear(); _bound = false; _from = ""; then(); Flush(); return; }   // partita solo l'intestazione: nessun QTC è passato
+        if (!Sent && c.Complete) { Finish(s, d, c, true, then); return; }
         _asking = true;
-        var dlg = new QtcKeepDialog(c.Question, c.CanSave);
+        var dlg = new QtcKeepDialog(c.Question, c.CanSave, Sent);
         dlg.ShowDialog(_owner).ContinueWith(_ => Dispatcher.UIThread.Post(() =>
         {
             _asking = false;
@@ -167,20 +176,34 @@ sealed class QtcReceipt
         }));
     }
 
+    /// <summary>«Salva» sulla serie mandata: entra com'è, alla stazione a cui è andata.</summary>
+    public void Store(QtcCheck c, Action then)
+    {
+        _settle.Stop();
+        if (!_asking && _w.Session is { } s && Draft() is { } d) Finish(s, d, c, true, then);
+    }
+
     void Finish(ContestSession s, QtcDraft d, QtcCheck c, bool save, Action then)
     {
         // prima si svuota e si chiude: ogni QTC aggiunto ridisegna la finestra
         _clear(); _bound = false; _from = "";
-        then();
+        if (!Sent) then();   // dopo una serie mandata si prepara la prossima: il numero si sa solo quando questa è nel log
+        var group = QtcSeries.GroupFor(d.Group, c.Filled); string said;
         if (save)
         {
-            var now = DateTime.UtcNow; var group = QtcSeries.GroupFor(d.Group, c.Filled);
+            var now = DateTime.UtcNow; var link = Sent ? new QtcLink(s.Log) : null;
             foreach (var r in c.Good.Select(i => d.Rows[i]))
-                s.AddQtc(new Qtc { TimeUtc = r.AtUtc == default ? now : r.AtUtc, Band = d.Band, FreqKHz = d.FreqKHz, Mode = d.Mode, Sent = false,
-                    ReceiverCall = s.Me.Call, SenderCall = d.Station, Group = group, QsoTime = r.Time, QsoCall = r.Call, QsoNr = r.Nr });
-            _w.Toast(c.Complete ? $"QTC {group} ricevuti da {d.Station}: serie completa, registrata" : $"QTC {group} ricevuti da {d.Station}: registrate {c.Good.Count} righe su {c.Filled}, serie da rivedere");
+            {
+                var t = new Qtc { TimeUtc = r.AtUtc == default ? now : r.AtUtc, Band = d.Band, FreqKHz = d.FreqKHz, Mode = d.Mode, Sent = Sent,
+                    ReceiverCall = Sent ? d.Station : s.Me.Call, SenderCall = Sent ? s.Me.Call : d.Station, Group = group, QsoTime = r.Time, QsoCall = r.Call, QsoNr = r.Nr };
+                link?.Bind(t, _picks!()); s.AddQtc(t);
+            }
+            if (Sent) said = c.Good.Count == c.Filled ? $"QTC {group} mandati a {d.Station}: registrati" : $"QTC {group} mandati a {d.Station}: registrate {c.Good.Count} righe su {c.Filled}, serie da rivedere";
+            else said = c.Complete ? $"QTC {group} ricevuti da {d.Station}: serie completa, registrata" : $"QTC {group} ricevuti da {d.Station}: registrate {c.Good.Count} righe su {c.Filled}, serie da rivedere";
         }
-        else _w.Toast($"Righe QTC di {(d.Station.Length > 0 ? d.Station : "stazione non scritta")} cancellate");
+        else said = Sent ? $"Serie QTC {group} mandata a {d.Station} cancellata: i suoi QSO tornano fra quelli da mandare" : $"Righe QTC di {(d.Station.Length > 0 ? d.Station : "stazione non scritta")} cancellate";
+        if (Sent) then();
+        _w.Toast(said);
         Flush();
     }
 }

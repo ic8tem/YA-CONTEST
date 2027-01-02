@@ -82,6 +82,47 @@ public class ScoringTests_Ovest
         Assert.Equal(33 * 14, r.Score);
     }
 
+    /// <summary>I due log d'esempio di portugaldaycontest.rep.pt/scoring.php, riga per riga.</summary>
+    [Fact] public void PortugalDay_EsempiUfficiali()
+    {
+        var ct = new ScoringEngine(Def("PORTUGALDAY"), new StationInfo { Call = "CT1XX" }, Cty).Score(new[] {
+            Q("CT4NH", "20", Mode.SSB, "59", "LX"), Q("CT4NH", "20", Mode.CW, "599", "LX"),
+            Q("CT1EGW", "20", Mode.SSB, "59", "LX"), Q("CT1EGW", "20", Mode.CW, "599", "LX"),
+            Q("CT1CJJ", "20", Mode.SSB, "59", "AV"), Q("CT1CJJ", "20", Mode.CW, "599", "AV"),
+            Q("CT3DL", "20", Mode.SSB, "59", "FU"), Q("CT3DL", "20", Mode.CW, "599", "FU"),
+            Q("CU2CE", "20", Mode.SSB, "59", "PD"), Q("CU2CE", "20", Mode.CW, "599", "PD"),
+            Q("DF1AA", "20", Mode.SSB, "59", "001"), Q("DF1AA", "20", Mode.CW, "599", "002"),
+            Q("DF1AA", "15", Mode.SSB, "59", "003"), Q("DF1AA", "15", Mode.CW, "599", "004"),
+            Q("JA5AQC", "15", Mode.SSB, "59", "001"), Q("JA5AQC", "15", Mode.CW, "599", "002"),
+            Q("W1AW", "15", Mode.SSB, "59", "001"), Q("W1AW", "15", Mode.CW, "599", "002") });
+        Assert.Equal((62, 27), (ct.Points, ct.Mults));   // con gli altri continenti 2 punti anche per i portoghesi
+        Assert.Equal(1674, ct.Score);
+
+        var dx = new ScoringEngine(Def("PORTUGALDAY"), new StationInfo { Call = "DF1AA" }, Cty).Score(new[] {
+            Q("CT4NH", "20", Mode.SSB, "59", "LX"), Q("CT4NH", "20", Mode.CW, "599", "LX"),
+            Q("CT1EGW", "20", Mode.SSB, "59", "LX"), Q("CT1EGW", "20", Mode.CW, "599", "LX"),
+            Q("CT1CJJ", "20", Mode.SSB, "59", "AV"), Q("CT1CJJ", "20", Mode.CW, "599", "AV"),
+            Q("CT3DL", "20", Mode.SSB, "59", "FU"), Q("CT3DL", "20", Mode.CW, "599", "FU"),
+            Q("CU2CE", "20", Mode.SSB, "59", "PD"), Q("CU2CE", "20", Mode.CW, "599", "PD"),
+            Q("DF1AB", "20", Mode.SSB, "59", "001"), Q("DF1AB", "20", Mode.CW, "599", "002"),
+            Q("DF1AB", "15", Mode.SSB, "59", "003"), Q("DF1AB", "15", Mode.CW, "599", "004"),
+            Q("JA5AQC", "20", Mode.SSB, "59", "001"), Q("JA5AQC", "20", Mode.CW, "599", "002"),
+            Q("W1AW", "20", Mode.SSB, "59", "001"), Q("W1AW", "20", Mode.CW, "599", "002") });
+        Assert.Equal((112, 27), (dx.Points, dx.Mults));
+        Assert.Equal(3024, dx.Score);
+    }
+
+    /// <summary>OK-OM DX SSB, regolamento 2026: tabelle dei punti 6.1–6.3, QSO con la Russia (anche la Terra di Francesco Giuseppe) annullati.</summary>
+    [Fact] public void OkOmSsb_DueLati_ERussiAnnullati()
+    {
+        var log = new[] { Q("OK1ABC", "20", Mode.SSB, "59", "APB"), Q("OM3XYZ", "20", Mode.SSB, "59", "BAA"), Q("DL1ABC", "20", Mode.SSB, "59", "001"), Q("K1AR", "20", Mode.SSB, "59", "002"),
+            Q("DL1ABC/MM", "40", Mode.SSB, "59", "003"), Q("UA3ABC", "20", Mode.SSB, "59", "004"), Q("RI1FJ", "20", Mode.SSB, "59", "005"), Q("DL1ABC", "20", Mode.SSB, "59", "006") };
+        var it = new ScoringEngine(Def("OKOMDXSSB"), new StationInfo { Call = "IK8ABC" }, Cty).Score(log);
+        Assert.Equal((10 + 10 + 3 + 5 + 5, 2 + 4, 1), (it.Points, it.Mults, it.Dupes));   // APB BAA; OK OM DL K
+        var ok = new ScoringEngine(Def("OKOMDXSSB"), new StationInfo { Call = "OK2XYZ" }, Cty).Score(log);
+        Assert.Equal((2 + 3 + 3 + 5 + 5, 2 + 4), (ok.Points, ok.Mults));
+    }
+
     [Fact] public void Trc_NonMemberAndMember()
     {
         var e = new ScoringEngine(Def("TRCDX"), new StationInfo { Call = "IK8ABC" }, Cty);

@@ -1680,7 +1680,7 @@ Alcuni contest hanno nomi diversi da un server all'altro, e YA-CONTEST li adatta
 
 ### Backup
 
-**Cartella di copia (anche cloud)**: per esempio la cartella di OneDrive o Dropbox, o una chiavetta. Il log si copia ogni 10 QSO e ogni 10 minuti in un file nuovo, `… .copia-data-ora.yalog`; restano le ultime 5 copie di ogni log.
+**Cartella di copia (anche cloud)**: per esempio la cartella di OneDrive o Dropbox, o una chiavetta. Scrivila o sceglila con **Sfoglia…**. Il log si copia ogni 10 QSO e ogni 10 minuti in un file nuovo, `… .copia-data-ora.yalog`; restano le ultime 5 copie di ogni log.
 
 Se la cartella manca, quando apri un contest nuovo una striscia gialla in alto la propone: **Scegli la cartella…**, **Non chiedermelo più** o **Chiudi** (casella **Senza cartella**). Se la copia smette di riuscire, per esempio perché la chiavetta si è staccata, la striscia lo dice col motivo finché non riprende; il log aperto non è toccato.
 

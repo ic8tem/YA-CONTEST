@@ -996,7 +996,24 @@ public sealed class NetworkDialog : FormDialog
         _updOn.IsCheckedChanged += (_, _) => { _updAuto.IsEnabled = _updOn.IsChecked == true; if (_updOn.IsChecked == true) _updAuto.IsChecked = true; };
         Row("Questa installazione", new SelectableTextBlock { Text = AppServices.UpdateSummary(s), TextWrapping = TextWrapping.Wrap });
         Section("Backup");
-        _backup = Row("Cartella di copia (anche cloud)", Tb(s.BackupFolder), "Es. la cartella di OneDrive o Dropbox, o una chiavetta. Una copia ogni 10 QSO e ogni 10 minuti, con data e ora nel nome: restano le ultime 5 di ogni log.");
+        _backup = Tb(s.BackupFolder);
+        var bkPick = new Button { Content = "Sfoglia…", Margin = new Thickness(6, 0, 0, 0) };
+        bkPick.Click += async (_, _) =>
+        {
+            try
+            {
+                // si parte dalla cartella già scritta; se non c'è più (chiavetta staccata) decide il sistema
+                var now = (_backup.Text ?? "").Trim();
+                var start = now.Length > 0 ? await StorageProvider.TryGetFolderFromPathAsync(now) : null;
+                var f = await StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title = Lang.T("Cartella per le copie di sicurezza del log"), SuggestedStartLocation = start });
+                if (f.FirstOrDefault()?.TryGetLocalPath() is { } d) _backup.Text = d;
+            }
+            catch (Exception ex) { Diagnostics.Write("Cartella di copia", ex); }
+        };
+        // il pulsante resta a destra e la casella prende il posto che avanza, anche con un percorso lungo
+        var bkRow = new DockPanel();
+        DockPanel.SetDock(bkPick, Dock.Right); bkRow.Children.Add(bkPick); bkRow.Children.Add(_backup);
+        Row("Cartella di copia (anche cloud)", bkRow, "Es. la cartella di OneDrive o Dropbox, o una chiavetta. Una copia ogni 10 QSO e ogni 10 minuti, con data e ora nel nome: restano le ultime 5 di ogni log.");
         _backupAsk = Row("Senza cartella", new CheckBox { IsChecked = s.BackupAsk, Content = "Proponila quando apro un contest nuovo" });
         _newerLog = Row("Log di una versione più nuova", new CheckBox { IsChecked = s.NewerLogWarn, Content = "Avvisami quando ne apro uno" },
             "La copia del log com'era si fa comunque, accanto al log, una volta per ogni versione.");

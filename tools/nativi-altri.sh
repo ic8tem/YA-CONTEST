@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 # Librerie native (RTTY e riduzione del rumore) per i sistemi che native/*/build.sh non copre, con Docker:
 #   arm        linux-arm64 e linux-arm (Raspberry Pi 64 e 32 bit), con Ubuntu 20.04: vanno da glibc 2.31 in su
-#   alpine     linux-musl-x64 e linux-musl-arm64, dentro Alpine
+#   alpine-x64, alpine-arm64   linux-musl-x64 e linux-musl-arm64, dentro Alpine («alpine» li fa tutti e due)
 #   win-arm64  Windows su ARM, con llvm-mingw; qui si compila anche Hamlib, che per ARM64 non ha un pacchetto suo
-# Uso: tools/nativi-altri.sh arm|alpine|win-arm64     (HAMLIB_VERSION per win-arm64)
+# Uso: tools/nativi-altri.sh arm|alpine|alpine-x64|alpine-arm64|win-arm64      (contenitori e Hamlib: tools/strumenti.sh)
 # Gli script stanno fuori da native/ apposta: se cambia native/ionotty o native/rnnoise serve un Mac (tools/mac-nativi.sh).
 # GPL-3.0-or-later.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"; cd "$root"
 me="$(id -u):$(id -g)"
+. tools/strumenti.sh
 
 # dentro il contenitore: compila <rid> con gli argomenti di cmake; i sorgenti si copiano, /w resta pulito
 read -r -d '' COMPILA <<'IN' || true
@@ -31,7 +32,7 @@ IN
 
 case "${1:-}" in
   arm)
-    docker run --rm -v "$root:/w" ubuntu:20.04 bash -c "$COMPILA
+    docker run --rm -v "$root:/w" "$IMG_UBUNTU" bash -c "$COMPILA
       apt-get update -qq && apt-get install -y -qq cmake make gcc-aarch64-linux-gnu gcc-arm-linux-gnueabihf >/dev/null
       compila linux-arm64 -DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR=aarch64 -DCMAKE_C_COMPILER=aarch64-linux-gnu-gcc
       compila linux-arm -DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR=armv7l -DCMAKE_C_COMPILER=arm-linux-gnueabihf-gcc
@@ -39,10 +40,13 @@ case "${1:-}" in
       arm-linux-gnueabihf-strip --strip-unneeded /w/native/*/out/linux-arm/lib*.so
       chown -R $me /w/native/ionotty/out /w/native/rnnoise/out"
     ;;
-  alpine)
-    docker run --privileged --rm tonistiigi/binfmt --install arm64,amd64 >/dev/null
-    for p in amd64:x64 arm64:arm64; do
-      docker run --rm --platform "linux/${p%%:*}" -v "$root:/w" alpine:3.20 sh -c "apk add -q build-base cmake linux-headers
+  alpine|alpine-x64|alpine-arm64)
+    case "$1" in alpine-x64) quali=amd64:x64 ;; alpine-arm64) quali=arm64:arm64 ;; *) quali="amd64:x64 arm64:arm64" ;; esac
+    case "$(uname -m)" in x86_64) qui=amd64 ;; aarch64) qui=arm64 ;; *) qui= ;; esac
+    for p in $quali; do
+      # l'emulatore serve solo per l'altro processore
+      [ "${p%%:*}" = "$qui" ] || docker run --privileged --rm "$IMG_BINFMT" --install "${p%%:*}" >/dev/null
+      docker run --rm --platform "linux/${p%%:*}" -v "$root:/w" "$IMG_ALPINE" sh -c "apk add -q build-base cmake linux-headers
         $COMPILA
         compila linux-musl-${p#*:}
         strip --strip-unneeded /w/native/*/out/linux-musl-${p#*:}/lib*.so
@@ -50,13 +54,13 @@ case "${1:-}" in
     done
     ;;
   win-arm64)
-    v="${HAMLIB_VERSION:?manca HAMLIB_VERSION}"
+    v="$HAMLIB_VERSION"
     mkdir -p "$root/native/hamlib-arm64"
-    curl -fsSL -o "$root/native/hamlib-arm64/hamlib.tar.gz" "https://github.com/Hamlib/Hamlib/releases/download/$v/hamlib-$v.tar.gz"
+    scarica "$HAMLIB_URL/hamlib-$v.tar.gz" "$HAMLIB_SHA_SORGENTI" "$root/native/hamlib-arm64/hamlib.tar.gz"
     # Hamlib 4.6.5, lib/precise_time.c, ramo Windows: manca assert.h, clang ignora il costruttore scritto con
     # __declspec(allocate) e monotonic_seconds() darebbe millesimi invece di secondi. Si corregge la copia.
     # l'opzione -muse-unaligned-vector-move è dell'assemblatore x86: per ARM si toglie dalla copia
-    docker run --rm -v "$root:/w" mstorsjo/llvm-mingw:latest bash -c "$COMPILA
+    docker run --rm -v "$root:/w" "$IMG_LLVM_MINGW" bash -c "$COMPILA
       sed -i '/-muse-unaligned-vector-move/d' /tmp/n/ionotty/CMakeLists.txt
       compila win-arm64 -DCMAKE_SYSTEM_NAME=Windows -DCMAKE_SYSTEM_PROCESSOR=ARM64 -DCMAKE_C_COMPILER=aarch64-w64-mingw32-clang -DCMAKE_RC_COMPILER=aarch64-w64-mingw32-windres
       mkdir -p /tmp/h && cd /tmp/h && tar xzf /w/native/hamlib-arm64/hamlib.tar.gz --strip-components=1
@@ -76,5 +80,5 @@ case "${1:-}" in
       chown -R $me /w/native/ionotty/out /w/native/rnnoise/out /w/native/hamlib-arm64"
     rm -f "$root/native/hamlib-arm64/hamlib.tar.gz"
     ;;
-  *) echo "uso: tools/nativi-altri.sh arm|alpine|win-arm64" >&2; exit 2 ;;
+  *) echo "uso: tools/nativi-altri.sh arm|alpine|alpine-x64|alpine-arm64|win-arm64" >&2; exit 2 ;;
 esac

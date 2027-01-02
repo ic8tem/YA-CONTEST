@@ -5,6 +5,7 @@
 # Uso: packaging/linux/make-arch.sh <linux-x64|linux-arm64> <cartella pubblicata> <versione> <cartella di uscita>
 set -euo pipefail
 . "$(dirname "$0")/comune.sh"
+. "$(dirname "$0")/../../tools/strumenti.sh"
 arch_di "$1"
 src="$(cd "$2" && pwd)"; ver="$3"; out="$(mkdir -p "$4" && cd "$4" && pwd)"
 w="$(mktemp -d)"
@@ -24,10 +25,10 @@ optdepends=('hamlib: CAT e rotori' 'alsa-lib: audio' 'openssl: collegamenti HTTP
 options=('!strip' '!debug')
 package() { cp -a "\$startdir/albero/." "\$pkgdir/"; }
 PKG
-[ "$(uname -m)" = x86_64 ] || docker run --privileged --rm tonistiigi/binfmt --install amd64 >/dev/null
-docker run --rm --platform linux/amd64 -v "$w:/w" archlinux:latest bash -c "
+[ "$(uname -m)" = x86_64 ] || docker run --privileged --rm "$IMG_BINFMT" --install amd64 >/dev/null
+# il contenitore ha già makepkg: non si scarica niente
+docker run --rm --platform linux/amd64 -v "$w:/w" "$IMG_ARCH_DEVEL" bash -c "
   set -e
-  (pacman --disable-sandbox -Sy --noconfirm --needed base-devel || pacman -Sy --noconfirm --needed base-devel) >/dev/null 2>&1
   sed -i 's/^CARCH=.*/CARCH=\"$GNU\"/' /etc/makepkg.conf
   useradd -m b && chown -R b /w
   su b -c 'cd /w && makepkg --nodeps --skipinteg -f'

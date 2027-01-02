@@ -1,0 +1,49 @@
+# Ramo di prova: i passi della pubblicazione rimasti, sui pacchetti del giro 208. Non prepara e non pubblica niente.
+name: prova-passi
+on: { push: { branches: ["prova/**"] } }
+permissions: { contents: read, actions: read }
+jobs:
+  passaggio-windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with: { name: YA-CONTEST-pacchetti-windows, path: publish, run-id: 53318637600, github-token: "${{ github.token }}" }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with: { name: YA-CONTEST-pacchetti-installer, path: publish, run-id: 53318637600, github-token: "${{ github.token }}" }
+      - name: Dalla versione precedente a questa
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          V: 0.9.12
+        run: bash tools/prova-passaggio.sh windows "$V" publish
+
+  tabella:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with: { pattern: "YA-CONTEST-pacchetti-*", path: publish, merge-multiple: true, run-id: 53318637600, github-token: "${{ github.token }}" }
+      - name: Tabella dei pacchetti e impronte
+        env:
+          V: 0.9.12
+          TRADUZIONI: complete
+          BOZZA: true
+        run: |
+          opz=(); if [ "$BOZZA" = true ] && [ "$TRADUZIONI" = mancanti ]; then opz=(--traduzioni-mancanti); fi
+          (cd publish && sha256sum -- * > ../SHA256SUMS.txt && mv ../SHA256SUMS.txt .)
+          python3 tools/note-release.py "$V" publish "${opz[@]}" > note.md
+          cat note.md >> "$GITHUB_STEP_SUMMARY"; ls -la publish
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: note-e-impronte
+          path: |
+            note.md
+            publish/SHA256SUMS.txt
+
+  # L'unico lavoro che può scrivere: prepara o aggiorna la release in bozza. Non pubblica, e una release pubblicata non la tocca

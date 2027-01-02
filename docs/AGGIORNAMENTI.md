@@ -12,10 +12,26 @@ Non ci sono pacchetti per Linux a 32 bit (i686), FreeBSD e OpenBSD: Microsoft no
 
 ## Windows
 
-- **Col setup** (`YA-CONTEST-<ver>-win-x64-setup.exe` o `-win7-x86-setup.exe`): il programma scarica il setup nuovo in sottofondo e controlla lo SHA-256 che GitHub dichiara per ogni file della release. Alla chiusura lo avvia in silenzio con `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS`.
+- **Col setup** (`YA-CONTEST-<ver>-win-x64-setup.exe` o `-win7-x86-setup.exe`): il programma scarica il setup nuovo in sottofondo e controlla la firma e lo SHA-256 che GitHub dichiara per ogni file della release. Alla chiusura lo avvia in silenzio con `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS`.
   - Inno Setup rifà l'installazione come la volta prima (`UsePreviousPrivileges`), per tutti gli utenti o solo per l'utente. Se era per tutti, Windows chiede il permesso di amministratore una volta.
   - Con `/RIAVVIA=1` (voce «Installa ora e riapri») il setup riapre YA-CONTEST come utente normale (`runasoriginaluser`).
-- **Zip portatile**: alla chiusura un copione `cmd` aspetta che il programma sia chiuso e ricopia la cartella nuova con `robocopy /E`. È una copia senza cancellare, quindi `portable.txt`, il profilo e i file aggiunti restano.
+  - Se il setup non arriva in fondo (permesso negato, errore), il codice va nel file `esito` e quella versione non si ripropone da sola. Con «Installa ora e riapri» si riapre la versione che c'è.
+  - Un setup più vecchio si installa sopra uno più nuovo: in `installer/YA-CONTEST.iss` non c'è nessun confronto di versione e i file hanno `ignoreversion`.
+- **Zip portatile**: alla chiusura la versione nuova prende il posto della vecchia, vedi «Cartella senza installazione».
+
+I percorsi arrivano ai copioni `.cmd` come variabili d'ambiente (`YA_APP`, `YA_SETUP`…), mai scritti nel testo: cmd legge i file nella pagina codici del sistema e fino alla 0.9.9 con un accento nel percorso («Nicolò») l'aggiornamento non si installava.
+
+## Cartella senza installazione (Windows, Linux, macOS)
+
+Codice: `src/YaContest.App/UpdateInstall.cs`.
+
+1. Il pacchetto controllato si estrae in `_aggiornamento/nuova`, dentro la cartella del programma. Disco pieno o permessi mancanti si vedono già qui, senza aver toccato niente.
+2. In `elenco.txt` vanno solo i file nuovi o cambiati. `profilo/`, `portable.txt` e i file aggiunti dall'utente non ci sono mai.
+3. Alla chiusura il copione sposta ogni file vecchio in `_aggiornamento/vecchia` e al suo posto mette il nuovo. Sono cambi di nome sullo stesso disco: di solito meno di un secondo, qualche secondo quando cambia anche .NET.
+4. Se un file non si può sostituire riprova per una ventina di secondi, poi rimette tutti i vecchi.
+5. Quando il programma nuovo è aperto da 15 secondi, toglie la copia vecchia.
+
+Se manca la corrente a metà, nel file `stato` resta `in-corso`. Al primo avvio il programma se ne accorge prima di caricare le sue librerie (`Updater.AtStart`), rimette la versione vecchia, si riapre e avvisa. Se il programma non si apre proprio, nella cartella c'è `RIPRISTINA-YA-CONTEST.cmd` (`ripristina-ya-contest.sh` su Linux e macOS), che fa lo stesso a mano. C'è solo finché la versione nuova non è partita bene.
 
 ## Linux
 
@@ -32,7 +48,7 @@ Non ci sono pacchetti per Linux a 32 bit (i686), FreeBSD e OpenBSD: Microsoft no
 - **rpm, Arch, Slackware** (`make-rpm.sh`, `make-arch.sh`, `make-txz.sh`): nel programma c'è il file `installato-con-pacchetto`; YA-CONTEST scarica il pacchetto e alla chiusura lo installa con `aggiorna-pacchetto` (qui sotto). Vale dalla versione successiva a quella che contiene il copione: chi ha una versione più vecchia fa il primo passaggio a mano.
 - **Il .deb** si aggiorna con apt e anche dal programma, con lo stesso copione. Se apt l'ha già aggiornato il programma non chiede niente.
 - **AppImage** (`make-appimage.sh`): alla chiusura il file nuovo prende il posto del vecchio (`Updater.ReplaceScript`).
-- **tar.gz portatile**: come lo zip di Windows, con un copione `sh` che usa `cp -Rf`.
+- **tar.gz portatile**: come lo zip di Windows, con un copione `sh`.
 
 ### Installare un pacchetto dal programma
 
@@ -57,6 +73,43 @@ Il copione è `packaging/linux/aggiorna-pacchetto`; nel pacchetto sta in `/opt/y
 Provato solo con comandi finti al posto di `pkexec` e dei gestori dei pacchetti: su sistemi veri è ancora da provare.
 
 Provato su Ubuntu con un archivio locale firmato: `apt install ya-contest`, aggiornamento da 0.4.0 a 0.4.1 con `apt upgrade`, `apt purge` che toglie sorgente e regola. La sostituzione della cartella portatile è stata provata col programma vero sotto Xvfb: una release finta 0.4.9 è stata scaricata, verificata, installata con «Installa ora e riapri», e il programma si è riaperto aggiornato.
+
+## Quando non si installa
+
+- Con il contest del log aperto in corso, o con l'ultimo QSO di meno di un'ora fa, e quando il PC si sta spegnendo: l'aggiornamento resta scaricato e si riprova alla chiusura dopo. Al riavvio il file non si riscarica. «Installa ora» funziona sempre.
+- Con un'altra copia aperta dalla stessa cartella.
+
+## Firma degli aggiornamenti
+
+- `SHA256SUMS.txt.sig` è la firma ECDSA P-256 con SHA-256 di `SHA256SUMS.txt`, in base64 (formato DER). Codice: `src/YaContest.Core/Update/UpdateSignature.cs`.
+- La chiave pubblica è `packaging/chiave-aggiornamenti.pub` (PEM), dentro il programma. Finché il file non c'è la firma non si controlla; da quando c'è è obbligatoria per tutti i tipi di installazione.
+- Si controllano nell'ordine: la firma, la versione nel nome del file (uguale a quella della release), la riga col nome esatto, l'impronta. Se la firma non torna il pacchetto non si scarica nemmeno.
+- `UpdateSignature.FirstSigned` è la prima versione firmata (1.0.0). **Se la chiave arriva dopo la 1.0.0 va cambiata**, altrimenti non si può tornare alle versioni uscite senza firma.
+- L'archivio apt ha la sua firma GPG, qui sopra.
+
+## Tornare alla versione precedente
+
+Aiuto › Aggiornamenti del programma › Torna alla versione precedente. Si torna alla versione che c'era prima su quel PC, o alla più alta sotto quella installata, mai sotto la 0.9.5. I controlli sono gli stessi; solo le versioni nate prima della firma (`FirstSigned`) si accettano senza, con l'impronta dichiarata da GitHub, perché l'ha chiesto l'utente e non si possono più firmare. La versione scartata va in `SkipAppVersion`, che conoscono anche le versioni vecchie. Con i pacchetti Linux il programma scarica il file e mostra il comando.
+
+## Prova del passaggio: --prova-aggiornamento
+
+`YA-CONTEST --prova-aggiornamento <cartella> [--indietro]` aggiorna davvero il programma in `<cartella>` con lo stesso codice dell'aggiornamento automatico e controlla che i file siano quelli del pacchetto. Niente finestre, niente impostazioni dell'utente. Si avvia da **un'altra** copia. `<cartella>` può essere anche un file `.AppImage` o una `.app`.
+
+- `YA_UPDATE_API`: indirizzo dell'elenco delle release (stesso JSON di GitHub: `tag_name`, `html_url`, `assets` con `name`, `browser_download_url` e `digest`).
+- `YA_UPDATE_KEY`: percorso di un PEM con la chiave pubblica di prova. Vale solo qui.
+
+| Codice | Significato |
+|---|---|
+| 0 | aggiornato e controllato |
+| 1 | altro errore |
+| 2 | uso sbagliato (cartella che non c'è, o quella da cui gira la prova) |
+| 3 | nessuna versione più nuova (o precedente, con `--indietro`) |
+| 4 | nella release manca il file per questo sistema |
+| 5 | rete |
+| 6 | firma, versione o impronta non valide: non è stato toccato niente |
+| 7 | installazione non riuscita, è rimasta la versione di prima |
+| 8 | file di due versioni mischiati, o diversi dal pacchetto |
+| 9 | non finita in 15 minuti |
 
 ## macOS: app e .dmg
 

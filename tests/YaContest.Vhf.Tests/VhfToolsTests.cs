@@ -152,9 +152,9 @@ public class TropoIndexTests
         try
         {
             TropoIndex.Decoder = _ => Image();   // niente PNG veri nelle prove
-            // LIVETROPOVHF: Dati/tropo_{regione}_{ore}.png, corsa stimata dall'ora del file
-            File.WriteAllBytes(Path.Combine(dir, "tropo_hep_eur_024.png"), new byte[] { 1 });
-            File.WriteAllBytes(Path.Combine(dir, "tropo_hep_nwe_024.png"), new byte[] { 1 });   // regione spenta: ignorata
+            // LIVETROPOVHF: Dati/tropo_{regione}_{ore}.png, corsa stimata dall'ora del file. +48: la +24 dopo le 15 UTC è già passata, e si scarta
+            File.WriteAllBytes(Path.Combine(dir, "tropo_hep_eur_048.png"), new byte[] { 1 });
+            File.WriteAllBytes(Path.Combine(dir, "tropo_hep_nwe_048.png"), new byte[] { 1 });   // regione spenta: ignorata
             var idx = new TropoIndex();
             var made = DateTime.UtcNow.AddHours(-9);
             using var http = new HttpClient(new FakeHead(1, made));
@@ -162,10 +162,10 @@ public class TropoIndexTests
             var r = Assert.Single(idx.Rasters);
             Assert.Equal(TropoSources.EstimateRun("hepburn", made), r.RunUtc);
             Assert.Equal("hep_eur", r.Region);
-            Assert.Equal(r.RunUtc.AddHours(24), r.ValidUtc);
+            Assert.Equal(r.RunUtc.AddHours(48), r.ValidUtc);
             Assert.Equal(5, idx.Value("hepburn", 42, 30, r.ValidUtc), 6);
             // indice del modulo: valido 6 ore
-            var entries = new[] { new TropoCacheEntry { Region = "hep_eur", Fonte = "hepburn", Hours = 24, File = "tropo_hep_eur_024.png", RunUtc = r.RunUtc, FetchedUtc = DateTime.UtcNow.AddHours(-1) } };
+            var entries = new[] { new TropoCacheEntry { Region = "hep_eur", Fonte = "hepburn", Hours = 48, File = "tropo_hep_eur_048.png", RunUtc = r.RunUtc, FetchedUtc = DateTime.UtcNow.AddHours(-1) } };
             File.WriteAllText(Path.Combine(dir, "tropo_indice.json"), System.Text.Json.JsonSerializer.Serialize(entries));
             var idx2 = new TropoIndex();
             Assert.True(idx2.LoadCache(dir));

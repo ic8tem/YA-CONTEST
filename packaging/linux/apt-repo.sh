@@ -30,7 +30,7 @@ export GNUPGHOME="$(mktemp -d)"; trap 'rm -rf "$GNUPGHOME"' EXIT
 printf '%s\n' "$APT_GPG_PRIVATE_KEY" | gpg --batch --quiet --import
 # la chiave che firma deve essere quella che il pacchetto installa
 want="$(gpg --batch --with-colons --show-keys "$here/ya-contest-archive-keyring.gpg" | awk -F: '/^fpr/{print $10; exit}')"
-gpg --batch --with-colons --list-secret-keys | grep -q "$want" || { echo "la chiave segreta non è quella di ya-contest-archive-keyring.gpg" >&2; exit 3; }
+grep -q "$want" <<< "$(gpg --batch --with-colons --list-secret-keys)" || { echo "la chiave segreta non è quella di ya-contest-archive-keyring.gpg" >&2; exit 3; }
 gpg --batch --yes --local-user "$want" --clearsign -o InRelease Release
 gpg --batch --yes --local-user "$want" --armor --detach-sign -o Release.gpg Release
 ls -la "$out"

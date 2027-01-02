@@ -1,0 +1,34 @@
+# Archivio apt firmato di YA-CONTEST (release GitHub col tag «apt», sempre l'ultima versione):
+#   deb [signed-by=/usr/share/keyrings/ya-contest-archive-keyring.gpg] https://github.com/ic8tem/YA-CONTEST/releases/download/apt ./
+# Il pacchetto .deb lo aggiunge da solo all'installazione. Parte quando l'utente pubblica una versione (docs/PUBBLICARE.md), mai prima:
+# i .deb si prendono dalla release e, se c'è packaging/chiave-aggiornamenti.pub, la firma dev'essere buona.
+# Se si ferma perché manca il .sig: caricarlo nella release e rilanciare da qui («Re-run jobs»).
+# Serve il segreto APT_GPG_PRIVATE_KEY (Settings › Secrets and variables › Actions).
+name: apt
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  apt:
+    # solo le versioni: anche l'archivio stesso è una release, col tag «apt», e non deve far ripartire niente
+    if: startsWith(github.event.release.tag_name, 'v')
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    concurrency: { group: apt, cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false }
+      - name: Archivio apt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name }}
+          APT_GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
+        run: bash tools/rilascio.sh apt "$TAG"

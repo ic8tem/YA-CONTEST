@@ -5,6 +5,7 @@
 # Con argomento «--vhf» o avviata con un nome che finisce per «-VHF» apre il modulo VHF.
 set -euo pipefail
 . "$(dirname "$0")/comune.sh"
+. "$(dirname "$0")/../../tools/strumenti.sh"
 arch_di "$1"
 src="$(cd "$2" && pwd)"; ver="$3"; out="$(mkdir -p "$4" && cd "$4" && pwd)"
 [ "$(uname -m)" = "$GNU" ] || { echo "l'AppImage $GNU si costruisce su un computer $GNU" >&2; exit 1; }
@@ -25,8 +26,9 @@ if [ "$1" = --vhf ]; then shift; p=YA-CONTEST-VHF; fi
 exec "$qui/opt/ya-contest/$p" "$@"
 RUN
 chmod 755 "$a/AppRun"
-curl -fsSL --retry 3 -o "$t/appimagetool" "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-$GNU.AppImage"
+sha="APPIMAGETOOL_SHA_$GNU"; scarica "$APPIMAGETOOL_URL/appimagetool-$GNU.AppImage" "${!sha}" "$t/appimagetool"
+sha="APPRUNTIME_SHA_$GNU"; scarica "$APPRUNTIME_URL/runtime-$GNU" "${!sha}" "$t/runtime"
 chmod +x "$t/appimagetool"
 f="$out/YA-CONTEST-$ver-$GNU.AppImage"
-ARCH=$GNU "$t/appimagetool" --appimage-extract-and-run "$a" "$f"
+ARCH=$GNU "$t/appimagetool" --appimage-extract-and-run --runtime-file "$t/runtime" "$a" "$f"
 ls -la "$f"

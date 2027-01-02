@@ -2,6 +2,8 @@
 # Librerie native per macOS (RTTY e riduzione del rumore) senza un computer Mac: se native/ionotty e native/rnnoise sono
 # identiche a quelle dell'ultima versione pubblicata, si riprendono dal suo pacchetto; altrimenti si esce con 1 e
 # vanno compilate su un Mac (native/ionotty/build.sh mac, native/rnnoise/build.sh mac).
+# «Ultima versione» è quella pubblicata: una bozza non conta. Il pacchetto deve corrispondere a SHA256SUMS.txt di quella
+# versione, e la firma dev'essere buona se quella versione aveva già la chiave (docs/PUBBLICARE.md).
 # Uso: tools/mac-nativi.sh [pacchetto-osx.zip tag]   senza argomenti: ultima release, scaricata con gh (GH_TOKEN, GH_REPO)
 # GPL-3.0-or-later.
 set -euo pipefail
@@ -21,6 +23,10 @@ tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 if [ -z "$zip" ]; then
   gh release download "$tag" --pattern '*-osx-arm64.zip' --dir "$tmp" || no "$tag non ha il pacchetto osx-arm64"
   zip="$(ls "$tmp"/*-osx-arm64.zip)"
+  gh release download "$tag" --pattern 'SHA256SUMS.txt' --pattern 'SHA256SUMS.txt.sig' --dir "$tmp" || no "$tag non ha SHA256SUMS.txt"
+  grep -qxF "$(sha256sum < "$zip" | cut -d' ' -f1)  ${zip##*/}" "$tmp/SHA256SUMS.txt" || no "${zip##*/} non corrisponde a SHA256SUMS.txt di $tag"
+  git show "refs/tags/$tag:packaging/chiave-aggiornamenti.pub" > "$tmp/chiave.pub" 2>/dev/null || true
+  bash tools/verifica-firma.sh "$tmp/SHA256SUMS.txt" "$tmp/SHA256SUMS.txt.sig" "$tmp/chiave.pub" || no "la firma di $tag non è buona"
 fi
 # prima si controllano tutte e due, poi si mettono al loro posto
 for l in libyartty libyadenoise; do

@@ -546,13 +546,13 @@ Molti regolamenti limitano le ore di attività del singolo operatore: CQ WPX 36 
 
 **Come si contano.** Come fanno i log checker, ogni minuto con almeno un QSO (o un QTC nel WAE) è attività; una serie di minuti senza QSO è una pausa valida solo se arriva alla durata minima, altrimenti conta come attività. Fra due QSO lascia quindi un minuto in più del minimo: per una pausa di 60 minuti, da un QSO alle 12:00 il successivo alle 13:01 o dopo (12:00 → 13:00 lascia solo 59 minuti liberi). Il tempo prima del primo QSO e dopo l'ultimo è pausa; nello Stew Perry anche quei minuti contano come attività se il buco è più corto di 30 minuti. Nell'ARRL RTTY Roundup valgono solo le due pause più lunghe. Se superi il limite, il programma dice da che ora e quanti QSO rischiano di non contare (molti regolamenti contano solo le prime ore). È solo un avviso, tranne che nelle categorie VHF a 6 ore (qui sotto): puoi continuare a registrare e i QSO in più restano nel log e nel punteggio (anche nello Sweepstakes, 24 ore su 30): decide il log checker.
 
-**Categorie VHF a 6 ore** (Trofeo ARI 59 e 60, Marconi 59, IARU 6H e simili). Il conto parte dal primo QSO e non si sceglie: vale la prima pausa abbastanza lunga, misurata da un QSO all'altro. Qui i QSO fatti dopo le 6 ore restano nel log ma valgono 0 punti. Nel Marconi le 6 ore sono di seguito, pause comprese.
+**Categorie VHF a 6 ore** (Trofeo ARI 59 e 60, Marconi 59, IARU 6H e simili). Il conto parte dal primo QSO e non si sceglie: vale la prima pausa abbastanza lunga, misurata da un QSO all'altro. Qui i QSO fatti dopo le 6 ore restano nel log ma valgono 0 punti. Nel Marconi le 6 ore sono di seguito, pause comprese. Dove le ore si contano banda per banda (Trofeo ARI, Marconi, IARU 6H), anche la finestra e gli avvisi contano ogni banda per conto suo: la finestra mostra la banda in uso, o quella dell'ultimo QSO, e scrive quale. Nella verifica del regolamento la banda è davanti alla riga, es. «2 m: …».
 
 **Punteggio Classic.** Se nella categoria c'è l'overlay CLASSIC (CQ WW, CQ WPX), sotto il punteggio compare «Classic (prime 24 h di attività)» con il punteggio delle sole prime 24 ore di attività, contate come sopra con pause di almeno 60 minuti: il regolamento dice che, se il log ne ha di più, contano solo le prime 24. Se le hai superate, la riga dice da che ora i QSO non contano per il Classic; il punteggio normale resta quello di tutto il log. La stessa riga è nel riepilogo e nella verifica del regolamento.
 
 **FT4 Field Day, categorie 12 ore.** In «Tempo» scegli 12-HOURS: il programma conta da solo le 12 ore d'orologio UTC con più punti, anche non di seguito; accanto al punteggio leggi per esempio «(12/20 h)».
 
-**Pause dichiarate.** «Inizio pausa» e «Fine pausa» segnano la pausa che stai facendo; «Aggiungi pausa…» ne scrive una a mano (`gg/mm hh:mm - gg/mm hh:mm`, anche solo `hh:mm - hh:mm`, con una nota dopo il punto e virgola). Il programma dice se è valida, se è troppo corta o se dentro c'è un QSO. Contano sempre i minuti senza QSO del log: dichiarare la pausa serve a seguirla. L'inizio del contest si ricava dal regolamento e dal primo QSO; con «Cambia inizio…» lo scegli tu. **QSO di prova.** All'ora d'inizio, se nel log ci sono pochi QSO (al massimo 30) fatti nelle tre ore prima, il programma chiede se archiviarli e ripartire da 001; una copia completa del log resta nella cartella dei log, in un file `.prova-….yalog`. La finestra non prende il fuoco, quindi puoi continuare a scrivere. Se il regolamento non indica l'ora, la domanda compare solo dopo averla scelta con «Cambia inizio…».
+**Pause dichiarate.** «Inizio pausa» e «Fine pausa» segnano la pausa che stai facendo; «Aggiungi pausa…» ne scrive una a mano (`gg/mm hh:mm - gg/mm hh:mm`, anche solo `hh:mm - hh:mm`, con una nota dopo il punto e virgola). Il programma dice se è valida, se è troppo corta o se dentro c'è un QSO. Contano sempre i minuti senza QSO del log: dichiarare la pausa serve a seguirla. L'inizio del contest si ricava dal regolamento e dal primo QSO; con «Cambia inizio…» lo scegli tu. Nei contest a tornate o a serate l'inizio scritto a mano vale solo per la sua tornata, quella di quel giorno con l'ora più vicina: le altre bande e le altre serate tengono il loro orario. **QSO di prova.** All'ora d'inizio, se nel log ci sono pochi QSO (al massimo 30) fatti nelle tre ore prima, il programma chiede se archiviarli e ripartire da 001; una copia completa del log resta nella cartella dei log, in un file `.prova-….yalog`. La finestra non prende il fuoco, quindi puoi continuare a scrivere. Se il regolamento non indica l'ora, la domanda compare solo dopo averla scelta con «Cambia inizio…».
 
 **Pausa in corso.** Nei contest con un limite di ore, dopo 10 minuti senza QSO accanto all'orologio compare per esempio «Pausa 0:42, valida alle 04:01»; quando vale diventa «già valida». Se riprendi negli ultimi 20 minuti prima che valga, e quella pausa ti serve, il programma avvisa e il comando non parte: ripetilo per riprendere, Esc per restare in pausa. Se stai già chiamando non chiede niente.
 
@@ -1568,6 +1568,26 @@ Prima di ogni trasmissione (macro, voce, TUNE, tastiera CW) la postazione chiede
 
 > ATTENZIONE: Le regole vengono dalle definizioni dei contest e i regolamenti cambiano da un anno all'altro: controllale prima della gara. Il multi-operatore è stato provato solo con prove simulate, non con due PC veri in rete: fai una prova prima del contest.
 
+### IAC in gruppo: più operatori, ognuno col suo nominativo
+
+Nell'IAC ogni nominativo lo usa solo il suo titolare. Un gruppo può operare dallo stesso PC e con un log solo: ogni operatore ha i suoi doppi, i suoi bonus, i suoi punti e i suoi file EDI. Con un nominativo di sezione (IQ) il log resta unico, con gli operatori nel campo operatori.
+
+**Gli operatori.** In **Impostazioni › Operatori, ognuno col suo nominativo…** premi **Aggiungi un operatore** e scrivi nominativo, locatore, watt, nome, e-mail, PClub (il codice della sezione ARI, 3 caratteri) e, se serve, la sottocategoria. Locatore e watt vuoti sono quelli del titolare del log. In cima ci sono le regole da sapere prima di cominciare.
+
+**Cambiare operatore.** Clic sul nominativo accanto a **Operatore:**, sotto i campi, e scegli chi opera adesso; oppure scrivi **OPON** e Invio. Da lì nominativo, locatore e potenza sono i suoi nei messaggi, nei QSO e nel punteggio. Nel log la colonna **Operatore** dice di chi è ogni QSO. Riaprendo il log si riparte da chi operava.
+
+**Copia dal log precedente.** Prepara un elenco, **non registra QSO**: il regolamento vuole che ogni operatore faccia davvero il suo.
+
+- L'elenco mostra le stazioni collegate dall'operatore di prima, o da un altro che scegli, su quella banda e in quella tornata.
+- Un clic su una stazione, o **Alt+D** per la prima, mette nei campi il nominativo e il locatore, da confermare. La frequenza non cambia e non si trasmette niente.
+- Chiama la stazione e fai il QSO: entra nel log con Invio, con il suo rapporto e la sua ora. Poi la stazione sparisce dall'elenco.
+
+**Un EDI per operatore e per banda.** **File › Prepara i log EDI per l'invio…** li scrive tutti insieme; con **File di:** scegli di chi guardare il controllo. Ognuno manda i suoi. La sottocategoria (NEWBIE, PORTATILE) va nelle note del file. Se importi il file EDI di un operatore che nel log non c'è, entra nel gruppo coi suoi QSO.
+
+**LoTW e QRZ** mandano solo i QSO dell'operatore di turno: per gli altri cambia operatore e ripeti l'invio.
+
+> NOTA: Un avviso compare se il tuo nominativo ha /QRP, /P o /M, o se in gruppo sei in CW o in digitale: il regolamento li vieta, il programma non blocca. Mai due operatori in trasmissione insieme. La riga **Operatore** si spegne con **Operatori in gruppo** (capitolo 15).
+
 ## 13. Rete: Club Log, QRZ, QLog, punteggio online, WSJT-X
 
 Tutto in **Impostazioni › Rete…**; con OK i collegamenti ripartono.
@@ -1649,7 +1669,7 @@ Con **Invia i QSO a Club Log** ogni QSO appena registrato va a clublog.org nel c
 
 > NOTA: Nei contest che vietano le banche dati di nominativi (WRTC) il check partial usa solo i nominativi già lavorati, l'N+1 e QRZ sono spenti.
 
-**LoTW e QRZ a contest finito.** **File › Invia i QSO a LoTW e QRZ…** manda alle due piattaforme i QSO del log aperto che non hai ancora inviato. Vale per ogni contest e per il log di stazione. Spunta dove inviare e premi **Invia**; sotto ogni voce compare l'esito, e nel log resta segnato cosa è già partito.
+**LoTW e QRZ a contest finito.** **File › Invia i QSO a LoTW e QRZ…** manda alle due piattaforme i QSO del log aperto che non hai ancora inviato. Vale per ogni contest e per il log di stazione. Spunta dove inviare e premi **Invia**; sotto ogni voce compare l'esito, e nel log resta segnato cosa è già partito. In gruppo nell'IAC partono solo i QSO dell'operatore di turno (capitolo 12).
 
 - **LoTW** passa da **TQSL** dell'ARRL, che devi avere installato col tuo certificato. Scegli la **Station Location** (deve essere del nominativo usato nel log). La password del certificato, se c'è, la chiede TQSL.
 - **QRZ.com** vuole la **Chiave API del logbook**, nelle impostazioni del logbook su qrz.com. I QSO partono uno alla volta, circa due al secondo: 1000 QSO sono una decina di minuti. **Ferma** interrompe; la volta dopo si riparte da dove eri.
@@ -1691,7 +1711,7 @@ Particolarità del Cabrillo, secondo i regolamenti:
 
 **Importare.** **File › Importa › Log Cabrillo, ADIF o EDI…** aggiunge i QSO al contest aperto, saltando quelli già presenti (stesso nominativo, banda, modo e minuto; se nel file ce ne sono due nello stesso minuto e nel log uno solo, l'altro entra). Nei contest WAE dal Cabrillo (anche quello di N1MM) entrano pure i **QTC**, ricevuti e mandati, senza ripetere quelli che ci sono già. **File › Importa › Definizione di contest N1MM (.udc)…** aggiunge un contest (salvato in `contest` nel profilo): controlla punti e moltiplicatori, l'UDC non li descrive tutti.
 
-**Importare un file EDI.** Prima compare un'anteprima: quanti QSO sono nuovi, quanti sono già nel log (stessa stazione e banda entro 10 minuti), e un avviso se il file è di un altro contest o di un altro nominativo. Le righe `ERROR` restano fuori. I QSO entrano solo col pulsante **Unisci**, e **Modifica › Annulla ultima modifica al log** li toglie tutti insieme.
+**Importare un file EDI.** Prima compare un'anteprima: quanti QSO sono nuovi, quanti sono già nel log (stessa stazione e banda entro 10 minuti; dove il modo conta per i doppi, CW e fonia sono due QSO), e un avviso se il file è di un altro contest o di un altro nominativo. Le righe `ERROR` restano fuori. I QSO entrano solo col pulsante **Unisci**, e **Modifica › Annulla ultima modifica al log** li toglie tutti insieme.
 
 L'invio del log all'organizzatore si fa dal suo sito o per e-mail, con il file Cabrillo (o EDI) esportato.
 
@@ -1714,9 +1734,9 @@ L'invio del log all'organizzatore si fa dal suo sito o per e-mail, con il file C
 
 **File › Prepara i log EDI per l'invio…** scrive subito un file EDI per ogni banda lavorata in `Documenti/YA-CONTEST/EDI/CONTEST_NOMINATIVO_LOCATORE_DATA` (nella versione portatile in `profilo/EDI`; con **Cambia cartella…** ne scegli un'altra), più il rapporto `NOMINATIVO_LOCATORE_DATA_CONTEST_controllo.txt`, e li controlla come fanno i robot di correzione (robot IARU/ARI, VHFcc, rapporti UBN). In alto il riepilogo per banda: QSO, doppi, punti, punteggio, ODX, sezione e categoria. Sotto le segnalazioni, banda per banda e prima gli errori: locatori mancanti, non validi o a 4 caratteri; locatore diverso da quello delle banche dati (call history, MasterVHF, CALL3, vhf.csv: si vedono tutti e due) o da quello dato dalla stessa stazione su un'altra banda; locatore uguale al tuo; frequenza fuori dalla banda del file; doppi non segnati; QSO fuori dalle date o più lunghi della durata del contest; RST e progressivi mancanti, non numerici, ripetuti o con buchi; codice di modo che non torna con gli RST; nominativi non validi; intestazione incompleta (PCall, PWWLo, PSect, PBand, RName, e-mail in RHBBS, operatori per il multi-operatore, TName); punti, totali e ODX ricalcolati; distanze insolite sulle microonde. In Europa il locatore non si cambia durante il contest: un QSO inviato con un altro locatore, o file di bande diverse con PWWLo diversi, sono errori. Un clic su una segnalazione seleziona il QSO nel log (doppio clic sul log per correggerlo); poi **Ricontrolla e riscrivi**. Se la sezione del regolamento non è stata scelta, la finestra lo dice e **Dati e categoria…** la fa scegliere. **Apri cartella** mostra i file pronti da caricare sul sito del contest.
 
-**Dove si manda.** In alto ci sono l'indirizzo a cui mandare i log, la scadenza e le note del regolamento, con **Apri** per andare al sito o alla posta. Il programma non manda niente da solo.
+**Dove si manda.** In alto ci sono l'indirizzo a cui mandare i log, la scadenza e le note del regolamento, con **Apri** per andare al sito o alla posta. Il programma non manda niente da solo. Se le bande scadono in giorni diversi, la colonna **Entro il**, accanto a ogni banda, dice la sua data; in alto e nel promemoria all'avvio c'è la più vicina. In gruppo nell'IAC c'è un file per ogni operatore e per ogni banda (capitolo 12).
 
-**Sezione e dati della stazione.** La sezione si sceglie banda per banda nella tabella. **Stazione per banda…** tiene potenza, antenna, altezza e radio di ogni banda, e vale per tutti i contest; una casella vuota prende il dato unico della stazione. Se gli operatori scritti nel file non sono quelli che hanno fatto i QSO, una riga lo dice e **Usa chi ha fatto i QSO** li sistema; **Elenco della stazione** torna a quello di prima.
+**Sezione e dati della stazione.** La sezione si sceglie banda per banda nella tabella. **Stazione per banda…** tiene potenza, antenna, altezza e radio di ogni banda, e vale per tutti i contest; una casella vuota prende il dato unico della stazione. Se gli operatori scritti nel file non sono quelli che hanno fatto i QSO, una riga lo dice e **Usa chi ha fatto i QSO** li sistema; **Elenco della stazione** torna a quello di prima. Le scelte fatte banda per banda valgono solo per quel log; se cambi sezione o operatori in **Dati e categoria**, valgono quelli nuovi su tutte le bande.
 
 **QSO a 0 punti.** I QSO «Non contare» escono come riga `ERROR`. Quelli fatti dopo la fine, oltre le 6 ore della categoria, senza locatore o col locatore a 4 caratteri dove ne servono 6 restano nel file con 0 punti, fuori dai totali.
 
@@ -1855,6 +1875,7 @@ Con OK il contest si riapre e i punti si ricalcolano.
 | Modo o banda non ammessi | acceso | avviso sotto i campi, guardando la banda in uso; il QSO si registra lo stesso |
 | Fine della gara | acceso | conto negli ultimi 15 minuti; i QSO fatti dopo valgono 0 |
 | QSO a metà in VHF | acceso | da 50 MHz in su Alt+A li mette nell'elenco «Da finire» |
+| Operatori in gruppo | acceso | nell'IAC, la riga «Operatore» sotto i campi e le stazioni da rifare (capitolo 12) |
 | Locatore mai sentito | acceso | segna i QSO col locatore proposto e non confermato |
 | Locatore e paese | acceso | avvisa se in quel quadrato non si conoscono stazioni di quel paese; non nei contest via Luna |
 | Nominativi in attesa in CW | spento | in RUN, con un nominativo in attesa, Invio chiude il QSO e chiama il prossimo in un messaggio solo |
@@ -1950,7 +1971,7 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 | File | Nuovo contest, Apri log, Log di stazione, Apri cartella dei log; **Esporta** (Cabrillo, ADIF, EDI, CSV, etichette QSL, riepilogo); **Importa** (log Cabrillo, ADIF o EDI, definizione N1MM, macro N1MM); Invia i QSO a LoTW e QRZ; Copia questo contest nel log di stazione; Invia tutto il log a Club Log; Invia tutto il log a QLog; Prepara i log EDI per l'invio; Prepara il Cabrillo per l'invio; Quale categoria?; Verifica del regolamento; Esci (Alt+E); Statistiche e verifica dei log |
 | Modifica | Annulla ultima modifica al log (Ctrl+Maiusc+Z); Modifica QSO selezionato o l'ultimo (Ctrl+Maiusc+S); Cancella QSO selezionato (Canc); Non contare / conta di nuovo il QSO selezionato (X-QSO); Chiedi prima di cancellare sì/no; Metti in attesa il nominativo scritto (Alt+A); Nota per il QSO in corso (Alt+N); Cambia il rapporto ricevuto (Alt+V); Cambia il rapporto inviato (Alt+Maiusc+V) |
 | Visualizza | Moltiplicatori per banda e per modo (Ctrl+M); Ore di attività e pause (Ctrl+O); Andamento del rate (Ctrl+R); Postazioni in rete e messaggi (Alt+J); Scrivi un messaggio alle postazioni (Alt+G); Punteggio (Alt+S); Band map mostra/nascondi (Ctrl+A); Panadapter (SDRplay / IC-7610); Log sopra e spettro sotto; Apri il modulo VHF; Riduzione del rumore in SSB (Ctrl+Maiusc+N); Filtro della radio stretto / largo (Ctrl+Maiusc+F); Mappa nei contest VHF sì/no; Righe del log (tutte, ultime 5, 10, 15, 20); Disposizione pannelli; Caratteri e dimensione; **Tema** (i sei temi di NBMODES più Arancione, Verde e Rosso); Aperture di banda (dagli spot); Dove mi sentono (RBN) |
-| Impostazioni | Stazione; Dati e categoria di questo contest; Verifica guidata al primo avvio sì/no; Opzioni nuove dopo un aggiornamento sì/no; Bande di questa postazione; Nascondi le bande che questa postazione non usa sì/no; Modulo VHF da solo nei contest VHF sì/no; Radio, keyer e audio; Rotori d'antenna; Rete; Macro e messaggi vocali (con il pulsante per la cartella `voce`); **Banche dati** (scarica cty.dat e MASTER.SCP, apri la cartella `dati`, elenco IOTA: pagina dei download e cartella, ricarica le banche dati) |
+| Impostazioni | Stazione; Dati e categoria di questo contest; Operatori, ognuno col suo nominativo; Verifica guidata al primo avvio sì/no; Opzioni nuove dopo un aggiornamento sì/no; Bande di questa postazione; Nascondi le bande che questa postazione non usa sì/no; Modulo VHF da solo nei contest VHF sì/no; Radio, keyer e audio; Rotori d'antenna; Rete; Macro e messaggi vocali (con il pulsante per la cartella `voce`); **Banche dati** (scarica cty.dat e MASTER.SCP, apri la cartella `dati`, elenco IOTA: pagina dei download e cartella, ricarica le banche dati) |
 | Aiuto | Manuale d'uso (Maiusc+F1; ricerca nel testo Ctrl+F, punto successivo F3), Manuale in PDF, Tasti rapidi (Alt+H); Verifica guidata delle impostazioni; Opzioni nuove di questa versione; Bande di questa postazione; Regolamenti cambiati, Controlla adesso i regolamenti; Aggiornamenti del programma (Controlla adesso, Installa ora, Torna alla versione precedente, controllo automatico, installazione alla chiusura, versioni di prova); file di diagnosi; Informazioni e crediti; Registro dettagliato |
 
 ## 16. Tasti rapidi
@@ -1989,6 +2010,7 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 | Alt+U | RUN / S&P |
 | Ctrl+Q | torna alla frequenza e al modo del CQ, in RUN |
 | Alt+A | in RUN mette in attesa il nominativo scritto e libera il campo; da 50 MHz in su, se gli hai già risposto, lo mette fra i QSO da finire |
+| Alt+D | in gruppo nell'IAC, con **Copia dal log precedente** aperto: la prima stazione da rifare va nei campi (capitolo 12) |
 | Alt+O / Alt+P / Alt+X | con un avviso del modulo VHF a video, sulla prima riga: Vai, Rispondi, Sposta, Riprova o Scrivi in chat / aspetta 5 minuti (solo sked) / chiudi |
 | Alt+Y / Alt+Maiusc+Y | riascolta gli ultimi 30 secondi ricevuti / li salva in un file (capitolo 9) |
 | Alt+J, Alt+I | multi-operatore: postazioni in rete e messaggi, apre e chiude (capitolo 12) |
@@ -2019,7 +2041,7 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 | LEADINGZERO o LZ / NOLEADINGZERO o NOLZ | progressivo CW con o senza zeri iniziali (001 / 1) |
 | IMPORTCAB | importa un log Cabrillo, ADIF o EDI |
 | RUN / MULT | questo PC è RUN (TX1) o MULT (TX2); con un PC solo vale per i QSO che seguono, se la categoria ha due segnali |
-| OPON | cambia l'operatore attuale (va nei QSO, anche in quelli di WSJT-X); aprendo un altro log si torna a quello della stazione |
+| OPON | cambia l'operatore attuale (va nei QSO, anche in quelli di WSJT-X); aprendo un altro log si torna a quello della stazione. Nell'IAC sceglie l'operatore del gruppo, che porta il suo nominativo |
 | CLEARLOG | cancella tutti i QSO e i QTC del log, dopo aver scritto CANCELLA per conferma. Prima ne fa una copia accanto al log (restano le ultime 5): se la copia non riesce non cancella niente. In multi-operatore solo dalla postazione principale |
 | SAVELOGX | copia del log nella radice dell'unità X (solo Windows), es. SAVELOGE; se non riesce lo dice |
 | un numero | QSY: frequenza in kHz (o solo i kHz dentro la banda attuale) |

@@ -16,7 +16,7 @@ using YaContest.Vhf.Kst;
 
 namespace YaContest.Vhf;
 
-public sealed class VhfWindow : Window
+public sealed partial class VhfWindow : Window
 {
     static readonly IBrush Bg = new SolidColorBrush(Color.Parse("#11161D")), Panel = new SolidColorBrush(Color.Parse("#171E27"));
     static readonly IBrush Text = new SolidColorBrush(Color.Parse("#E6EDF3")), Muted = new SolidColorBrush(Color.Parse("#7D8896"));
@@ -28,7 +28,6 @@ public sealed class VhfWindow : Window
 
     readonly VhfSettings _s = VhfSettings.Load();
     readonly MainLink _link = new();
-    // YA_KST_SERVER=host:porta solo per le prove con un server finto (mai il server vero durante i test)
     readonly IKstClient _kst;
     readonly AircraftFeed _feed;
     readonly CopernicusDem _dem;
@@ -62,10 +61,7 @@ public sealed class VhfWindow : Window
         Width = _s.Width; Height = _s.Height; Background = Bg;
         if (_s.X != int.MinValue) Position = new PixelPoint(_s.X, _s.Y);
         _feed = new AircraftFeed(_s);
-        var test = Environment.GetEnvironmentVariable("YA_KST_SERVER") is { Length: > 0 } t && t.Split(':') is [var th, var tp] && int.TryParse(tp, out var tport) ? (th, tport) : ((string, int)?)null;
-        _kst = _s.KstMode == "23001"
-            ? (test is { } a ? new KstClient(a.Item1, a.Item2) : new KstClient())
-            : (test is { } b ? new KstTelnetClient(b.Item1, b.Item2) : new KstTelnetClient());
+        _kst = NewKst();
         _dem = new CopernicusDem(VhfSettings.DemDir, _s.DemGlo30) { AllowDownload = _s.DemDownload };
         _dem.Status += m => VhfLog.Write(YaContest.Core.Diag.LogTopic.Net, "Terreno", m, true);
         _dem.Status += m => Dispatcher.UIThread.Post(() => { _airState = m; UpdateStatus(); });
@@ -74,9 +70,10 @@ public sealed class VhfWindow : Window
         var connect = new Button { Content = "Collega ON4KST" };
         connect.Click += (_, _) => ToggleKst(connect);
         var settings = new Button { Content = "Impostazioni…" };
-        settings.Click += async (_, _) => { if (await new VhfSettingsDialog(_s).ShowDialog<bool>(this)) { _s.Save(); _dem.AllowDownload = _s.DemDownload; RestartAirScout(); _tools?.SettingsChanged(); } };
+        settings.Click += async (_, _) => { var d = new VhfSettingsDialog(_s); if (await d.ShowDialog<bool>(this)) SettingsApplied(); if (d.GuideAsked) await OpenGuide(); };
+        var guide = new Button { Content = "Procedura guidata" }; guide.Click += (_, _) => _ = OpenGuide();
         var top = new DockPanel { Margin = new Thickness(10, 8), LastChildFill = true };
-        var btns = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _hideWorked, connect, settings } };
+        var btns = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _roomBtn, _hideWorked, connect, settings, guide } };
         DockPanel.SetDock(btns, Dock.Right); top.Children.Add(btns); top.Children.Add(_status);
         _hideWorked.IsCheckedChanged += (_, _) => RenderUsers();
 
@@ -119,7 +116,7 @@ public sealed class VhfWindow : Window
         air.Children.Add(Box("Aircraft scatter", new ScrollViewer { Content = _windows }));
 
         var grid = new Grid { RowDefinitions = new RowDefinitions("Auto,3*,Auto,2*"), ColumnDefinitions = new ColumnDefinitions("3*,Auto,2*") };
-        Grid.SetColumnSpan(top, 3); grid.Children.Add(top);
+        var headRows = WithGuideRow(top); Grid.SetColumnSpan(headRows, 3); grid.Children.Add(headRows);
         Grid.SetRow(chat, 1); grid.Children.Add(chat);
         var vs = new GridSplitter { Width = 4, Background = Panel }; Grid.SetRow(vs, 1); Grid.SetColumn(vs, 1); grid.Children.Add(vs);
         Grid.SetRow(right, 1); Grid.SetColumn(right, 2); grid.Children.Add(right);
@@ -194,9 +191,7 @@ public sealed class VhfWindow : Window
         if (_kst.Connected) { _kst.Stop(); _kstState = "ON4KST: scollegato"; b.Content = "Collega ON4KST"; UpdateStatus(); return; }
         if (_s.KstCall.Length == 0 || _s.KstPassword.Length == 0) { _kstState = "ON4KST: inserisci nominativo e password in Impostazioni"; UpdateStatus(); return; }
         var room = _s.KstRoom > 0 ? _s.KstRoom : KstProtocol.RoomForBand(Band);
-        _users.Clear(); RenderUsers();
-        var ver = typeof(VhfWindow).Assembly.GetName().Version;
-        _kst.Start(_s.KstCall, _s.KstPassword, room, $"YA-CONTEST-VHF {ver?.Major}.{ver?.Minor}.{ver?.Build}");
+        StartKst(room);
     }
 
     void OnKst(KstFrame f)
@@ -494,6 +489,7 @@ public sealed class VhfWindow : Window
     {
         var link = _link.Connected ? $"YA-CONTEST: {_link.Hello.MyCall} {_link.Hello.MyLoc} · {_link.Hello.Contest} · banda {Band}" : "YA-CONTEST: in collegamento…";
         var asTxt = _as == null ? "AirScout spento" : (DateTime.UtcNow - _as.LastAnswerUtc).TotalSeconds < 30 ? "AirScout attivo" : "AirScout non risponde (calcolo interno)";
-        _status.Text = $"{link}   ·   {_kstState} ({_users.Count} utenti)   ·   {asTxt}" + (_airState.Length > 0 ? "   ·   " + _airState : "");
+        _status.Text = $"{link}   ·   {_kstState}{RoomText} ({_users.Count} utenti)   ·   {asTxt}" + (_airState.Length > 0 ? "   ·   " + _airState : "");
+        RenderRoom();
     }
 }

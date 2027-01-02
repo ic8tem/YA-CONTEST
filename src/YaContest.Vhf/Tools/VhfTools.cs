@@ -97,6 +97,7 @@ public sealed partial class VhfTools : IDisposable
 
     public void SettingsChanged()
     {
+        _syncPointing?.Invoke();
         _tropo.RegionEnabled = RegionOn;
         _ = RefreshTropoAsync(false, reload: true);
         RenderBeam();

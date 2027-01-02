@@ -39,6 +39,8 @@ public sealed class SkedPanel : DockPanel
     string _path = "";
     KeyModifiers _mods;
 
+    /// <summary>Le impostazioni sono cambiate altrove (procedura guidata).</summary>
+    public Action SyncSettings { get; }
     public SkedBook Book { get; private set; } = new();
     /// <summary>Uno sked è stato aggiunto o è cambiato (per il titolo/stato della finestra).</summary>
     public event Action? Changed;
@@ -61,6 +63,7 @@ public sealed class SkedPanel : DockPanel
         var snd = new CheckBox { Content = "Suono", IsChecked = s.SkedSound };
         ToolTip.SetTip(rot, "Al clic su «Vai» YA-CONTEST gira anche il rotore verso il locatore (se un rotore è configurato)");
         ToolTip.SetTip(snd, "Suono di sistema un minuto prima e all'ora dello sked");
+        SyncSettings = () => { rot.IsChecked = _s.SkedRotate; snd.IsChecked = _s.SkedSound; };
         rot.IsCheckedChanged += (_, _) => { _s.SkedRotate = rot.IsChecked == true; _s.Save(); };
         snd.IsCheckedChanged += (_, _) => { _s.SkedSound = snd.IsChecked == true; _s.Save(); };
         goBtn.AddHandler(PointerPressedEvent, (_, e) => _mods = e.KeyModifiers, RoutingStrategies.Tunnel, true);

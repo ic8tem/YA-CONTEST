@@ -92,7 +92,7 @@ public sealed class QrzLogbookClient : IDisposable
     public QrzLogbookClient(HttpMessageHandler? handler = null)
     {
         _ownsHttp = true;
-        _http = handler == null ? new HttpClient() : new HttpClient(handler, disposeHandler: false);
+        _http = handler == null ? Https.Client() : new HttpClient(handler, disposeHandler: false);
         _http.Timeout = TimeSpan.FromSeconds(30);
     }
 

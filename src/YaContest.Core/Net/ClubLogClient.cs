@@ -51,7 +51,7 @@ public sealed class ClubLogClient
 
     public ClubLogClient(HttpMessageHandler? handler = null)
     {
-        _http = handler != null ? new HttpClient(handler, false) : new HttpClient();
+        _http = handler != null ? new HttpClient(handler, false) : Https.Client();
         _http.Timeout = TimeSpan.FromSeconds(20);
         _http.DefaultRequestHeaders.UserAgent.ParseAdd("YA-CONTEST");
     }

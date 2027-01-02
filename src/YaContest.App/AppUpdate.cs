@@ -4,6 +4,7 @@ using System.Net.Http;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Threading;
+using YaContest.Core.Net;
 using YaContest.Core.Update;
 
 namespace YaContest.App;
@@ -156,7 +157,7 @@ public sealed partial class AppServices
 
     static HttpClient Http(TimeSpan timeout)
     {
-        var http = new HttpClient { Timeout = timeout };
+        var http = Https.Client(timeout);
         http.DefaultRequestHeaders.UserAgent.ParseAdd("YA-CONTEST/" + Version);
         return http;
     }

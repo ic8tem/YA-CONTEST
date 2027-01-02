@@ -7,6 +7,7 @@
 using System.Buffers.Binary;
 using System.Collections.Concurrent;
 using System.IO.Compression;
+using YaContest.Core.Net;
 using YaContest.Vhf.Air;
 
 namespace YaContest.Vhf.Dem;
@@ -141,7 +142,7 @@ public sealed class CopernicusDem
     public CopernicusDem(string cacheDir, bool glo30 = false, HttpClient? http = null)
     {
         _dir = cacheDir; _glo30 = glo30; Directory.CreateDirectory(cacheDir);
-        _http = http ?? new HttpClient { Timeout = TimeSpan.FromMinutes(5) };
+        _http = http ?? Https.Client(TimeSpan.FromMinutes(5));
     }
 
     public static string TileName(int lat, int lon, bool glo30)

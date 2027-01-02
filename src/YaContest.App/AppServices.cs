@@ -303,7 +303,7 @@ public sealed partial class AppServices : IDisposable
             ("https://www.supercheckpartial.com/MASTER.SCP", Path.Combine(DataDir, "MASTER.SCP")),
         };
         var done = new List<string>(); var same = new List<string>();
-        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(60) };
+        using var http = Https.Client(TimeSpan.FromSeconds(60));
         http.DefaultRequestHeaders.UserAgent.ParseAdd("YA-CONTEST/" + Version);
         // richieste condizionali (ETag / Last-Modified): se il file non è cambiato il server risponde 304 e non si riscarica
         var tagsPath = Path.Combine(Settings.ConfigDir, "aggiornamenti.json");

@@ -1,5 +1,6 @@
 // YA-CONTEST — GPL-3.0-or-later
 using System.Diagnostics;
+using YaContest.Core.Net;
 using YaContest.Core.Update;
 
 namespace YaContest.App;
@@ -50,7 +51,7 @@ public static class UpdateTrial
         if (Environment.GetEnvironmentVariable("YA_UPDATE_KEY") is { Length: > 0 } pem) { key = File.ReadAllText(pem); from = "di prova"; }
         o.WriteLine("  sì  Firma: " + (key == null ? "non si controlla (manca la chiave pubblica)" : "obbligatoria, chiave " + from));
 
-        using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(20) };
+        using var http = Https.Client(TimeSpan.FromMinutes(20));
         http.DefaultRequestHeaders.UserAgent.ParseAdd("YA-CONTEST-prova");
         var json = await http.GetStringAsync(Updater.ReleasesApi).ConfigureAwait(false);
         var have = mine ?? new Version(0, 0, 0);

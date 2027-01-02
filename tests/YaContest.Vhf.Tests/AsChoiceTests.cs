@@ -51,7 +51,7 @@ public class AsChoiceTests
         for (var t = Now; t < Now.AddMinutes(12); t = t.AddSeconds(5))
         {
             a.Update("9A2AA|2", C(t, planes), t);
-            if (a.Due(t) is not { } d) continue;
+            if (a.Due("9A2AA|2", t) is not { } d) continue;
             first ??= t; last = t;
             Assert.Equal("FORTE", d.Plane);
             Assert.InRange((d.AtUtc - t).TotalSeconds, -75, 60);
@@ -70,10 +70,11 @@ public class AsChoiceTests
         a.Update("k", new[] { X("A", 3) }, Now.AddSeconds(40)); Assert.Equal("A", a.Next!.Plane);
         a.Update("k", new[] { X("B", 10), X("A", 3.1) }, Now.AddSeconds(70)); Assert.Equal(Now.AddMinutes(3), a.Next!.AtUtc);   // sotto i 2 minuti no; 6 s di differenza non contano
         a.Update("k", new[] { X("B", 10), X("A", 3.5) }, Now.AddSeconds(75)); Assert.Equal(Now.AddMinutes(3.5), a.Next!.AtUtc);
-        Assert.Null(a.Due(Now.AddSeconds(149))); Assert.NotNull(a.Due(Now.AddSeconds(150)));
-        a.Close(); Assert.Null(a.Due(Now.AddSeconds(160)));
+        Assert.Null(a.Due("k", Now.AddSeconds(149))); Assert.NotNull(a.Due("k", Now.AddSeconds(150)));
+        a.Close(); Assert.Null(a.Due("k", Now.AddSeconds(160)));
         a.Update("k", new[] { X("B", 10) }, Now.AddSeconds(165)); Assert.Equal("B", a.Next!.Plane);              // A ha virato
-        Assert.NotNull(a.Due(Now.AddMinutes(9.5)));
+        Assert.NotNull(a.Due("k", Now.AddMinutes(9.5)));
+        Assert.Null(a.Due("altra", Now.AddMinutes(9.5)));                                                          // scelta un'altra stazione, i suoi aerei non ancora arrivati
         a.Update("altra", Array.Empty<AsChoice>(), Now.AddMinutes(9.5)); Assert.Null(a.Next);                     // stazione cambiata
     }
 }

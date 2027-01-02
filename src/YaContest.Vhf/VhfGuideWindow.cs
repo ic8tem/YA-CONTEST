@@ -19,7 +19,7 @@ using YaContest.Vhf.Tropo;
 namespace YaContest.Vhf;
 
 /// <summary>Quello che la guida chiede alla finestra del modulo.</summary>
-public sealed record VhfGuideHost(Func<VhfGuideFacts> Facts, Action<int> SwitchRoom, Func<IKstClient> NewChat, string ClientName);
+public sealed record VhfGuideHost(Func<VhfGuideFacts> Facts, Action<int> SwitchRoom, Func<IKstClient> NewChat, Action ChatDone, string ClientName);
 
 public sealed class VhfGuideWindow : Window
 {
@@ -164,6 +164,7 @@ public sealed class VhfGuideWindow : Window
                 Box("Avviso se due sked sono a meno di 5 minuti, o se dopo 5 minuti il QSO non c'è", s => s.SkedRescue, (s, v) => s.SkedRescue = v);
                 Box("«Vai» gira anche l'antenna verso la stazione", s => s.SkedRotate, (s, v) => s.SkedRotate = v);
                 Box("Avviso (senza suono) dei messaggi scritti a te e della chat caduta", s => s.KstAlert, (s, v) => s.KstAlert = v);
+                Box("Avviso (senza suono) un minuto prima del riflesso più forte verso la stazione scelta", s => s.PlaneAlert, (s, v) => s.PlaneAlert = v);
                 Box("Mostra gli avvisi anche nella finestra di YA-CONTEST", s => s.MainAlerts, (s, v) => s.MainAlerts = v);
                 break;
             case VhfGuidePage.Planes: PlanesPage(); break;
@@ -255,7 +256,8 @@ public sealed class VhfGuideWindow : Window
             if (f.Room > 0) return new[] { d.KstCall == _s.KstCall && d.KstPassword == _s.KstPassword ? new GuideResult(GuideState.Ok, "Sei già in chat: nominativo e password vanno bene.") : new(GuideState.Check, "Sei già in chat coi dati di prima: per provare quelli nuovi premi «Scollega ON4KST» nella finestra del modulo.") };
             if (d.KstCall.Length == 0 || d.KstPassword.Length == 0) return new[] { new GuideResult(GuideState.Check, "Scrivi prima nominativo e password.") };
             int auto = KstRooms.Wanted(f.Band, f.Bands), room = d.KstRoom > 0 ? d.KstRoom : auto > 0 ? auto : 2;
-            return new[] { await VhfGuideTrials.ChatAsync(_h.NewChat(), d.KstCall, d.KstPassword, room, _h.ClientName, TimeSpan.FromSeconds(25), ct) };
+            try { return new[] { await VhfGuideTrials.ChatAsync(_h.NewChat(), d.KstCall, d.KstPassword, room, _h.ClientName, TimeSpan.FromSeconds(25), ct) }; }
+            finally { _h.ChatDone(); }
         }, "Entra, guarda se ci sono gli utenti ed esce. Non scrive niente.");
     }
 

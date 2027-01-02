@@ -19,8 +19,9 @@ public sealed partial class MainWindow
 
     /// <summary>C'è una domanda o un avviso aperto. Le finestre che restano aperte mentre si lavora (lo spettro «sempre visibile», le postazioni
     /// in rete, le tabelle) non contano: con quelle la guida e le bande non arriverebbero mai.</summary>
-    bool DialogOpen => OwnedWindows.Any(w => w.IsVisible && w is not (PanadapterWindow or NetWindow or RateWindow or OffTimeWindow or OpeningsWindow or HeardWindow
-        or MultWindow or StatsWindow or ManualWindow or EdiPackageWindow or CabrilloWindow or CategoryWindow));
+    bool DialogOpen => Questions().Any();
+    IEnumerable<Window> Questions() => OwnedWindows.Where(w => w.IsVisible && w is not (PanadapterWindow or NetWindow or RateWindow or OffTimeWindow or OpeningsWindow or HeardWindow
+        or MultWindow or StatsWindow or ManualWindow or EdiPackageWindow or CabrilloWindow or CategoryWindow or QtcWindow));
 
     int _holds;
     sealed class Hold : IDisposable { public Action? End; public void Dispose() { var e = End; End = null; e?.Invoke(); } }

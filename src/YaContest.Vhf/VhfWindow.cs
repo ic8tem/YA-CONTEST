@@ -41,7 +41,8 @@ public sealed partial class VhfWindow : Window
     readonly TextBlock _status = new() { Foreground = Muted, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 10, 0) };
     readonly TextBlock _dxTitle = new() { FontWeight = FontWeight.SemiBold, Foreground = Dx, FontSize = 15 };
     readonly CheckBox _hideWorked = new() { Content = "Nascondi già collegati" };
-    readonly CheckBox _direct = new() { Content = "Diretto alla stazione scelta", IsChecked = true };
+    readonly CheckBox _direct = new() { IsChecked = true };   // la scritta dice a chi: RenderRecipient
+    readonly KstRecipient _to = new();
     readonly SkedPanel _sked;
     readonly Tools.VhfTools _tools;   // linguette Tropo, Nel fascio, Multibanda, MS/EME
     readonly VhfPanadapter _pan;
@@ -110,7 +111,7 @@ public sealed partial class VhfWindow : Window
         AddHandler(KeyDownEvent, (_, e) => { if (_strip.HandleKey(e)) e.Handled = true; }, Avalonia.Interactivity.RoutingStrategies.Tunnel);
 
         // utenti
-        _userList.SelectionChanged += (_, _) => { if (_userList.SelectedItem is Control { Tag: string c }) Select(c); };
+        _userList.SelectionChanged += (_, _) => { if (_userList.SelectedItem is Control { Tag: string c }) Pick(c); };
         _userList.DoubleTapped += (_, _) => { if (_sel.Length > 0) PutInMain(); };
         var users = new DockPanel { Margin = new Thickness(5, 0, 10, 10) };
         var head = new TextBlock { FontFamily = Mono, Foreground = Muted, Text = Row("Nominativo", "Loc", "km", "az", "✈", "Bande") };
@@ -156,10 +157,10 @@ public sealed partial class VhfWindow : Window
         _kst.Frame += f => Dispatcher.UIThread.Post(() => OnKst(f));
         _kst.Status += m => VhfLog.Write(YaContest.Core.Diag.LogTopic.Net, "ON4KST", m, true);
         _kst.Status += m => Dispatcher.UIThread.Post(() => { _kstState = m; KstUpDown(); UpdateStatus(); connect.Content = _kst.Connected ? "Scollega ON4KST" : "Collega ON4KST"; });
-        _link.Changed += () => Dispatcher.UIThread.Post(() => { if (_link.DxCall.Length > 0 && _users.ContainsKey(_link.DxCall)) Select(_link.DxCall); RenderUsers(); UpdateStatus(); LoadSkeds(); _tools.OnLinkChanged(); });
+        _link.Changed += () => Dispatcher.UIThread.Post(() => { if (_to.FromMain(_link.DxCall, _users.ContainsKey, Writing) is { } dx) { Select(dx); RenderRecipient(); } RenderUsers(); UpdateStatus(); LoadSkeds(); _tools.OnLinkChanged(); });
         _link.QsoLogged += (call, band) => Dispatcher.UIThread.Post(() => { _sked.OnQso(call, band); _tools.OnQso(call, band); });
         _link.LogChanged += (added, removed) => Dispatcher.UIThread.Post(() => _sked.OnLogChanged(added, removed));
-        _link.AlertDone += d => Dispatcher.UIThread.Post(() => OnAlertDone(d));
+        _link.AlertDone += d => Dispatcher.UIThread.Post(() => OnAlertDone(d, true));
         _link.Notice += m => Dispatcher.UIThread.Post(() => ShowNote("⚠ YA-CONTEST: " + m, 20));
         _link.Lost += () => Dispatcher.UIThread.Post(MainGone);
         _link.Quit += () => Dispatcher.UIThread.Post(() => { if (Program.Auto) Close(); });
@@ -185,7 +186,7 @@ public sealed partial class VhfWindow : Window
             if (Avalonia.Application.Current?.ApplicationLifetime is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime d) d.Shutdown();
             _ = Task.Delay(2000).ContinueWith(_ => Environment.Exit(0));
         };
-        UpdateStatus();
+        RenderRecipient(); UpdateStatus();
     }
 
     string Band => _link.Band.Length > 0 ? _link.Band : "2";
@@ -296,7 +297,7 @@ public sealed partial class VhfWindow : Window
     }
 
     /// <summary>Risposta a un avviso, data qui o nel principale.</summary>
-    void OnAlertDone(YaContest.Core.Net.VhfLinkAlertDone d)
+    void OnAlertDone(YaContest.Core.Net.VhfLinkAlertDone d, bool fromMain = false)
     {
         var now = DateTime.UtcNow;
         switch (d.Action)
@@ -304,21 +305,29 @@ public sealed partial class VhfWindow : Window
             case YaContest.Core.Net.VhfLinkAlertDone.Go: _sked.Book.Went(d.Id, now); break;
             case YaContest.Core.Net.VhfLinkAlertDone.Wait: _sked.Book.Wait(d.Id, d.Minutes, now); break;
             case YaContest.Core.Net.VhfLinkAlertDone.Close: if (_alerts.Plane?.Id == d.Id) _asAlarm.Close(); else _alerts.Close(d.Id, _sked.Book); break;
-            case YaContest.Core.Net.VhfLinkAlertDone.Reply: Reply(d.Id); return;
+            case YaContest.Core.Net.VhfLinkAlertDone.Reply: Reply(d.Id, fromMain); return;
             default: return;
         }
         _sked.Answered();
         _alertsSent = "-"; PushAlerts();   // il principale ha già tolto la riga: gli si rimanda comunque l'elenco giusto
     }
 
-    /// <summary>Apre la risposta a un messaggio: stazione scelta, messaggio diretto, cursore nella casella. Non manda niente.</summary>
-    void Reply(string id)
+    /// <summary>Apre la risposta a un messaggio: stazione scelta, messaggio diretto, cursore nella casella. Non manda niente.
+    /// Un messaggio già cominciato per un'altra stazione resta com'è, col suo destinatario.</summary>
+    /// <param name="fromMain">Il pulsante premuto è quello di YA-CONTEST: neanche un messaggio pronto prende il posto di quello che c'è.</param>
+    void Reply(string id, bool fromMain = false)
     {
         var ready = _alerts.Plane is { } pl && pl.Id == id && _asAlarm.Next is { } c ? (pl.Call, c.Text)   // riflesso in arrivo
             : YaContest.Core.Net.VhfAlerts.Prepare(id, _sked.Book, DateTime.UtcNow);                       // sked da spostare o riprovare
         var call = ready?.Call ?? _alerts.List(_sked.Book, false, _ => "").FirstOrDefault(x => x.Id == id)?.Call;
         if (call == null) return;
-        Select(_users.ContainsKey(call) ? call : _users.Keys.FirstOrDefault(u => MainLink.Base(u) == MainLink.Base(call)) ?? call);
+        if (HasText && (ready != null ? fromMain : MainLink.Base(call) != MainLink.Base(_to.Call)))
+        {
+            Activate(); _input.Focus();
+            ShowNote($"Nella casella c'è già un messaggio{(_to.Call.Length > 0 ? " per " + _to.Call : "")}: mandalo o cancellalo, poi rispondi a {call}", 20);
+            return;
+        }
+        Pick(_users.ContainsKey(call) ? call : _users.Keys.FirstOrDefault(u => MainLink.Base(u) == MainLink.Base(call)) ?? call);
         _direct.IsChecked = true;
         Activate(); _input.Focus();
         if (ready is { } r) { _input.Text = r.Text; _input.CaretIndex = r.Text.Length; }
@@ -336,7 +345,7 @@ public sealed partial class VhfWindow : Window
             b.Click += (_, _) =>
             {
                 var r = _link.Connected ? _link.Rig : null;
-                if (YaContest.Core.Net.KstQuick.Fill(text, _sel, r?.FreqKHz ?? 0, r?.Mode ?? "", DateTime.UtcNow, out var missing) is not { } t) { ShowNote("⚠ " + missing, 15); return; }
+                if (YaContest.Core.Net.KstQuick.Fill(text, _to.Call, r?.FreqKHz ?? 0, r?.Mode ?? "", DateTime.UtcNow, out var missing) is not { } t) { ShowNote("⚠ " + missing, 15); return; }
                 _input.Text = t; _input.CaretIndex = t.Length; _input.Focus();
             };
             _quick.Children.Add(b);
@@ -396,7 +405,8 @@ public sealed partial class VhfWindow : Window
         var loc = s.Locator.Length > 0 ? s.Locator : UserLocator(s.Call);
         // il giro d'ascolto lo ferma il principale, se l'antenna parte davvero
         _link.SkedGo(new YaContest.Core.Net.VhfLinkSkedGo { Id = s.Id, Call = s.Call, Loc = loc, FreqKHz = s.FreqKHz, Mode = s.Mode, Rotate = _s.SkedRotate, LongPath = longPath });
-        if (_users.ContainsKey(s.Call)) Select(s.Call);
+        if (!_users.ContainsKey(s.Call)) return;
+        if (Writing) Select(s.Call); else Pick(s.Call);   // «Vai» sposta la radio, non il messaggio che si sta scrivendo
     }
 
     /// <summary>Ordine e filtri dell'elenco utenti (restano salvati).</summary>
@@ -455,13 +465,22 @@ public sealed partial class VhfWindow : Window
         _tools?.OnUsersChanged();
     }
 
+    bool HasText => !string.IsNullOrWhiteSpace(_input.Text);
+    /// <summary>Si sta scrivendo un messaggio, o si sta per farlo (il cursore è nella casella).</summary>
+    bool Writing => HasText || IsActive && _input.IsFocused;
+
+    /// <summary>Stazione scelta qui dall'operatore: è anche il destinatario del messaggio diretto.</summary>
+    void Pick(string call) { _to.Pick(call); RenderRecipient(); Select(call); }
+
+    void RenderRecipient() => _direct.Content = _to.Call.Length > 0 ? "Diretto a " + _to.Call : "Diretto (nessuna stazione scelta)";
+
     void Select(string call)
     {
         if (call == _sel) return;
         _sel = call; _asLast = null; _planesAt = default;
         _dxTitle.Text = TryDx(out var u) ? $"{u.Call} {u.Locator}" : call;
         _tools.OnSelected(call, TryDx(out var su) ? su.Locator : "");
-        RenderUsers(); RenderWindows();
+        RenderUsers(); RenderWindows(); PushAlerts();   // l'avviso del riflesso della stazione di prima va via subito
         _tick = 0;
     }
 
@@ -475,13 +494,13 @@ public sealed partial class VhfWindow : Window
     {
         var t = (_input.Text ?? "").Trim();
         if (t.Length == 0 || !_kst.Connected) return;
-        bool direct = _direct.IsChecked == true && _sel.Length > 0 && !t.StartsWith("/");
-        if (!_guard.MaySend(direct ? _sel : "", t, _s.KstExchangeCheck && _link.Hello.Contest.Length > 0 && !_link.Hello.StationLog))
+        bool direct = _direct.IsChecked == true && _to.Call.Length > 0 && !t.StartsWith("/");
+        if (!_guard.MaySend(direct ? _to.Call : "", t, _s.KstExchangeCheck && _link.Hello.Contest.Length > 0 && !_link.Hello.StationLog))
         {
             ShowNote("⚠ Non mandato: nel messaggio ci sono i dati del QSO (rapporto con numero o locatore), che molti regolamenti vietano di passare in chat. Ancora Invio per mandarlo lo stesso, o cambia il testo", 0);
             return;
         }
-        if (direct) { _kst.SayTo(_sel, t); if (_alerts.Answered(_sel, DateTime.UtcNow)) PushAlerts(); } else _kst.Say(t);
+        if (direct) { _kst.SayTo(_to.Call, t); if (_alerts.Answered(_to.Call, DateTime.UtcNow)) PushAlerts(); } else _kst.Say(t);
         _input.Text = ""; HideNote();
     }
 
@@ -502,10 +521,11 @@ public sealed partial class VhfWindow : Window
             ShowNote(_sel.Length == 0 ? "Scegli prima una stazione nell'elenco utenti" : $"Nessun riflesso fra {AsChoice.MinMinutes} e {AsChoice.MaxMinutes} minuti verso " + _sel, 15);
             return;
         }
-        _input.Text = c.Text; _input.Focus();
+        Pick(_sel); _input.Text = c.Text; _input.Focus();
     }
 
     readonly AsAlarm _asAlarm = new();
+    string AlarmKey => _sel + "|" + Band;
 
     /// <summary>Riflessi in arrivo verso la stazione scelta, dal più forte.</summary>
     /// <param name="ws">Finestre già calcolate; null = si calcolano adesso.</param>
@@ -520,7 +540,7 @@ public sealed partial class VhfWindow : Window
     void ShowChoice(List<AsChoice> l)
     {
         var now = DateTime.UtcNow;
-        _asAlarm.Update(_sel + "|" + Band, l, now);
+        _asAlarm.Update(AlarmKey, l, now);
         _windows.Children.Insert(0, new TextBlock
         {
             FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap,
@@ -532,7 +552,7 @@ public sealed partial class VhfWindow : Window
     /// <summary>Riflesso che comincia entro un minuto verso la stazione scelta, se non è già a log su questa banda.</summary>
     YaContest.Core.Net.VhfLinkAlert? PlaneAlert()
     {
-        if (!_s.PlaneAlert || !TryDx(out var u) || _asAlarm.Due(DateTime.UtcNow) is not { } c || _link.Worked(u.Call, Band)) return null;
+        if (!_s.PlaneAlert || !TryDx(out var u) || _asAlarm.Due(AlarmKey, DateTime.UtcNow) is not { } c || _link.Worked(u.Call, Band)) return null;
         return new()
         {
             Id = "p:" + u.Call + ":" + c.Plane, Kind = YaContest.Core.Net.VhfLinkAlert.Plane, Call = u.Call, Loc = u.Locator, TimeUtc = c.AtUtc,
@@ -545,9 +565,9 @@ public sealed partial class VhfWindow : Window
 
     void RestartAirScout()
     {
-        _as?.Dispose(); _as = null;
+        _as?.Dispose(); _as = null; _asLast = null;
         if (!_s.AirScout) return;
-        try { _as = new AirScoutClient(_s.AirScoutHost, _s.AirScoutPort, _s.AirScoutClient); _as.Nearest += n => Dispatcher.UIThread.Post(() => { if (TryDx(out var u) && n.DxCall.Equals(u.Call, StringComparison.OrdinalIgnoreCase)) { _asLast = n; RenderWindows(); } }); }
+        try { var cl = _as = new AirScoutClient(_s.AirScoutHost, _s.AirScoutPort, _s.AirScoutClient); cl.Nearest += n => Dispatcher.UIThread.Post(() => { if (_as == cl && TryDx(out var u) && n.DxCall.Equals(u.Call, StringComparison.OrdinalIgnoreCase)) { _asLast = n; RenderWindows(); } }); }
         catch (Exception ex) { _airState = "AirScout: " + ex.Message; }
     }
 
@@ -632,7 +652,7 @@ public sealed partial class VhfWindow : Window
         _windows.Children.Clear();
         if (!TryDx(out var u)) { _windows.Children.Add(new TextBlock { Text = "Scegli una stazione nell'elenco utenti (o scrivi il nominativo in YA-CONTEST).", Foreground = Muted }); return; }
         var now = DateTime.UtcNow;
-        if (_asLast != null && (now - _as!.LastAnswerUtc).TotalSeconds < 30)
+        if (AsAlive && _asLast != null)
         {
             _windows.Children.Add(new TextBlock { Text = "AirScout — aerei più vicini al percorso (potenziale 100 = adesso, 50 = può arrivarci)", Foreground = Muted });
             foreach (var p in _asLast.Planes.OrderByDescending(p => p.Potential).ThenBy(p => p.Minutes))

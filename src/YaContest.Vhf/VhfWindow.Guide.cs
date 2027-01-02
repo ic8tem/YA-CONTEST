@@ -15,7 +15,8 @@ namespace YaContest.Vhf;
 public sealed partial class VhfWindow
 {
     int _kstRoom;                            // stanza chiesta all'ultimo collegamento
-    bool _roomMoving;
+    bool _kstAgain;                          // la chat è ferma per poco (cambio stanza, prova nella guida): si rientra da soli
+    int _kstPause;
     readonly Button _roomBtn = new() { IsVisible = false };
     readonly TextBlock _guideText = new() { Foreground = Text, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap };
     Border? _guideRow;
@@ -36,6 +37,7 @@ public sealed partial class VhfWindow
 
     void StartKst(int room)
     {
+        _kstAgain = false; _kstPause++;
         _kstRoom = room; _users.Clear(); RenderUsers();
         _kst.Start(_s.KstCall, _s.KstPassword, room, KstClientName);
     }
@@ -45,7 +47,7 @@ public sealed partial class VhfWindow
 
     void RenderRoom()
     {
-        var to = _kst.Connected && !_roomMoving ? KstRooms.Better(_kstRoom, Band, GuideFacts().Bands, GuideFacts().Eme) : null;
+        var to = _kst.Connected ? KstRooms.Better(_kstRoom, Band, GuideFacts().Bands, GuideFacts().Eme) : null;
         _roomBtn.IsVisible = to != null;
         if (to is not { } r) return;
         _roomBtn.Content = $"Passa a {KstRooms.Name(r)}"; _roomBtn.Tag = r;
@@ -53,13 +55,23 @@ public sealed partial class VhfWindow
     }
 
     /// <summary>Esce dalla chat e rientra in un'altra stanza; le impostazioni non cambiano.</summary>
-    async void SwitchRoom(int room)
+    void SwitchRoom(int room)
     {
-        if (!_kst.Connected || _roomMoving || room == _kstRoom) return;
-        _roomMoving = true; _kst.Stop(); _kstUp = false; _alerts.Back(); _kstState = "ON4KST: cambio stanza…"; UpdateStatus();
+        if (!_kst.Connected || room == _kstRoom) return;
+        PauseKst(); _kstRoom = room; _kstUp = false; _alerts.Back(); _kstState = "ON4KST: cambio stanza…"; UpdateStatus();
+        ResumeKst();
+    }
+
+    /// <summary>Ferma la chat; se era collegata, o stava riprovando, <see cref="ResumeKst"/> la fa ripartire.</summary>
+    void PauseKst() { _kstAgain |= _kst.Active; _kstPause++; _kst.Stop(); }
+
+    /// <summary>Rientra nella stanza di prima, se intanto non ha già provveduto l'operatore e non è cominciata un'altra pausa.</summary>
+    async void ResumeKst()
+    {
+        if (!_kstAgain) return;
+        int pause = _kstPause;
         await Task.Delay(1500);   // il server deve chiudere la sessione di prima, se no il nominativo risulta già collegato
-        _roomMoving = false;
-        if (_timer.IsEnabled && !_kst.Connected) StartKst(room);
+        if (pause == _kstPause && _timer.IsEnabled) StartKst(_kstRoom);
     }
 
     // ------------------------------------------------------------------ guida
@@ -75,7 +87,7 @@ public sealed partial class VhfWindow
         _guideOpen = true;
         try
         {
-            var w = new VhfGuideWindow(_s, new VhfGuideHost(GuideFacts, SwitchRoom, () => { _kst.Stop(); return NewKst(); }, KstClientName), at);
+            var w = new VhfGuideWindow(_s, new VhfGuideHost(GuideFacts, SwitchRoom, () => { PauseKst(); return NewKst(); }, ResumeKst, KstClientName), at);
             await w.ShowDialog(this);
             if (w.Changed) SettingsApplied();
         }

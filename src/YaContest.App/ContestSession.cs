@@ -290,8 +290,95 @@ public sealed class ContestSession
     /// <summary>La regola «ognuno col suo nominativo», se vale per questo log (IAC, non per le stazioni di sezione).</summary>
     public OwnCallRule? OwnCalls => YaContest.Core.Contest.OwnCalls.For(Def, Header?.Call is { Length: > 0 } c ? c : Me.Call);
 
-    void SetGroup() => Engine.Group = Header is { Group.Count: > 0 } h && OwnCalls != null
-        ? new OperatorGroup(h.Call, h.Locator, h.Group.Select(g => (g.Call, g.Locator, (IEnumerable<string>)g.Was))) : null;
+    /// <summary>È cambiato l'elenco degli operatori sconosciuti in <see cref="Header"/>: va tenuto uguale anche nei dati del contest.</summary>
+    public event Action? OperatorsChanged;
+
+    /// <summary>
+    /// Gli operatori di questo log. Di chi è un QSO lo dice il QSO stesso, e questo è l'unico posto in cui lo si confronta con l'elenco: chi
+    /// non c'è ci entra come sconosciuto coi suoi QSO, e ne esce quando non ne ha più. Un log di uno solo diventa di un gruppo soltanto se
+    /// <paramref name="entering"/> porta un altro operatore: i log di prima, con l'operatore scritto per sola informazione, restano com'erano.
+    /// </summary>
+    void SetGroup(IReadOnlyCollection<Qso>? entering = null)
+    {
+        if (OwnCalls == null) { Engine.Group = null; return; }
+        var h = Header ?? new ContestHeader { Call = Me.Call, Locator = Me.Locator };
+        OperatorGroup? Make() => h.Group.Count == 0 ? null : new(h.Call, h.Locator, h.Group.Select(g => (g.Call, g.Locator, (IEnumerable<string>)g.Was)), h.Group.Where(g => g.Unknown).Select(g => g.Call));
+        bool changed = h.Group.RemoveAll(g => g.Unknown && !Log.Any(q => q.Operator.Trim().Equals(g.Call, StringComparison.OrdinalIgnoreCase))) > 0;
+        var known = Make() ?? new OperatorGroup(h.Call, h.Locator, Array.Empty<(string, string, IEnumerable<string>)>());
+        foreach (var op in (h.Group.Count > 0 ? Log : entering ?? Array.Empty<Qso>()).Where(q => !known.Lists(q)).Select(known.Of).Distinct().ToList())
+        { h.Group.Add(new GroupOperator { Call = op, Unknown = true }); changed = true; }
+        Engine.Group = Make();
+        if (!changed) return;
+        Header = h;
+        if (!ReadOnly) _headToWrite = new Rec { Op = "head", C = Def.Id, H = h };   // va sul disco col prossimo QSO
+        OperatorsChanged?.Invoke();
+    }
+
+    /// <summary>QSO che entrano nel log, o che cambiano operatore.</summary>
+    void Meet(IReadOnlyCollection<Qso> qsos)
+    {
+        if (OwnCalls == null) return;
+        // da un'altra postazione senza dire chi l'ha fatto: non si può indovinare
+        if (_remote) foreach (var q in qsos) if (q.Operator.Trim().Length == 0) q.Operator = "?";
+        if (qsos.Any(q => Engine.Group is { } g ? !g.Lists(q) : q.Operator.Trim() is { Length: > 0 } o && !o.Equals(OwnerCall, StringComparison.OrdinalIgnoreCase))) SetGroup(qsos);
+    }
+
+    /// <summary>QSO corretti o tolti: l'elenco si rifà solo se un operatore manca, o se uno sconosciuto è rimasto senza QSO.</summary>
+    void Settle()
+    {
+        if (Engine.Group is { } g && Header is { } h && (Log.Any(q => !g.Lists(q)) || h.Group.Any(x => x.Unknown && !Log.Any(q => g.Of(q).Equals(x.Call, StringComparison.OrdinalIgnoreCase))))) SetGroup();
+    }
+
+    /// <summary>I QSO arrivati in questo log da un'altra postazione (<paramref name="foreign"/>: numero del log): se sono di operatori non dichiarati entrano nell'elenco.</summary>
+    public void MeetRemote(Func<long, bool> foreign)
+    {
+        if (OwnCalls == null) return;
+        var was = Engine.Group; Meet(Log.Where(q => q.Operator.Trim().Length > 0 && foreign(q.Id)).ToList());
+        if (!ReferenceEquals(was, Engine.Group)) { Rescore(); Append(Array.Empty<Rec>()); }
+    }
+
+    string OwnerCall => Header?.Call is { Length: > 0 } c ? c : Me.Call;
+
+    /// <summary>Prima di mandarli in rete: scrive il titolare nei QSO fatti qui senza operatore, che da un'altra parte non si saprebbe di chi sono.</summary>
+    public List<Qso> SignForNetwork(Func<long, bool> foreign) => OwnCalls == null ? new() : Rewrite(q => q.Operator.Trim().Length == 0 && !foreign(q.Id) ? OwnerCall : null);
+
+    /// <summary>Gli operatori di questo log, il titolare per primo.</summary>
+    public IReadOnlyList<string> Operators => Engine.Group?.Calls ?? new[] { OwnerCall.ToUpperInvariant() };
+
+    /// <summary>Di chi è un QSO, per confrontare il log con un file da importare; null dove il nominativo è uno solo.</summary>
+    public Func<Qso, string>? OperatorKey()
+    {
+        if (OwnCalls == null) return null;
+        if (Engine.Group is { } g) return g.Of;
+        var here = Log.Select(q => q.Operator.Trim()).Append("").ToHashSet(StringComparer.OrdinalIgnoreCase);   // log di uno solo: i suoi, qualunque operatore ci sia scritto
+        return q => here.Contains(q.Operator.Trim()) ? OwnerCall : q.Operator.Trim();
+    }
+
+    /// <summary>Nominativi corretti (vecchio → nuovo): i QSO di quell'operatore cambiano nominativo, tutti insieme, e quelli di un altro no.
+    /// Poi vanno scritti i dati del log con l'elenco nuovo. Restituisce i QSO cambiati.</summary>
+    public List<Qso> Reassign(IReadOnlyDictionary<string, string> to)
+    {
+        if (OwnCalls == null || to.Count == 0) return new();
+        var l = Rewrite(q => to.TryGetValue(Engine.Group?.Of(q) ?? q.Operator.Trim().ToUpperInvariant(), out var n) ? n : null);
+        var todo = Unfinished.Where(u => u.Operator.Length > 0 && to.ContainsKey(u.Operator)).ToList();
+        foreach (var u in todo) u.Operator = to[u.Operator];
+        if (todo.Count > 0) SaveUnfinished(Unfinished.ToList());
+        return l;
+    }
+
+    List<Qso> Rewrite(Func<Qso, string?> op)
+    {
+        if (ReadOnly) return new();
+        var l = Log.Select(q => (Q: q, New: op(q), q.Operator, q.Station)).Where(x => x.New != null && x.New != x.Operator).ToList();
+        if (l.Count == 0) return new();
+        foreach (var (q, n, was, st) in l) { q.Operator = n!; if (st.Length > 0 && st.Equals(was, StringComparison.OrdinalIgnoreCase)) q.Station = n!; }
+        try { Append(l.Select(x => new Rec { Op = "upd", Q = x.Q }).ToList()); }
+        catch { foreach (var (q, _, was, st) in l) { q.Operator = was; q.Station = st; } throw; }
+        return l.Select(x => x.Q).ToList();
+    }
+
+    /// <summary>I QSO di chi opera adesso: tutti, se il log è di uno solo.</summary>
+    public IReadOnlyList<Qso> Mine => Engine.Group == null ? Log : Log.Where(Engine.IsMine).ToList();
 
     /// <summary>I QSO di un operatore (tutti, se il log è uno solo).</summary>
     public List<Qso> LogOf(string op) => Engine.Group == null ? Log.ToList() : Log.Where(q => Engine.OperatorOf(q).Equals(op, StringComparison.OrdinalIgnoreCase)).ToList();
@@ -392,7 +479,7 @@ public sealed class ContestSession
     {
         if (Refuse()) return q;
         q.Id = _nextId++;
-        Log.Add(q);
+        Log.Add(q); Meet(new[] { q });
         Append(new Rec { Op = "add", Q = q });
         Push(new("del", q.Id));
         RescoreAppended();
@@ -411,6 +498,7 @@ public sealed class ContestSession
             Log.Add(q); step.Ids.Add(q.Id);
             recs.Add(new Rec { Op = "add", Q = q });
         }
+        Meet(recs.Select(r => r.Q!).ToList());
         Append(recs);
         if (recs.Count > 0) Push(step);   // un'importazione si annulla tutta insieme
         Rescore();
@@ -423,7 +511,8 @@ public sealed class ContestSession
         // corretto da un'altra postazione: le modifiche fatte qui prima non si annullano più, cancellerebbero la sua
         if (_remote) _undo.RemoveAll(s => s.Op == "upd" && s.Id == q.Id);
         Push(new("upd", q.Id, JsonSerializer.Serialize(Log[i], J)));
-        Log[i] = q;
+        bool other = q.Operator != Log[i].Operator;
+        Log[i] = q; if (other) { Meet(new[] { q }); Settle(); }
         Append(new Rec { Op = "upd", Q = q });
         Rescore();
     }
@@ -434,7 +523,7 @@ public sealed class ContestSession
         if (q == null || Refuse()) return;
         if (_remote) ForgetUndo(id);
         Push(new("add", id, JsonSerializer.Serialize(q, J)));
-        Log.Remove(q);
+        Log.Remove(q); if (Header?.Group.Any(g => g.Unknown) == true) Settle();
         Append(new Rec { Op = "del", Id = id });
         Rescore();
     }
@@ -581,6 +670,7 @@ public sealed class ContestSession
                 var dt = JsonSerializer.Deserialize<Qtc>(data, J)!; 
                 Qtcs.Add(dt); Append(new Rec { Op = "qtc", T = dt }); LastUndo = "cancellazione del QTC " + dt.QsoCall; break;
         }
+        Settle();
         Rescore();
         return true;
     }

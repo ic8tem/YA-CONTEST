@@ -2172,7 +2172,11 @@ public sealed partial class AppServices : IDisposable
                 Discovery = true, DiscoveryPort = _s.MultiOpPort, LogCall = session.Header?.Call ?? _s.Station.Call,
             }, log);
             if (_s.MultiOpMaster) link.SerialFloor = b => session.NextSerial(b) - 1;
+            // dove ognuno usa il suo nominativo: ogni QSO va in rete con scritto chi l'ha fatto, e quelli degli altri restano loro
+            bool FromOther(long id) => log.GidOf(id) is { } g && log.Get(g) is { Origin.Length: > 0 } r && r.Origin != station;
+            foreach (var q in session.SignForNetwork(FromOther)) if (log.GidOf(q.Id) != null) log.RecordLocal(YaContest.Core.MultiOp.PeerChangeKind.Updated, q, q.Id);
             if (share.Start() is { } notWritten) LinkNotWritten(notWritten);
+            session.MeetRemote(FromOther);
             link.QsoChanged += c => Ui(() => ApplyRemote(link, session, share, c));
             link.TransmitHoldersChanged += _ => Ui(UpdateTxBan);
             link.CqPreempted += who => Ui(() => PreemptCq(link, who));
@@ -2866,16 +2870,17 @@ public sealed partial class AppServices : IDisposable
         {
             var text = await File.ReadAllTextAsync(path);
             if (YaContest.Core.Data.EdiImport.IsEdi(text)) { await ImportEdiAsync(s, await File.ReadAllTextAsync(path, Encoding.Latin1), Path.GetFileName(path)); return; }
-            List<Qso> qsos; List<Qtc> qtcs = new();
+            List<Qso> qsos; List<Qtc> qtcs = new(); var fileCall = "";
             if (path.EndsWith(".adi", StringComparison.OrdinalIgnoreCase) || path.EndsWith(".adif", StringComparison.OrdinalIgnoreCase) || text.Contains("<EOR>", StringComparison.OrdinalIgnoreCase))
                 qsos = AdifReader.Parse(text, s.Def.IsStationLog);
             else
             {
                 var cab = CabrilloReader.Parse(text);
-                qsos = cab.Qsos; qtcs = cab.Qtcs;
+                qsos = cab.Qsos; qtcs = cab.Qtcs; fileCall = cab.Callsign;
                 if (cab.Callsign.Length == 0) foreach (var t in qtcs) t.Sent = t.SenderCall.Equals(s.Me.Call, StringComparison.OrdinalIgnoreCase);
             }
-            var add = YaContest.Core.Data.ImportMatch.NotYetIn(s.Log, qsos);
+            if (s.OwnCalls != null && !await SignImportAsync(s, qsos, fileCall, Path.GetFileName(path))) return;
+            var add = YaContest.Core.Data.ImportMatch.NotYetIn(s.Log, qsos, s.OperatorKey());
             s.AddRange(add);
             // le altre postazioni li ricevono subito, come quelli registrati a mano
             foreach (var q in add) try { _link?.PublishAdd(q); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); break; }

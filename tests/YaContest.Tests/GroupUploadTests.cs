@@ -45,7 +45,9 @@ public sealed class GroupUploadTests : IDisposable
         var h = new ContestHeader { Call = "IC8AAA", Locator = "JN70CN", OnAir = onAir };
         if (group) { h.Group.Add(new GroupOperator { Call = "IK8BBB", Locator = "JN71AA" }); h.Group.Add(new GroupOperator { Call = "IZ8CCC" }); }
         s.SaveHeader(h);
-        s.AddRange(new[] { Q("", "I4XYZ", 0), Q("IK8BBB", "I4XYZ", 40), Q("IC8AAA", "I2ABC", 120), Q("IK8BBB", "I1DEF", 180), Q("IZ8CCC", "I4XYZ", 240) });
+        var l = new[] { Q("", "I4XYZ", 0), Q("IK8BBB", "I4XYZ", 40), Q("IC8AAA", "I2ABC", 120), Q("IK8BBB", "I1DEF", 180), Q("IZ8CCC", "I4XYZ", 240) };
+        if (!group) foreach (var q in l) q.Operator = "IC8AAA";   // un QSO di un altro farebbe di questo un log di gruppo
+        s.AddRange(l);
         return s;
     }
 

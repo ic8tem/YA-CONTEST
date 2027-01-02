@@ -168,7 +168,7 @@ public sealed partial class AppServices
     public List<EdiPackage> BuildEdiPackages()
     {
         if (_w.Session is not { } s) return new();
-        var calls = s.Engine.Group?.Calls.Where(c => s.LogOf(c).Count > 0).ToList() ?? new() { _s.Station.Call };
+        var calls = s.Engine.Group?.Calls.Where(c => c != "?" && s.LogOf(c).Count > 0).ToList() ?? new() { _s.Station.Call };
         if (calls.Count == 0) calls.Add(s.Engine.Group!.Owner);
         var l = calls.Select(c => BuildEdiPackage(s, StationOf(s, c), s.LogOf(c).OrderBy(q => q.TimeUtc).ToList())).ToList();
         // il regolamento può volere lo stesso nome per tutti: allora ogni operatore ha la sua cartella
@@ -194,6 +194,11 @@ public sealed partial class AppServices
         var byBand = files.Keys.ToDictionary(b => b, b => ContestPeriod.SendBy(s.Def, rc, log, now, s.StartOverrideUtc, b), StringComparer.OrdinalIgnoreCase);
         if (byBand.Values.Where(x => x != default).Distinct().Count() < 2) byBand.Clear();
         var findings = EdiChecker.CheckAll(files, log, co);
+        if (s.Engine.Group is { } grp)
+        {
+            if (grp.IsUnknown(me.Call)) findings.Insert(0, new EdiFinding(EdiSeverity.Warning, "", null, me.Call, $"QSO arrivati da un'altra postazione o da un file: {me.Call} qui non è dichiarato. Controlla locatore, sezione e dati in Operatori del gruppo.", Rule: "operatore"));
+            if (s.LogOf("?") is { Count: > 0 and var lost } && grp.IsUnknown("?")) findings.Insert(0, new EdiFinding(EdiSeverity.Warning, "", null, "", $"{lost} QSO arrivati senza operatore non sono in nessun file: scrivi di chi sono in Operatori del gruppo.", Rule: "operatore"));
+        }
         var title = $"{s.Def.Name} — {me.Call} — {me.Locator}";
         var cat = _s.Category;
         var reportName = $"{call}_{s.Def.Id}_controllo.txt";

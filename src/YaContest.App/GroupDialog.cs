@@ -22,6 +22,8 @@ public sealed class GroupDialog : FormDialog
     readonly Grid _grid = new() { ColumnDefinitions = new ColumnDefinitions("104,84,58,*,*,70,112,34") };
     readonly TextBlock _warn = Ui.Text("", 12, true, "YaMult");
     readonly List<string> _notes;
+    /// <summary>Nominativi corretti (vecchio → nuovo) di chi ha già QSO nel log.</summary>
+    public Dictionary<string, string> Renamed { get; } = new(StringComparer.OrdinalIgnoreCase);
 
     public GroupDialog(Settings s, ContestSession ses, OwnCallRule rule) : base("Operatori, ognuno col suo nominativo — " + ses.Def.Name, 900, 520)
     {
@@ -77,6 +79,7 @@ public sealed class GroupDialog : FormDialog
         var w = new List<string>(); var pat = _ses.Def.Rules?.Submission?.ClubPattern ?? "";
         foreach (var l in _lines)
         {
+            if (l.Old?.Unknown == true) w.Add(l.Old.Call == "?" ? $"{l.Qsos} QSO arrivati senza operatore: al posto di «?» scrivi il nominativo di chi li ha fatti." : $"{l.Old.Call}: arrivato coi suoi QSO, qui non era dichiarato. Controlla nominativo e locatore, poi OK.");
             if (OwnCalls.SuffixWarning(_ses.Def, U(l.Call)) is { } bad) w.Add($"{U(l.Call)}: {bad}.");
             if (pat.Length > 0 && U(l.Club).Length > 0 && !System.Text.RegularExpressions.Regex.IsMatch(U(l.Club), pat)) w.Add($"{U(l.Call)}: PClub «{U(l.Club)}» non è un {_ses.Def.Rules!.Submission!.ClubNote}.");
         }
@@ -89,8 +92,10 @@ public sealed class GroupDialog : FormDialog
         {
             var c = U(l.Call);
             if (c.Length == 0) { if (l.Qsos > 0) return "Un operatore che ha QSO nel log è rimasto senza nominativo: riscrivilo."; continue; }   // riga aggiunta e lasciata vuota
+            if (c == "?" && l.Old is { Unknown: true, Call: "?" }) continue;   // può restare da completare
             if (c.Length < 3 || !c.Any(char.IsDigit) || !c.Any(char.IsLetter) || c.Any(x => !(char.IsLetterOrDigit(x) || x == '/'))) return $"«{c}» non è un nominativo.";
-            if (_lines.Count(x => U(x.Call) == c) > 1) return $"{c} c'è due volte.";
+            // uno sconosciuto può risultare uno di quelli che ci sono già: i QSO passano a lui
+            if (l.Old?.Unknown != true && _lines.Count(x => x.Old?.Unknown != true && U(x.Call) == c) > 1) return $"{c} c'è due volte.";
             var loc = U(l.Loc);
             if (loc.Length > 0 && (loc.Length < 6 || !Locator.IsValid(loc))) return $"{c}: «{loc}» non è un locatore di 6 caratteri, es. JN70CN.";
             if (Num(l.Watt) == null) return $"{c}: scrivi i watt con un numero, es. 50 o 2,5.";
@@ -112,7 +117,9 @@ public sealed class GroupDialog : FormDialog
                 continue;
             }
             var c = U(l.Call); if (c.Length == 0) continue;
-            if (l.Qsos > 0 && !g.Call.Equals(c, StringComparison.OrdinalIgnoreCase)) g.Was.Add(g.Call);   // corretto: i QSO già fatti restano suoi
+            if (l.Qsos > 0 && (g.Was.Count > 0 || !g.Call.Equals(c, StringComparison.OrdinalIgnoreCase))) { Renamed[g.Call] = c; g.Was.Clear(); }   // corretto: i QSO già fatti lo seguono
+            if (g.Unknown && _lines.Any(x => x != l && U(x.Call) == c && (x.Old?.Unknown != true || _h.Operator(c) != null))) continue;
+            g.Unknown = c == "?";
             if (g.Call.Length > 0 && _h.OnAir.Equals(g.Call, StringComparison.OrdinalIgnoreCase)) _h.OnAir = c;
             g.Call = c; g.Locator = U(l.Loc); g.PowerW = w > 0 ? w : null; g.Name = V(l.Name); g.Email = V(l.Mail); g.Club = U(l.Club); g.Remark = Note(l);
             _h.Group.Add(g);

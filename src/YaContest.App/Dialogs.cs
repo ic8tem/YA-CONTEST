@@ -356,6 +356,7 @@ public sealed class ContestHeaderDialog : FormDialog
     {
         var c = (_hCall.Text ?? "").Trim().ToUpperInvariant(); var l = (_hLoc.Text ?? "").Trim().ToUpperInvariant();
         if (c.Length == 0) return "Scrivi il nominativo con cui fai il contest.";
+        if (!_start && _def != null && YaContest.Core.Contest.OwnCalls.For(_def, c) != null && _s.HeaderFor(_id).Operator(c) != null) return $"{c} è già un operatore del gruppo: per farlo operare usa Operatore nella finestra principale.";
         if (l.Length > 0 && !System.Text.RegularExpressions.Regex.IsMatch(l, "^[A-R]{2}[0-9]{2}([A-X]{2}([0-9]{2})?)?$")) return $"«{l}» non è un locatore: scrivilo di 4 o 6 caratteri, es. JN70DN.";
         if (_def != null && l.Length < 6 && _def.Sent.Values.Any(x => x.Contains("locator"))) return "In questo contest si manda il locatore di 6 caratteri: scrivilo per intero, es. JN70DN.";
         if (_def != null && l.Length == 0 && (_def.Distance != null || _def.Sent.Values.Any(x => x.Contains("locator4")))) return "In questo contest serve il locatore: scrivilo, es. JN70.";
@@ -364,9 +365,10 @@ public sealed class ContestHeaderDialog : FormDialog
 
     protected override void Apply()
     {
+        var before = _s.HeaderForLog(_id);
         var h = _s.HeaderFor(_id); string oldSection = h.EdiSection, oldOperators = h.Operators;
         static string Up(TextBox t) => (t.Text ?? "").Trim().ToUpperInvariant();
-        h.Call = Up(_hCall); h.Locator = Up(_hLoc); h.CqZone = (int)(_cq.Value ?? 0); h.ItuZone = (int)(_itu.Value ?? 0); h.PowerW = (double)(_pwr.Value ?? 0);
+        h.Call = Up(_hCall); h.Locator = Up(_hLoc); if (_start) h.TakeOver(h.Call, before); h.CqZone = (int)(_cq.Value ?? 0); h.ItuZone = (int)(_itu.Value ?? 0); h.PowerW = (double)(_pwr.Value ?? 0);
         h.Antenna = (_ant.Text ?? "").Trim(); h.Address = (_addr.Text ?? "").Trim();
         if (_sec != null) h.Section = Up(_sec); if (_prov != null) h.Province = Up(_prov); if (_asc != null) h.AriAsc = Up(_asc); if (_iota != null) h.IotaRef = Up(_iota); if (_member != null) h.MemberNr = Up(_member);
         h.Unpin(_s.GeneralStation());   // uguale a quello generale = segue quello generale

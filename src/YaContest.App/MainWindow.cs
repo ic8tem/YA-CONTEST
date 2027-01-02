@@ -2079,16 +2079,15 @@ public sealed partial class MainWindow : Window
         // ESC ferma la trasmissione ovunque sia il fuoco (log, spot, testo ricevuto…)
         if (e.Key == Key.Escape && e.KeyModifiers == KeyModifiers.None) { _pauseGuard.Stay(); StopCqLoop(); Services?.AbortTx(); e.Handled = true; if (FocusManager?.GetFocusedElement() is not TextBox) _call.Focus(); return; }
         if (GlobalKey(e)) { e.Handled = true; return; }
-        if (FocusManager?.GetFocusedElement() is not TextBox tb || (tb != _call && !_exch.Contains(tb))) return;
+        if (FocusManager?.GetFocusedElement() is not TextBox tb || (tb != _call && tb != _sentRstBox && !_exch.Contains(tb))) return;
         if (e.Key is Key.Enter or Key.Space or Key.Tab) ConfirmProposed(tb);
         switch (e.Key)
         {
             case Key.Enter: OnEnter(e.KeyModifiers.HasFlag(KeyModifiers.Control)); e.Handled = true; break;
             case Key.Space:
-                if (tb == _call || _exch.Contains(tb)) { FocusNext(tb); e.Handled = true; }
-                break;
+                FocusNext(tb, every: !_s.SpaceSkipsRst); e.Handled = true; break;
             case Key.Tab:
-                FocusNext(tb, e.KeyModifiers.HasFlag(KeyModifiers.Shift)); e.Handled = true; break;
+                FocusNext(tb, e.KeyModifiers.HasFlag(KeyModifiers.Shift), every: true); e.Handled = true; break;
             case Key.Insert:
                 if (PauseHold()) { e.Handled = true; break; }
                 if (MacroGroup() != "SSB") SendMacro("! {EXCH}"); else if (Repeated() != null) SendKey(2); else NoteTx(Services?.PlayVoice(new[] { Vk(5), Vk(2) }, Expand("!")));
@@ -2109,20 +2108,20 @@ public sealed partial class MainWindow : Window
         if (tb == _call && e.Key == Key.Enter) return;
     }
 
-    void FocusNext(TextBox from, bool back = false)
+    /// <summary>Campo seguente (o precedente) nella riga del QSO.</summary>
+    /// <param name="every">Tab e Spazio: si passa per tutti i campi; altrimenti (Invio, ESM) si saltano i rapporti già scritti.</param>
+    void FocusNext(TextBox from, bool back = false, bool every = false)
     {
         // in fonia il numero lo dice l'operatore: si prenota quando passa allo scambio, così quello che legge è il suo
         if (from == _call && !back && _mode is Mode.SSB or Mode.FM or Mode.AM && (_call.Text ?? "").Trim().Length >= 3) WithSerial(() => { });
-        var all = new List<TextBox> { _call }; all.AddRange(_exch);
-        // in avanti si saltano i campi RST già compilati
-        int i = all.IndexOf(from);
-        for (int k = 1; k <= all.Count; k++)
-        {
-            var j = (i + (back ? -k : k) + all.Count) % all.Count;
-            var f = _session?.Engine.FieldsFor(_call.Text ?? "");
-            if (!back && j > 0 && f != null && j - 1 < f.Count && f[j - 1].Kind == "rst" && !string.IsNullOrEmpty(all[j].Text)) continue;
-            all[j].Focus(); all[j].SelectAll(); return;
-        }
+        var f = _session?.Engine.FieldsFor(_call.Text ?? "");
+        bool Rst(int i) => f != null && i < f.Count && f[i].Kind == "rst";
+        int at = from == _call ? EntryFocus.Call : from == _sentRstBox ? EntryFocus.SentRst : EntryFocus.FirstRcvd + _exch.IndexOf(from);
+        int to = EntryFocus.Next(at, _exch.Select((t, i) => Rst(i) && !string.IsNullOrEmpty(t.Text)).ToList(), back, every);
+        var box = to == EntryFocus.Call ? _call : to == EntryFocus.SentRst ? _sentRstBox : _exch[to - EntryFocus.FirstRcvd];
+        box.Focus();
+        var (start, end) = EntryFocus.Selection(to == EntryFocus.SentRst || to >= EntryFocus.FirstRcvd && Rst(to - EntryFocus.FirstRcvd), box.Text);
+        box.CaretIndex = end; box.SelectionStart = start; box.SelectionEnd = end;
     }
 
     /// <summary>Comandi da scrivere nel campo nominativo e confermare con Invio, come in QARTest.</summary>

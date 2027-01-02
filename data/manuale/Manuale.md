@@ -340,7 +340,7 @@ Scrivi il nominativo: tutto va in maiuscolo da solo. Da 3 caratteri compaiono so
 
 I campi dello scambio cambiano secondo il contest e, se il regolamento lo prevede, secondo il nominativo (es. W/VE o DX). Nella riga di inserimento, dopo il nominativo, c'è prima quello che invii: **RST tx** (si può cambiare, per esempio in un QSO misto CW/SSB) e in grassetto il **numero** e gli altri dati inviati quando il contest li prevede; poi quello che ricevi (**RST rx**, numero, locatore, moltiplicatore). Il campo RST si compila da solo con 599 (59 in fonia) e segue il cambio di modo: passando da CW a SSB il 599 diventa 59 e viceversa (un rapporto scritto da te, diverso da 59/599, resta). Il programma propone lo scambio già noto, in quest'ordine: il **log di questo contest** (il QSO più recente con la stazione), la **call history**, e per le zone CQ e ITU **cty.dat**. Se correggi la zona, resta la tua. Di chi si muove (/M, /MM, /AM, /R) la posizione non si ripropone dal log. Nell'IARU HF le stazioni delle associazioni mandano la sigla (DARC, R1…): il campo la accetta al posto della zona ITU, e a DA0HQ e simili non si propone nessuna zona. Un valore proposto dal programma (log, call history, zona, IOTA, locatore) è **in grigio e corsivo** finché non lo confermi con Spazio, Tab o Invio nel campo, o non lo riscrivi: così distingui quello che hai sentito da quello che il programma si aspetta. La registrazione non si ferma; se cambi il nominativo, un valore non confermato si aggiorna o si toglie.
 
-**Spostarsi fra i campi.** Spazio o Tab: campo successivo; in avanti si salta il campo RST già compilato. Maiusc+Tab: campo precedente.
+**Spostarsi fra i campi.** Spazio o Tab: campo successivo, passando per tutti: nominativo, RST tx, RST rx, numero, locatore. Maiusc+Tab: campo precedente. Nei due rapporti è già scelta la seconda cifra: con `2` il 59 diventa 52. Se preferisci andare subito al numero, in **Impostazioni › Radio › Tasto Invio** accendi **Con Spazio: Salta i rapporti già scritti**; Tab passa sempre per tutti i campi.
 
 **Cambiare stazione.** Se scegli un'altra stazione (uno spot, un nominativo nel testo ricevuto, nel check partial) la riga si pulisce e comincia da capo; se stai solo correggendo il nominativo lo scambio già scritto resta. Un QSO completo e non ancora registrato non si perde con un clic: la prima volta compare «⚠ QSO con … completo ma non registrato», e solo ripetendo lo stesso comando entro 5 secondi si va via.
 
@@ -1838,7 +1838,7 @@ Sezioni **Macro CW** e **Macro RTTY** (12 righe ciascuna; nella sezione RTTY anc
 |---|---|
 | Invio | ESM o registrazione stile CT (capitolo 5); dopo un clic sul log torna al campo nominativo |
 | Ctrl+Invio | registra anche se un campo non passa il controllo; con lo scambio incompleto chiede (capitolo 5) |
-| Spazio, Tab | campo successivo (salta l'RST già compilato) |
+| Spazio, Tab | campo successivo, rapporti compresi |
 | Maiusc+Tab | campo precedente |
 | Ins | suo nominativo + scambio (in fonia F5 + F2); a campo vuoto ripete lo scambio dell'ultimo QSO |
 | + (anche del tastierino) | stile CT: F3 (TU) e registra |

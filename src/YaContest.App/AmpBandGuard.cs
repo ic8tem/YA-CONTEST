@@ -68,7 +68,7 @@ public sealed class AmpBandGuard
     /// <param name="silent">La banda vera è cambiata ma la radio no (transverter con la stessa IF): se si sta trasmettendo la si riprende a fine trasmissione.</param>
     public void OnFrequency(double khz, bool silent = false)
     {
-        _held = silent && Transmitting ? khz : 0;
+        _held = Transmitting && (silent || _held > 0) ? khz : 0;   // RIT e split ridicono la frequenza: la banda che aspetta non si perde
         var band = Band.FromKHz(khz)?.Name ?? "";
         var v = AmpBandPolicy.Evaluate(_s.AmpType, band, _s.Excluded);
         if (v != AmpBandVerdict.Allowed)

@@ -52,6 +52,9 @@ public sealed class HamlibRig : RigBase
     /// <summary>Modelli Hamlib con MAIN e SUB su bande diverse, TX sempre dal MAIN: l'IC-9700.</summary>
     public static bool HasMainSub(int model) => model == 3081;
     readonly MainSubTracker? _ms;
+    /// <summary>Quando un giro di letture ha visto per l'ultima volta la banda certa (TickCount64, 0 = no): letto anche dal thread di chi chiede.</summary>
+    long _mainSeen;
+    const int MainFreshMs = 400;   // un giro di letture parte ogni 250 ms
     bool _sat;      // modo satellite: MAIN e SUB lavorano in coppia, Hamlib non lo dà come split
     long _msHold;   // dopo uno scambio Hamlib può ripetere per mezzo secondo la frequenza di prima
 
@@ -97,7 +100,7 @@ public sealed class HamlibRig : RigBase
             path = _o.Pathname;
         }
         _h = new HamlibNative.RigHandle(_o.Model, BuildConf(path));
-        _splitReadable = _ritReadable = true; TxReadReset(); _ms?.Reset(); _msHold = 0; _sat = _ms != null && _h.GetFunc("SATMODE") == true;
+        _splitReadable = _ritReadable = true; TxReadReset(); _ms?.Reset(); _msHold = 0; Volatile.Write(ref _mainSeen, 0); _sat = _ms != null && _h.GetFunc("SATMODE") == true;
         DoPoll();
     }
 
@@ -120,7 +123,7 @@ public sealed class HamlibRig : RigBase
         // in split e in modo satellite MAIN e SUB lavorano in coppia: tutto come le altre radio
         if (_ms != null && (State.Split || _sat)) _ms.Reset();
         else if (_ms != null && Environment.TickCount64 < _msHold && !MainSubTracker.SameBand(hz / 1000.0, _ms.SelectedKHz)) { Publish(State with { RadioTx = txNow }); return; }
-        else if (_ms != null && !_ms.Read(hz / 1000.0))
+        else if (_ms != null && !SeeMain(hz / 1000.0))
         {
             // scelto il SUB: modo, filtro e RIT letti adesso sarebbero i suoi
             if (_o.PollSplitAndRit && _pollCount++ % 4 == 0)
@@ -169,7 +172,11 @@ public sealed class HamlibRig : RigBase
         Publish(State with { FreqKHz = m.MainKHz, ListenKHz = 0, MainDoubt = false });
     }
 
-    public override Task<MainCheck> CheckMainAsync() => _ms == null ? Task.FromResult(MainCheck.Same) : Enqueue(() => CheckMain(fresh: true));
+    bool SeeMain(double khz) { bool main = _ms!.Read(khz); Volatile.Write(ref _mainSeen, _ms.Sure ? Environment.TickCount64 : 0); return main; }
+
+    /// <summary>Se l'ultimo giro ha appena visto la banda certa si risponde subito: in coda si aspetterebbe il giro in corso, e il messaggio partirebbe in ritardo.</summary>
+    public override Task<MainCheck> CheckMainAsync() =>
+        _ms == null || !State.MainDoubt && Environment.TickCount64 - Volatile.Read(ref _mainSeen) < MainFreshMs ? Task.FromResult(MainCheck.Same) : Enqueue(() => CheckMain(fresh: true));
 
     /// <summary>
     /// Dov'è davvero il MAIN. Hamlib non sa dire quale ricevitore è scelto sull'IC-9700 («Can get VFO: N»), solo sceglierlo: si passa un attimo al MAIN, si
@@ -225,7 +232,7 @@ public sealed class HamlibRig : RigBase
         // la banda chiesta è quella dove sta il SUB: la radio non la accetta sul MAIN, si scambiano
         if (_ms is { OnSub: true } s && MainSubTracker.SameBand(khz, s.SubKHz)) Swap(); else ToMain();
         H.SetFreqHz(Math.Round(khz * 1000.0));
-        if (_ms != null && !State.Split && !_sat) { _ms.SetMain(khz); _msHold = Environment.TickCount64 + 700; }
+        if (_ms != null && !State.Split && !_sat) { _ms.SetMain(khz); _msHold = Environment.TickCount64 + 700; Volatile.Write(ref _mainSeen, 0); }
     }
     protected override void DoSetMode(string m) { ToMain(); H.SetMode(RigModes.HamlibBits(m)); }
     protected override void DoSetFilter(string m, int hz) { if (_ms?.OnSub != true) H.SetMode(RigModes.HamlibBits(m), hz); }   // il filtro del SUB non si tocca

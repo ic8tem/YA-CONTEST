@@ -87,11 +87,11 @@ public sealed partial class AppServices
     }
 
     /// <summary>Frequenza della radio 1: con l'opzione, banda al dispositivo (BAND1 e AUX1 in BCD Yaesu), non in trasmissione.</summary>
-    /// <param name="silent">La radio non la ridirà (transverter con la stessa IF): se si trasmette va a fine trasmissione.</param>
+    /// <param name="silent">La radio non la ridirà (transverter con la stessa IF). Una banda cambiata in trasmissione va comunque al dispositivo alla fine.</param>
     void So2rFrequency(double khz, bool silent = false)
     {
         var d = _otrsp;
-        _so2rLate = silent && d is { Transmitting: true } ? khz : 0;
+        _so2rLate = d is { Transmitting: true } ? khz : 0;
         if (d == null || !_s.So2rSendBand || d.Transmitting || khz <= 0) return;
         if (_so2rBandKhz > 0 && Otrsp.BandStartMHz(_so2rBandKhz) == Otrsp.BandStartMHz(khz)) return;
         _so2rBandKhz = khz;

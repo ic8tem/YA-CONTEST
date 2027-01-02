@@ -137,9 +137,10 @@ public sealed partial class AppServices
 
     /// <summary>Gira i rotori comandati (o uno solo) e dice perché quando un comando è rifiutato. Vero se qualcosa si muove.</summary>
     /// <param name="auto">Comando della rotazione automatica, non dell'operatore.</param>
-    bool TurnRotor(double az, RotorUnit? only = null, bool auto = false)
+    /// <param name="step">Tappa del giro d'ascolto: non vale come STOP per la stazione di prima.</param>
+    bool TurnRotor(double az, RotorUnit? only = null, bool auto = false, bool step = false)
     {
-        MoonByHand(); if (!auto) _autoRot.Hand(_w.EntryCall);
+        MoonByHand(); if (step) _autoRot.Moved(); else if (!auto) _autoRot.Hand(_w.EntryCall);
         az = Bearing.Norm360(az);
         IReadOnlyList<(RotorUnit Unit, RotorRefusal Why)> no;
         int n;

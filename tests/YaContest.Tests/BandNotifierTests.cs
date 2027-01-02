@@ -99,6 +99,16 @@ public class BandNotifierTests
         a.Tx = false; g.OnStateChanged(); Assert.Contains("STBY", a.ToString());
     }
 
+    [Fact]
+    public void RIT_o_split_toccati_in_trasmissione_non_fanno_dimenticare_la_banda()
+    {
+        var (n, a, g, _) = Make();
+        g.SetTransmitting(true); n.Tell(144300, true, silent: true); n.Tell(144300, true); n.Tell(144301, true); Assert.DoesNotContain("STBY", a.ToString());
+        g.SetTransmitting(false); Assert.Contains("STBY", a.ToString()); Assert.False(a.Operate);
+        // senza una banda in sospeso alla fine non si ridice niente
+        a.Operate = true; n.Tell(28300, true); a.Log.Clear(); g.SetTransmitting(true); n.Tell(28310, true); int k = a.Log.Count; g.SetTransmitting(false); Assert.Equal(k, a.Log.Count);
+    }
+
     // ------------------------------------------------------------------ che banda è
 
     [Fact]

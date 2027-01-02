@@ -41,6 +41,16 @@ public class RotorAutoRuleTests
     }
 
     [Fact]
+    public void Una_tappa_del_giro_dascolto_non_e_uno_STOP()
+    {
+        var m = new RotorAutoMemory(); m.Typed("IK2ABC"); m.Sent("IK2ABC", "2", 330, true); m.Typed("");   // spot cliccato, poi campo pulito
+        m.Moved(); Assert.False(m.Held("IK2ABC"));                                                        // «Riprendi»: l'antenna va alla tappa
+        m.Typed("IK"); m.Moved(); m.Typed("IK2ABC"); Assert.False(m.Skip("IK2ABC", "2", 330, false));     // di nuovo il suo spot: si gira
+        Assert.False(m.Skip("IK2ABC", "2", 330, true));
+        m.Hand("IK2ABC"); m.Moved(); Assert.True(m.Skip("IK2ABC", "2", 330, false));                      // lo STOP vero resta
+    }
+
+    [Fact]
     public void Senza_STOP_la_stessa_direzione_non_si_ripete()
     {
         var m = new RotorAutoMemory(); m.Sent("IK2ABC", "2", 330, true);

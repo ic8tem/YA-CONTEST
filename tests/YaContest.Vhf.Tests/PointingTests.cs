@@ -130,6 +130,19 @@ public class PointingTests
         t.Tick(60, false); t.Tick(99, false); Assert.Equal(TourState.Listening, t.State); t.Tick(100, false); Assert.Equal(TourState.Listening, t.State);
     }
 
+    /// <summary>«Avvia», «Riprendi» e «Salta» dicono che è una tappa, senza farsi rifiutare dopo un fermo di sicurezza come le tappe automatiche.</summary>
+    [Fact]
+    public async Task Le_tappe_chieste_con_un_clic_si_distinguono()
+    {
+        int port = 42000 + Random.Shared.Next(2000); var got = new System.Collections.Concurrent.ConcurrentQueue<string>();
+        using var srv = new YaContest.Core.Net.VhfLinkServer(() => new YaContest.Core.Net.VhfLinkHello { MyCall = "IC8TEM" }, port);
+        srv.Command += (t, e) => { if (t == "rotor") got.Enqueue($"{e.GetProperty("az").GetDouble()} {e.GetProperty("tour").GetBoolean()} {e.GetProperty("step").GetBoolean()}"); };
+        srv.Start(); using var l = new MainLink(port); Assert.True(await l.ConnectAsync());
+        l.Rotor(10); l.Rotor(20, tour: true); l.Rotor(30, step: true);
+        for (int i = 0; i < 100 && got.Count < 3; i++) await Task.Delay(50);
+        Assert.Equal(new[] { "10 False False", "20 True False", "30 False True" }, got);
+    }
+
     [Fact]
     public void La_posizione_puo_tornare_ignota_e_il_comando_a_mano_arriva()
     {

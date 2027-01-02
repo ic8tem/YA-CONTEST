@@ -81,3 +81,9 @@ toccati: questo è l'elenco delle correzioni da fare, con la fonte.
 - IARU 70 MHz: locatore di 4 caratteri solo a 50 MHz. ARI4080: rulesUrl.
 - Bande millimetriche aggiunte al programma: 4mm (75G), 2.5mm (122G), 2mm (134G), 1.2mm (241G).
 - OKOMDXCW/SSB: paesi DXCC + WAE per banda per tutte le stazioni, /MM 5 punti e non moltiplicatori (regolamento 2026).
+
+## Ricontrollati (2027-01-02)
+- EUHFC: regolamento del 30.6.2026, punti e scambio già giusti; data 2027 e indirizzo d'invio.
+- OKOMDXSSB: regolamento 2026; data (secondo weekend completo di aprile), scadenza alle 23:59 UTC, 1500 W, Terra di Francesco Giuseppe fra i QSO annullati. OKOMDXCW ha ancora la lista dei paesi senza R1FJ e la scadenza senza ora.
+- PORTUGALDAY: pagina in vigore fino al 2030; per i portoghesi 2 punti con gli altri continenti (esempi ufficiali), scadenza 30 giugno.
+- HELVETIA: resta da verificare sull'edizione di marzo 2026, dietro un controllo anti-robot; corretti data e invio (portale).

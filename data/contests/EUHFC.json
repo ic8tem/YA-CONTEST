@@ -4,8 +4,8 @@
  "cabrillo": "EUHFC",
  "sponsor": "SRJ",
  "rulesUrl": "https://euhf.s5cc.eu/rules/euhfc_rules_latest.pdf",
- "rulesVersion": "DA VERIFICARE (sito non raggiungibile il 2026-12-19)",
- "when": "primo sabato di agosto, 12:00–23:59Z",
+ "rulesVersion": "EUHFC Rules aggiornate al 30.6.2026 (S5CC), ultima edizione pubblicata, verificato sul regolamento ufficiale il 2027-01-02. Resta incerto: il regolamento 2027 non è ancora uscito (la data viene dal sito) e non dice come scrivere la categoria Unlimited in un Cabrillo 3.0",
+ "when": "primo sabato di agosto, 12:00–23:59 UTC (2027: 7 agosto)",
  "modes": [
   "CW",
   "SSB"
@@ -60,7 +60,7 @@
    }
   }
  ],
- "notes": " Scambio: RS(T) + ultime due cifre dell'anno della prima licenza dell'operatore (Impostazioni › Stazione › Anno della prima licenza). Regolamento ufficiale aggiornato al 30.6.2026.",
+ "notes": "Scambio: RS(T) + ultime due cifre dell'anno della prima licenza dell'operatore, anche da SWL e anche con un nominativo di club o speciale (Impostazioni › Stazione › Anno della prima licenza). Un punto per QSO, una volta per banda e per modo; moltiplicatori: gli anni diversi, una volta per banda in tutti e due i modi. Per ogni QSO con un errore o che manca nel log dell'altro si perdono il QSO e un punto in più. I QSO fatti dopo il decimo cambio di banda o modo dell'ora perdono punti e moltiplicatori (non nella categoria Unlimited). Un log con QSO di un solo modo nelle categorie miste diventa «solo CW» o «solo SSB». Il sito annuncia l'edizione 2027 per agosto, con l'inizio sabato 7 alle 12:00 UTC.",
  "stationTypes": {
   "EU": {
    "continents": [
@@ -69,7 +69,7 @@
   }
  },
  "rules": {
-  "source": "European HF Championship Rules aggiornate al 30.6.2026 (S5CC), https://euhf.s5cc.eu/rules/euhfc_rules_latest.pdf, verificato il 2026-12-20",
+  "source": "European HF Championship Rules aggiornate al 30.6.2026 (S5CC), https://euhf.s5cc.eu/rules/euhfc_rules_latest.pdf, verificato il 2027-01-02",
   "forbidden": [
    {
     "when": {
@@ -162,7 +162,7 @@
     "band": "ALL",
     "mode": "MIXED",
     "powerMaxW": 1500,
-    "notes": "Cabrillo SINGLE-OP-UNLIMITED; cambi di banda e modo senza limiti; per i primi cinque registrazione audio continua (stereo) da fornire entro 5 giorni dalla richiesta. Un solo operatore fa tutto; un solo segnale alla volta (secondo trasmettitore sulla stessa banda solo con interblocco e senza CQ). Cluster, skimmer e autospot ammessi (non molto più spesso di uno ogni 10 minuti sulla stessa frequenza). Vietati sistemi autonomi/robot."
+    "notes": "Nel regolamento la categoria Cabrillo è SINGLE-OP-UNLIMITED (il programma scrive SINGLE-OP con CATEGORY-TRANSMITTER UNLIMITED: controlla la categoria quando carichi il log); cambi di banda e modo senza limiti; per i primi cinque registrazione audio continua (stereo) da fornire entro 5 giorni dalla richiesta. Un solo operatore fa tutto; un solo segnale alla volta (secondo trasmettitore sulla stessa banda solo con interblocco e senza CQ). Cluster, skimmer e autospot ammessi (non molto più spesso di uno ogni 10 minuti sulla stessa frequenza). Vietati sistemi autonomi/robot."
    },
    {
     "id": "8",
@@ -178,10 +178,10 @@
   ],
   "submission": {
    "method": "web",
-   "address": "https://euhf.s5cc.eu",
+   "address": "https://log.s5cc.eu/",
    "deadlineDays": 2,
    "format": "cabrillo",
-   "notes": "Solo caricamento web (pagina Log Submission) entro 48 ore dalla fine (lunedì 23:59 UTC). Per le placche frequenze esatte (CAT); senza CAT solo la frequenza generica della banda. Nominativo almeno ogni tre QSO. Problemi: euhfc@s5cc.eu."
+   "notes": "Solo caricamento web entro 48 ore dalla fine (lunedì 23:59 UTC). Per le placche frequenze esatte (CAT); senza CAT solo la frequenza generica della banda. Nominativo almeno ogni tre QSO. Problemi: euhfc@s5cc.eu."
   }
  }
 }

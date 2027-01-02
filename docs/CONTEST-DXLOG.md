@@ -171,7 +171,7 @@ Una voce DXLog può corrispondere a più file (CW e SSB separati) e più voci DX
 | HamCation QSO Party | — | HAMCATION-QSO-PARTY | — | non esaminato in questo giro (priorità più bassa) | [link DXLog](https://www.hamcation.com/special-event-station) (non verificato) |
 | Hawaii QSO Party (HIQP) | NA QSO PARTY | HI-QSO-PARTY | `QP_HI.json` |  | [regolamento](https://www.hawaiiqsoparty.org/rules-page/) |
 | Hawaii QSO Party (HIQP) HI station | NA QSO PARTY | HI-QSO-PARTY | `QP_HI.json` |  | [regolamento](https://www.hawaiiqsoparty.org/rules-page/) |
-| Helvetia Contest | — | HELVETIA | `HELVETIA.json` |  | [regolamento](https://www.darc.de/fileadmin/filemounts/referate/conteste/contest/Contestrules/KW_Contest_Reglement_2021_01_30_DE.pdf) |
+| Helvetia Contest | — | HELVETIA | `HELVETIA.json` |  | [regolamento](https://uska.ch/it/radioamatori/sport-radio/contest/concorso-helvetia/) |
 | Hessen Contest KW | DL LOCAL CONTEST | HESSENCONTEST | — | contest nazionale/locale (DL): non esaminato in questo giro | [link DXLog](https://www.darc.de/der-club/distrikte/f/hessencontest/ausschreibung-hessencontest-2026/) (non verificato) |
 | Hessen Contest UKW | DL LOCAL CONTEST | HESSENCONTEST | — | contest nazionale/locale (DL): non esaminato in questo giro | [link DXLog](https://www.darc.de/der-club/distrikte/f/hessencontest/ausschreibung-hessencontest-2026/) (non verificato) |
 | His Majesty The King of Spain | — | EA-MAJESTAD-{MODE} | `KINGEACW.json`, `KINGEASSB.json` |  | [regolamento](https://concursos.ure.es/en/s-m-el-rey-de-espana-cw/bases/) |
@@ -323,7 +323,7 @@ Una voce DXLog può corrispondere a più file (CW e SSB separati) e più voci DX
 | Poisson d'Avril | — | PDAC | — | non esaminato in questo giro (priorità più bassa) |  |
 | Polar Radioman Contest | UA LOCAL CONTEST | ARKTIKA-PR | — | contest nazionale/locale (UA): non esaminato in questo giro |  |
 | Polska WW BPSK63 Contest | LEGACY CONTEST | POLSKA WW BPSK63 CONTEST | — | segnato da DXLog come LEGACY (non più svolto o sostituito): non esaminato | [link DXLog](https://www.epc-sp.pl/) (non verificato) |
-| Portugal Day Contest | — | PORTUGAL-DAY | `PORTUGALDAY.json` |  | [regolamento](https://portugaldaycontest.rep.pt/rules_regras/Portugal_Day_Contest_EN.pdf) |
+| Portugal Day Contest | — | PORTUGAL-DAY | `PORTUGALDAY.json` |  | [regolamento](https://concursos.rep.pt/portugal-day-contest-hf/) |
 | Puskás Kupa URH | HA LOCAL CONTEST | — | — | contest nazionale/locale (HA): non esaminato in questo giro | [link DXLog](https://cqbp.ha5khc.hu/) (non verificato) |
 | QRP HF RTTY Contest | LEGACY CONTEST | QRP-HF-RTTY | — | segnato da DXLog come LEGACY (non più svolto o sostituito): non esaminato |  |
 | Quebec QSO Party (QCQP) | NA QSO PARTY | QC-QSO-PARTY | `QP_QC.json` |  | [regolamento](https://quebecqsoparty.org/rules-quebec-qso-party/) |

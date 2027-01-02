@@ -263,12 +263,14 @@ public class VoiceGuideTests
         var done = new HashSet<string> { "A", "C" };
         VoiceGuide G(string at = "") => new(k => $"msg {k}", i => done.Contains(i.Id), at);
         var g = G();
-        Assert.Equal(49, g.Items.Count); Assert.Equal("B", g.Current.Id); Assert.Equal("Bravo", g.Current.Say); Assert.Equal(2, g.DoneCount);
+        Assert.Equal(37 + 12 + 12, g.Items.Count); Assert.Equal("B", g.Current.Id); Assert.Equal("Bravo", g.Current.Say); Assert.Equal(2, g.DoneCount);
         Assert.True(g.Next(missing: true)); Assert.Equal("D", g.Current.Id);  // B saltata, C c'è già
         g.Go(0); Assert.True(g.Next(false)); Assert.Equal("B", g.Current.Id);
         Assert.Equal("K", G("K").Current.Id);                                 // chiusa a metà
         Assert.Equal("B", G("non esiste").Current.Id);
-        g = G("F12"); Assert.False(g.Current.Letter); Assert.Equal("msg 12", g.Current.Say); Assert.False(g.Next(true)); Assert.Equal("F12", g.Current.Id);
+        g = G("F12"); Assert.False(g.Current.Letter); Assert.Equal("msg F12", g.Current.Say); Assert.False(g.Current.Sp);
+        Assert.True(g.Next(true)); Assert.Equal(("SP.F1", "Messaggio S&P F1", "msg SP.F1"), (g.Current.Id, g.Current.Title, g.Current.Say)); Assert.True(g.Current.Sp); Assert.False(g.Current.Letter);
+        g = G("SP.F12"); Assert.False(g.Next(true)); Assert.Equal("SP.F12", g.Current.Id);
         foreach (var i in g.Items) done.Add(i.Id);
         Assert.Equal("A", G().Current.Id);                                    // tutte fatte: si possono rifare dall'inizio
         Assert.Equal("Barra «/»", g.Items[36].Title); Assert.Equal("stroke", g.Items[36].Say);

@@ -166,18 +166,18 @@ public sealed class VhfAlerts
     /// <param name="clashAt">Ora a cui cercare gli sked troppo vicini; null = non si cercano.</param>
     public List<VhfLinkAlert> List(SkedBook book, bool rotate, Func<string, string> locOf, DateTime? clashAt = null)
     {
-        var l = book.Items.Where(x => x.Open && x.Alerting).OrderBy(x => x.TimeUtc).Select(s => new VhfLinkAlert
+        var l = book.Items.Where(x => x.Open && x.Alerting).OrderBy(x => x.Missed).ThenBy(x => x.TimeUtc).Select(s => new VhfLinkAlert
         {
             Id = s.Id, Kind = VhfLinkAlert.Sked, Call = s.Call, Loc = s.Locator.Length > 0 ? s.Locator : locOf(s.Call), FreqKHz = s.FreqKHz, Mode = s.Mode, TimeUtc = s.TimeUtc, Rotate = rotate, Retry = s.Missed,
         }).ToList();
+        if (_chat != null) l.Add(_chat);
+        l.AddRange(_msgs.OrderBy(x => x.TimeUtc));   // chi ha scritto aspetta: prima degli sked da spostare
         if (clashAt is { } now)
             l.AddRange(book.Clashes(now).Select(p => new VhfLinkAlert
             {
                 Id = ClashId + p.First.Id + ":" + p.Second.Id, Kind = VhfLinkAlert.Clash, Call = SkedBook.ToMove(p.First, p.Second).Call, TimeUtc = p.Second.TimeUtc,
                 Text = $"{p.First.Call} {p.First.TimeUtc:HH:mm} · {p.Second.Call} {p.Second.TimeUtc:HH:mm} UTC",
             }));
-        if (_chat != null) l.Add(_chat);
-        l.AddRange(_msgs.OrderBy(x => x.TimeUtc));
         return l.Count > VhfLinkAlerts.Max ? l.GetRange(0, VhfLinkAlerts.Max) : l;
     }
 }

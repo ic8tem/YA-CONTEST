@@ -14,7 +14,7 @@ namespace YaContest.Panadapter;
 public sealed class AlertStrip : Border
 {
     List<VhfLinkAlert> _items = new();
-    readonly StackPanel _rows = new() { Spacing = 2 };
+    readonly StackPanel _rows = new() { Spacing = 2, Margin = new Thickness(0, 0, 14, 0) };   // a destra il posto della barra di scorrimento
     readonly List<TextBlock> _texts = new();
 
     /// <summary>«Vai» su uno sked: la riga resta finché il comando non è riuscito.</summary>
@@ -27,7 +27,7 @@ public sealed class AlertStrip : Border
     public AlertStrip()
     {
         // tema chiaro qui dentro: sul giallo le scritte chiare dei pulsanti non si leggono
-        Child = new ThemeVariantScope { RequestedThemeVariant = Avalonia.Styling.ThemeVariant.Light, Child = new ScrollViewer { Content = _rows, MaxHeight = 130, Margin = new Thickness(12, 4) } };
+        Child = new ThemeVariantScope { RequestedThemeVariant = Avalonia.Styling.ThemeVariant.Light, Child = new ScrollViewer { Content = _rows, MaxHeight = 130, Margin = new Thickness(12, 4, 2, 4) } };
         Background = new SolidColorBrush(Color.Parse("#FFC107"));
         IsVisible = false;
         DockPanel.SetDock(this, Dock.Top);
@@ -65,9 +65,34 @@ public sealed class AlertStrip : Border
         // un messaggio si apre anche con un clic sulla riga
         if (a.Kind == VhfLinkAlert.Message) { t.Background = Brushes.Transparent; t.Cursor = new Cursor(StandardCursorType.Hand); t.PointerPressed += (_, _) => Reply?.Invoke(a); }
         _texts.Add(t);
-        var row = new DockPanel();
-        DockPanel.SetDock(btns, Dock.Right); row.Children.Add(btns); row.Children.Add(t);
-        _rows.Children.Add(row);
+        _rows.Children.Add(new AlertRow { Children = { t, btns } });
+    }
+
+    /// <summary>Scritta a sinistra e pulsanti a destra; se la finestra è stretta i pulsanti vanno sotto, così la scritta non si riduce a una colonna.</summary>
+    sealed class AlertRow : Panel
+    {
+        const double MinText = 420;
+
+        protected override Size MeasureOverride(Size available)
+        {
+            Control text = Children[0], btns = Children[1];
+            btns.Measure(Size.Infinity); text.Measure(Size.Infinity);
+            if (double.IsInfinity(available.Width)) return new Size(text.DesiredSize.Width + btns.DesiredSize.Width, Math.Max(text.DesiredSize.Height, btns.DesiredSize.Height));
+            double free = available.Width - btns.DesiredSize.Width;
+            bool below = text.DesiredSize.Width > free && free < MinText;
+            text.Measure(new Size(below ? available.Width : free, double.PositiveInfinity));
+            return new Size(available.Width, below ? text.DesiredSize.Height + btns.DesiredSize.Height : Math.Max(text.DesiredSize.Height, btns.DesiredSize.Height));
+        }
+
+        protected override Size ArrangeOverride(Size final)
+        {
+            Control text = Children[0], btns = Children[1];
+            Size b = btns.DesiredSize, t = text.DesiredSize;
+            bool below = final.Height > Math.Max(t.Height, b.Height) + 1;
+            text.Arrange(new Rect(0, below ? 0 : (final.Height - t.Height) / 2, below ? final.Width : Math.Max(0, final.Width - b.Width), t.Height));
+            btns.Arrange(new Rect(Math.Max(0, final.Width - b.Width), below ? t.Height : (final.Height - b.Height) / 2, b.Width, b.Height));
+            return final;
+        }
     }
 
     readonly List<string> _lines = new();

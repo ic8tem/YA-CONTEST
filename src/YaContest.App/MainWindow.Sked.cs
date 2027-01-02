@@ -34,6 +34,12 @@ public sealed partial class MainWindow
     public void ShowVhfAlerts(IEnumerable<VhfLinkAlert> items) => _vhfAlerts.Show(items);
     public void RefreshVhfAlerts() => _vhfAlerts.Refresh();
 
+    (string Call, string Loc) _askedLoc;
+
+    /// <summary>Locatore letto nella chat per questa stazione, o null: le banche dati non lo riscrivono.</summary>
+    string? AskedLocator(string call, string kind) =>
+        kind is "locator" or "locator4" && _askedLoc.Loc is { Length: >= 4 } l && _askedLoc.Call == call.Trim().ToUpperInvariant() ? kind == "locator4" ? l[..4] : l : null;
+
     /// <summary>Locatore letto nella chat: entra come proposto (tenue, da confermare), e mai sopra quello scritto dall'operatore.</summary>
     public bool ProposeLocator(string? loc)
     {
@@ -44,6 +50,7 @@ public sealed partial class MainWindow
         {
             if (fields[i].Kind is not ("locator" or "locator4")) continue;
             if (!string.IsNullOrWhiteSpace(_exch[i].Text) && !IsProposed(_exch[i])) return false;
+            _askedLoc = ((_call.Text ?? "").Trim().ToUpperInvariant(), loc);
             Propose(_exch[i], fields[i].Kind == "locator4" ? loc[..4] : loc);
             return true;
         }

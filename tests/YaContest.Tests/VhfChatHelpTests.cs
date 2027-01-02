@@ -58,6 +58,17 @@ public class VhfChatHelpTests
     }
 
     [Fact]
+    public void In_testa_lo_sked_di_adesso_poi_chi_ha_scritto_in_fondo_gli_sked_vicini()
+    {
+        // la prima riga è quella dei tasti rapidi: mai lo sked già andato a vuoto se ce n'è uno adesso
+        var missed = S("9A2AA", -6); missed.Alerting = missed.Missed = true; var now = S("S51ZO", 0); now.Alerting = true;
+        var al = new VhfAlerts(); al.OnMessage("IK2ABC", "ciao", T0, false, T0);
+        var l = al.List(new SkedBook { Items = { missed, now, S("OK1AB", 3) } }, false, _ => "", T0);
+        Assert.Equal(new[] { ("S51ZO", VhfLinkAlert.Sked), ("9A2AA", VhfLinkAlert.Sked), ("IK2ABC", VhfLinkAlert.Message) }, l.Take(3).Select(x => (x.Call, x.Kind)));
+        Assert.Equal(VhfLinkAlert.Clash, Assert.Single(l.Skip(3)).Kind);
+    }
+
+    [Fact]
     public void Vicini_ma_non_in_conflitto()
     {
         var invite = S("DL1AA", 31, st: SkedStatus.Proposto); invite.FromMe = true;

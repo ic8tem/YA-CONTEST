@@ -19,9 +19,9 @@ public sealed partial class MainWindow
     So2rSerials? _serials2;
 
     /// <summary>Quello che la finestra mostra, mentre per un attimo i campi sono dell'altra riga: chi legge da un altro thread (controlli prima di trasmettere) vede questo.</summary>
-    sealed record Shown(double KHz, Mode Mode, string Band);
-    volatile Shown? _shown;
-    Shown? Elsewhere => _shown is { } s && !Dispatcher.UIThread.CheckAccess() ? s : null;
+    sealed record FocusView(double KHz, Mode Mode, string Band);
+    volatile FocusView? _shown;
+    FocusView? Elsewhere => _shown is { } s && !Dispatcher.UIThread.CheckAccess() ? s : null;
 
     /// <summary>Frequenza di trasmissione in split della radio di questa riga; null senza split.</summary>
     double? SplitTx => _visiting ? Services?.OtherSplitTxKHz : Services?.SplitTxKHz;

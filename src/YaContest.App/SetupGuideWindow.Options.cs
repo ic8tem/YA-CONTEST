@@ -16,7 +16,7 @@ public sealed partial class SetupGuideWindow
     bool IsOn(string key) => Prop(key).GetValue(_s) is true;
 
     /// <summary>Casella con sotto, rientrata, la riga che spiega.</summary>
-    CheckBox Choice(string title, string text, bool on, Action<bool> set)
+    CheckBox Option(string title, string text, bool on, Action<bool> set)
     {
         var c = new CheckBox { Content = Line(title, 14, true), IsChecked = on, MinHeight = 28 };
         c.IsCheckedChanged += (_, _) => { set(c.IsChecked == true); _s.Save(); Refresh(); };
@@ -32,7 +32,7 @@ public sealed partial class SetupGuideWindow
     {
         foreach (var o in GuideOptions.For(_step, Facts(), _all.IsChecked == true))
         {
-            Choice(o.Title, o.Text, IsOn(o.Key), v => { Prop(o.Key).SetValue(_s, v); _w.GuideOptionsChanged(); });
+            Option(o.Title, o.Text, IsOn(o.Key), v => { Prop(o.Key).SetValue(_s, v); _w.GuideOptionsChanged(); });
             if (o.Key == "BandmapHideFar") Numbers(("Oltre", _s.BandmapFarKm, 50, 20000, 50, "km", v => _s.BandmapFarKm = (int)v));
         }
     }
@@ -55,8 +55,8 @@ public sealed partial class SetupGuideWindow
     {
         Say("Le bande che puoi usare da questo PC. Le altre non si vedono nelle tabelle e nei pulsanti, ma non sono bloccate: se la radio ci va, il programma la segue e te lo dice.");
         Actions(Btn("Scegli le bande…", () => _w.AskBands(this)));
-        Choice("Nascondi le bande non scelte", "Spento: si vedono sempre tutte le bande del contest.", _s.StationBandsOn, v => { _s.StationBandsOn = v; _w.GuideBandsChanged(); });
-        Choice("Apri da solo il modulo VHF", "Chat ON4KST, aerei e sked: si apre nei contest che usano una delle tue bande da 50 MHz in su. In quelli HF resta chiuso.", _s.VhfModuleAuto, v => { _s.VhfModuleAuto = v; _w.GuideBandsChanged(); });
+        Option("Nascondi le bande non scelte", "Spento: si vedono sempre tutte le bande del contest.", _s.StationBandsOn, v => { _s.StationBandsOn = v; _w.GuideBandsChanged(); });
+        Option("Apri da solo il modulo VHF", "Chat ON4KST, aerei e sked: si apre nei contest che usano una delle tue bande da 50 MHz in su. In quelli HF resta chiuso.", _s.VhfModuleAuto, v => { _s.VhfModuleAuto = v; _w.GuideBandsChanged(); });
     }
 
     void VhfPage()

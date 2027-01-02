@@ -27,6 +27,7 @@ public static class GuideOptions
 
         new("FreeEntry", GuideStep.Options, "Scrittura libera, come TACLog", "Scrivi tutto il QSO nel campo del nominativo, in qualsiasi ordine: IC8FAX JN70CN 59R 014. Invio mette ogni pezzo al suo posto."),
         new("SpaceSkipsRst", GuideStep.Options, "Spazio salta i rapporti", "Dal nominativo vai subito al numero o al locatore; il 59 o 599 è già scritto. Tab passa sempre per tutti i campi."),
+        new("HeardOn", GuideStep.Options, "Riascolto degli ultimi 30 secondi", "Alt+Y riascolta ciò che hai appena ricevuto, Alt+Maiusc+Y lo salva in un file. Finché non salvi, resta solo in memoria."),
         new("BandmapHideFar", GuideStep.Options, "Nascondi gli spot lontani", "Dai 50 MHz in su la band map tiene solo le stazioni entro la distanza scritta qui sotto, e quelle senza locatore noto.", f => f.VhfNeeded),
     };
 

@@ -24,6 +24,18 @@ public class VhfAlertsTests
     }
 
     [Fact]
+    public void Riflesso_di_un_aereo_dopo_gli_sked_e_prima_del_resto()
+    {
+        var a = new VhfAlerts { Plane = new VhfLinkAlert { Id = "p", Kind = VhfLinkAlert.Plane, Call = "DL1ABC", TimeUtc = Now.AddSeconds(50), Text = "RYR12 · 45 s" } };
+        a.OnMessage("IK2ABC", "ciao", Now, false, Now); a.Lost(Now);
+        var b = new SkedBook(); b.Items.Add(new Sked { Call = "9A2AA", TimeUtc = Now.AddMinutes(1), Manual = true }); b.Tick(Now, out _, 3);
+        Assert.Equal(new[] { VhfLinkAlert.Sked, VhfLinkAlert.Plane, VhfLinkAlert.ChatLost, VhfLinkAlert.Message }, L(a, b).Select(x => x.Kind));
+        Assert.Equal("✈ Fra 50 s: riflesso verso DL1ABC · 21:10:50 UTC · RYR12 · 45 s", a.Plane.Line(Now));
+        Assert.StartsWith("✈ ADESSO: riflesso verso DL1ABC", a.Plane.Line(Now.AddSeconds(51)));
+        a.Plane = null; Assert.DoesNotContain(L(a, b), x => x.Kind == VhfLinkAlert.Plane);
+    }
+
+    [Fact]
     public void Storico_dopo_una_caduta()
     {
         var a = new VhfAlerts();

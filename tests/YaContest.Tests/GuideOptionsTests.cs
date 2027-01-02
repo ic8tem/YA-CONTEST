@@ -61,7 +61,7 @@ public class GuideOptionsTests
     public void VociSecondoBandeEApparati()
     {
         string[] Keys(GuideStep s, SetupFacts f, bool all = false) => GuideOptions.For(s, f, all).Select(o => o.Key).ToArray();
-        Assert.Equal(new[] { "FreeEntry", "SpaceSkipsRst" }, Keys(GuideStep.Options, Hf));
+        Assert.Equal(new[] { "FreeEntry", "SpaceSkipsRst", "HeardOn" }, Keys(GuideStep.Options, Hf));
         Assert.Contains("BandmapHideFar", Keys(GuideStep.Options, V144));
         Assert.Contains("BandmapHideFar", Keys(GuideStep.Options, Hf, all: true));
         Assert.DoesNotContain("SsbWorkedGrey", Keys(GuideStep.Alerts, Hf));

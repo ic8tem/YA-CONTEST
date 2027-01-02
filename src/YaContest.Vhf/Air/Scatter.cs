@@ -139,7 +139,7 @@ public static class Scatter
     public static string KstText(AsPlane p, string band, DateTime now) =>
         $"AS {(p.Minutes > 0 ? now.AddMinutes(p.Minutes) : now):HH:mm}z {p.Flight} pot {p.Potential} {BandMHz(band)}";
 
-    /// <summary>L'aereo migliore di AirScout: il potenziale più alto, poi il più vicino nel tempo. Null se nessuno serve.</summary>
+    /// <summary>L'aereo migliore di AirScout adesso, per l'elenco utenti (da proporre: <see cref="AsChoice.Best"/>): il potenziale più alto, poi il più vicino nel tempo. Null se nessuno serve.</summary>
     public static AsPlane? Best(AsNearest? n) => n?.Planes.Where(p => p.Potential > 0).OrderByDescending(p => p.Potential).ThenBy(p => p.Minutes).FirstOrDefault();
 
     /// <summary>La banda come la si scrive in chat: 144, non «2».</summary>

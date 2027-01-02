@@ -31,15 +31,18 @@ public static class SideScatter
     public static double StrongHalfKm(double mhz, double d1, double d2) => d1 + d2 <= 0 || mhz <= 0 ? 0 : 1.7 * (432 / mhz) * (d1 * d2 / (d1 + d2)) / 162.5;
 
     /// <summary>Secondi in cui l'aereo sta nella zona forte durante una finestra.</summary>
-    public static int StrongSeconds(GeoPoint me, GeoPoint dx, ScatterWindow w, double mhz)
+    public static int StrongSeconds(GeoPoint me, GeoPoint dx, ScatterWindow w, double mhz) => Strong(me, dx, w, mhz).Seconds;
+
+    /// <summary>Quando comincia la zona forte durante una finestra, e per quanti secondi ci sta l'aereo (0 = non ci passa).</summary>
+    public static (DateTime StartUtc, int Seconds) Strong(GeoPoint me, GeoPoint dx, ScatterWindow w, double mhz)
     {
-        double path = Geo.Km(me, dx); int n = 0; var a = w.Plane;
+        double path = Geo.Km(me, dx); int n = 0; var a = w.Plane; var start = w.StartUtc;
         for (var t = w.StartUtc; t <= w.EndUtc; t = t.AddSeconds(1))
         {
             var (cross, along) = Geo.Track(me, dx, Geo.Destination(new GeoPoint(a.Lat, a.Lon), a.Track, a.SpeedMs * (t - a.SeenUtc).TotalSeconds / 1000));
-            if (along > 0 && along < path && Math.Abs(cross) <= StrongHalfKm(mhz, along, path - along)) n++;
+            if (along > 0 && along < path && Math.Abs(cross) <= StrongHalfKm(mhz, along, path - along) && n++ == 0) start = t;
         }
-        return Math.Min(n, w.Seconds);
+        return (start, Math.Min(n, w.Seconds));
     }
 
     /// <summary>Di quanti gradi piega l'onda passando dall'aereo (0 = in avanti, 180 = torna indietro).</summary>

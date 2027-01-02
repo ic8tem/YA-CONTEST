@@ -2195,7 +2195,8 @@ public sealed partial class AppServices : IDisposable
             if (share.Start() is { } notWritten) LinkNotWritten(notWritten);
             link.QsoChanged += c => Ui(() => ApplyRemote(link, session, share, c));
             link.TransmitHoldersChanged += _ => Ui(UpdateTxBan);
-            link.CqPreempted += who => Ui(() => { _w.CqPreempted(who); AbortTx(); });
+            link.CqPreempted += who => Ui(() => PreemptCq(link, who));
+            link.StatusReceived += st => Ui(() => OnPeerStatus(link, st));
             link.StateChanged += st => Ui(() => { _w.Toast("Multi-op: " + st); _w.RefreshAll(); });
             link.ChatReceived += m => Ui(() => NetMessage(link, m));
             link.ClockSample += PeerClockSample;
@@ -2256,10 +2257,10 @@ public sealed partial class AppServices : IDisposable
     /// <summary>Prenota dal master il prossimo progressivo; null se il master non risponde.</summary>
     public Task<int?> ReserveSerialAsync(string band) => _link?.RequestSerialAsync(band) ?? Task.FromResult<int?>(null);
 
-    /// <summary>Interlock: chiede il permesso di trasmettere (multi-single, multi-two); senza multi-op sempre sì.</summary>
     /// <summary>Segmenti dei beacon (kHz, frequenza vera): si ascolta per collaudare la frequenza, ma non si trasmette.</summary>
     public static bool InBeaconSegment(double rfKHz) => YaContest.Core.Contest.BeaconSpots.InSegment(rfKHz);
 
+    /// <summary>Interlock: chiede il permesso di trasmettere (multi-single, multi-two); senza multi-op sempre sì.</summary>
     /// <param name="tx">Il messaggio che aspetta il permesso: se è negato gli si dice perché.</param>
     async Task<bool> TxGate(TxAttempt? tx = null)
     {
@@ -2298,7 +2299,8 @@ public sealed partial class AppServices : IDisposable
         try { d = await AskTxAsync(l, _s.MultiOpTx == 2 ? newMult : null).ConfigureAwait(false); }
         catch (Exception) { _txHold.Leave(() => SetAmpTx(false)); throw; }
         // trasmissione negata dal multi-op: l'ampli deve saperlo, altrimenti resta "in TX" e smette di seguire la banda
-        if (!d.Allowed) { _txHold.Leave(() => SetAmpTx(false)); Ui(() => _w.Toast(d.Reason)); tx?.Fail(d.Reason); return false; }
+        if (!d.Allowed) { _txHold.Leave(() => SetAmpTx(false)); bool cq = TxIsCq == true; Ui(() => { if (!cq || !_w.CqDenied(d.By)) _w.Toast(d.Reason); }); tx?.Fail(d.Reason); return false; }
+        if (TxIsCq == false) Ui(SendStatus);   // «in QSO» agli altri subito, non al prossimo secondo
         if (d.Warning.Length > 0) Ui(() => _w.Toast(d.Warning));
         return true;
     }

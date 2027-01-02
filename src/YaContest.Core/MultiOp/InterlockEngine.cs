@@ -27,11 +27,13 @@ public sealed record TxDecision(bool Allowed, string Reason = "", DateTime? Retr
     /// <summary>Che cosa la ferma; con <see cref="TxBlock.Signal"/> anche chi trasmette e su che banda.</summary>
     public TxBlock Block { get; init; }
     public string By { get; init; } = "";
-    /// <summary>Singolo operatore con più PC: il messaggio di QSO non è perso, aspetta che l'altra radio finisca.</summary>
+    /// <summary>Il messaggio di QSO non è perso, aspetta che l'altra radio finisca: il suo CQ, che si ferma, o con un operatore solo anche un messaggio.</summary>
     public bool Wait { get; init; }
     public string ByBand { get; init; } = "";
+    /// <summary>Quello in aria è un CQ: a un messaggio di QSO lascia il posto.</summary>
+    public bool ByCq { get; init; }
 
-    internal static TxDecision Busy(string reason, TxLease by) => new(false, reason) { Block = TxBlock.Signal, By = by.Station, ByBand = by.Band };
+    internal static TxDecision Busy(string reason, TxLease by) => new(false, reason) { Block = TxBlock.Signal, By = by.Station, ByBand = by.Band, ByCq = by.Cq == true };
     internal static TxDecision Rule(TxBlock block, string reason, DateTime? retryAt = null) => new(false, reason, retryAt) { Block = block };
     public static TxDecision Ok(string warning = "") => new(true) { Warning = warning };
     public static TxDecision Deny(string reason, DateTime? retryAt = null) => new(false, reason, retryAt) { Block = TxBlock.Other };

@@ -16,10 +16,10 @@ public sealed record TxBan(TxBlock Block, string Place, DateTime? FreeAtUtc, str
 
     /// <summary>
     /// Divieto da una risposta dell'interlock; null se si può trasmettere. Il singolo operatore con due PC sa che cosa fa l'altra
-    /// radio: lì un segnale già in aria non è un divieto, è il suo turno che arriva.
+    /// radio: lì un segnale già in aria non è un divieto, è il suo turno che arriva. Nemmeno un CQ di un altro operatore: a un QSO lascia il posto.
     /// </summary>
     public static TxBan? From(InterlockRules rules, TxDecision d, string band, Mode mode) =>
-        d.Allowed || d.Block == TxBlock.Signal && rules.SingleOperator ? null
+        d.Allowed || d.Block == TxBlock.Signal && (rules.SingleOperator || d.ByCq) ? null
         : new TxBan(d.Block, BandName(band) + (rules.ModeIsChange ? " " + mode : ""), d.RetryAtUtc,
             d.Block == TxBlock.Signal && d.ByBand.Length > 0 ? $"trasmette {d.By} su {BandName(d.ByBand)}" : d.Reason);
 

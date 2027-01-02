@@ -36,7 +36,7 @@ public sealed class TransmitInterlock
     /// <summary>Cambiano le stazioni che hanno il permesso di trasmettere (sollevato fuori dal lock, da qualunque thread).</summary>
     public event Action<IReadOnlyList<TxLease>>? HoldersChanged;
 
-    /// <summary>Singolo operatore: la stazione indicata sta chiamando CQ e un'altra (la seconda) deve mandare un messaggio di QSO.</summary>
+    /// <summary>La stazione indicata sta chiamando CQ e un'altra (la seconda) deve mandare un messaggio di QSO.</summary>
     public event Action<string, string>? CqMustStop;
 
     public IReadOnlyList<TxLease> Holders { get { lock (_lock) return _leases.Values.ToList(); } }
@@ -64,10 +64,11 @@ public sealed class TransmitInterlock
             else
             {
                 if (expired) changed = _leases.Values.ToList();
-                if (_rules.SingleOperator && d.Block == TxBlock.Signal && req.Cq == false)
+                // il QSO vince sul CQ di un'altra radio; dietro un altro QSO aspetta solo il singolo operatore, che fa tutto da sé
+                if (d.Block == TxBlock.Signal && req.Cq == false && (d.ByCq || _rules.SingleOperator))
                 {
                     d = d with { Wait = true };
-                    if (_leases.TryGetValue(d.By, out var by) && by.Cq == true) stopCq = by.Station;
+                    if (d.ByCq) stopCq = d.By;
                 }
             }
         }

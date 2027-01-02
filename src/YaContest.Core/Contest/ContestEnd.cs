@@ -32,13 +32,16 @@ public sealed class ContestEnd
         return new(def, category ?? "", startOverrideUtc);
     }
 
+    /// <summary>I QSO fatti dopo la fine valgono 0 (scelta dell'operatore, uguale per log, confronti e controlli).</summary>
+    public static bool LateCountsZero { get; set; } = true;
+
     /// <summary>La gara in corso a quell'ora su quella banda, o quella finita da meno di <see cref="LateHours"/> ore.</summary>
     (DateTime Start, DateTime End)? Near(DateTime utc, string band)
     {
         if (utc.Ticks <= 0) return null;
         (DateTime Start, DateTime End)? At(DateTime t) => ContestPeriod.ForQso(_def, _category, Array.Empty<Qso>(), new Qso { TimeUtc = t, Band = band }, _start);
-        long slot = utc.Ticks / (15 * TimeSpan.TicksPerMinute);
-        var p = _start != null ? _periods.GetOrAdd((0, band), _ => At(utc)) : _periods.GetOrAdd((slot, band), _ => At(new DateTime(slot * 15 * TimeSpan.TicksPerMinute, DateTimeKind.Utc)));
+        long step = (_start == null ? 15 : 1) * TimeSpan.TicksPerMinute, slot = utc.Ticks / step;   // l'inizio a mano può essere a un minuto qualsiasi
+        var p = _periods.GetOrAdd((slot, band), _ => At(new DateTime(slot * step, DateTimeKind.Utc)));
         return p is { } e && utc >= e.Start && utc < e.End.AddHours(LateHours) ? e : null;
     }
 

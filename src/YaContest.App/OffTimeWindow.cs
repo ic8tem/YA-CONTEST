@@ -77,7 +77,7 @@ public sealed class OffTimeWindow : Window
         var lim = r.Limits;
 
         // ---- regolamento
-        _body.Children.Add(Ui.Text($"{s.Def.Name} · categoria {_w.Services.RulesCategory(s)}", 15, true));
+        _body.Children.Add(Ui.Text($"{s.Def.Name} · categoria {_w.Services.RulesCategory(s)}" + (lim.PerBand && lim.Bands.Count == 1 ? " · " + YaContest.Core.Model.AmpBandPolicy.Label(lim.Bands[0]) : ""), 15, true));
         var rules = new StackPanel { Spacing = 2 };
         foreach (var l in lim.Summary()) rules.Children.Add(Wrap("• " + l, 12, false, l.StartsWith("Limiti provvisori") ? "YaMult" : "YaText"));
         if (lim.Notes.Length > 0) rules.Children.Add(Wrap(lim.Notes, 11, false, "YaMuted"));

@@ -214,15 +214,18 @@ public static class RulesChecker
         foreach (var g in segs.GroupBy(t => t.why)) Add($"{g.Count()} QSO fuori segmento: {g.Key}.", true, g.Select(t => t.q), $"Fuori segmento: {g.Key}");
 
         // tempi: ore di attività e pause col metodo a minuti dei log checker (OperatingTimeCalc)
-        foreach (var (lim, roundStart, part) in ContestRounds.Split(def, cabrilloCategory, log, contestStartUtc))
+        var split = ContestRounds.Split(def, cabrilloCategory, log, contestStartUtc);
+        bool perBand = split.Select(p => p.Limits.PerBand && p.Qsos.Count > 0 ? p.Qsos[0].Band : "").Distinct(StringComparer.OrdinalIgnoreCase).Count() > 1;
+        foreach (var (lim, roundStart, part) in split)
         if ((lim.HasHourLimit || lim.MinOffFromRules || lim.MaxOperatingPeriods != null) && log.Count > 0)
         {
             var now = contestEndUtc ?? log.Max(q => q.TimeUtc).AddDays(30);
             lim.TenMinuteRule = false; lim.MaxBandChangesPerHour = null;   // regola dei 10 minuti e cambi di banda: più sotto
             var rep = OperatingTimeCalc.Compute(lim, part, null, null, now, roundStart);
-            Add($"Attività: {TimeReport.Hm(rep.OnMinutes)} ore" + (lim.HasHourLimit ? $" su {lim.MaxOperatingHours:0.#} ammesse" : "")
+            var on = perBand ? AmpBandPolicy.Label(part[0].Band) + ": " : "";
+            Add(on + $"Attività: {TimeReport.Hm(rep.OnMinutes)} ore" + (lim.HasHourLimit ? $" su {lim.MaxOperatingHours:0.#} ammesse" : "")
                 + $", {rep.CountedOffPeriods} pause di almeno {lim.MinOffMinutes} minuti" + (rep.OnPeriods.Count > 1 ? $", {rep.OnPeriods.Count} periodi di attività" : "") + ".");
-            foreach (var w in rep.Warnings) Add(w, true);
+            foreach (var w in rep.Warnings) Add(on + w, true);
         }
 
         // bande con sessioni a tempo e pausa obbligatoria (CQ Bande Basse: 160 m)

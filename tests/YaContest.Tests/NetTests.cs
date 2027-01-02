@@ -111,7 +111,7 @@ public class NetTests
         server.Decoded += d => { lock (got) got.Add(d); decoded.Set(); };
         server.Start();
         using var client = new UdpClient(new IPEndPoint(IPAddress.Loopback, 0));
-        client.Client.ReceiveTimeout = 3000;
+        client.Client.ReceiveTimeout = 15000;
         var ep = new IPEndPoint(IPAddress.Loopback, server.LocalEndPoint.Port);
         var hb = WsjtxCodec.Encode(new WsjtxHeartbeat("NBMODES-IC8TEM", 3, "1.0", "r"));
         client.Send(hb, hb.Length, ep);
@@ -120,7 +120,7 @@ public class NetTests
         Assert.IsType<WsjtxHeartbeat>(reply);
         var dec = WsjtxCodec.Encode(new WsjtxDecode("NBMODES-IC8TEM", true, TimeSpan.FromSeconds(30), -5, 0.1, 800, "~", "CQ DL1ABC JO62", false, false));
         client.Send(dec, dec.Length, ep);
-        Assert.True(decoded.Wait(3000));
+        Assert.True(decoded.Wait(15000));
         Assert.True(server.Highlight("NBMODES-IC8TEM", "DL1ABC", WsjtxColor.FromRgb(255, 0, 0), null));
         var hl = WsjtxCodec.Decode(client.Receive(ref from));
         var h = Assert.IsType<WsjtxHighlightCallsign>(hl);

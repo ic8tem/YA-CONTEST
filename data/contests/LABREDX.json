@@ -330,6 +330,7 @@
     "transmitter": "ONE",
     "band": "ALL",
     "powerMaxW": 1500,
+    "overHours": "first",
     "maxOperatingHours": 24,
     "minOffTimeMinutes": 60,
     "notes": "Modo a scelta: CW, SSB o MIXED. Una sola radio; massimo 24 ore su 48 (pause di almeno 60 minuti senza QSO); oltre le 24 ore contano solo le prime 24."

@@ -259,6 +259,7 @@
   "categories": [
    {
     "id": "SO-AB-QRP",
+    "for": "F",
     "label": "Francia: mono-operatore tutte le bande classe A (QRP, 5 W), CW",
     "operator": "SINGLE-OP",
     "power": "QRP",
@@ -271,6 +272,7 @@
    },
    {
     "id": "SO-AB-LP",
+    "for": "F",
     "label": "Francia: mono-operatore tutte le bande classe B (LP, 100 W), CW",
     "operator": "SINGLE-OP",
     "power": "LOW",
@@ -283,6 +285,7 @@
    },
    {
     "id": "SO-AB-HP",
+    "for": "F",
     "label": "Francia: mono-operatore tutte le bande classe C (HP), CW",
     "operator": "SINGLE-OP",
     "power": "HIGH",
@@ -294,6 +297,7 @@
    },
    {
     "id": "SO-YOUTH",
+    "for": "F",
     "label": "Francia: mono-operatore giovani (25 anni o meno), classe A, B o C, CW",
     "operator": "SINGLE-OP",
     "band": "ALL",
@@ -305,6 +309,7 @@
    },
    {
     "id": "MS-AB-QRP",
+    "for": "F",
     "label": "Francia: multi-operatore un trasmettitore classe A (QRP, 5 W), CW",
     "operator": "MULTI-OP",
     "transmitter": "ONE",
@@ -317,6 +322,7 @@
    },
    {
     "id": "MS-AB-LP",
+    "for": "F",
     "label": "Francia: multi-operatore un trasmettitore classe B (LP, 100 W), CW",
     "operator": "MULTI-OP",
     "transmitter": "ONE",
@@ -329,6 +335,7 @@
    },
    {
     "id": "MS-AB-HP",
+    "for": "F",
     "label": "Francia: multi-operatore un trasmettitore classe C (HP), CW",
     "operator": "MULTI-OP",
     "transmitter": "ONE",
@@ -340,6 +347,7 @@
    },
    {
     "id": "MM",
+    "for": "F",
     "label": "Francia: multi-multi tutte le bande classe C, CW",
     "operator": "MULTI-OP",
     "transmitter": "UNLIMITED",
@@ -356,6 +364,7 @@
    },
    {
     "id": "DX-A",
+    "for": "!F",
     "label": "Stranieri (mono e multi insieme) classe A (QRP, 5 W), CW",
     "power": "QRP",
     "band": "ALL",
@@ -365,6 +374,7 @@
    },
    {
     "id": "DX-B",
+    "for": "!F",
     "label": "Stranieri (mono e multi insieme) classe B (LP, 100 W), CW",
     "power": "LOW",
     "band": "ALL",
@@ -374,6 +384,7 @@
    },
    {
     "id": "DX-C",
+    "for": "!F",
     "label": "Stranieri (mono e multi insieme) classe C (HP), CW",
     "power": "HIGH",
     "band": "ALL",

@@ -88,6 +88,7 @@
   "forbidden": [],
   "timing": {
    "durationHours": 72,
+   "overHours": "block",
    "maxOperatingHours": 18
   },
   "categories": [

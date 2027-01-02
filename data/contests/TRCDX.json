@@ -247,6 +247,7 @@
    },
    {
     "id": "MO/ST/AB/MIX",
+    "maxOperatingHours": 36,
     "label": "Multi-operatore un trasmettitore tutte le bande misto",
     "operator": "MULTI-OP",
     "transmitter": "ONE",

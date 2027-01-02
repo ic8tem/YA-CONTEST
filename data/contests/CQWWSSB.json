@@ -608,6 +608,7 @@
     "operator": "SINGLE-OP",
     "mode": "SSB",
     "overlay": "CLASSIC",
+    "overHours": "first",
     "maxOperatingHours": 24,
     "minOffTimeMinutes": 60,
     "notes": "Una sola radio, nessuna assistenza, al massimo 24 delle 48 ore (pause di almeno 60 minuti; oltre le 24 ore contano solo le prime); vietato ricevere mentre si trasmette. Non per gli assistiti."

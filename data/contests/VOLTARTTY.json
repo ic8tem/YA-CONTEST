@@ -1875,6 +1875,7 @@
     "transmitter": "ONE",
     "band": "ALL",
     "mode": "RTTY",
+    "overHours": "first",
     "maxOperatingHours": 6,
     "minOffTimeMinutes": 60,
     "notes": "Al massimo 6 ore, pause oltre 60 minuti; contano i QSO delle prime 6 ore di attività, i successivi restano nel log come checklog. CATEGORY-TIME: 6H."

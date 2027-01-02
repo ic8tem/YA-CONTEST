@@ -705,6 +705,22 @@ public sealed class ContestSession
         return _ovl;
     }
 
+    (long Gen, int Count, int Qtcs, string Cat, DateTime? Start)? _hoursKey;
+    AllowedHours? _hours;
+
+    /// <summary>Punteggio delle sole ore ammesse in HF, null se non sono superate. Si rifà solo quando cambia il log, e i QSO aggiunti in coda
+    /// dopo il limite non fanno ricontare quelli prima.</summary>
+    public AllowedHours? AllowedHoursScore(string cabrilloCategory)
+    {
+        var key = (Score.Generation, Log.Count, Qtcs.Count, cabrilloCategory, StartOverrideUtc);
+        if (_hoursKey == key) return _hours;
+        var last = _hoursKey is { } k && k.Gen == key.Generation && k.Cat == key.cabrilloCategory && k.Start == key.StartOverrideUtc ? _hours : null;
+        try { _hours = AllowedHours.Compute(Engine.Group == null ? Engine : Engine.Alone(Me), LogOf(Me.Call), Qtcs, cabrilloCategory, StartOverrideUtc, last); }
+        catch (Exception ex) { Diagnostics.Write("Ore ammesse", ex); _hours = null; }
+        _hoursKey = key;
+        return _hours;
+    }
+
     /// <summary>Il prossimo progressivo: da 001 su ogni banda o unico, secondo il regolamento (ContestDefinition.IsSerialPerBand).</summary>
     /// <remarks>Dove ognuno usa il suo nominativo, ogni operatore ha i suoi numeri.</remarks>
     public int NextSerial(string band) => YaContest.Core.Contest.SerialNumbers.Next(Engine.Group == null ? Log : Log.Where(Engine.IsMine), band, SerialPerBand);

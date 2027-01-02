@@ -150,6 +150,7 @@
     "transmitter": "ONE",
     "power": "HIGH",
     "assisted": "NON-ASSISTED",
+    "overHours": "first",
     "maxOperatingHours": 24,
     "notes": "Pause di almeno 15 minuti; vietati spotting (RBN, cluster, reti di contea, skimmer), self-spotting e live streaming; SO2R ammesso con un solo segnale alla volta; i QSO oltre 24 ore di attività non contano.",
     "minOffTimeMinutes": 15
@@ -162,6 +163,7 @@
     "power": "LOW",
     "assisted": "NON-ASSISTED",
     "powerMaxW": 100,
+    "overHours": "first",
     "maxOperatingHours": 24,
     "notes": "Pause di almeno 15 minuti; vietati spotting (RBN, cluster, reti di contea, skimmer), self-spotting e live streaming; SO2R ammesso con un solo segnale alla volta; i QSO oltre 24 ore di attività non contano.",
     "minOffTimeMinutes": 15
@@ -174,6 +176,7 @@
     "power": "QRP",
     "assisted": "NON-ASSISTED",
     "powerMaxW": 5,
+    "overHours": "first",
     "maxOperatingHours": 24,
     "notes": "Pause di almeno 15 minuti; vietati spotting (RBN, cluster, reti di contea, skimmer), self-spotting e live streaming; SO2R ammesso con un solo segnale alla volta; i QSO oltre 24 ore di attività non contano.",
     "minOffTimeMinutes": 15
@@ -185,6 +188,7 @@
     "transmitter": "ONE",
     "power": "HIGH",
     "assisted": "ASSISTED",
+    "overHours": "first",
     "maxOperatingHours": 24,
     "notes": "Pause di almeno 15 minuti; spotting ammesso, vietati self-spotting e live streaming; SO2R ammesso con un solo segnale alla volta; i QSO oltre 24 ore di attività non contano.",
     "minOffTimeMinutes": 15
@@ -197,6 +201,7 @@
     "power": "LOW",
     "assisted": "ASSISTED",
     "powerMaxW": 100,
+    "overHours": "first",
     "maxOperatingHours": 24,
     "notes": "Pause di almeno 15 minuti; spotting ammesso, vietati self-spotting e live streaming; SO2R ammesso con un solo segnale alla volta; i QSO oltre 24 ore di attività non contano.",
     "minOffTimeMinutes": 15
@@ -209,6 +214,7 @@
     "power": "QRP",
     "assisted": "ASSISTED",
     "powerMaxW": 5,
+    "overHours": "first",
     "maxOperatingHours": 24,
     "notes": "Pause di almeno 15 minuti; spotting ammesso, vietati self-spotting e live streaming; SO2R ammesso con un solo segnale alla volta; i QSO oltre 24 ore di attività non contano.",
     "minOffTimeMinutes": 15

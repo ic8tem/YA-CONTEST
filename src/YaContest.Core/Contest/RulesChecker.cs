@@ -13,9 +13,12 @@ public sealed record RuleNote(string Text, bool Warn = false, IReadOnlyList<Qso>
 public static class RulesChecker
 {
     /// <summary>Categoria del regolamento che corrisponde alla categoria Cabrillo scelta (es. "SINGLE-OP ALL HIGH").</summary>
-    public static CategoryRule? MatchCategory(ContestDefinition def, string cabrilloCategory)
+    /// <param name="myTypes">Tipi della mia stazione: si scartano le categorie riservate ad altri (<see cref="CategoryRule.For"/>). Null = tutte.</param>
+    public static CategoryRule? MatchCategory(ContestDefinition def, string cabrilloCategory, IReadOnlyCollection<string>? myTypes = null)
     {
         if (def.Rules?.Categories is not { Count: > 0 } cats) return null;
+        if (myTypes != null) cats = cats.Where(c => string.IsNullOrEmpty(c.For) || (c.For[0] == '!' ? !myTypes.Contains(c.For[1..]) : myTypes.Contains(c.For))).ToList();
+        if (cats.Count == 0) return null;
         var words = cabrilloCategory.ToUpperInvariant().Split(new[] { ' ', ',', ';' }, StringSplitOptions.RemoveEmptyEntries).ToHashSet();
         int Score(CategoryRule c)
         {

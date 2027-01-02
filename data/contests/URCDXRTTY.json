@@ -230,6 +230,7 @@
     "operator": "SINGLE-OP",
     "power": "HIGH",
     "band": "ALL",
+    "overHours": "first",
     "maxOperatingHours": 12
    },
    {
@@ -239,6 +240,7 @@
     "power": "LOW",
     "band": "ALL",
     "powerMaxW": 99,
+    "overHours": "first",
     "maxOperatingHours": 12
    },
    {
@@ -248,6 +250,7 @@
     "power": "QRP",
     "band": "ALL",
     "powerMaxW": 10,
+    "overHours": "first",
     "maxOperatingHours": 12
    },
    {

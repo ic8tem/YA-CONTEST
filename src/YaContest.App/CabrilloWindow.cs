@@ -17,6 +17,10 @@ public sealed class CabrilloWindow : Window
     readonly CategoryPanel _cat;
     readonly TextBlock _status = Ui.Text("", 12), _score = Ui.Text("", 15, true), _scoreNote = Ui.Text("", 12, false, "YaMuted");
     readonly SubmissionPanel _send;
+    // ore ammesse superate: quale punteggio dichiarare (di serie quello delle ore ammesse)
+    readonly RadioButton _inHours = new() { GroupName = "ore", IsChecked = true, FontSize = 12 }, _allQsos = new() { GroupName = "ore", FontSize = 12 };
+    readonly TextBlock _hoursNote = Ui.Text("", 12, false, "YaMuted");
+    readonly StackPanel _hours = new() { Spacing = 2, IsVisible = false };
     readonly ListBox _list = new() { MinHeight = 160 };
 
     static readonly IBrush ErrBrush = new SolidColorBrush(Color.Parse("#E5484D"));
@@ -26,12 +30,15 @@ public sealed class CabrilloWindow : Window
         _w = w; _svc = svc; _cat = new CategoryPanel(svc, Rebuild); _send = new SubmissionPanel(this, t => _w.Toast(t));
         Title = "Cabrillo per l'invio"; Width = 980; Height = 740; WindowStartupLocation = WindowStartupLocation.CenterOwner;
         this.Res(BackgroundProperty, "YaPanel");
-        foreach (var t in new[] { _status, _scoreNote }) t.TextWrapping = TextWrapping.Wrap;
+        foreach (var t in new[] { _status, _scoreNote, _hoursNote }) t.TextWrapping = TextWrapping.Wrap;
         _list.DoubleTapped += (_, _) => { if (_list.SelectedItem is ListBoxItem { Tag: long id }) Edit(id); };
+
+        foreach (var c in new Control[] { _inHours, _allQsos, _hoursNote }) _hours.Children.Add(c);
+        _inHours.Click += (_, _) => Rebuild(); _allQsos.Click += (_, _) => Rebuild();
 
         var head = new StackPanel { Spacing = 8 };
         head.Children.Add(Ui.Text("Categoria", 13, true)); head.Children.Add(_cat);
-        head.Children.Add(_score); head.Children.Add(_scoreNote);
+        head.Children.Add(_score); head.Children.Add(_hours); head.Children.Add(_scoreNote);
         head.Children.Add(_send); head.Children.Add(_status);
         head.Children.Add(Ui.Text("Segnalazioni (doppio clic = correggi il QSO)", 12, true));
 
@@ -80,7 +87,7 @@ public sealed class CabrilloWindow : Window
     CabrilloPackage? Prepare()
     {
         CabrilloPackage? p;
-        try { p = _w.Session is { Def.IsStationLog: false } ? _svc.BuildCabrillo() : null; }
+        try { p = _w.Session is { Def.IsStationLog: false } ? _svc.BuildCabrillo(_allQsos.IsChecked == true) : null; }
         catch (Exception ex) { Diagnostics.Write("Cabrillo", ex); _status.Text = "Preparazione non riuscita: " + ErrorText.Of(ex); return null; }
         if (p == null) { _status.Text = "Nessun contest aperto."; return null; }
         Title = "Cabrillo per l'invio — " + p.Title;
@@ -88,7 +95,14 @@ public sealed class CabrilloWindow : Window
         _cat.Show(p.Report);
         if (p.Report == null) _cat.Children.Add(Ui.Text($"{p.Category} — controllo della categoria spento (si accende in Dati e categoria)", 12));
         _score.Text = $"Punteggio dichiarato: {p.ClaimedScore:N0}";
-        _scoreNote.Text = p.ClaimedScore == p.LogScore ? "" : $"È quello della tua categoria: con tutto il log sarebbe {p.LogScore:N0}. Se cambi categoria qui sopra cambia anche il punteggio scritto nel file.";
+        _hours.IsVisible = p.Hours != null;
+        if (p.Hours is { } h)
+        {
+            _inHours.Content = $"Dichiara le sole ore ammesse: {p.HoursScore:N0} ({h.Over} dopo le {h.CutoffUtc:HH:mm} UTC del {h.CutoffUtc:dd/MM} restano fuori dal conto)";
+            _allQsos.Content = $"Dichiara tutti i QSO: {p.AllHoursScore:N0}";
+            _hoursNote.Text = h.Explain();
+        }
+        _scoreNote.Text = p.AllHoursScore == p.LogScore ? "" : $"È quello della tua categoria: con tutto il log sarebbe {p.LogScore:N0}. Se cambi categoria qui sopra cambia anche il punteggio scritto nel file.";
         _scoreNote.IsVisible = _scoreNote.Text.Length > 0;
 
         _send.Show(p.Submission, p.DeadlineUtc, p.RulesUrl);

@@ -18,6 +18,10 @@ public sealed class CabrilloPackage
     public CategoryReport? Report { get; init; }
     public long ClaimedScore { get; init; }
     public long LogScore { get; init; }
+    /// <summary>Ore ammesse superate (HF): il punteggio delle sole ore ammesse e quello con tutti i QSO; null = non superate, o conto spento.</summary>
+    public AllowedHours? Hours { get; init; }
+    public long HoursScore { get; init; }
+    public long AllHoursScore { get; init; }
     public List<EdiFinding> Findings { get; init; } = new();
     public DateTime? DeadlineUtc { get; init; }
     public LogSubmission? Submission { get; init; }
@@ -29,16 +33,26 @@ public sealed partial class AppServices
     static bool IsEdi(ContestDefinition d) => string.Equals(d.LogFormat, "edi", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>«Quale categoria?» sul contest aperto; null se non si riesce a calcolare.</summary>
-    public CategoryReport? CategoryReportFor(ContestSession s)
+    /// <param name="only">Solo i QSO e i QTC delle ore ammesse; null = tutti.</param>
+    public CategoryReport? CategoryReportFor(ContestSession s, AllowedHours? only = null)
     {
         try
         {
             var c = Category();
             // contest con log EDI: la categoria è la sezione scelta
             if (IsEdi(s.Def) && s.Def.Rules?.Categories.FirstOrDefault(r => r.Id == _s.EdiSectionFor(s.Def.Id)) is { } sec) c = CategoryAdvisor.FromRule(sec, c);
-            return CategoryAdvisor.Build(OwnEngine(s), s.LogOf(_s.Station.Call), s.Qtcs.ToList(), c);
+            var log = s.LogOf(_s.Station.Call); var qtcs = s.Qtcs.ToList();
+            return CategoryAdvisor.Build(OwnEngine(s), only?.Keep(log) ?? log, only?.Keep(qtcs) ?? qtcs, c);
         }
         catch (Exception ex) { Diagnostics.Write("Quale categoria", ex); return null; }
+    }
+
+    /// <summary>Superate le ore ammesse in HF: il limite e il punteggio delle sole ore ammesse, nella categoria scelta se <paramref name="rep"/> la controlla.</summary>
+    (AllowedHours Hours, long Score)? HoursClaim(ContestSession s, CategoryReport? rep)
+    {
+        if (!_s.AllowedHoursScore || s.AllowedHoursScore(RulesCategory(s)) is not { } h) return null;
+        if (rep is not { Current.Outside: > 0 }) return (h, h.Score.Score);
+        return CategoryReportFor(s, h) is { } only ? (h, only.Current.Score) : null;
     }
 
     /// <summary>Il motore per il log di chi opera adesso: in un gruppo solo i suoi QSO.</summary>
@@ -89,7 +103,8 @@ public sealed partial class AppServices
     }
 
     /// <summary>Prepara (in memoria) il Cabrillo del contest aperto e lo controlla; null se non c'è un contest aperto.</summary>
-    public CabrilloPackage? BuildCabrillo()
+    /// <param name="allHours">Superate le ore ammesse, dichiara lo stesso il punteggio di tutti i QSO.</param>
+    public CabrilloPackage? BuildCabrillo(bool allHours = false)
     {
         if (_w.Session is not { } s) return null;
         var share = OwnCalls.Share(s.Engine, s.Log, _s.Station.Call);   // un Cabrillo ha un nominativo solo
@@ -97,6 +112,9 @@ public sealed partial class AppServices
         var o = CabrilloOptionsFor(s);
         var rep = _s.CategoryCheck ? CategoryReportFor(s) : null;
         if (rep != null) o.ClaimedScore = rep.Current.Score;
+        long all = o.ClaimedScore ?? 0;
+        var hrs = HoursClaim(s, rep);
+        if (hrs is { } hc && !allHours) o.ClaimedScore = hc.Score;   // i QSO restano tutti nel file
         var period = ContestPeriod.Find(s.Def, RulesCategory(s), log, s.StartOverrideUtc);
         List<EdiFinding> f;
         try { f = CabrilloCheck.Check(OwnEngine(s), _s.Station, log, o, RulesCategory(s), period, s.Qtcs); }
@@ -111,6 +129,7 @@ public sealed partial class AppServices
             Title = $"{s.Def.Name} — {_s.Station.Call}", Category = _s.Category,
             FileName = LogNames.Export(_s.Station.Call, _s.Station.Locator, s.Def.Id, log.FirstOrDefault()?.TimeUtc ?? DateTime.UtcNow) + ".log",
             Text = CabrilloWriter.Write(_s.Station, o, log, s.Qtcs), Report = rep, ClaimedScore = o.ClaimedScore ?? 0, LogScore = s.Score.Score, Findings = f,
+            Hours = hrs?.Hours, HoursScore = hrs?.Score ?? 0, AllHoursScore = all,
             DeadlineUtc = period is { } p ? ContestPeriod.Deadline(s.Def, p.End) : null, Submission = s.Def.Rules?.Submission, RulesUrl = s.Def.RulesUrl,
         };
     }

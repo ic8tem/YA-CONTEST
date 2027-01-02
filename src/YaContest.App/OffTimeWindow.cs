@@ -93,7 +93,7 @@ public sealed class OffTimeWindow : Window
             big.Children.Add(Big("Restano", Hm(Math.Max(rem, 0)), rem <= 0 ? "YaMult1" : rem <= 30 ? "YaMult" : "YaMult2",
                 rem < 0 ? $"superate di {Hm(-rem)}" : r.StopAtIfContinuousUtc is DateTime st ? $"senza pause finiscono alle {st:HH:mm} UTC" : "bastano fino alla fine"));
         if (r.Current is { } cur)
-            big.Children.Add(Big("Pausa in corso", Hm(cur.Minutes), cur.Counted ? "YaMult2" : "YaMult", cur.Counted ? "già valida" : $"valida alle {cur.FromUtc.AddMinutes(lim.MinOffMinutes):HH:mm} UTC"));
+            big.Children.Add(Big("Pausa in corso", Hm(cur.Minutes), cur.Counted && !cur.Extra ? "YaMult2" : "YaMult", cur.Extra ? "oltre quelle ammesse" : cur.Counted ? "già valida" : $"valida alle {cur.FromUtc.AddMinutes(lim.MinOffMinutes):HH:mm} UTC"));
         big.Children.Add(Big("Pause valide", r.CountedOffPeriods + (lim.MaxOffPeriods is int mo ? $"/{mo}" : ""), "YaText", $"almeno {lim.MinOffMinutes} min"));
         if (r.MandatoryOffMinutes is int mand && mand > 0 && !r.Ended)
             big.Children.Add(Big("Pausa ancora da fare", Hm(mand), "YaMult", "per arrivare alla fine"));
@@ -233,7 +233,9 @@ public sealed class OffTimeWindow : Window
         bn.IsCheckedChanged += (_, _) => { _w.Settings.BandTimeNotes = bn.IsChecked == true; _w.Settings.Save(); _w.TimesTick(); };
         var aw = new CheckBox { Content = "Durante la gara il PC non va in sospensione e lo schermo resta acceso", IsChecked = _w.Settings.KeepAwake };
         aw.IsCheckedChanged += (_, _) => { _w.Settings.KeepAwake = aw.IsChecked == true; _w.Settings.Save(); _w.Services?.AwakeTick(); };
-        opt.Children.Add(toasts); opt.Children.Add(pn); opt.Children.Add(bn); opt.Children.Add(aw); opt.Children.Add(ntp); opt.Children.Add(clk);
+        var ah = new CheckBox { Content = "Superate le ore ammesse in HF, accanto al totale il punteggio delle sole ore ammesse, da scegliere nel Cabrillo", IsChecked = _w.Settings.AllowedHoursScore };
+        ah.IsCheckedChanged += (_, _) => { _w.Settings.AllowedHoursScore = ah.IsChecked == true; _w.Settings.Save(); _w.RefreshAll(); };
+        opt.Children.Add(toasts); opt.Children.Add(ah); opt.Children.Add(pn); opt.Children.Add(bn); opt.Children.Add(aw); opt.Children.Add(ntp); opt.Children.Add(clk);
         opt.Children.Add(Wrap("Come si contano le ore: ogni minuto con almeno un QSO (o QTC nel WAE) è attività; una serie di minuti senza QSO è una pausa valida solo se arriva alla durata minima, altrimenti conta come attività. Fra due QSO lascia quindi un minuto in più del minimo (12:00 → 13:01 per una pausa di 60 minuti). Il tempo prima del primo QSO e dopo l'ultimo è pausa. I log checker contano dal log, non dalle pause dichiarate.", 11, false, "YaMuted"));
         _body.Children.Add(opt);
     }

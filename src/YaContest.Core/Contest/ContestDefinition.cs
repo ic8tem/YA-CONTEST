@@ -379,6 +379,9 @@ public sealed class ContestTiming
     public double? DurationHours { get; set; }
     /// <summary>Ore di attività al massimo (es. WPX single-op 36 su 48); null = tutte.</summary>
     public double? MaxOperatingHours { get; set; }
+    /// <summary>Che cosa dice il regolamento dei QSO fatti oltre le ore ammesse: «first» = contano solo le prime ore, «block» = conta un blocco
+    /// scelto dall'operatore (PODXS: il programma non lo calcola). Null = non è scritto, e il programma lo dice (<see cref="AllowedHours"/>).</summary>
+    public string? OverHours { get; set; }
     /// <summary>Contest a tornate: orari diversi per banda o per stagione (<see cref="ContestRounds"/>). Vincono su DurationHours e StartTimeUtc.</summary>
     public List<ContestRound> Rounds { get; set; } = new();
     /// <summary>Pausa minima perché conti come «off-time» (es. 60 minuti); null = nessuna regola.</summary>
@@ -430,6 +433,11 @@ public sealed class CategoryRule
     public double? PowerMaxW { get; set; }
     /// <summary>Limiti di tempo propri della categoria (sostituiscono quelli di Timing).</summary>
     public double? MaxOperatingHours { get; set; }
+    /// <summary>QSO oltre le ore ammesse in questa categoria (vedi <see cref="ContestTiming.OverHours"/>).</summary>
+    public string? OverHours { get; set; }
+    /// <summary>Tipo di stazione (<c>stationTypes</c>, «!F» = tutti gli altri) a cui è riservata la categoria (Coupe du REF: i francesi e gli
+    /// stranieri hanno le loro; UBA: i belgi); null = a tutti.</summary>
+    public string? For { get; set; }
     public int? MinOffTimeMinutes { get; set; }
     /// <summary>Le ore ammesse sono di seguito dal primo QSO, pause comprese (Marconi 144 «6 ore»): niente si scala.</summary>
     public bool ConsecutiveHours { get; set; }

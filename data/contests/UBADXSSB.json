@@ -239,6 +239,7 @@
   "categories": [
    {
     "id": "ON-AH",
+    "for": "ON",
     "label": "Belgi: singolo operatore 6 ore alta potenza tutte le bande",
     "power": "HIGH",
     "maxOperatingHours": 6,
@@ -249,6 +250,7 @@
    },
    {
     "id": "ON-AL",
+    "for": "ON",
     "label": "Belgi: singolo operatore 6 ore bassa potenza (100 W) tutte le bande",
     "power": "LOW",
     "powerMaxW": 100,
@@ -260,6 +262,7 @@
    },
    {
     "id": "ON-BH",
+    "for": "ON",
     "label": "Belgi: singolo operatore 12 ore alta potenza tutte le bande",
     "power": "HIGH",
     "maxOperatingHours": 12,
@@ -270,6 +273,7 @@
    },
    {
     "id": "ON-BL",
+    "for": "ON",
     "label": "Belgi: singolo operatore 12 ore bassa potenza (100 W) tutte le bande",
     "power": "LOW",
     "powerMaxW": 100,
@@ -281,6 +285,7 @@
    },
    {
     "id": "ON-CH",
+    "for": "ON",
     "label": "Belgi: singolo operatore 24 ore alta potenza tutte le bande",
     "power": "HIGH",
     "notes": "Solo stazioni in Belgio (HAREC). CATEGORY-TIME: 24-HOURS.",
@@ -290,6 +295,7 @@
    },
    {
     "id": "ON-CL",
+    "for": "ON",
     "label": "Belgi: singolo operatore 24 ore bassa potenza (100 W) tutte le bande",
     "power": "LOW",
     "powerMaxW": 100,
@@ -300,6 +306,7 @@
    },
    {
     "id": "ON-D",
+    "for": "ON",
     "label": "Belgi: multi-operatore tutte le bande",
     "operator": "MULTI-OP",
     "band": "ALL",
@@ -308,6 +315,7 @@
    },
    {
     "id": "ON-E",
+    "for": "ON",
     "label": "Belgi: singolo operatore QRP tutte le bande (10 W)",
     "power": "QRP",
     "powerMaxW": 10,
@@ -319,6 +327,7 @@
    },
    {
     "id": "ON-BASE",
+    "for": "ON",
     "label": "Belgi: singolo operatore licenza base 24 ore",
     "notes": "Solo stazioni ON3 operate da titolari di licenza base.",
     "operator": "SINGLE-OP",
@@ -327,6 +336,7 @@
    },
    {
     "id": "ON-F",
+    "for": "ON",
     "label": "Belgi: SWL (ONL) tutte le bande",
     "transmitter": "SWL",
     "band": "ALL",

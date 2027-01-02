@@ -313,6 +313,8 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool ClockCheckNtp { get; set; } = true;
     /// <summary>Avvisi quando restano 30 e 10 minuti di attività (contest con limite di ore).</summary>
     public bool OperatingTimeToasts { get; set; } = true;  // una volta al mese si ricontrollano i regolamenti ufficiali
+    /// <summary>Superate le ore ammesse in HF, accanto al totale il punteggio delle sole ore ammesse, da scegliere anche nel Cabrillo.</summary>
+    public bool AllowedHoursScore { get; set; } = true;
     /// <summary>Pausa in corso accanto all'orologio, e avviso a chi riprende poco prima che valga.</summary>
     public bool PauseNotes { get; set; } = true;
     /// <summary>Tempi sulla banda (10 minuti, cambi all'ora) accanto all'orologio, e avviso a chi cambia troppo presto.</summary>

@@ -148,20 +148,25 @@ public sealed class ScorePanel : UserControl
     readonly TextBlock _rate = Ui.Text("", 12, false, "YaMuted");
     /// <summary>Punteggio dell'overlay Classic (solo se dichiarato nella categoria).</summary>
     readonly TextBlock _overlay = Ui.Text("", 12, false, "YaText");
+    /// <summary>Punteggio delle sole ore ammesse (solo se sono superate).</summary>
+    readonly TextBlock _hours = Ui.Text("", 12, false, "YaText");
 
     public ScorePanel()
     {
         var sp = new StackPanel { Margin = new Thickness(10), Spacing = 8 };
         sp.Children.Add(_table);
         sp.Children.Add(Ui.Text("Punteggio", 11, false, "YaMuted"));
-        sp.Children.Add(_total); sp.Children.Add(_formula); sp.Children.Add(_overlay); sp.Children.Add(_rate);
-        _overlay.TextWrapping = _rate.TextWrapping = Avalonia.Media.TextWrapping.Wrap; _overlay.IsVisible = false;
+        sp.Children.Add(_total); sp.Children.Add(_formula); sp.Children.Add(_hours); sp.Children.Add(_overlay); sp.Children.Add(_rate);
+        _hours.TextWrapping = _overlay.TextWrapping = _rate.TextWrapping = Avalonia.Media.TextWrapping.Wrap; _hours.IsVisible = _overlay.IsVisible = false;
         Content = Ui.Panel("Punteggio", new ScrollViewer { Content = sp }, manualChapter: 3);
     }
 
-    public void Update(ContestSession s, int rate10, int rate100, string rulesCategory = "")
+    public void Update(ContestSession s, int rate10, int rate100, string rulesCategory = "", bool allowedHours = false)
     {
+        var ah = allowedHours ? s.AllowedHoursScore(rulesCategory) : null;
+        _hours.IsVisible = ah != null; _hours.Text = ah?.Text() ?? "";
         var ov = rulesCategory.Length > 0 ? s.OverlayScore(rulesCategory) : null;
+        if (ah != null && ov?.CutoffUtc == ah.CutoffUtc) ov = null;   // soci TRC: la categoria è già l'overlay, sarebbe la stessa riga
         _overlay.IsVisible = ov != null;
         _overlay.Text = ov?.Text() ?? "";
         var r = s.Score;

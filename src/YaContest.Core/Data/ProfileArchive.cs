@@ -347,7 +347,7 @@ public static class ProfileImport
             using (var s = sheets[0].Open()) if (ProfilePump.Run(s, ms, MaxText + 1).Bytes > MaxText) throw Bad("l'elenco è troppo grande");
             m = JsonSerializer.Deserialize<ProfileManifest>(ms.ToArray()) ?? throw Bad("l'elenco è vuoto");
         }
-        catch (JsonException) { throw Bad("l'elenco non si legge"); }
+        catch (Exception ex) when (ex is JsonException || ex is InvalidDataException && !ex.Message.StartsWith("Questo", StringComparison.Ordinal)) { throw Bad("l'elenco non si legge"); }
         if (m.Files == null || m.Files.Any(f => f?.Name == null || f.Sha256 == null)) throw Bad("l'elenco non si legge");
         m.Removed ??= new(); m.Program ??= "";
 
@@ -414,7 +414,7 @@ public static class ProfileImport
         var (m, files) = Check(zip);
         long all = files.Sum(f => f.Info.Size), done = 0;
         ProfileSpace.Need(Path.GetDirectoryName(Path.GetFullPath(profile))!, all + (Directory.Exists(profile) ? ProfileNames.Scan(profile).Where(i => !ProfileNames.IsRecording(i.Name)).Sum(i => i.Size) : 0));
-        ProfileArrival.Cancel(profile);
+        if (!ProfileArrival.Cancel(profile)) throw new IOException("c'è già un altro profilo a metà strada: chiudi e riapri YA-CONTEST, poi riprova");
         var fresh = Path.GetFullPath(ProfileArrival.Fresh(profile));
         var a = new ProfileArrival.Note { PreparedUtc = nowUtc };
         int logs = 0, qsos = 0;

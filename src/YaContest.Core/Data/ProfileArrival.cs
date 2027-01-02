@@ -160,7 +160,8 @@ public static class ProfileArrival
         var renamed = new Dictionary<string, string>(ProfileNames.Same);
         foreach (var i in mine.Where(i => ProfileNames.IsLog(i.Name) && came.Contains(i.Name)))
         {
-            if (SameBytes(i.Source, Native(fresh, i.Name))) continue;
+            var theirs = a.Files.First(f => ProfileNames.Same.Equals(f, i.Name));   // può cambiare solo per le maiuscole, e su Linux conta
+            if (SameBytes(i.Source, Native(fresh, theirs))) continue;
             var stem = ProfileNames.LogStem(i.Name)!; var to = stem + "_di-questo-PC";
             for (int n = 2; !taken.Add(to); n++) to = $"{stem}_di-questo-PC-{n}";
             renamed[stem] = to;

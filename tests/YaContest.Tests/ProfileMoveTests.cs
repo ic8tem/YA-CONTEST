@@ -213,6 +213,25 @@ public sealed class ProfileMoveTests : IDisposable
     }
 
     [Fact]
+    public void StessoLogConAltreMaiuscole()
+    {
+        Fill(); Save(); Put(New, "log/cqwwcw_2026.yalog", Qso(7));
+        Assert.Equal(ArrivalState.Done, Take()!.State);
+        Assert.StartsWith(Qso(1), Get(New, "log/CQWWCW_2026.yalog")); Assert.Equal(Qso(7), Get(New, "log/cqwwcw_2026_di-questo-PC.yalog"));
+    }
+
+    /// <summary>Con uno scambio già a metà non se ne prepara un altro sopra: quello va finito.</summary>
+    [Fact]
+    public void NienteSecondoProfiloSopraUnoAMeta()
+    {
+        Fill(); Save(); Put(New, "impostazioni.json", "{}"); ProfileImport.Stage(Pack, New, "0.9.12", Now);
+        var copy = New + "-prima-prova"; Directory.CreateDirectory(copy);
+        var note = Path.Combine(Waiting, "arrivo.json"); var n = Json(File.ReadAllText(note)); n["Copy"] = copy; File.WriteAllText(note, n.ToJsonString());
+        Assert.Throws<IOException>(() => ProfileImport.Stage(Pack, New, "0.9.12", Now));
+        Assert.True(ProfileArrival.IsWaiting(New)); Assert.True(Has(Waiting, "profilo/log/CQWWCW_2026.yalog"));
+    }
+
+    [Fact]
     public void AspettaSeSiStaLavorando()
     {
         Fill(); Save(); Put(New, "log/GARA.yalog", Qso(1)); ProfileImport.Stage(Pack, New, "0.9.12", Now);

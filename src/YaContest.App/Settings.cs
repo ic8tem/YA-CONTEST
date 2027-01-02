@@ -33,9 +33,19 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     /// <summary>Verifica guidata delle impostazioni: si apre da sola al primo avvio di una nuova installazione; a che punto è arrivata.</summary>
     public bool GuideOn { get; set; } = true;
     public SetupGuideProgress Guide { get; set; } = new();
+    /// <summary>Bande che si possono usare, per PC (nome del computer): un profilo portato su un altro PC lì chiede di nuovo. Chi manca: tutte.</summary>
+    public Dictionary<string, List<string>> StationBands { get; set; } = new();
+    /// <summary>Chiede le bande la prima volta e nasconde quelle non scelte; spento = tutte, come senza scelta.</summary>
+    public bool StationBandsOn { get; set; } = true;
+    /// <summary>Apre da solo il modulo VHF nei contest che usano una delle bande scelte da 50 MHz in su.</summary>
+    public bool VhfModuleAuto { get; set; } = true;
+    /// <summary>Bande in comune con le altre postazioni già viste e accettate («Va bene così»).</summary>
+    public string SharedBandsOk { get; set; } = "";
     public string EnterMode { get; set; } = "esm";   // esm | ct
     /// <summary>Spazio salta i rapporti già scritti (Tab passa sempre per tutti i campi).</summary>
     public bool SpaceSkipsRst { get; set; }
+    /// <summary>Scrittura libera come TACLog: nel campo del nominativo si scrive tutto il QSO, in qualsiasi ordine.</summary>
+    public bool FreeEntry { get; set; }
     /// <summary>Run/S&amp;P automatico in HF: F1 mette in RUN, girare il VFO via dal CQ mette in S&amp;P.</summary>
     public bool AutoRunSp { get; set; } = true;
     /// <summary>S&amp;P in HF: girando il VFO via da una stazione non ancora chiamata il campo si svuota (resta un segno nella band map).</summary>
@@ -545,6 +555,9 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
 
     /// <summary>Intestazione del log e categoria di ogni contest (chiave = id del contest): cambiano da un contest all'altro.</summary>
     public Dictionary<string, ContestHeader> ContestHeaders { get; set; } = new();
+
+    /// <summary>Potenza, antenna, altezza e radio di ogni banda per i file EDI (banda → dati); vuoto = quelli unici della stazione.</summary>
+    public Dictionary<string, YaContest.Core.Model.BandStation> BandStations { get; set; } = new();
 
     /// <summary>Nominativo e locatore generali (Impostazioni › Stazione): valgono in ogni contest che non ne ha di suoi.</summary>
     public string GeneralCall { get; set; } = "";

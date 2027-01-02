@@ -111,7 +111,83 @@
    }
   ],
   "timing": {
-   "durationHours": 2.5
+   "durationHours": 2.5,
+   "rounds": [
+    {
+     "months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "bands": [
+      "6",
+      "4",
+      "2",
+      "70cm",
+      "23cm"
+     ],
+     "startTimeUtc": "19:00",
+     "durationHours": 2.5
+    },
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "bands": [
+      "6",
+      "4",
+      "2",
+      "70cm",
+      "23cm"
+     ],
+     "startTimeUtc": "20:00",
+     "durationHours": 2.5
+    },
+    {
+     "months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "bands": [
+      "13cm",
+      "9cm",
+      "6cm",
+      "3cm"
+     ],
+     "startTimeUtc": "18:30",
+     "durationHours": 3
+    },
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "bands": [
+      "13cm",
+      "9cm",
+      "6cm",
+      "3cm"
+     ],
+     "startTimeUtc": "19:30",
+     "durationHours": 3
+    }
+   ]
   },
   "categories": [
    {
@@ -159,6 +235,7 @@
    "method": "web",
    "address": "https://www.rsgbcc.org/cgi-bin/vhfenter.pl",
    "deadlineDays": 7,
+   "deadlineTimeUtc": "23:59",
    "format": "edi",
    "notes": "Un log per ogni sessione entro le 23:59:59 del 7° giorno dopo la sessione, sul portale RSGB (scegliere il contest della banda, es. «144MHz UKAC»); formato preferito EDI REG1TEST (accettati anche Cabrillo e i formati SDV/G0GJV), con un indirizzo e-mail controllato: se il giudice non riceve risposta il log diventa check-log. Per il campionato club (S9) indicare la società affiliata RSGB. Mandare i log di tutte le sessioni: il giudice sceglie le 8 migliori."
   },

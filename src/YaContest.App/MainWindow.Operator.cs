@@ -40,7 +40,7 @@ public sealed partial class MainWindow
         if (e.Key == Key.B && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift)) { Services?.StopRotor(); return true; }   // stop rotore
         if (e.Key == Key.F3 && e.KeyModifiers == KeyModifiers.Alt)
         {   // spot al cluster: il nominativo nel campo, altrimenti l'ultimo QSO con la sua frequenza
-            var c = (_call.Text ?? "").Trim();
+            var c = CallText.Trim();
             if (c.Length == 0) Services?.SpotLastQso(); else Services?.SpotCurrent(c);
             return true;
         }
@@ -63,7 +63,7 @@ public sealed partial class MainWindow
         if (e.Key == Key.Q && e.KeyModifiers == KeyModifiers.Control) { GoToCq(); return true; }   // torna a chiamare CQ
         if (e.Key == Key.Q && e.KeyModifiers == KeyModifiers.Alt && _session?.Def.Qtc?.Enabled == true)
         {   // finestra dei QTC per il nominativo nel campo, altrimenti per l'ultimo QSO
-            var c = (_call.Text ?? "").Trim();
+            var c = CallText.Trim();
             if (c.Length < 3 && _rows.Count > 0) c = _rows[^1].Q.Call;
             QtcWindow.Open(this, c); return true;
         }
@@ -86,7 +86,7 @@ public sealed partial class MainWindow
         {
             // il carattere arriva subito dopo come TextInput all'elemento col fuoco: basta spostare il fuoco
             _call.Focus();
-            var len = (_call.Text ?? "").Length;
+            var len = _call.Text is { } typed ? typed.Length : 0;
             _call.SelectionStart = _call.SelectionEnd = len;
             _call.CaretIndex = len;
         }
@@ -117,7 +117,7 @@ public sealed partial class MainWindow
 
     // ------------------------------------------------------------------ sessione QTC (WAE)
     /// <summary>Nominativo nel campo in basso a sinistra: nella sessione QTC è la stazione con cui si scambiano.</summary>
-    public string EntryCall => (_call.Text ?? "").Trim().ToUpperInvariant();
+    public string EntryCall => CallText.Trim().ToUpperInvariant();
 
     Button? _qtcRx, _qtcTx;
 
@@ -193,6 +193,7 @@ public sealed partial class MainWindow
         {
             // alle altre postazioni e ai programmi collegati va come una cancellazione o una modifica qualsiasi (i QTC vanno da soli)
             if (_session.Undone is { } u) { if (u.Removed) Services?.OnQsoDeleted(u.Q); else Services?.OnQsoUpdated(u.Q); }
+            foreach (var q in _session.UndoneMany) Services?.OnQsoDeleted(q);
             Toast("Annullato: " + _session.LastUndo);
         }
         else Toast("Niente da annullare");
@@ -216,7 +217,7 @@ public sealed partial class MainWindow
     (int index, string message)? InvalidExchange()
     {
         if (_session == null) return null;
-        var call = (_call.Text ?? "").Trim().ToUpperInvariant();
+        var call = CallText.Trim().ToUpperInvariant();
         var v = _exch.Select(t => t.Text ?? "").ToArray(); var was = v.ToArray();
         var bad = ExchangeCheck.Invalid(_session.Engine, call, v, CurrentBand, _s.CutNumbers, Lists);
         for (int i = 0; i < v.Length && i < _exch.Count; i++) if (v[i] != was[i]) _exch[i].Text = v[i];
@@ -241,19 +242,17 @@ public sealed partial class MainWindow
             _info2.Text = "⚠ " + string.Join(" · ", w.Select(x => x.message)) + " — Invio di nuovo per registrare";
             _info2.Res(TextBlock.ForegroundProperty, "YaMult");
             var i = w[0].index;
-            TextBox box = i >= 0 && i < _exch.Count ? _exch[i] : _call;
-            box.Focus(); box.SelectAll();
+            FocusToFix(i >= 0 && i < _exch.Count ? _exch[i] : _call);
             return false;
         }
         _info2.Text = "⚠ " + bad.Value.message + " — correggi, o Ctrl+Invio per registrare comunque";
         _info2.Res(TextBlock.ForegroundProperty, "YaDupe");
-        var tb = _exch[bad.Value.index];
-        tb.Focus(); tb.SelectAll();
+        FocusToFix(_exch[bad.Value.index]);
         return false;
     }
 
     string _warnedSig = "";
-    string WarnSig() => (Band.FromKHz(_freqKHz) == null ? "?" : "") + (_call.Text ?? "") + "|" + string.Join("|", _exch.Select(t => t.Text ?? ""));
+    string WarnSig() => (Band.FromKHz(_freqKHz) == null ? "?" : "") + CallText + "|" + string.Join("|", _exch.Select(t => t.Text ?? ""));
     string _locConfirmedSig = "";
     bool _locAsking;
 
@@ -274,7 +273,7 @@ public sealed partial class MainWindow
     bool AskLocatorConfirm(Action retry)
     {
         if (Services == null || _locAsking) return _locAsking;
-        var call = (_call.Text ?? "").Trim().ToUpperInvariant();
+        var call = CallText.Trim().ToUpperInvariant();
         int li = VhfLocatorField(call);
         if (li < 0) return false;
         var v = (_exch[li].Text ?? "").Trim().ToUpperInvariant();
@@ -288,12 +287,12 @@ public sealed partial class MainWindow
         _ = d.ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() =>
         {
             _locAsking = false;
-            if (d.Yes && (_call.Text ?? "").Trim().ToUpperInvariant() == call && (box.Text ?? "").Trim().ToUpperInvariant() == v)
+            if (d.Yes && CallText.Trim().ToUpperInvariant() == call && (box.Text ?? "").Trim().ToUpperInvariant() == v)
             {
                 _locConfirmedSig = sig;
                 retry();
             }
-            else { box.Focus(); box.SelectAll(); }
+            else FocusToFix(box);
         }));
         return true;
     }
@@ -307,8 +306,9 @@ public sealed partial class MainWindow
     {
         var res = new List<(int, string)>();
         if (_session == null) return res;
-        var call = (_call.Text ?? "").Trim().ToUpperInvariant();
+        var call = CallText.Trim().ToUpperInvariant();
         if (call.Length < 3) return res;
+        if (LineDoubt() is { Length: > 0 } doubt) res.Add((-1, doubt));
         try
         {
             var fields = _session.Engine.FieldsFor(call, _exch.Select(t => t.Text ?? "").ToArray());
@@ -492,7 +492,7 @@ public sealed partial class MainWindow
         if (_autoZone.TryGetValue(tb, out var v) && v != (tb.Text ?? "")) _autoZone.Remove(tb);
         bool p = IsProposed(tb);
         if (p || string.IsNullOrWhiteSpace(tb.Text) || tb is { Tag: "rst", Text: "59" or "599" }) _exchFor.Remove(tb);
-        else _exchFor[tb] = (_call.Text ?? "").Trim();
+        else _exchFor[tb] = CallText.Trim();
         tb.Res(TextBox.ForegroundProperty, p ? "YaMuted" : "YaText");
         tb.FontStyle = p ? Avalonia.Media.FontStyle.Italic : Avalonia.Media.FontStyle.Normal;
         ToolTip.SetTip(tb, p ? "Valore proposto dal programma, non ancora confermato: Spazio, Tab o Invio nel campo per confermarlo, o riscrivilo" : null);
@@ -538,13 +538,13 @@ public sealed partial class MainWindow
     {
         if (_session == null || Services?.SharedSerials != true || !SendsSerial) { then(null); return; }
         if (_resPending) return;   // Invio premuto due volte mentre si aspetta il master
-        var s = _session; var band = CurrentBand; var call = _call.Text ?? "";
+        var s = _session; var band = CurrentBand; var call = CallText;
         void Done(int? nr)
         {
             if (nr == null && !_resWarned) Toast("Multi-op: il master non risponde, il progressivo è quello di questo PC e può ripetersi");
             _resWarned = nr == null;
             // nel frattempo il QSO è cambiato: non si trasmette e non si registra niente al suo posto
-            if (_session != s || CurrentBand != band || (_call.Text ?? "") != call) return;
+            if (_session != s || CurrentBand != band || CallText != call) return;
             then(nr);
         }
         var t = Services.ReserveSerialAsync(band);

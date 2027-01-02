@@ -84,13 +84,15 @@
     "maxOperatingHours": 6,
     "minOffTimeMinutes": 120,
     "notes": "Solo CW/SSB. Qualsiasi numero di operatori. Regola delle 6 ore: al massimo 6 ore in non più di due periodi, pausa tra i periodi superiore a 2 ore (la prima pausa di 2 ore o più tra due QSO segna la separazione). Inviare il log completo: il robot estrae le 6 ore.",
-    "band": "4M"
+    "band": "4M",
+    "countFirstHours": "band"
    }
   ],
   "submission": {
    "method": "robot",
    "address": "https://iaru.oevsv.at",
    "deadlineDays": 3,
+   "deadlineTimeUtc": "23:59",
    "format": "edi",
    "notes": "Un file EDI per banda (PCall, PWWLo, PSect, PBand, RCall/MOpe1…, RHBBS, SPowe, SAnte) entro il primo mercoledì dopo il weekend del contest alle 23:59:59 UTC (i log in ritardo diventano check-log); di solito tramite il VHF manager nazionale, che li manda al robot IARU R1 entro il secondo lunedì. Niente ripetitori attivi né EME. Autospot solo al primo QSO su una nuova frequenza e poi non più di uno ogni 10 minuti."
   },

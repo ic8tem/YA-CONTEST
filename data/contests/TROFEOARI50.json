@@ -5,7 +5,7 @@
  "sponsor": "ARI",
  "rulesUrl": "https://www.ari.it/contest-vhf-up/trofei-ari/8945.html",
  "rulesVersion": "XXIX edizione Trofeo ARI 50 MHz 2027 (pagina ufficiale ARI) · verificato il 2026-12-21",
- "when": "6 gare, 08:00–14:00 UTC. 2027 secondo il calendario ARI: Contest Romagna (Memorial I4CIL) 2 gennaio, Gargano 30 maggio, Summer VHF 27 giugno, Lario 11 luglio, Field Day Sicilia 29 agosto, Città di Grosseto 17 ottobre (il regolamento del Trofeo riporta invece 03/01, 30/05, 27/06, 12/07, 30/08, 18/10)",
+ "when": "6 gare, 08:00–14:00 UTC. 2027 secondo il calendario ARI: Contest Romagna (Memorial I4CIL) 2 gennaio, Gargano 30 maggio, Summer VHF 27 giugno, Contest Lazio 11 luglio, Field Day Sicilia 29 agosto, Città di Grosseto 17 ottobre (il regolamento del Trofeo riporta invece 03/01, 30/05, 27/06, 12/07, 30/08, 18/10)",
  "modes": [
   "CW",
   "SSB"
@@ -91,7 +91,61 @@
    }
   ],
   "timing": {
-   "durationHours": 6
+   "durationHours": 6,
+   "rounds": [
+    {
+     "name": "Contest Romagna (Memorial I4CIL)",
+     "dates": [
+      "2027-01-02"
+     ],
+     "startTimeUtc": "08:00",
+     "durationHours": 6
+    },
+    {
+     "name": "Contest Gargano",
+     "dates": [
+      "2027-05-30"
+     ],
+     "startTimeUtc": "08:00",
+     "durationHours": 6
+    },
+    {
+     "name": "Summer VHF",
+     "dates": [
+      "2027-06-27"
+     ],
+     "startTimeUtc": "08:00",
+     "durationHours": 6
+    },
+    {
+     "name": "Contest Lazio",
+     "dates": [
+      "2027-07-11"
+     ],
+     "startTimeUtc": "08:00",
+     "durationHours": 6
+    },
+    {
+     "name": "Field Day Sicilia",
+     "dates": [
+      "2027-08-29"
+     ],
+     "startTimeUtc": "08:00",
+     "durationHours": 6
+    },
+    {
+     "name": "Città di Grosseto",
+     "dates": [
+      "2027-10-17"
+     ],
+     "startTimeUtc": "08:00",
+     "durationHours": 6
+    },
+    {
+     "startTimeUtc": "08:00",
+     "durationHours": 6
+    }
+   ]
   },
   "categories": [
    {
@@ -136,6 +190,7 @@
    "method": "web",
    "address": "https://contest.ari.it",
    "deadlineDays": 3,
+   "fileName": "{section}-{call}.EDI",
    "format": "edi",
    "notes": "Entro tre giorni dalla gara, solo EDI IARU R1, con RCall, RHBBS (email), SAnte, SPowe (numero senza unità) e, per i multi-op, l'elenco degli operatori; PSect = 6F o 6P; TDate uguale alla data del contest. Nome consigliato categoria-nominativo.EDI (es. 6F-I7CSB.EDI). Contest Romagna: i romagnoli indicano nel log la sezione. Log in ritardo = control log."
   },

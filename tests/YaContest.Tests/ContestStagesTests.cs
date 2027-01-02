@@ -32,7 +32,8 @@ public class ContestStagesTests
     [InlineData("RSGBFMAC", "2027-06-01", "18:00")]
     [InlineData("RSGBUKAC", "2027-01-05", "20:00")]
     [InlineData("RSGBVHFLP", "2027-08-08", "08:00")]
-    [InlineData("VENETOVU", "2027-05-08", "11:00")]      // sabato; le date scritte sono del 2026
+    [InlineData("VENETOVU", "2027-05-08", "12:00")]      // sabato: le 12 sono nella tornata 2027 della definizione, le 11 erano del 2026
+    [InlineData("VENETOVU", "2026-05-09", "11:00")]
     [InlineData("VENETOVU", "2027-05-09", "07:00")]
     [InlineData("VECCHIACCHI", "2026-12-05", "14:00")]
     [InlineData("ROMAGNAVHF", "2027-02-06", "09:00")]
@@ -55,11 +56,11 @@ public class ContestStagesTests
     [Fact]
     public void Sezioni_432_i_QSO_della_prima_ora_non_sono_prove()
     {
-        var lim = TimeLimits.For(Def("SEZVUSHF"), "");
+        var d = Def("SEZVUSHF");
         var log = Log("2027-04-11 08:05", "2027-04-11 08:30");
-        Assert.Null(PreContestQsos.FindAt(lim, log, T("2027-04-11 09:05")));
+        Assert.Null(PreContestQsos.FindAt(d, "", log, T("2027-04-11 09:05")));
         // quelli di prova veri, all'ora giusta, si propongono ancora
-        Assert.Equal((T("2027-04-11 08:00"), 1), PreContestQsos.FindAt(lim, Log("2027-04-11 07:40"), T("2027-04-11 08:02")));
+        Assert.Equal((T("2027-04-11 08:00"), 1), PreContestQsos.FindAt(d, "", Log("2027-04-11 07:40"), T("2027-04-11 08:02")));
     }
 
     [Fact]
@@ -178,4 +179,132 @@ public class ContestStagesTests
     [Fact]
     public void Il_log_di_stazione_non_ha_tappe() =>
         Assert.Equal(default, ContestStages.AtStartup(new ContestDefinition { Id = ContestDefinition.StationLogId }, Log("2027-01-03 09:10"), T("2027-02-06 08:00")));
+
+    // ------------------------------------------------------------------ una regola sola per gli orari: prima le tornate della definizione
+
+    static Qso On(string band, DateTime t) => new() { Call = "DL1ABC", Band = band, Mode = Mode.SSB, TimeUtc = t };
+
+    /// <summary>La stessa gara per tutti: tappa, periodo di un QSO e del log, in corso, conto alla rovescia, pause, prove, log all'avvio.</summary>
+    static void OneAnswer(ContestDefinition d, string band, DateTime s, DateTime e, DateTime stageStart, DateTime stageEnd)
+    {
+        var at = d.Id + " " + band + " " + s.ToString("yyyy-MM-dd HH:mm");
+        var mid = s + (e - s) / 2; var log = new List<Qso> { On(band, s.AddMinutes(1)), On(band, mid) };
+        Assert.True(ContestStages.Between(d, s, e).Contains(new ContestStage(stageStart, stageEnd)), at);
+        Assert.Contains(stageStart, TimeLimits.For(d, "").StartsOn(DateOnly.FromDateTime(stageStart)));
+        Assert.Equal((s, e), ContestPeriod.Find(d, "", log));
+        Assert.Equal((s, e), ContestPeriod.ForQso(d, "", Array.Empty<Qso>(), On(band, mid)));
+        Assert.Equal((s, e), ContestPeriod.ForQso(d, "", log, On(band, e.AddMinutes(4))));
+        Assert.Equal((s, e), ContestPeriod.LastEnded(d, "", log, e.AddMinutes(1)));
+        Assert.True(ContestNow.Running(d, "", new List<Qso>(), mid), at); Assert.True(ContestNow.Running(d, "", log, mid), at);
+        Assert.True(ContestPeriod.Running(d, "", log, mid, TimeSpan.Zero), at);
+        Assert.Equal("Fine fra 5 min", ContestEnd.For(d, "")!.Text(e.AddMinutes(-5), band));
+        Assert.Equal(e, ContestEnd.For(d, "")!.EndedBefore(e.AddMinutes(4), band)); Assert.Null(ContestEnd.For(d, "")!.EndedBefore(mid, band));
+        var p = ContestNow.Piece(d, "", log, mid)!.Value;
+        Assert.Equal((s, (e - s).TotalHours), (p.Start, p.Limits.DurationHours));
+        Assert.Equal((s, 1), PreContestQsos.FindAt(d, "", new[] { On(band, s.AddMinutes(-20)) }, s.AddMinutes(2)));
+        Assert.Equal(StageAction.None, ContestStages.AtStartup(d, log, mid.AddMinutes(1)).Action);
+    }
+
+    [Theory]
+    [InlineData("ROMAGNAVHF", "2", "2027-01-03 09:00", "2027-01-03 14:00")]
+    [InlineData("ROMAGNAVHF", "70cm", "2027-02-06 09:00", "2027-02-06 14:00")]
+    [InlineData("ROMAGNAVHF", "23cm", "2027-02-07 09:00", "2027-02-07 15:00")]
+    [InlineData("ROMAGNAVHF", "3cm", "2027-02-07 09:00", "2027-02-07 15:00")]
+    [InlineData("MARCONIVHF", "2", "2027-11-06 14:00", "2027-11-07 14:00")]
+    [InlineData("IAC", "2", "2027-01-05 18:00", "2027-01-05 22:00")]
+    [InlineData("IAC", "2", "2027-07-06 17:00", "2027-07-06 21:00")]
+    [InlineData("IAC", "70cm", "2027-11-09 18:00", "2027-11-09 22:00")]
+    [InlineData("TROFEOARI50", "6", "2027-01-02 08:00", "2027-01-02 14:00")]
+    [InlineData("TROFEOARI50", "6", "2027-05-30 08:00", "2027-05-30 14:00")]
+    [InlineData("TROFEOARIVHF", "2", "2027-05-01 14:00", "2027-05-02 14:00")]
+    [InlineData("VENETOVU", "70cm", "2027-05-08 12:00", "2027-05-08 16:00")]
+    [InlineData("CQWWCW", "20", "2027-11-27 00:00", "2027-11-29 00:00")]   // HF, 48 ore
+    public void Una_regola_sola(string id, string band, string start, string end) => OneAnswer(Def(id), band, T(start), T(end), T(start), T(end));
+
+    [Fact]
+    public void Una_regola_sola_con_due_bande_nella_stessa_giornata()
+    {
+        OneAnswer(Def("LAZIOVHF"), "2", T("2027-08-01 08:00"), T("2027-08-01 12:00"), T("2027-08-01 08:00"), T("2027-08-01 15:00"));
+        OneAnswer(Def("VECCHIACCHI"), "2", T("2027-12-04 14:00"), T("2027-12-04 22:00"), T("2027-12-04 14:00"), T("2027-12-05 12:00"));
+        // alle 12 cominciano i 432: i QSO a 144 della mattina non sono prove da archiviare
+        Assert.Null(PreContestQsos.FindAt(Def("LAZIOVHF"), "", new[] { On("2", T("2027-08-01 09:10")) }, T("2027-08-01 12:02")));
+        Assert.Null(PreContestQsos.FindAt(Def("LAZIOVHF"), "", new[] { On("2", T("2027-08-01 09:10")), On("70cm", T("2027-08-01 12:01")) }, T("2027-08-01 12:02")));
+    }
+
+    /// <summary>Tutte le definizioni con le tornate, tutte le serate del 2027: ogni tornata sta in una tappa e il QSO a metà ha quell'orario.</summary>
+    [Fact]
+    public void Ogni_tornata_sta_nella_sua_tappa()
+    {
+        int n = 0;
+        foreach (var d in ContestDefinition.LoadFolder(Path.Combine(Root, "data", "contests")).Where(ContestRounds.Any))
+        {
+            var stages = ContestStages.Between(d, T("2027-01-01 00:00"), T("2027-12-31 23:00"));
+            Assert.True(stages.Count > 0, d.Id); Assert.All(stages, s => Assert.True(s.Sure));
+            Assert.All(stages.Zip(stages.Skip(1)), x => Assert.True(x.First.End <= x.Second.Start, d.Id + " " + x));
+            foreach (var s in stages)
+                foreach (var b in d.Bands)
+                    for (var day = DateOnly.FromDateTime(s.Start); day <= DateOnly.FromDateTime(s.End!.Value.AddTicks(-1)); day = day.AddDays(1))
+                        if (ContestRounds.LastStarted(d, b, day.ToDateTime(new TimeOnly(23, 59), DateTimeKind.Utc)) is { } p && DateOnly.FromDateTime(p.Start) == day)
+                        {
+                            n++;
+                            Assert.Equal((p.Start, p.End), ContestPeriod.ForQso(d, "", Array.Empty<Qso>(), On(b, p.Start.AddMinutes(10))));
+                            Assert.True(p.End <= s.End && p.Start >= s.Start.AddMinutes(-30), d.Id + " " + b + " " + p.Start);
+                            Assert.True(ContestNow.Running(d, "", new List<Qso>(), p.Start), d.Id);
+                        }
+        }
+        Assert.True(n > 300, n.ToString());
+    }
+
+    [Fact]
+    public void HF_a_sessioni_ognuna_col_suo_log_e_niente_zeri_se_lorario_non_e_certo()
+    {
+        var d = Def("CWOPEN");
+        Assert.Equal(StageAction.NewLog, ContestStages.AtStartup(d, Log("2027-09-04 01:00"), T("2027-09-04 11:00")).Action);
+        Assert.Equal(StageAction.None, ContestStages.AtStartup(d, Log("2027-09-04 12:30"), T("2027-09-04 15:59")).Action);
+        Assert.True(ContestNow.Running(d, "", new List<Qso>(), T("2027-09-04 21:00"))); Assert.False(ContestNow.Running(d, "", new List<Qso>(), T("2027-09-04 17:00")));
+        Assert.Equal((T("2027-09-04 12:00"), 1), PreContestQsos.FindAt(d, "", Log("2027-09-04 11:40"), T("2027-09-04 12:01")));
+        // tre fasce nel testo e nessuna tornata: non si dichiara finita una gara e non si azzera niente
+        Assert.Null(ContestPeriod.ForQso(d, "", Array.Empty<Qso>(), On("20", T("2027-09-04 04:10")))); Assert.Null(ContestEnd.For(d, ""));
+    }
+
+    [Fact]
+    public void Orario_non_certo_per_quel_giorno_si_avvisa_soltanto()
+    {
+        // il testo dà l'ora del sabato, la gara nuova è di domenica: le 08:00 sono solo la prima ora letta
+        var d = new ContestDefinition { Id = "PROVA", When = "2027: 10 gennaio; 7 febbraio; il sabato 08:00–12:00 UTC, prove", Modes = { "SSB" }, Bands = { "2" }, Rules = new() { Timing = new() { DurationHours = 6 } } };
+        Assert.False(TimeLimits.For(d, "").StartIsSure);
+        var a = ContestStages.AtStartup(d, Log("2027-01-10 09:00"), T("2027-02-07 07:00"));
+        Assert.Equal((StageAction.Notice, (DateTime?)T("2027-02-07 08:00")), (a.Action, a.NextStart));
+        // la stessa gara con le tornate: certa
+        d.Rules!.Timing!.Rounds.Add(new ContestRound { Dates = { "2027-01-10", "2027-02-07" }, StartTimeUtc = "08:00", DurationHours = 6 });
+        Assert.Equal(StageAction.NewLog, ContestStages.AtStartup(d, Log("2027-01-10 09:00"), T("2027-02-07 07:00")).Action);
+    }
+
+    [Theory]
+    [InlineData("WWDIGI", "2026-08-29 13:00", "2027-08-28 11:00", StageAction.NewLog)]        // «12:00 sab – 11:59 dom UTC»
+    [InlineData("ARIDX", "2026-05-02 13:00", "2027-05-01 11:00", StageAction.NewLog)]         // «sabato 1200Z – domenica 1159Z»
+    [InlineData("OEVSVSUBREG", "2027-03-06 15:00", "2027-05-01 13:00", StageAction.NewLog)]   // «da sabato 14:00 UTC a domenica 14:00 UTC»
+    [InlineData("QP_GA", "2026-04-11 19:00", "2027-04-10 17:00", StageAction.NewLog)]         // «18:00Z sabato – … e 14:00Z – 23:59Z domenica»
+    [InlineData("SBMS2G", "2026-05-02 15:00", "2027-05-02 05:00", StageAction.Notice)]        // ora locale
+    [InlineData("CQWWCW", "2026-11-28 13:00", "2027-11-26 22:00", StageAction.NewLog)]
+    public void Log_nuovo_solo_con_lorario_certo(string id, string log, string now, StageAction a) => Assert.Equal(a, At(id, now, log));
+
+    [Fact]
+    public void Romagna_fuori_dalle_tornate_non_si_azzera_e_non_si_avvisa_di_prove()
+    {
+        var d = Def("ROMAGNAVHF");
+        Assert.Null(ContestPeriod.ForQso(d, "", Array.Empty<Qso>(), On("70cm", T("2027-01-03 15:00"))));
+        Assert.Null(PreContestQsos.FindAt(d, "", Log("2027-01-10 08:50"), T("2027-01-10 09:02")));   // domenica qualunque
+        Assert.Null(PreContestQsos.FindAt(Def("IAC"), "", Log("2027-01-04 17:50"), T("2027-01-04 18:02")));   // lunedì: niente serata
+    }
+
+    [Fact]
+    public void Pausa_con_la_durata_della_tornata()
+    {
+        // 432 del 6 febbraio nello stesso log dei 144: cinque ore e solo i QSO della tornata
+        var d = Def("ROMAGNAVHF"); var log = new List<Qso> { On("2", T("2027-01-03 10:00")), On("70cm", T("2027-02-06 09:30")) };
+        var p = ContestNow.Piece(d, "", log, T("2027-02-06 10:00"))!.Value;
+        Assert.Equal((T("2027-02-06 09:00"), 5.0, 1), (p.Start, p.Limits.DurationHours, p.Qsos.Count));
+        Assert.Null(ContestNow.Piece(d, "", log, T("2027-02-06 14:01")));
+    }
 }

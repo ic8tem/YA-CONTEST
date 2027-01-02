@@ -8,6 +8,8 @@ namespace YaContest.Vhf;
 
 public sealed class VhfSettings : YaContest.Panadapter.IPanadapterSettings
 {
+    /// <summary>Procedura guidata: dove si è arrivati, e la riga che la propone.</summary>
+    public VhfGuideProgress Guide { get; set; } = new();
     // ON4KST
     public string KstCall { get; set; } = "";
     public string KstPassword { get; set; } = "";

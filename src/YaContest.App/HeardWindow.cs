@@ -33,18 +33,19 @@ public sealed class HeardWindow : Window
         _body.Children.Clear();
         if (_w.Services is not { } sv) return;
         var h = sv.Heard; var now = DateTime.UtcNow; var latest = h.Latest(now);
+        var bands = _w.ShownBands(BandOpenings.Bands);
         var g = new Grid();
         for (int c = 0; c <= BandOpenings.Continents.Length; c++) g.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
-        for (int r = 0; r <= BandOpenings.Bands.Length; r++) g.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+        for (int r = 0; r <= bands.Count; r++) g.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
         void Put(Control x, int r, int c) { Grid.SetRow(x, r); Grid.SetColumn(x, c); g.Children.Add(x); }
         for (int c = 0; c < BandOpenings.Continents.Length; c++)
         {
             var t = Ui.Text(BandOpenings.Continents[c], 13, true); t.HorizontalAlignment = HorizontalAlignment.Center; t.Margin = new Thickness(0, 0, 0, 4); Put(t, 0, c + 1);
         }
-        for (int r = 0; r < BandOpenings.Bands.Length; r++)
+        for (int r = 0; r < bands.Count; r++)
         {
-            var b = Ui.Text(BandOpenings.Bands[r] + " m", 13, true); b.VerticalAlignment = VerticalAlignment.Center; b.Margin = new Thickness(0, 0, 10, 0); Put(b, r + 1, 0);
-            for (int c = 0; c < BandOpenings.Continents.Length; c++) Put(Cell(h, BandOpenings.Bands[r], BandOpenings.Continents[c], now), r + 1, c + 1);
+            var b = Ui.Text(bands[r] + " m", 13, true); b.VerticalAlignment = VerticalAlignment.Center; b.Margin = new Thickness(0, 0, 10, 0); Put(b, r + 1, 0);
+            for (int c = 0; c < BandOpenings.Continents.Length; c++) Put(Cell(h, bands[r], BandOpenings.Continents[c], now), r + 1, c + 1);
         }
         _body.Children.Add(g);
         if (latest.Count > 0)

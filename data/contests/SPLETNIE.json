@@ -135,7 +135,13 @@
     "label": "6 ore",
     "maxOperatingHours": 6,
     "minOffTimeMinutes": 120,
-    "notes": "Qualsiasi numero di operatori, solo 50, 145 e 435 MHz: al massimo 6 ore in non più di due periodi, pausa tra i periodi superiore a 2 ore; mandare il log completo, il robot estrae le 6 ore."
+    "notes": "Qualsiasi numero di operatori, solo 50, 145 e 435 MHz: al massimo 6 ore in non più di due periodi, pausa tra i periodi superiore a 2 ore; mandare il log completo, il robot estrae le 6 ore.",
+    "countFirstHours": "band",
+    "bands": [
+     "6",
+     "2",
+     "70cm"
+    ]
    },
    {
     "id": "CHECKLOG",

@@ -77,7 +77,11 @@
   "submission": {
    "method": "web",
    "address": "https://contest.ari.it",
+   "robotDeadlines": {
+    "2027-01-17": "2027-01-27"
+   },
    "deadlineDays": 1,
+   "deadlineTimeUtc": "22:59",
    "format": "edi",
    "notes": "Log EDI completo (data e ora di ogni QSO) tramite contest.ari.it entro le 23:59 del lunedì successivo (il regolamento parla di 35 ore dalla fine). Controllo automatico dei log."
   }

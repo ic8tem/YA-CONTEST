@@ -13,8 +13,11 @@ public static class ContestPeriod
     /// </summary>
     public static (DateTime Start, DateTime End)? Find(ContestDefinition def, string category, IReadOnlyCollection<Qso> log, DateTime? startOverrideUtc = null)
     {
-        var lim = TimeLimits.For(def, category);
-        if (lim.DurationHours <= 0 || log.Count == 0) return null;
+        if (log.Count == 0) return null;
+        var lim = LimitsAt(def, category, log, startOverrideUtc);
+        if (startOverrideUtc == null && ContestRounds.Any(def))
+            return ContestRounds.Played(def, log).OrderByDescending(p => p.Qsos.Count).ThenByDescending(p => p.Period.Start).Select(p => ((DateTime, DateTime)?)(p.Period.Start, p.Period.End)).FirstOrDefault();
+        if (lim.DurationHours <= 0) return null;
         if (startOverrideUtc is DateTime o) return (o, o.AddHours(lim.DurationHours));
         if (lim.StartTimeOfDay == null) return null;
         DateOnly cal = default;
@@ -26,13 +29,61 @@ public static class ContestPeriod
         return (start, start.AddHours(lim.DurationHours));
     }
 
+    /// <summary>Con l'inizio scelto a mano la durata è quella della tornata di quel giorno.</summary>
+    static TimeLimits LimitsAt(ContestDefinition def, string category, IReadOnlyCollection<Qso> log, DateTime? startOverrideUtc)
+    {
+        if (startOverrideUtc is DateTime o && ContestRounds.Any(def))
+            foreach (var b in log.GroupBy(q => q.Band).OrderByDescending(g => g.Count()).Select(g => g.Key).Concat(def.Bands))
+                if (ContestRounds.LastStarted(def, b, o.Date.AddDays(1).AddTicks(-1)) is { } p && p.Start.Date == o.Date) return TimeLimits.For(def, category, p.Round);
+        return TimeLimits.For(def, category);
+    }
+
+    /// <summary>
+    /// Periodo di gara in cui cade (o dopo il quale è stato fatto) un QSO, solo se il regolamento dà l'orario con certezza; null = non si sa,
+    /// e allora non si può dire che un QSO è fuori orario. Nei contest a tornate è la tornata della sua banda, non quella con più QSO; negli
+    /// altri l'edizione del calendario cominciata prima, e se il calendario non dice niente quella del log. È la regola di tutti: conto alla
+    /// rovescia, punti a 0 dopo la fine (<see cref="ContestEnd"/>), controllo EDI, importazione.
+    /// </summary>
+    public static (DateTime Start, DateTime End)? ForQso(ContestDefinition def, string category, IReadOnlyCollection<Qso> log, Qso q, DateTime? startOverrideUtc = null)
+    {
+        if (def.IsStationLog) return null;
+        if (startOverrideUtc != null) return Find(def, category, new[] { q }, startOverrideUtc);
+        if (ContestRounds.Any(def))   // «17–21 da aprile a ottobre» vale nelle serate del contest, non tutti i giorni
+            return ContestRounds.LastStarted(def, q.Band, q.TimeUtc) is { } p && (p.Round.Dates.Count > 0 || Edition(def, DateOnly.FromDateTime(p.Start)) != null) ? (p.Start, p.End) : null;
+        var lim = TimeLimits.For(def, category);
+        if (!lim.StartIsSure || lim.DurationHours <= 0) return null;
+        for (int k = 0; k <= (int)Math.Ceiling(lim.DurationHours / 24); k++)
+            if (DateOnly.FromDateTime(q.TimeUtc).AddDays(-k) is var d && lim.StartsOn(d).Where(s => s <= q.TimeUtc).Cast<DateTime?>().Max() is DateTime s && Edition(def, d)?.Start == d)
+                return (s, s.AddHours(lim.DurationHours));
+        return log.Count > 0 ? Find(def, category, log) : null;
+    }
+
+    /// <summary>L'edizione del calendario che comprende quel giorno, null se non ce n'è.</summary>
+    static ContestDate? Edition(ContestDefinition def, DateOnly d)
+    {
+        try { return ContestDates.Next(def, d) is { Kind: DateKind.Published or DateKind.Computed } c && c.Start <= d && d <= c.End ? c : null; }
+        catch (ArgumentException) { return null; }
+    }
+
+    /// <summary>
+    /// Ultima tornata finita con dei QSO nel log (per la scadenza): un log può tenere più serate. Senza tornate, come <see cref="Find"/>.
+    /// </summary>
+    public static (DateTime Start, DateTime End)? LastEnded(ContestDefinition def, string category, IReadOnlyCollection<Qso> log, DateTime nowUtc, DateTime? startOverrideUtc = null)
+    {
+        if (startOverrideUtc == null && ContestRounds.Any(def))
+            return ContestRounds.Played(def, log).Where(p => p.Period.End <= nowUtc).Select(p => ((DateTime, DateTime)?)(p.Period.Start, p.Period.End)).LastOrDefault();
+        return Find(def, category, log, startOverrideUtc) is { } f && f.End <= nowUtc ? f : null;
+    }
+
     /// <summary>
     /// La gara è in corso adesso (o finita da meno di <paramref name="after"/>)? Si guardano la data del calendario e i QSO recenti,
     /// non l'edizione con più QSO: un log può tenere più serate. Null se la definizione non dà durata o date.
     /// </summary>
     public static bool? Running(ContestDefinition def, string category, IReadOnlyCollection<Qso> log, DateTime nowUtc, TimeSpan after, DateTime? startOverrideUtc = null)
     {
-        var lim = TimeLimits.For(def, category);
+        if (startOverrideUtc == null && ContestRounds.Any(def))
+            return ContestRounds.Now(def, nowUtc, after) != null || ContestRounds.Played(def, log).Any(p => nowUtc >= p.Period.Start && nowUtc < p.Period.End + after);
+        var lim = LimitsAt(def, category, log, startOverrideUtc);
         if (lim.DurationHours <= 0) return null;
         bool In(DateTime s) => nowUtc >= s && nowUtc < s.AddHours(lim.DurationHours) + after;
         if (startOverrideUtc is DateTime o) return In(o);
@@ -60,7 +111,17 @@ public static class ContestPeriod
     public static bool AutoScore(ContestDefinition def, string category, IReadOnlyCollection<Qso> log, DateTime nowUtc, DateTime? startOverrideUtc = null) =>
         Running(def, category, log, nowUtc, TimeSpan.FromHours(ScoreHoursAfterEnd), startOverrideUtc) != false;
 
-    /// <summary>Ultimo minuto per mandare il log (fine del contest 24:00 e 2 giorni = 23:59 di due giorni dopo); null se il regolamento non lo dice.</summary>
-    public static DateTime? Deadline(ContestDefinition def, DateTime endUtc) =>
-        def.Rules?.Submission?.DeadlineDays is int d ? endUtc.AddDays(d).AddMinutes(-1) : null;
+    /// <summary>Ultimo giorno in cui contest.ari.it accetta il log della gara cominciata a quest'ora; null se non si sa. Non allunga la
+    /// scadenza del regolamento: si mostra accanto.</summary>
+    public static DateOnly? RobotDeadline(ContestDefinition def, DateTime startUtc) =>
+        def.Rules?.Submission?.RobotDeadlines.TryGetValue(startUtc.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), out var s) == true
+            && DateOnly.TryParseExact(s, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var d) ? d : null;
+
+    /// <summary>Ultimo minuto per mandare il log (fine del contest 24:00 e 2 giorni = 23:59 di due giorni dopo); con l'ora scritta nel
+    /// regolamento, quell'ora dell'ultimo giorno («entro le 23:59 del mercoledì»); null se il regolamento non lo dice.</summary>
+    public static DateTime? Deadline(ContestDefinition def, DateTime endUtc)
+    {
+        if (def.Rules?.Submission is not { DeadlineDays: int d } s) return null;
+        return TimeSpan.TryParseExact(s.DeadlineTimeUtc, @"hh\:mm", System.Globalization.CultureInfo.InvariantCulture, out var t) ? endUtc.AddMinutes(-1).Date.AddDays(d) + t : endUtc.AddDays(d).AddMinutes(-1);
+    }
 }

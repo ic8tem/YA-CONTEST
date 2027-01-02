@@ -15,8 +15,9 @@ public sealed partial class AppServices
     {
         var s = _w.Session;
         if (s == null) return null;
-        var lim = TimeLimits.For(s.Def, RulesCategory(s));
-        return OperatingTimeCalc.Compute(lim, s.Log, s.Qtcs.Select(q => q.TimeUtc), s.Pauses, nowUtc ?? DateTime.UtcNow, s.StartOverrideUtc);
+        // contest a tornate: conta quella di adesso (o l'ultima fatta), non tutto il log
+        var (lim, start, log) = ContestRounds.Split(s.Def, RulesCategory(s), s.Log.ToList(), s.StartOverrideUtc)[^1];
+        return OperatingTimeCalc.Compute(lim, log, s.Qtcs.Select(q => q.TimeUtc), s.Pauses, nowUtc ?? DateTime.UtcNow, start);
     }
 
     ((ContestSession?, long, int, int, long, string, int, string) Key, PauseNow? Pause, BandTimes? Band) _times;
@@ -32,10 +33,10 @@ public sealed partial class AppServices
         PauseNow? pause = null; BandTimes? band = null;
         try
         {
-            if (ContestNow.Period(s.Def, cat, s.Log, now, s.StartOverrideUtc) is { } p)
+            if (ContestNow.Piece(s.Def, cat, s.Log.ToList(), now, s.StartOverrideUtc) is { } p)
             {
                 // l'inizio è quello dell'edizione: un QSO di prova della sera prima non accorcia il contest
-                var r = OperatingTimeCalc.Compute(TimeLimits.For(s.Def, cat), s.Log, s.Qtcs.Select(q => q.TimeUtc), null, now, p.Start);
+                var r = OperatingTimeCalc.Compute(p.Limits, p.Qsos, s.Qtcs.Select(q => q.TimeUtc), null, now, p.Start);
                 pause = PauseNow.Of(r);
                 var rules = (_s.MultiOpEnabled && _s.MultiOpRules != AutoRules ? YaContest.Core.MultiOp.InterlockPresets.ByName(_s.MultiOpRules) : null) ?? s.TxRules;
                 band = BandTimes.Of(rules, s.Log, tx, now);
@@ -108,7 +109,7 @@ public sealed partial class AppServices
         if (s == null || s.Log.Count == 0) return;
         try
         {
-            if (PreContestQsos.FindAt(TimeLimits.For(s.Def, RulesCategory(s)), s.Log, DateTime.UtcNow, s.StartOverrideUtc) is not { } f) return;
+            if (PreContestQsos.FindAt(s.Def, RulesCategory(s), s.Log, DateTime.UtcNow, s.StartOverrideUtc) is not { } f) return;
             var key = $"{s.FilePath}|{f.StartUtc:s}";
             if (key == _testQsosKey) return;
             _testQsosKey = key;

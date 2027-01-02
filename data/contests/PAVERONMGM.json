@@ -103,6 +103,7 @@
    "method": "robot",
    "address": "https://vhf-uhf.veron.nl/contesten/contestrobot/",
    "deadlineDays": 7,
+   "deadlineTimeUtc": "23:59",
    "format": "edi",
    "notes": "EDI REG1TEST (codice modo 7) o ADIF sul robot VERON entro la prima domenica dopo la gara alle 23:59:59 UTC; inoltrato dal contest manager all'IARU R1."
   }

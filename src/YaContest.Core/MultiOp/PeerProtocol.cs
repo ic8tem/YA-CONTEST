@@ -21,6 +21,8 @@ public sealed class StationStatus
     public bool Transmitting { get; set; }
     /// <summary>In RUN o in S&amp;P; null = versione vecchia, che non lo dice.</summary>
     public bool? Run { get; set; }
+    /// <summary>Bande che la postazione può usare; null = versione vecchia, o non le ha scelte.</summary>
+    public List<string>? Bands { get; set; }
     public string Version { get; set; } = "";
     public DateTime TimeUtc { get; set; }
 

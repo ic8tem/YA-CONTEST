@@ -1,5 +1,6 @@
 using YaContest.App;
 using YaContest.Core.Contest;
+using YaContest.Core.Export;
 using YaContest.Core.Model;
 using Xunit;
 
@@ -50,9 +51,8 @@ public class ContestEndTests
     }
 
     [Theory]
-    [InlineData("IAC")]           // ore diverse d'estate e d'inverno, una serata per banda
-    [InlineData("SEZVUSHF")]
     [InlineData("DX")]
+    [InlineData("UKSMGSUMMER")]
     public void FineNonCerta_NienteScritta(string id)
     {
         if (ContestEnd.For(Def(id), "") is not { } e) return;
@@ -61,8 +61,43 @@ public class ContestEndTests
         Assert.Equal("", e.Text(U(8, 12, 3)));
     }
 
+    static DateTime T(string s) => DateTime.SpecifyKind(DateTime.ParseExact(s, "yyyy-MM-dd HH:mm", null), DateTimeKind.Utc);
+
+    /// <summary>La stessa regola per il conto, i punti e il file: orario della banda, d'estate e d'inverno.</summary>
+    [Theory]
+    [InlineData("ROMAGNAVHF", "2", "2027-01-03 09:00", "2027-01-03 14:00")]
+    [InlineData("ROMAGNAVHF", "70cm", "2027-02-06 09:00", "2027-02-06 14:00")]
+    [InlineData("ROMAGNAVHF", "23cm", "2027-02-07 09:00", "2027-02-07 15:00")]
+    [InlineData("ROMAGNAVHF", "3cm", "2027-02-07 09:00", "2027-02-07 15:00")]
+    [InlineData("MARCONIVHF", "2", "2027-11-06 14:00", "2027-11-07 14:00")]
+    [InlineData("IAC", "2", "2027-01-05 18:00", "2027-01-05 22:00")]
+    [InlineData("IAC", "2", "2027-07-06 17:00", "2027-07-06 21:00")]
+    [InlineData("IAC", "70cm", "2027-11-09 18:00", "2027-11-09 22:00")]
+    public void FineDiOgniBanda(string id, string band, string start, string end)
+    {
+        var def = Def(id); var (s, f) = (T(start), T(end)); var e = ContestEnd.For(def, "")!;
+        Assert.Equal((s, f), ContestPeriod.ForQso(def, "", Array.Empty<Qso>(), Q("DL1ABC", f.AddMinutes(4), band)));
+        Assert.Equal("", e.Text(s.AddMinutes(-1), band)); Assert.Equal("", e.Text(f.AddMinutes(-16), band));
+        Assert.Equal("Fine fra 15 min", e.Text(f.AddMinutes(-15), band)); Assert.Equal(ContestEnd.Over, e.Text(f, band));
+        Assert.Null(e.EndedBefore(f.AddMinutes(-1), band)); Assert.Equal(f, e.EndedBefore(f.AddMinutes(4), band));
+        Assert.Null(e.EndedBefore(f.AddDays(3), band));
+        var eng = new ScoringEngine(def, Me, null) { End = e };
+        var log = new[] { Q("IK4XYZ", f.AddMinutes(-1), band, "JN54AA"), Q("I2ABC", f.AddMinutes(4), band, "JN45AA") };
+        if (id == "IAC") foreach (var q in log) q.RcvdExch = new[] { "59", q.RcvdExch[2] };   // niente progressivo
+        if (id == "MARCONIVHF") foreach (var q in log) q.Mode = Mode.CW;
+        eng.Score(log); Assert.True(log[0].Points > 0); Assert.Equal(0, log[1].Points);
+        var ec = new EdiContest(eng, Me, log);
+        Assert.Equal((s, f), (ec.PeriodOf(band)!.Value.Start, ec.PeriodOf(band)!.Value.End));
+    }
+
     [Fact]
-    public void Iac_NonCerta() => Assert.Null(ContestEnd.For(Def("IAC"), ""));
+    public void AltraBandaOAltroGiorno_NonCerta()
+    {
+        var e = ContestEnd.For(Def("ROMAGNAVHF"), "")!;
+        Assert.Null(e.EndedBefore(T("2027-01-03 14:04"), "70cm"));   // il 3 gennaio è solo dei 144
+        Assert.Null(e.EndedBefore(T("2028-01-02 14:04"), "2"));      // le date 2028 non si sanno
+        Assert.Null(ContestEnd.For(Def("IAC"), "")!.EndedBefore(T("2027-01-04 22:30"), "2"));   // lunedì: non c'è gara
+    }
 
     [Fact]
     public void DopoLaFine_NelLogAZero_NonOccupaENonDaMoltiplicatori()

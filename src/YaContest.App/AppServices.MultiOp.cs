@@ -109,6 +109,8 @@ public sealed partial class AppServices
         else if (_clashes.Count > 0)
             _w.ShowNetBar(_clashes.Count == 1 ? "Un progressivo ripetuto fra postazioni mentre la rete era caduta" : $"{_clashes.Count} progressivi ripetuti fra postazioni mentre la rete era caduta",
                 ("Vedi", () => { var list = _clashes; _clashes = new(); UpdateNetBar(); _w.ShowSerialClashes(list); }));
+        else if (BandsShared() is { Key.Length: > 0 } sh && sh.Key != _s.SharedBandsOk)
+            _w.ShowNetBar(sh.Text, ("Va bene così", () => { _s.SharedBandsOk = sh.Key; _s.Save(); UpdateNetBar(); }));
         else _w.ShowNetBar("");
     }
 
@@ -188,22 +190,27 @@ public sealed partial class AppServices
     }
 
     // ------------------------------------------------------------------ postazioni in rete: stato, messaggi, nominativi passati
-    (string, YaContest.Core.Model.Mode, double, bool, bool, int) _statusSent;
+    (string, YaContest.Core.Model.Mode, double, bool, bool, int, string) _statusSent;
     DateTime _statusUtc;
 
     /// <summary>Banda, frequenza, RUN o S&amp;P e TX di questa postazione: quando cambiano, e comunque ogni 15 secondi.</summary>
     void SendStatus()
     {
         if (_link is not { } l) return;
-        var now = (_w.CurrentBand, _w.CurrentMode, Math.Round(_w.FreqKHz, 1), _w.IsRunMode, Transmitting, _s.MultiOpTx);
+        var bands = _w.ChosenBands;
+        var now = (_w.CurrentBand, _w.CurrentMode, Math.Round(_w.FreqKHz, 1), _w.IsRunMode, Transmitting, _s.MultiOpTx, string.Join(",", bands ?? new()));
         if (now == _statusSent && (DateTime.UtcNow - _statusUtc).TotalSeconds < 15) return;
         _statusSent = now; _statusUtc = DateTime.UtcNow;
         l.UpdateStatus(new StationStatus
         {
             Operator = _s.CurrentOperator.Length > 0 ? _s.CurrentOperator : _s.Station.Call, Band = now.CurrentBand, Mode = now.CurrentMode, FreqKHz = now.Item3, Run = now.IsRunMode, Transmitting = now.Transmitting,
-            Tx = _s.MultiOpTx, Role = _s.MultiOpTx == 2 ? TxRole.Mult : TxRole.Run,
+            Tx = _s.MultiOpTx, Role = _s.MultiOpTx == 2 ? TxRole.Mult : TxRole.Run, Bands = bands,
         });
     }
+
+    /// <summary>Le altre postazioni con bande anche nostre: solo un avviso, non blocca niente.</summary>
+    StationBands.SharedBands BandsShared() => _link is { } l
+        ? StationBands.Shared(l.Station, _w.ChosenBands, l.Peers.Select(p => (p.Station, p.Bands)), _w.Session?.Def.Bands ?? new()) : StationBands.SharedBands.None;
 
     public List<StationRow> Stations() => _link is { } l ? StationRow.Build(l.Station, l.Peers, l.Holders, l.Log.Snapshot()) : new();
 

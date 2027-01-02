@@ -159,20 +159,23 @@
     "operator": "SINGLE-OP",
     "maxOperatingHours": 6,
     "minOffTimeMinutes": 60,
-    "notes": "Come «SF». Al massimo 6 ore, in un solo periodo continuo o in più segmenti separati da almeno 1 ora di pausa (consigliate 14:00–20:00 UTC di sabato); i QSO dopo le 6 ore vanno nel log ma non contano; progressivo da 001 per il periodo di 6 ore; non si può partecipare anche al contest intero; nei contest multibanda lo stesso periodo di 6 ore su tutte le bande. Categoria di potenza da dichiarare: HIGH (solo Full licence, potenza della licenza standard), LOW (≤100 W PEP), QRP (≤10 W PEP)."
+    "notes": "Come «SF». Al massimo 6 ore, in un solo periodo continuo o in più segmenti separati da almeno 1 ora di pausa (consigliate 14:00–20:00 UTC di sabato); i QSO dopo le 6 ore vanno nel log ma non contano; progressivo da 001 per il periodo di 6 ore; non si può partecipare anche al contest intero; nei contest multibanda lo stesso periodo di 6 ore su tutte le bande. Categoria di potenza da dichiarare: HIGH (solo Full licence, potenza della licenza standard), LOW (≤100 W PEP), QRP (≤10 W PEP).",
+    "countFirstHours": "log"
    },
    {
     "id": "6O",
     "label": "6 ore Others",
     "maxOperatingHours": 6,
     "minOffTimeMinutes": 60,
-    "notes": "Come «O». Al massimo 6 ore, in un solo periodo continuo o in più segmenti separati da almeno 1 ora di pausa (consigliate 14:00–20:00 UTC di sabato); i QSO dopo le 6 ore vanno nel log ma non contano; progressivo da 001 per il periodo di 6 ore; non si può partecipare anche al contest intero; nei contest multibanda lo stesso periodo di 6 ore su tutte le bande. Categoria di potenza da dichiarare: HIGH (solo Full licence, potenza della licenza standard), LOW (≤100 W PEP), QRP (≤10 W PEP)."
+    "notes": "Come «O». Al massimo 6 ore, in un solo periodo continuo o in più segmenti separati da almeno 1 ora di pausa (consigliate 14:00–20:00 UTC di sabato); i QSO dopo le 6 ore vanno nel log ma non contano; progressivo da 001 per il periodo di 6 ore; non si può partecipare anche al contest intero; nei contest multibanda lo stesso periodo di 6 ore su tutte le bande. Categoria di potenza da dichiarare: HIGH (solo Full licence, potenza della licenza standard), LOW (≤100 W PEP), QRP (≤10 W PEP).",
+    "countFirstHours": "log"
    }
   ],
   "submission": {
    "method": "web",
    "address": "https://www.rsgbcc.org/cgi-bin/vhfenter.pl",
    "deadlineDays": 7,
+   "deadlineTimeUtc": "23:59",
    "format": "edi",
    "notes": "Log entro le 23:59:59 del 7° giorno dopo il contest sul portale RSGB (scegliere il contest nell'elenco); formato preferito EDI REG1TEST (accettati anche Cabrillo e i formati SDV/G0GJV), con un indirizzo e-mail controllato: se il giudice non riceve risposta il log diventa check-log."
   },

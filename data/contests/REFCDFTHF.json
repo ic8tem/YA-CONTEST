@@ -128,6 +128,7 @@
    "method": "web",
    "address": "http://concours.r-e-f.org/tools/upload/thf.php",
    "deadlineDays": 3,
+   "deadlineTimeUtc": "21:59",
    "format": "edi",
    "notes": "Un file EDI REG1TEST per banda, entro il primo mercoledì dopo il contest a mezzanotte (ora legale francese), sulla pagina di caricamento del REF; nessun altro formato o modo di invio è ammesso; le righe dei QSO non vanno corrette dopo il contest con dati esterni. Indicare la potenza (classe A/B/C)."
   },

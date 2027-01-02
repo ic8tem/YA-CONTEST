@@ -20,6 +20,7 @@ public partial class MainWindow
         var now = DateTime.UtcNow;
         if (Services is { } sv && (sv.Transmitting || sv.RadioOnAir)) _pauseGuard.OnAir(now);
         ShowEnd(now);
+        if (_lineInfo.IsVisible != _s.FreeEntry) ShowLine();   // opzione cambiata
         if (!ReferenceEquals(_todoDrawn, _s.UnfinishedList ? _session?.Unfinished : null)) ShowTodo();   // aperto un altro log
         var (pause, band) = Services?.TimesNow(now) ?? default;
         if (!_s.PauseNotes) pause = null;

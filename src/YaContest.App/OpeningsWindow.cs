@@ -33,18 +33,19 @@ public sealed class OpeningsWindow : Window
         _body.Children.Clear();
         if (_w.Services is not { } sv) return;
         var o = sv.Openings; var now = DateTime.UtcNow; var mine = sv.MyContinent;
+        var bands = _w.ShownBands(BandOpenings.Bands);
         var g = new Grid();
         for (int c = 0; c <= BandOpenings.Continents.Length; c++) g.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
-        for (int r = 0; r <= BandOpenings.Bands.Length; r++) g.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+        for (int r = 0; r <= bands.Count; r++) g.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
         void Put(Control x, int r, int c) { Grid.SetRow(x, r); Grid.SetColumn(x, c); g.Children.Add(x); }
         for (int c = 0; c < BandOpenings.Continents.Length; c++)
         {
             var h = Ui.Text(BandOpenings.Continents[c], 13, true, BandOpenings.Continents[c] == mine ? "YaMuted" : "YaText");
             h.HorizontalAlignment = HorizontalAlignment.Center; h.Margin = new Thickness(0, 0, 0, 4); Put(h, 0, c + 1);
         }
-        for (int r = 0; r < BandOpenings.Bands.Length; r++)
+        for (int r = 0; r < bands.Count; r++)
         {
-            var band = BandOpenings.Bands[r];
+            var band = bands[r];
             var b = new Button { Content = band + " m", Width = 70, Margin = new Thickness(0, 2, 6, 2), HorizontalContentAlignment = HorizontalAlignment.Center };
             b.Click += (_, _) => sv.QsyBand(band);
             Put(b, r + 1, 0);

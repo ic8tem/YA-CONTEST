@@ -24,6 +24,7 @@ public sealed partial class VhfTools
     Button _aimGo = null!, _tourStart = null!, _tourSkip = null!;
     TextBox _tourBox = null!;
     TabItem _aimTab = null!;
+    Action? _syncPointing;
     Aim? _aim;
     List<Aim> _aims = new();
     string _aimSig = "", _tourSig = "";
@@ -104,6 +105,12 @@ public sealed partial class VhfTools
         cqN.ValueChanged += (_, _) => { _s.TourCqCount = (int)(cqN.Value ?? 3); _s.Save(); CqToTour(); RenderTour(); };
         var cqRow = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Children = { cqOn, cqN, T("CQ", Muted) } };
         cqRow.Children[2].VerticalAlignment = VerticalAlignment.Center;
+        _syncPointing = () =>
+        {   // valori cambiati nella procedura guidata
+            p50.IsChecked = _s.Pointing50; trop.IsChecked = _s.PointingTropo; near.Value = _s.TourKm; cqOn.IsChecked = _s.TourCq; cqN.Value = Math.Clamp(_s.TourCqCount, 1, 20);
+            if (_tour.State == TourState.Stopped) _tourBox.Text = _s.TourSteps;
+            _tourSig = _aimSig = ""; RenderPointing(); RenderTour();
+        };
         foreach (var c in bar.Children) c.Margin = new Thickness(0, 0, 6, 4);
         var right = new StackPanel { Spacing = 8, Children = { Title("Gira a mano"), nudge, free, Title("Giro d'ascolto"), bar, _tourState, _tourRows, _tourBox, cqRow, within,
             T("Il tempo si ferma mentre trasmetti o c'è un nominativo nel campo, e finché chiami CQ (riparte un minuto dopo l'ultimo). Le tappe nei settori vietati si saltano. Se giri l'antenna in altro modo, il giro va in pausa.", Muted) } };

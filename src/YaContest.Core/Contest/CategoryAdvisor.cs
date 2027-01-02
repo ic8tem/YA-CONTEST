@@ -97,7 +97,7 @@ public static class CategoryAdvisor
     }
 
     /// <summary>Copia dei dati del QSO: il motore scrive punti e doppi dentro i QSO, quelli del log non si toccano.</summary>
-    static Qso Copy(Qso q) => new()
+    internal static Qso Copy(Qso q) => new()
     {
         Id = q.Id, TimeUtc = q.TimeUtc, FreqKHz = q.FreqKHz, Band = q.Band, Mode = q.Mode, Call = q.Call, SentRst = q.SentRst, SentExch = q.SentExch,
         RcvdRst = q.RcvdRst, RcvdExch = q.RcvdExch, SentNr = q.SentNr, Operator = q.Operator, Radio = q.Radio, IsRun = q.IsRun, Station = q.Station, XQso = q.XQso,

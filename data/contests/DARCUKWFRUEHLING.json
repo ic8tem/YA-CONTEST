@@ -1,7 +1,9 @@
 {
  "id": "DARCUKWFRUEHLING",
  "name": "DARC UKW-Frühlingswettbewerb",
- "eligibleCountries": ["DL"],
+ "eligibleCountries": [
+  "DL"
+ ],
  "eligibleLabel": "in classifica solo stazioni in Germania",
  "cabrillo": "DARC-UKW-FRUEHLING",
  "sponsor": "DARC (Referat Conteste)",
@@ -128,6 +130,7 @@
    "method": "web",
    "address": "https://dxhf2.darc.de/~ukwlog/upload.cgi?form=referat&lang=de",
    "deadlineDays": 7,
+   "deadlineTimeUtc": "23:59",
    "format": "edi",
    "notes": "Un file EDI (REG1TEST) per banda sul DARC-Contest-Hub (Log Upload). Campi essenziali (FAQ UKW DARC): PCall, PWWLo, RCall, MOpe1/MOpe2, PBand («145 MHz», «2,3 GHz»…), PSect (Single, Multi, Checklog), PClub (DOK, NM per i non soci). 2027: entro il 10 aprile 23:59 UTC."
   },

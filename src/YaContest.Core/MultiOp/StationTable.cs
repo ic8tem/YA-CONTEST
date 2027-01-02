@@ -10,6 +10,8 @@ public sealed record StationRow(StationStatus Status, bool Mine, bool OnAir, int
     public string Freq => Status.FreqKHz > 0 ? Status.FreqKHz.ToString("0.0", CultureInfo.InvariantCulture) : "";
     /// <summary>RUN o S&amp;P; vuoto = versione vecchia, che non lo dice.</summary>
     public string RunText => Status.Run switch { true => "RUN", false => "S&P", _ => "" };
+    /// <summary>Le bande che può usare; vuoto = versione vecchia, o non scelte.</summary>
+    public string BandsText => YaContest.Core.Model.StationBands.Summary(Status.Bands);
     public string Last => LastUtc is { } t ? $"{LastCall} {t.ToString("HH:mm", CultureInfo.InvariantCulture)}" : "";
 
     /// <summary>Questa postazione per prima, le altre in ordine di nome.</summary>

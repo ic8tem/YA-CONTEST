@@ -1,6 +1,7 @@
 // YA-CONTEST — GPL-3.0-or-later
-// Tappe e serate dei contest: date dal calendario (ContestDates) e orari dal testo «when» della definizione, che per data, stagione,
-// giorno della settimana o ora legale possono essere diversi («432 MHz … 08:00–12:00», «novembre–marzo 18:00–22:00 UTC»).
+// Tappe e serate dei contest: date dal calendario (ContestDates) e orari delle tornate della definizione (ContestRounds). Solo se la
+// definizione non ha tornate né ora d'inizio si leggono dal testo «when», che per data, stagione, giorno della settimana o ora legale può
+// darne di diversi («432 MHz … 08:00–12:00», «novembre–marzo 18:00–22:00 UTC»).
 // Servono a sapere a quale tappa appartiene un log e se all'avvio ne comincia un'altra. Nessun orologio interno: l'ora si passa da fuori.
 using System.Globalization;
 using System.Text.RegularExpressions;
@@ -8,8 +9,8 @@ using YaContest.Core.Model;
 
 namespace YaContest.Core.Contest;
 
-/// <summary>Una tappa: inizio e fine in UTC. Fine null = il testo non basta a saperla.</summary>
-public readonly record struct ContestStage(DateTime Start, DateTime? End);
+/// <summary>Una tappa: inizio e fine in UTC. Fine null = il testo non basta a saperla; non certa = l'ora è solo la prima letta nel testo.</summary>
+public readonly record struct ContestStage(DateTime Start, DateTime? End, bool Sure = true);
 
 public enum StageAction { None, NewLog, Notice }
 
@@ -179,19 +180,68 @@ public static class ContestStages
         return res;
     }
 
+    // un'ora «12:00», «12:00Z» o «1200Z», col giorno che la segue
+    static readonly Regex AnyTimeRx = new($@"(?<![\d/.])(?<t>(?:[01]\d|2[0-4])(?:[:.][0-5]\d(?!\d)|[0-5]\d(?=\s*(?:Z|UTC))))\s*(?<z>Z|UTC)?(?:\s+(?<w>{Dow})\b)?", O);
+
+    /// <summary>
+    /// La prima ora del testo vale di sicuro per quel giorno? Serve per «12:00 sab – 11:59 dom UTC», che non è una fascia di un giorno: sì se
+    /// porta il nome di quel giorno, o se il testo non ha altri orari che inizio e fine. No se è ora locale o se il testo dà fasce per altri giorni.
+    /// </summary>
+    static bool FirstTimeHolds(string when, DateOnly day)
+    {
+        var l = AnyTimeRx.Matches(when);
+        if (l.Count == 0 || !l[0].Groups["z"].Success && (!when.Contains("UTC") && !l.Any(m => m.Groups["z"].Success) || when.Contains("local", StringComparison.OrdinalIgnoreCase))) return false;
+        if (l[0].Groups["w"].Success) return Day(l[0].Groups["w"].Value) == day.DayOfWeek;
+        return l.Select(m => m.Groups["t"].Value).Distinct().Count() <= 2 && !TokenRx.Matches(when).Any(m => m.Groups["h1"].Success);
+    }
+
+    /// <summary>
+    /// Tappe che cominciano in quel giorno secondo le tornate: le bande che si seguono o si accavallano (Lazio: 144 alle 8, 432 alle 12)
+    /// sono una tappa sola, che comincia con la prima tornata scritta nella definizione e finisce con l'ultima.
+    /// </summary>
+    internal static List<(DateTime Start, DateTime End)> OfDay(ContestDefinition def, IReadOnlyList<ContestRound> rounds, DateOnly day)
+    {
+        var on = def.Bands.SelectMany(b => ContestRounds.Starting(def, day, b)).Distinct().Where(p => rounds.Contains(p.Round)).ToList();
+        var groups = new List<List<RoundPeriod>>();
+        foreach (var p in on.OrderBy(p => p.Start))
+            if (groups.Count == 0 || p.Start - groups[^1].Max(x => x.End) > SameStage) groups.Add(new() { p }); else groups[^1].Add(p);
+        var order = ContestRounds.Of(def).ToList();
+        return groups.Select(g => (g.MinBy(p => order.IndexOf(p.Round))!.Start, g.Max(p => p.End))).ToList();
+    }
+
+    /// <summary>Le tappe secondo le tornate: le giornate di una stessa data del calendario (Vecchiacchi: sabato 144, domenica 432 e SHF) sono
+    /// una tappa sola; le date scritte nelle tornate valgono anche se il calendario non le ha.</summary>
+    static IEnumerable<ContestStage> ByRounds(ContestDefinition def, List<ContestDate> dates, DateOnly from, DateOnly to)
+    {
+        var rounds = ContestRounds.Of(def);
+        foreach (var c in dates)
+        {
+            var l = Enumerable.Range(0, c.End.DayNumber - c.Start.DayNumber + 1).SelectMany(k => OfDay(def, rounds, c.Start.AddDays(k))).ToList();
+            if (c.Start != c.End && l.Count > 0) yield return new(l[0].Start, l.Max(x => x.End));
+            else foreach (var (s, e) in l) yield return new(s, e);
+        }
+        for (var d = from; d <= to; d = d.AddDays(1))
+            if (!dates.Any(c => c.Start <= d && d <= c.End) && rounds.Any(r => r.Dates.Count > 0 && r.Fits(d)))
+                foreach (var (s, e) in OfDay(def, rounds, d)) yield return new(s, e);
+    }
+
     /// <summary>Le tappe del contest che toccano il periodo dato, in ordine.</summary>
     public static List<ContestStage> Between(ContestDefinition def, DateTime fromUtc, DateTime toUtc)
     {
         var res = new List<ContestStage>();
         var lim = TimeLimits.For(def, "");
-        foreach (var d in ContestDates.Between(OtherDatesRx.Replace(def.When, " "), def.Modes, DateOnly.FromDateTime(fromUtc).AddDays(-2), DateOnly.FromDateTime(toUtc).AddDays(1)))
+        DateOnly from = DateOnly.FromDateTime(fromUtc).AddDays(-2), to = DateOnly.FromDateTime(toUtc).AddDays(1);
+        var dates = ContestDates.Between(OtherDatesRx.Replace(def.When, " "), def.Modes, from, to);
+        if (ContestRounds.Any(def)) return ByRounds(def, dates, from, to).Where(s => s.Start <= toUtc && s.End >= fromUtc).Distinct().OrderBy(x => x.Start).ToList();
+        foreach (var d in dates)
         {
+            bool sure = lim.StartIsSure || TimesOn(def.When, d.Start).Count > 0 || FirstTimeHolds(def.When, d.Start);
             foreach (var s in lim.StartsOn(d.Start))
             {
                 DateTime? e = null;
                 if (lim.DurationHours > 0) e = s.AddHours(lim.DurationHours);
                 else if (TimesOn(def.When, d.End) is { Count: > 0 } l) e = l.Max(x => x.End);
-                if (s <= toUtc && (e ?? s.AddDays(1)) >= fromUtc) res.Add(new(s, e));
+                if (s <= toUtc && (e ?? s.AddDays(1)) >= fromUtc) res.Add(new(s, e, sure));
             }
         }
         return res.Distinct().OrderBy(x => x.Start).ToList();
@@ -199,7 +249,7 @@ public static class ContestStages
 
     /// <summary>
     /// Log riaperto da solo all'avvio: un log nuovo solo se la tappa dei suoi QSO è finita e un'altra dello stesso contest è in corso o
-    /// comincia entro <see cref="Ahead"/>. Se i dati non bastano si avvisa soltanto.
+    /// comincia entro <see cref="Ahead"/>, e l'orario è certo. Se i dati non bastano si avvisa soltanto.
     /// </summary>
     /// <param name="openedByHandUtc">Ultima volta che questo log è stato aperto a mano.</param>
     public static StageAdvice AtStartup(ContestDefinition def, IReadOnlyCollection<Qso> log, DateTime nowUtc, DateTime? startOverrideUtc = null, DateTime? openedByHandUtc = null)
@@ -229,6 +279,6 @@ public static class ContestStages
         var done = all.Where(s => s.Start < nx.Start && log.Any(q => q.TimeUtc >= s.Start && q.TimeUtc < (s.End ?? s.Start.Date.AddDays(1)))).ToList();
         if (done.Any(s => (s.End ?? s.Start.Date.AddDays(1)) > nowUtc)) return default;
         if (openedByHandUtc is DateTime h && nowUtc - h < ByHand && h >= last) return Say(StageAction.Notice, nx);
-        return Say(done.Count > 0 && done.All(s => s.End != null) && nx.End != null ? StageAction.NewLog : StageAction.Notice, nx);
+        return Say(done.Count > 0 && done.All(s => s.End != null) && nx is { End: not null, Sure: true } ? StageAction.NewLog : StageAction.Notice, nx);
     }
 }

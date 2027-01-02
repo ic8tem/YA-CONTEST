@@ -11,6 +11,9 @@ namespace YaContest.Vhf;
 
 public sealed class VhfSettingsDialog : Window
 {
+    /// <summary>Chiusa con «Procedura guidata»: quello che era scritto si è salvato come con OK.</summary>
+    public bool GuideAsked { get; private set; }
+
     public VhfSettingsDialog(VhfSettings s)
     {
         Title = "Impostazioni del modulo VHF"; Width = 640; Height = 720; WindowStartupLocation = WindowStartupLocation.CenterOwner;
@@ -77,12 +80,14 @@ public sealed class VhfSettingsDialog : Window
             Close(true);
         };
         cancel.Click += (_, _) => Close(false);
+        var guide = new Button { Content = "Procedura guidata" }; ToolTip.SetTip(guide, "Salva quello che hai scritto qui e apre la guida, una pagina alla volta");
+        guide.Click += (_, _) => { GuideAsked = true; ok.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent)); };
         Content = new DockPanel
         {
             Margin = new Thickness(16),
             Children =
             {
-                new StackPanel { [DockPanel.DockProperty] = Dock.Bottom, Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 10, 0, 0), Children = { ok, cancel } },
+                new StackPanel { [DockPanel.DockProperty] = Dock.Bottom, Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 10, 0, 0), Children = { guide, ok, cancel } },
                 new ScrollViewer { Content = new StackPanel { Spacing = 6, Children =
                 {
                     H("Chat ON4KST"), L("Nominativo", kCall), L("Password", kPwd), L("Stanza", rooms), L("Collegamento", kMode), kAuto, kFreq,

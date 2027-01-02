@@ -16,10 +16,10 @@ namespace YaContest.App;
 public sealed class NetWindow : Window
 {
     const string Everyone = "tutti";
-    static readonly string[] Heads = { "", "Postazione", "Operatore", "Banda", "Frequenza", "Modo", "", "QSO", "Ultimo QSO" };
+    static readonly string[] Heads = { "", "Postazione", "Operatore", "Banda", "Frequenza", "Modo", "", "QSO", "Ultimo QSO", "Sue bande" };
 
     readonly MainWindow _w;
-    readonly Grid _table = new() { Margin = new Thickness(10, 8), ColumnDefinitions = new ColumnDefinitions("18,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*") };
+    readonly Grid _table = new() { Margin = new Thickness(10, 8), ColumnDefinitions = new ColumnDefinitions("18,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*") };
     readonly StackPanel _list = new() { Margin = new Thickness(10, 6), Spacing = 3 };
     readonly ScrollViewer _scroll;
     readonly ComboBox _to = new() { MinWidth = 110 };
@@ -89,7 +89,7 @@ public sealed class NetWindow : Window
     {
         var rows = _w.Services?.Stations() ?? new();
         var others = rows.Where(r => !r.Mine).Select(r => r.Status.Station).ToList();
-        var key = string.Join("\n", rows.Select(r => $"{r.Mine}|{r.OnAir}|{r.Status.Station}|{r.Status.Operator}|{r.Status.Band}|{r.Freq}|{r.Status.Mode}|{r.RunText}|{r.Qsos}|{r.Last}"));
+        var key = string.Join("\n", rows.Select(r => $"{r.Mine}|{r.OnAir}|{r.Status.Station}|{r.Status.Operator}|{r.Status.Band}|{r.Freq}|{r.Status.Mode}|{r.RunText}|{r.Qsos}|{r.Last}|{r.BandsText}"));
         if (key == _shown && _table.Children.Count > 0) return;
         _shown = key;
         _note.Text = rows.Count == 0 ? "Multi-operatore spento (Impostazioni › Rete)" : others.Count == 0 ? "Nessun'altra postazione collegata" : "";
@@ -110,7 +110,7 @@ public sealed class NetWindow : Window
             if (r.Mine) back.Res(Border.BackgroundProperty, "YaAccentSoft");   // la nostra, sempre in evidenza
             else back.PointerPressed += (_, _) => _to.SelectedItem = r.Status.Station;   // clic sulla riga = destinatario
             Grid.SetColumnSpan(back, Heads.Length); Cell(i + 1, 0, back);
-            var texts = new[] { "", r.Status.Station, r.Status.Operator, TxBan.BandName(r.Status.Band), r.Freq, r.Status.Mode.ToString(), r.RunText, r.Qsos.ToString(), r.Last };
+            var texts = new[] { "", r.Status.Station, r.Status.Operator, TxBan.BandName(r.Status.Band), r.Freq, r.Status.Mode.ToString(), r.RunText, r.Qsos.ToString(), r.Last, r.BandsText };
             for (int c = 1; c < texts.Length; c++) { var t = Ui.Text(texts[c], 13, c == 1, mono: c == 4); t.Margin = new Thickness(0, 2, 14, 2); t.IsHitTestVisible = false; Cell(i + 1, c, t); }
             if (r.OnAir) Cell(i + 1, 0, new Avalonia.Controls.Shapes.Ellipse { Width = 10, Height = 10, Fill = Brushes.Gold, Stroke = Brushes.Black, StrokeThickness = 1, IsHitTestVisible = false, HorizontalAlignment = HorizontalAlignment.Center });
         }

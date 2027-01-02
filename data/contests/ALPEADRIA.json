@@ -85,7 +85,42 @@
    }
   ],
   "timing": {
-   "durationHours": 8
+   "durationHours": 8,
+   "rounds": [
+    {
+     "months": [
+      8
+     ],
+     "weekday": "Sunday",
+     "bands": [
+      "2"
+     ],
+     "startTimeUtc": "06:00",
+     "durationHours": 8
+    },
+    {
+     "months": [
+      6
+     ],
+     "weekday": "Sunday",
+     "bands": [
+      "70cm",
+      "23cm",
+      "13cm",
+      "9cm",
+      "6cm",
+      "3cm",
+      "1.2cm",
+      "6mm",
+      "4mm",
+      "2.5mm",
+      "2mm",
+      "1.2mm"
+     ],
+     "startTimeUtc": "07:00",
+     "durationHours": 8
+    }
+   ]
   },
   "categories": [
    {
@@ -179,17 +214,26 @@
    {
     "id": "UHF-J",
     "label": "UHF-SHF cat. J – 3 mm (120 GHz)",
-    "notes": "Nessuna distinzione tra singolo e multi operatore né tra fisse e portatili; si può partecipare a più categorie (classifiche separate)."
+    "notes": "Nessuna distinzione tra singolo e multi operatore né tra fisse e portatili; si può partecipare a più categorie (classifiche separate).",
+    "bands": [
+     "2.5mm"
+    ]
    },
    {
     "id": "UHF-K",
     "label": "UHF-SHF cat. K – 2 mm (136 GHz)",
-    "notes": "Nessuna distinzione tra singolo e multi operatore né tra fisse e portatili; si può partecipare a più categorie (classifiche separate)."
+    "notes": "Nessuna distinzione tra singolo e multi operatore né tra fisse e portatili; si può partecipare a più categorie (classifiche separate).",
+    "bands": [
+     "2mm"
+    ]
    },
    {
     "id": "UHF-L",
     "label": "UHF-SHF cat. L – 1 mm (248 GHz)",
-    "notes": "Nessuna distinzione tra singolo e multi operatore né tra fisse e portatili; si può partecipare a più categorie (classifiche separate)."
+    "notes": "Nessuna distinzione tra singolo e multi operatore né tra fisse e portatili; si può partecipare a più categorie (classifiche separate).",
+    "bands": [
+     "1.2mm"
+    ]
    },
    {
     "id": "UHF-YOUNG",
@@ -218,6 +262,10 @@
   "submission": {
    "method": "web",
    "address": "https://contest.ari.it",
+   "robotDeadlines": {
+    "2027-06-20": "2027-06-30",
+    "2027-08-08": "2027-08-18"
+   },
    "deadlineDays": 8,
    "format": "edi",
    "notes": "Log EDI (standard IARU) dalla pagina Log-Upload (Altri Contest) entro 8 giorni. Log in ritardo o compilati male = control log. UHF-SHF: se i QSO doppi superano il 3% del totale il log è squalificato. Regolamento ÖVSV: chi abita in uno dei quattro paesi organizzatori manda il log al proprio contest manager nazionale (stazioni OE: upload su https://ukwauswertung.oevsv.at, scadenza secondo lunedì dopo la gara 00:00 UTC); gli altri per e-mail a uno degli organizzatori (oe8fnk at oevsv.at, alpeadria at hamradio.hr, alpeadria at ariudine.it, vhfctest at hamradio.si). Organizzatore di turno: 2026 ZRS, 2027 ÖVSV, 2028 HRS, 2029 ARI."

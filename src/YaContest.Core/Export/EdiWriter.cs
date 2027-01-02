@@ -44,6 +44,12 @@ public sealed class EdiOptions
     public int DxccMultiplier { get; set; } = 1;
     /// <summary>Punteggio dichiarato; se null è la somma dei punti QSO + bonus.</summary>
     public long? ClaimedScore { get; set; }
+    /// <summary>Operatori, separati come capita; vuoto = quelli della stazione. Valgono se MOpe1 è vuoto.</summary>
+    public string Operators { get; set; } = "";
+    /// <summary>Moltiplicatori nuovi del QSO secondo il regolamento (quadrato, scambio, paese); null = contati qui, tutti quelli diversi.</summary>
+    public Func<Qso, (bool? Wwl, bool? Exc, bool? Dxcc)>? NewMults { get; set; }
+    /// <summary>QSO che resta nel file con 0 punti e non entra nei totali (dopo la fine, da completare); null = contano tutti.</summary>
+    public Func<Qso, bool>? NotCounted { get; set; }
     public List<string> Remarks { get; set; } = new();
     /// <summary>Estrae dal QSO (RST ricevuto, numero ricevuto, scambio, locatore). Default: <see cref="EdiWriter.DefaultFields"/>.</summary>
     public Func<Qso, (string Rst, string Nr, string Exch, string Wwl)>? Fields { get; set; }
@@ -104,7 +110,7 @@ public static class EdiWriter
     {
         var items = q.RcvdExch.Select(x => x.Trim().ToUpperInvariant()).Where(x => x.Length > 0).ToList();
         string rst = q.RcvdRst;
-        if (items.Count > 0 && (items[0] == rst || (rst.Length == 0 && IsRst(items[0])))) { rst = items[0]; items.RemoveAt(0); }
+        if (items.Count > 0 && (items[0].Equals(rst.Trim(), StringComparison.OrdinalIgnoreCase) || (rst.Length == 0 && IsRst(items[0])))) { if (rst.Length == 0) rst = items[0]; items.RemoveAt(0); }
         string wwl = items.FirstOrDefault(x => (x.Length == 6 || x.Length == 4 || x.Length == 8) && Locator.IsValid(x)) ?? "";
         if (wwl.Length > 0) items.Remove(wwl);
         if (wwl.Length == 8) wwl = wwl[..6];   // EDI: il campo WWL ha 4 o 6 caratteri (VHF Handbook 11.01, cap. 15)
@@ -113,7 +119,8 @@ public static class EdiWriter
         return (rst, nr, string.Join(" ", items), wwl);
     }
 
-    static bool IsRst(string s) => s.Length is 2 or 3 && s[0] >= '1' && s[0] <= '5' && char.IsDigit(s[1]);
+    // anche coi suffissi di propagazione: 59S scatter, 58A aurora, 57M multipath
+    static bool IsRst(string s) => s.Length is 2 or 3 or 4 && s[0] >= '1' && s[0] <= '5' && char.IsDigit(s[1]) && (s.Length < 4 || char.IsDigit(s[2]) && s[3] is 'S' or 'A' or 'M');
 
     static string Nr(string s) => s.Length == 0 ? "" : int.TryParse(s, out var n) ? n.ToString(n > 999 ? "0000" : "000", CultureInfo.InvariantCulture) : s;
 
@@ -127,9 +134,30 @@ public static class EdiWriter
         foreach (var c in norm)
         {
             if (CharUnicodeInfo.GetUnicodeCategory(c) == UnicodeCategory.NonSpacingMark) continue;
-            sb.Append(c >= 32 && c < 127 ? c : '?');
+            sb.Append(c >= 32 && c < 127 ? c.ToString() : Plain.TryGetValue(c, out var p) ? p : "?");
         }
         return sb.ToString();
+    }
+
+    /// <summary>Lettere e segni che non perdono l'accento da soli: «UHF/µW» → «UHF/uW».</summary>
+    static readonly Dictionary<char, string> Plain = new()
+    {
+        ['µ'] = "u", ['μ'] = "u", ['–'] = "-", ['—'] = "-", ['−'] = "-", ['’'] = "'", ['‘'] = "'", ['“'] = "\"", ['”'] = "\"", ['«'] = "\"", ['»'] = "\"", ['…'] = "...",
+        ['ß'] = "ss", ['Ø'] = "O", ['ø'] = "o", ['Æ'] = "AE", ['æ'] = "ae", ['Œ'] = "OE", ['œ'] = "oe", ['Ł'] = "L", ['ł'] = "l", ['Đ'] = "D", ['đ'] = "d", ['ı'] = "i", ['Þ'] = "Th", ['þ'] = "th", ['ð'] = "d",
+        ['°'] = " ", ['º'] = "o", ['ª'] = "a", ['²'] = "2", ['³'] = "3", ['×'] = "x", ['≥'] = ">=", ['≤'] = "<=", ['\u00a0'] = " ", ['€'] = "EUR",
+    };
+
+    /// <summary>Righe del formato: al più 75 caratteri.</summary>
+    const int MaxLine = 75;
+
+    /// <summary>Elenco di operatori diviso in MOpe1, MOpe2 e quelli che non ci stanno, separati da «;» e senza posti vuoti.</summary>
+    internal static List<string> SplitOperators(string text)
+    {
+        var rows = new List<string>();
+        foreach (var op in text.ToUpperInvariant().Split(new[] { ' ', ',', ';', '\t', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries).Distinct())
+            if (rows.Count > 0 && rows[^1].Length + 1 + op.Length <= MaxLine - "MOpe1=".Length) rows[^1] += ";" + op;
+            else rows.Add(op);
+        return rows;
     }
 
     /// <summary>File EDI per una banda: i QSO di altre bande sono ignorati.</summary>
@@ -138,6 +166,9 @@ public static class EdiWriter
         var fields = o.Fields ?? DefaultFields;
         var qsos = log.Where(q => string.Equals(BandOf(q), band, StringComparison.OrdinalIgnoreCase)).OrderBy(q => q.TimeUtc).ThenBy(q => q.Id).ToList();
         var lines = new List<string>();
+        var ops = o.MOpe1.Length > 0 ? new List<string> { o.MOpe1, o.MOpe2 } : SplitOperators(o.Operators.Length > 0 ? o.Operators : me.Operators);
+        if (o.MOpe1.Length == 0 && o.MOpe2.Length > 0) ops = new() { ops.FirstOrDefault() ?? "", o.MOpe2 };
+        int nWwl = 0, nExc = 0, nDxcc = 0;
         var seenWwl = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var seenExc = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var seenDxcc = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -145,15 +176,18 @@ public static class EdiWriter
         foreach (var q in qsos)
         {
             var (rst, nr, exch, wwl) = fields(q);
-            bool err = q.Call.Length == 0 || q.Call.Equals("ERROR", StringComparison.OrdinalIgnoreCase);
-            int p = !q.Counts || err ? 0 : q.Points;   // punti del motore, anche 0 (Sezioni ARI: QSO con l'estero)
+            // «Non contare»: l'EDI non ha un segno come X-QSO del Cabrillo, la riga esce come ERROR (ora e numero restano)
+            bool err = q.XQso || q.Call.Length == 0 || q.Call.Equals("ERROR", StringComparison.OrdinalIgnoreCase);
+            bool counts = q.Counts && !err && o.NotCounted?.Invoke(q) != true;
+            int p = counts ? q.Points : 0;   // punti del motore, anche 0 (Sezioni ARI: QSO con l'estero)
             string nW = "", nE = "", nD = "";
-            if (q.Counts && !err)
+            if (counts)
             {
                 valid++; pts += p;
-                if (wwl.Length >= 4 && seenWwl.Add(wwl.Substring(0, 4))) nW = "N";
-                if (exch.Length > 0 && seenExc.Add(exch)) nE = "N";
-                if (q.Country.Length > 0 && seenDxcc.Add(q.Country)) nD = "N";
+                var own = o.NewMults?.Invoke(q) ?? default;
+                if (own.Wwl ?? (wwl.Length >= 4 && seenWwl.Add(wwl.Substring(0, 4)))) { nW = "N"; nWwl++; }
+                if (own.Exc ?? (exch.Length > 0 && seenExc.Add(exch))) { nE = "N"; nExc++; }
+                if (own.Dxcc ?? (q.Country.Length > 0 && seenDxcc.Add(q.Country))) { nD = "N"; nDxcc++; }
                 if (q.DistanceKm > odx) { odx = q.DistanceKm; odxCall = q.Call; odxWwl = wwl; }
             }
             lines.Add(string.Join(";", new[]
@@ -162,10 +196,10 @@ public static class EdiWriter
                 err ? "ERROR" : q.Call.ToUpperInvariant(), err ? "" : ModeCode(q, rst).ToString(CultureInfo.InvariantCulture),
                 err ? "" : q.SentRst, q.SentNr > 0 ? q.SentNr.ToString(q.SentNr > 999 ? "0000" : "000", CultureInfo.InvariantCulture) : "",
                 err ? "" : rst, err ? "" : Nr(nr), err ? "" : Max6(Ascii(exch)), err ? "" : wwl,
-                p.ToString(CultureInfo.InvariantCulture), nE, nW, nD, q.IsDupe ? "D" : "",
+                p.ToString(CultureInfo.InvariantCulture), nE, nW, nD, q.IsDupe && !err ? "D" : "",
             }));
         }
-        long wwlB = (long)seenWwl.Count * o.WwlBonus, excB = (long)seenExc.Count * o.ExcBonus, dxB = (long)seenDxcc.Count * o.DxccBonus;
+        long wwlB = (long)nWwl * o.WwlBonus, excB = (long)nExc * o.ExcBonus, dxB = (long)nDxcc * o.DxccBonus;
         long total = o.ClaimedScore ?? (pts * o.BandMultiplier + wwlB + excB + dxB);
         DateTime start = o.StartDate ?? (qsos.Count > 0 ? qsos[0].TimeUtc : DateTime.UtcNow);
         DateTime end = o.EndDate ?? (qsos.Count > 0 ? qsos[^1].TimeUtc : start);
@@ -192,36 +226,40 @@ public static class EdiWriter
         L("RCoun=" + o.RCoun);
         L("RPhon=" + o.RPhon);
         L("RHBBS=" + (o.RHBBS.Length > 0 ? o.RHBBS : me.Email));
-        L("MOpe1=" + (o.MOpe1.Length > 0 ? o.MOpe1 : me.Operators.Replace(' ', ';').Replace(",", ";")));
-        L("MOpe2=" + o.MOpe2);
+        L("MOpe1=" + ops.ElementAtOrDefault(0));
+        L("MOpe2=" + ops.ElementAtOrDefault(1));
         L("STXEq=" + o.STXEq);
-        L("SPowe=" + (o.SPowe.Length > 0 ? o.SPowe : ((int)me.PowerW).ToString(CultureInfo.InvariantCulture)));
+        L("SPowe=" + (o.SPowe.Length > 0 ? o.SPowe : EdiContest.Watt(me.PowerW)));
         L("SRXEq=" + o.SRXEq);
         L("SAnte=" + (o.SAnte.Length > 0 ? o.SAnte : me.Antenna));
         L("SAntH=" + o.SAntH);
         L($"CQSOs={valid};{o.BandMultiplier}");
         L($"CQSOP={pts}");
-        L($"CWWLs={seenWwl.Count};{o.WwlBonus};{o.WwlMultiplier}");
+        L($"CWWLs={nWwl};{o.WwlBonus};{o.WwlMultiplier}");
         L($"CWWLB={wwlB}");
-        L($"CExcs={seenExc.Count};{o.ExcBonus};{o.ExcMultiplier}");
+        L($"CExcs={nExc};{o.ExcBonus};{o.ExcMultiplier}");
         L($"CExcB={excB}");
-        L($"CDXCs={seenDxcc.Count};{o.DxccBonus};{o.DxccMultiplier}");
+        L($"CDXCs={nDxcc};{o.DxccBonus};{o.DxccMultiplier}");
         L($"CDXCB={dxB}");
         L($"CToSc={total}");
         L(odx >= 0 ? $"CODXC={odxCall.ToUpperInvariant()};{odxWwl};{odx}" : "CODXC=");
         L("[Remarks]");
         foreach (var r in o.Remarks) L(r);
+        foreach (var r in ops.Skip(2)) L("MOpe=" + r);   // operatori che non stanno nelle due righe previste
         L($"[QSORecords;{lines.Count}]");
         foreach (var l in lines) L(l);
         return sb.ToString();
     }
 
     /// <summary>Un file per ogni banda presente nel log (chiave = nome banda).</summary>
-    public static Dictionary<string, string> WriteAll(StationInfo me, EdiOptions o, IEnumerable<Qso> log)
+    public static Dictionary<string, string> WriteAll(StationInfo me, EdiOptions o, IEnumerable<Qso> log) => WriteAll(me, _ => o, log);
+
+    /// <summary>Come sopra, con l'intestazione di ogni banda (sezione, date, potenza e punteggio cambiano da una all'altra).</summary>
+    public static Dictionary<string, string> WriteAll(StationInfo me, Func<string, EdiOptions> o, IEnumerable<Qso> log)
     {
         var list = log.ToList();
         // mai bande unite in un file: un file per ogni banda, nome canonico della banda (70CM e 70cm sono la stessa)
         return list.Select(BandOf).Where(b => b.Length > 0).Select(b => Model.Band.FromName(b)?.Name ?? b).Distinct(StringComparer.OrdinalIgnoreCase)
-            .ToDictionary(b => b, b => Write(me, o, b, list), StringComparer.OrdinalIgnoreCase);
+            .ToDictionary(b => b, b => Write(me, o(b), b, list), StringComparer.OrdinalIgnoreCase);
     }
 }

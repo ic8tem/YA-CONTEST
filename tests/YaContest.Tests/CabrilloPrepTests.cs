@@ -35,6 +35,18 @@ public class CabrilloPrepTests
         return CabrilloCheck.Check(e, e.Me, log, o, cat, period ?? ContestPeriod.Find(e.Def, cat, log));
     }
 
+    [Fact]
+    public void TornateDiAltreBande_NonFuoriOrario()
+    {
+        // Romagna 2027: 144 il 3/1, 432 il 6/2. Fuori orario c'è solo il QSO delle 14:04 a 144
+        var log = new List<Qso>
+        {
+            Q("2027-01-03 09:05", "2", "IK4XYZ", "59 001 JN70CN", "59 021 JN54AA", Mode.SSB), Q("2027-01-03 10:05", "2", "I2ABC", "59 002 JN70CN", "59 022 JN45AA", Mode.SSB),
+            Q("2027-01-03 14:04", "2", "IK1AAA", "59 003 JN70CN", "59 023 JN45AA", Mode.SSB), Q("2027-02-06 09:05", "70cm", "IK4XYZ", "59 001 JN70CN", "59 021 JN54AA", Mode.SSB),
+        };
+        Assert.Equal("IK1AAA", Assert.Single(Check("ROMAGNAVHF", log), x => x.Rule == "time").Call);
+    }
+
     // ------------------------------------------------------------------ categoria
 
     [Fact]

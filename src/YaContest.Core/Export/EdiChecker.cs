@@ -111,7 +111,7 @@ public sealed class EdiFile
 
 /// <summary>Riepilogo di una banda: QSO, punti, ODX, sezione, segnalazioni.</summary>
 public sealed record EdiBandSummary(string Band, string PBand, int Qsos, int Dupes, long Points, long ClaimedScore, string OdxCall, string OdxWwl, int OdxKm,
-    string Section, int Errors, int Warnings);
+    string Section, int Errors, int Warnings, int ErrorRows = 0);
 
 /// <summary>Dati esterni al file per il controllo (tutti facoltativi).</summary>
 public sealed class EdiCheckOptions
@@ -137,14 +137,54 @@ public sealed class EdiCheckOptions
     public bool MultiOp { get; set; }
     /// <summary>Punti attesi di un QSO (banda, mio locatore, suo locatore); null = non ricalcolabili per questo contest.</summary>
     public Func<string, string, string, int?>? ExpectedPoints { get; set; }
+    /// <summary>Il regolamento scambia il progressivo (IAC no: lì manca e va bene).</summary>
+    public bool SerialExchanged { get; set; } = true;
+    /// <summary>Il regolamento scambia il locatore.</summary>
+    public bool LocatorExchanged { get; set; } = true;
+    /// <summary>Locatore di 4 caratteri ammesso per questa banda e questo nominativo; null = avviso a 50 e 70 MHz, errore sulle altre.</summary>
+    public Func<string, string, bool>? Locator4Allowed { get; set; }
+    /// <summary>La stessa stazione si può rifare in un altro modo (MQC 144).</summary>
+    public bool DupeByMode { get; set; }
+    /// <summary>Bonus che il regolamento somma ai punti di un QSO (IAC: 250, 500 o 1000 per un quadrato nuovo).</summary>
+    public IReadOnlyCollection<int> BonusPoints { get; set; } = Array.Empty<int>();
+    /// <summary>QSO a cui il motore dà 0 punti per un motivo che il controllo non rifà (modo non previsto).</summary>
+    public Func<Qso, bool>? SkipPoints { get; set; }
+    /// <summary>QSO fuori dai totali dichiarati: dopo la fine, senza il locatore intero, oltre le ore della categoria.</summary>
+    public Func<Qso, bool>? NotCounted { get; set; }
+    /// <summary>QSO che non occupa il posto di quello buono: la stessa stazione rifatta non è un doppio.</summary>
+    public Func<Qso, bool>? NoPlace { get; set; }
+    /// <summary>Quello che cambia da una banda all'altra: orario della tornata, sezione, punteggio.</summary>
+    public Func<string, EdiBandCheck>? ForBand { get; set; }
     /// <summary>Distanza usata per l'ODX (di serie la formula dei robot IARU).</summary>
     public Func<string, string, int>? DistanceKm { get; set; }
+}
+
+/// <summary>Dati di una banda per il controllo.</summary>
+public sealed class EdiBandCheck
+{
+    /// <summary>Inizio e fine (esclusa) della gara su questa banda; null = orario non certo, non si controlla.</summary>
+    public DateTime? StartUtc { get; init; }
+    public DateTime? EndUtc { get; init; }
+    /// <summary>Punteggio del regolamento per questo file; null = somma dei punti e dei bonus scritti nell'intestazione.</summary>
+    public long? ExpectedScore { get; init; }
+    public string ScoreNote { get; init; } = "";
+    public bool SectionOfOtherBand { get; init; }
+    public bool SectionProposed { get; init; }
+    public double? SectionMaxPowerW { get; init; }
+    public bool MultiOp { get; init; }
+    /// <summary>Più bande nel log e nessuna riga per questa nella tabella «Stazione per banda».</summary>
+    public bool StationMissing { get; init; }
+    /// <summary>Operatori del file e operatori dei QSO di questa banda.</summary>
+    public EdiOperators? Operators { get; init; }
 }
 
 public static class EdiChecker
 {
     static readonly Regex CallRx = new(@"^([A-Z0-9]{1,4}/)?([A-Z]{1,2}|[0-9][A-Z]{1,2}|[A-Z][0-9])[0-9]{1,4}[A-Z]{1,4}(/[A-Z0-9]{1,4})?$", RegexOptions.Compiled);
-    static readonly Regex RstRx = new(@"^[1-5][1-9]([1-9])?[A-Z]?$", RegexOptions.Compiled);
+    static readonly Regex RstRx = new(@"^[1-5][1-9]([1-9])?[SAM]?$", RegexOptions.Compiled | RegexOptions.IgnoreCase);   // s scatter, a aurora, m multipath (Handbook 11.01, 19.1.2)
+    /// <summary>Rapporto dei modi digitali: -12, +03, R-07 (o un RST normale).</summary>
+    static readonly Regex DbRx = new(@"^R?[+-][0-9]{1,2}$", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    static bool RstOk(string r, string mode) => RstRx.IsMatch(r) || mode == "7" && DbRx.IsMatch(r);
     static readonly Regex Loc6Rx = new(@"^[A-R]{2}[0-9]{2}[A-X]{2}$", RegexOptions.Compiled);
 
     /// <summary>Forma di un nominativo (con /P, /M, prefissi come EA8/…).</summary>
@@ -178,11 +218,15 @@ public static class EdiChecker
     {
         why = "";
         static int Digits(string r) => r.TakeWhile(char.IsDigit).Count();
+        // «s» (scatter), «a» (aurora) e «m» (multipath) valgono in ogni modo, anche in fonia (Handbook 11.01, 19.1.2): 59S è SSB o FM, 58A può
+        // essere CW. Da quel lato il numero di cifre non dice il modo
+        static bool Free(string r) => r.Length > 0 && char.ToUpperInvariant(r[^1]) is 'S' or 'A' or 'M';
         int s = Digits(sent), r = Digits(rcvd);
-        (int, int)? want = code switch { "1" => (2, 2), "2" => (3, 3), "3" => (2, 3), "4" => (3, 2), "5" or "6" => (2, 2), "7" => (3, 3), _ => null };
+        // 7 comprende RTTY (3 cifre) e gli altri digitali (RS, RST o dB): nessun vincolo
+        (int, int)? want = code switch { "1" => (2, 2), "2" => (3, 3), "3" => (2, 3), "4" => (3, 2), "5" or "6" => (2, 2), _ => null };
         if (want is not (int ws, int wr)) return true;
-        if (s == ws && r == wr) return true;
-        string Name(int n) => n == 2 ? "2 cifre (fonia)" : n == 3 ? "3 cifre (CW, RTTY)" : $"{n} cifre";
+        if ((s == ws || Free(sent)) && (r == wr || Free(rcvd))) return true;
+        string Name(int n) => n == 2 ? "2 cifre (fonia)" : n == 3 ? "3 cifre (CW)" : $"{n} cifre";
         why = $"codice di modo {code} vuole RST inviato di {Name(ws)} e ricevuto di {Name(wr)}, nel log ci sono «{sent}» e «{rcvd}»";
         return false;
     }
@@ -297,6 +341,7 @@ public static class EdiChecker
     static List<EdiFinding> Check(string band, EdiFile f, IReadOnlyList<Qso>? log, EdiCheckOptions o)
     {
         var res = new List<EdiFinding>();
+        var bc = o.ForBand?.Invoke(band) ?? new EdiBandCheck { StartUtc = o.PeriodStartUtc, EndUtc = o.PeriodEndUtc?.AddMinutes(1), MultiOp = o.MultiOp };
         var bandQsos = BandQsos(log, band);
         bool mapped = bandQsos != null && bandQsos.Count == f.Records.Count;
         Qso? QsoOf(EdiRecord r) => mapped ? bandQsos![r.Index] : null;
@@ -326,6 +371,11 @@ public static class EdiChecker
         else if (!o.SectionChosen) H(EdiSeverity.Error, $"Sezione non scelta per questo contest: nel file c'è «{sect}» di ripiego. Sceglila in «Dati e categoria di questo contest».", "psect");
         else if (o.AllowedSections.Count > 0 && !o.AllowedSections.Any(x => x.Equals(sect, StringComparison.OrdinalIgnoreCase)))
             H(EdiSeverity.Warning, $"La sezione «{sect}» non è fra quelle del regolamento ({string.Join(", ", o.AllowedSections)}).", "psect");
+        if (sect.Length > 0 && o.SectionChosen && bc.SectionOfOtherBand) H(EdiSeverity.Error, $"La sezione «{sect}» è di un'altra banda: scegli quella dei {EdiWriter.PBandName(band)} nella riga della banda, qui sopra.", "psect");
+        else if (o.SectionChosen && bc.SectionProposed) H(EdiSeverity.Info, $"Sezione «{sect}» proposta da quella scelta per il contest: se non è la tua cambiala nella riga della banda, qui sopra.", "psect");
+        if (bc.StationMissing) H(EdiSeverity.Warning, $"Nel log ci sono più bande e per questa mancano potenza e antenna: nel file ci sono quelle uniche della stazione ({(f.H("SPowe").Length > 0 ? f.H("SPowe") + " W" : "potenza vuota")}, {(f.H("SAnte").Length > 0 ? f.H("SAnte") : "antenna vuota")}). Scrivile in «Stazione per banda…».", "station");
+        if (bc.SectionMaxPowerW is double maxW && double.TryParse(f.H("SPowe"), NumberStyles.Float, CultureInfo.InvariantCulture, out var pw) && pw > maxW)
+            H(EdiSeverity.Error, $"Potenza {f.H("SPowe")} W in questa banda, la sezione «{sect}» ne ammette al massimo {maxW:0.#}: correggi la sezione o i watt.", "power");
         var pband = f.H("PBand");
         if (pband.Length == 0) H(EdiSeverity.Error, "Manca la banda (PBand).", "pband");
         else if (!pband.Equals(EdiWriter.PBandName(band), StringComparison.OrdinalIgnoreCase))
@@ -334,12 +384,13 @@ public static class EdiChecker
         var mail = f.H("RHBBS");
         if (mail.Length == 0) H(EdiSeverity.Warning, "Manca l'e-mail del responsabile (RHBBS): serve al robot per mandare la conferma e il rapporto UBN.", "rhbbs");
         else if (mail.Contains(' ') || (mail.Contains('@') && !Regex.IsMatch(mail, @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))) H(EdiSeverity.Warning, $"E-mail del responsabile «{mail}» non valida (RHBBS).", "rhbbs");
-        bool multi = o.MultiOp || sect.Contains("MULTI", StringComparison.OrdinalIgnoreCase);
+        bool multi = bc.MultiOp || sect.Contains("MULTI", StringComparison.OrdinalIgnoreCase);
         var ops = (f.H("MOpe1") + ";" + f.H("MOpe2")).Split(new[] { ';', ',', ' ' }, StringSplitOptions.RemoveEmptyEntries)
             .Where(x => !x.Equals(pcall, StringComparison.OrdinalIgnoreCase)).ToList();
         if (multi && ops.Count == 0) H(EdiSeverity.Warning, "Categoria multi-operatore senza operatori (MOpe1/MOpe2): vanno elencati i nominativi di chi ha operato.", "mope");
         if (!multi && ops.Count > 1)
             H(EdiSeverity.Warning, $"Sezione a singolo operatore ma ci sono più operatori in MOpe1/MOpe2 ({string.Join(", ", ops)}).", "mope");
+        if (bc.Operators is { Same: false } who) H(who.Missing.Count > 0 ? EdiSeverity.Warning : EdiSeverity.Info, who.Text() + " Se vuoi cambiarlo usa il pulsante qui sopra.", "mope");
         if (f.DeclaredRecords is null) H(EdiSeverity.Error, "Manca la riga «[QSORecords;N]».", "records");
         else if (f.DeclaredRecords != f.Records.Count) H(EdiSeverity.Error, $"«[QSORecords;{f.DeclaredRecords}]» ma le righe QSO sono {f.Records.Count}.", "records");
         if (f.Records.Count == 0) H(EdiSeverity.Warning, "Nessun QSO in questa banda.", "empty");
@@ -358,11 +409,21 @@ public static class EdiChecker
             if (r.F.Length < 15) { R(EdiSeverity.Error, r, $"Riga QSO con {r.F.Length} campi invece di 15.", "fields"); continue; }
             if (r.When is not DateTime t) { R(EdiSeverity.Error, r, $"Data/ora «{r.Date} {r.Time}» non valida.", "time"); continue; }
             first = first == null || t < first ? t : first; last = last == null || t > last ? t : last;
-            if (r.IsError) { R(EdiSeverity.Warning, r, "QSO segnato ERROR: non vale punti. Correggi il nominativo nel log se è un QSO buono.", "error"); continue; }
+            if (r.IsError)
+            {
+                // il numero è stato dato: la sequenza dei progressivi lo comprende
+                if (int.TryParse(r.SentNr, out var enr) && enr > 0) sentNrs.Add((enr, r));
+                if (q?.XQso == true) R(EdiSeverity.Info, r, $"{(q.Call.Length > 0 ? q.Call : "QSO")} segnato «Non contare»: nel file esce come ERROR, con ora e numero inviato e 0 punti.", "xqso");
+                else R(EdiSeverity.Warning, r, "QSO segnato ERROR: non vale punti. Correggi il nominativo nel log se è un QSO buono.", "error");
+                continue;
+            }
 
-            // orario
-            if (o.PeriodStartUtc is DateTime ps && t < ps.AddMinutes(-0.5) || o.PeriodEndUtc is DateTime pe && t > pe)
-                R(EdiSeverity.Error, r, $"QSO fuori dall'orario del contest ({o.PeriodStartUtc:dd/MM HH:mm}–{o.PeriodEndUtc:dd/MM HH:mm} UTC).", "period");
+            bool counts = !r.IsDupe && !(q != null && o.NotCounted?.Invoke(q) == true);
+            string zero = counts ? "" : " Nel file c'è con 0 punti e non conta nei totali.";
+
+            // orario (fine esclusa: chi chiude alle 14:00 non ha un QSO delle 14:00)
+            if (bc.StartUtc is DateTime ps && t < ps.AddMinutes(-0.5) || bc.EndUtc is DateTime pe && t >= pe)
+                R(EdiSeverity.Error, r, $"QSO fuori dall'orario del contest ({bc.StartUtc:dd/MM HH:mm}–{bc.EndUtc:dd/MM HH:mm} UTC).{zero}", "period");
             else if (tFrom is DateTime tf && tTo is DateTime tt && (t < tf || t >= tt))
                 R(EdiSeverity.Error, r, $"QSO fuori dalle date del contest dichiarate in TDate ({tdate}).", "period");
 
@@ -375,16 +436,18 @@ public static class EdiChecker
             // nominativo mai visto, quasi uguale a uno noto da quel locatore
             if (LooksLikeCall(r.Call) && !r.IsDupe && Loc6Rx.IsMatch(r.Wwl) && o.KnownCall is { } kc && !kc(r.Call) && !kc(BaseCall(r.Call)) && o.CallsFrom is { } from)
             {
-                var bc = BaseCall(r.Call);
-                var near = from(r.Wwl).Select(BaseCall).Distinct().Select(c => (c, d: Net.CallDistance.Of(c, bc))).Where(x => x.d is 1 or 2).OrderBy(x => x.d).ToList();
+                var mine = BaseCall(r.Call);
+                var near = from(r.Wwl).Select(BaseCall).Distinct().Select(c => (c, d: Net.CallDistance.Of(c, mine))).Where(x => x.d is 1 or 2).OrderBy(x => x.d).ToList();
                 if (near.Count > 0) R(EdiSeverity.Warning, r, $"Nominativo mai visto; da {r.Wwl} si conosce {near[0].c}: copiato male?", "call-near");
             }
 
             // doppi
-            var key = r.Call;
-            if (seen.TryGetValue(key, out var prev))
+            // (il modo è quello del log; senza log, quello del file: misto 3 e 4 = CW se trasmesso in CW)
+            var key = !o.DupeByMode ? r.Call : r.Call + "|" + (q != null ? Contest.RateStats.ModeKey(q.Mode) : r.ModeCode switch { "1" or "3" or "5" or "6" => "SSB", "2" or "4" => "CW", _ => "DIG" });
+            if (q != null && !r.IsDupe && o.NoPlace?.Invoke(q) == true) { }
+            else if (seen.TryGetValue(key, out var prev))
             {
-                if (!r.IsDupe) R(EdiSeverity.Error, r, $"Doppio non segnato: {r.Call} già collegato alle {prev.When:HH:mm} in questa banda. Il robot lo toglie e può penalizzare.", "dupe");
+                if (!r.IsDupe) R(EdiSeverity.Error, r, $"Doppio non segnato: {r.Call} già collegato alle {prev.When:HH:mm} in questa banda{(o.DupeByMode ? " e modo" : "")}. Il robot lo toglie e può penalizzare.", "dupe");
                 else R(EdiSeverity.Info, r, $"Doppio (già alle {prev.When:HH:mm}), segnato D con 0 punti: va bene.", "dupe");
                 if (r.IsDupe && r.PointsValue is > 0) R(EdiSeverity.Error, r, "Doppio con punti: deve valere 0.", "dupe");
             }
@@ -396,31 +459,35 @@ public static class EdiChecker
 
             // RST e progressivi
             if (r.SentRst.Length == 0) R(EdiSeverity.Error, r, "RST inviato mancante.", "rst");
-            else if (!RstRx.IsMatch(r.SentRst)) R(EdiSeverity.Error, r, $"RST inviato «{r.SentRst}» non valido.", "rst");
+            else if (!RstOk(r.SentRst, r.ModeCode)) R(EdiSeverity.Error, r, $"RST inviato «{r.SentRst}» non valido.", "rst");
             if (r.RcvdRst.Length == 0) R(EdiSeverity.Error, r, "RST ricevuto mancante.", "rst");
-            else if (!RstRx.IsMatch(r.RcvdRst)) R(EdiSeverity.Error, r, $"RST ricevuto «{r.RcvdRst}» non valido.", "rst");
+            else if (!RstOk(r.RcvdRst, r.ModeCode)) R(EdiSeverity.Error, r, $"RST ricevuto «{r.RcvdRst}» non valido.", "rst");
             if (r.ModeCode.Length == 0 || r.ModeCode == "0") R(EdiSeverity.Warning, r, "Codice di modo mancante o 0.", "mode");
             else if (RstRx.IsMatch(r.SentRst) && RstRx.IsMatch(r.RcvdRst) && !ModeMatchesRst(r.ModeCode, r.SentRst, r.RcvdRst, out var why))
                 R(EdiSeverity.Warning, r, "Modo incoerente con gli RST: " + why + ".", "mode");
-            if (r.SentNr.Length == 0) R(EdiSeverity.Error, r, "Progressivo inviato mancante.", "sentnr");
+            if (!o.SerialExchanged) { }   // il contest non scambia il progressivo
+            else if (r.SentNr.Length == 0) R(EdiSeverity.Error, r, "Progressivo inviato mancante.", "sentnr");
             else if (!int.TryParse(r.SentNr, out var snr) || snr <= 0) R(EdiSeverity.Error, r, $"Progressivo inviato «{r.SentNr}» non numerico.", "sentnr");
             else sentNrs.Add((snr, r));
-            if (r.RcvdNr.Length == 0) R(EdiSeverity.Error, r, "Progressivo ricevuto mancante: per i robot il QSO non è completo.", "rcvdnr");
+            if (!o.SerialExchanged) { }
+            else if (r.RcvdNr.Length == 0) R(EdiSeverity.Error, r, "Progressivo ricevuto mancante: per i robot il QSO non è completo.", "rcvdnr");
             else if (!r.RcvdNr.All(char.IsDigit)) R(EdiSeverity.Error, r, $"Progressivo ricevuto «{r.RcvdNr}» non numerico.", "rcvdnr");
             else if (int.Parse(r.RcvdNr, CultureInfo.InvariantCulture) == 0) R(EdiSeverity.Warning, r, "Progressivo ricevuto 000.", "rcvdnr");
 
             // locatore del corrispondente
             var w = r.Wwl;
             bool wOk = false;
-            if (w.Length == 0) R(EdiSeverity.Error, r, "Locatore mancante: il QSO vale 0 punti.", "wwl");
+            if (w.Length == 0 && !o.LocatorExchanged) { }
+            else if (w.Length == 0) R(EdiSeverity.Error, r, "Locatore mancante: il QSO vale 0 punti.", "wwl");
             else if (!Locator.IsValid(w) || w.Length is not (4 or 6)) R(EdiSeverity.Error, r, $"Locatore «{w}» non valido (lettere A–R, cifre, lettere A–X).", "wwl");
             else if (w.Length == 4)
             {
-                if (band is "6" or "4") R(EdiSeverity.Warning, r, $"Locatore a 4 caratteri «{w}»: ammesso su 50/70 MHz solo se il regolamento lo prevede.", "wwl");
+                if (o.Locator4Allowed is { } four) { if (!four(band, r.Call)) R(EdiSeverity.Error, r, $"Locatore a 4 caratteri «{w}»: servono 6 caratteri{(band == "6" ? " (a 50 MHz 4 bastano solo da fuori Regione 1)" : "")}.{zero}", "wwl"); }
+                else if (band is "6" or "4") R(EdiSeverity.Warning, r, $"Locatore a 4 caratteri «{w}»: ammesso su 50/70 MHz solo se il regolamento lo prevede.", "wwl");
                 else R(EdiSeverity.Error, r, $"Locatore a 4 caratteri «{w}»: servono 6 caratteri.", "wwl");
             }
             else wOk = true;
-            if (w.Length >= 4 && Locator.IsValid(w) && !r.IsDupe) wwl4.Add(w[..4]);
+            if (w.Length >= 4 && Locator.IsValid(w) && counts) wwl4.Add(w[..4]);
 
             if (wOk && myOk)
             {
@@ -429,9 +496,9 @@ public static class EdiChecker
                 else if (IsMicrowave(band) && km <= 1) R(EdiSeverity.Info, r, $"Distanza {km} km.", "km");
                 if (PlausibleMaxKm(band) is int max && km > max)
                     R(EdiSeverity.Warning, r, $"Distanza {km} km insolita su {EdiWriter.PBandName(band)}: controlla il locatore {w}.", "km");
-                if (!r.IsDupe && o.ExpectedPoints?.Invoke(band, my, w) is int ep && r.PointsValue is int pv && pv != ep)
+                if (!r.IsDupe && o.ExpectedPoints?.Invoke(band, my, w) is int ep && r.PointsValue is int pv && pv != ep && !o.BonusPoints.Contains(pv - ep) && !(q != null && o.SkipPoints?.Invoke(q) == true))
                     R(EdiSeverity.Warning, r, $"Punti scritti {pv}, ricalcolati {ep}.", "points");
-                if (!r.IsDupe && km > odxKm) { odxKm = km; odx = r; }
+                if (counts && km > odxKm) { odxKm = km; odx = r; }
             }
 
             // locatore abituale: quasi sempre lo stesso, e questo non si è mai visto
@@ -475,7 +542,7 @@ public static class EdiChecker
                     R(EdiSeverity.Error, r, $"Locatore inviato {sl} diverso da quello della stazione {my}: in Europa il locatore non si cambia durante il contest.", "mywwl");
             }
 
-            if (!r.IsDupe) { valid++; sumPts += r.PointsValue ?? 0; }
+            if (counts) { valid++; sumPts += r.PointsValue ?? 0; }
         }
 
         // progressivi inviati: in ordine, senza doppioni né buchi
@@ -494,7 +561,7 @@ public static class EdiChecker
         }
 
         // durata
-        if (o.PeriodStartUtc == null && o.DurationHours is double dh && first is DateTime f0 && last is DateTime l0 && (l0 - f0).TotalHours > dh + 0.01)
+        if (bc.StartUtc == null && o.DurationHours is double dh && first is DateTime f0 && last is DateTime l0 && (l0 - f0).TotalHours > dh + 0.01)
             H(EdiSeverity.Error, $"Fra il primo QSO ({f0:dd/MM HH:mm}) e l'ultimo ({l0:dd/MM HH:mm}) ci sono {(l0 - f0).TotalHours:0.#} ore, ma il contest ne dura {dh:0.#}: ci sono QSO di un'altra occasione?", "period");
 
         // totali dichiarati
@@ -502,14 +569,16 @@ public static class EdiChecker
         if (cq.Length >= 1 && int.TryParse(cq[0], out var dq) && dq != valid) H(EdiSeverity.Error, $"CQSOs dichiara {dq} QSO, quelli validi sono {valid}.", "claimed");
         if (long.TryParse(f.H("CQSOP"), out var dp) && dp != sumPts) H(EdiSeverity.Error, $"CQSOP dichiara {dp} punti, la somma dei QSO è {sumPts}.", "claimed");
         var cw = f.H("CWWLs").Split(';');
-        if (cw.Length >= 1 && int.TryParse(cw[0], out var dw) && dw != wwl4.Count) H(EdiSeverity.Warning, $"CWWLs dichiara {dw} quadrati, nel log ce ne sono {wwl4.Count}.", "claimed");
+        if (cw.Length >= 1 && int.TryParse(cw[0], out var dw) && dw != wwl4.Count && dw != f.Records.Count(r => r.NewWwl == "N")) H(EdiSeverity.Warning, $"CWWLs dichiara {dw} quadrati, nel log ce ne sono {wwl4.Count}.", "claimed");
         if (long.TryParse(f.H("CToSc"), out var tot))
         {
             int bm = cq.Length >= 2 && int.TryParse(cq[1], out var m) ? m : 1;
             long bon = new[] { "CWWLB", "CExcB", "CDXCB" }.Sum(k => long.TryParse(f.H(k), out var v) ? v : 0);
             long exp = sumPts * bm + bon;
-            if (tot != exp) H(EdiSeverity.Warning, $"Punteggio dichiarato CToSc={tot}, ricalcolato {exp} (punti {sumPts} × {bm} + bonus {bon}). Se il regolamento ha altri bonus va bene.", "claimed");
+            if (bc.ExpectedScore is long want) { if (tot != want) H(EdiSeverity.Warning, $"Punteggio dichiarato CToSc={tot}, secondo il regolamento è {want}.", "claimed"); }
+            else if (tot != exp) H(EdiSeverity.Warning, $"Punteggio dichiarato CToSc={tot}, ricalcolato {exp} (punti {sumPts} × {bm} + bonus {bon}). Se il regolamento ha altri bonus va bene.", "claimed");
         }
+        if (bc.ScoreNote.Length > 0) H(EdiSeverity.Info, bc.ScoreNote, "claimed");
         var codx = f.H("CODXC").Split(';');
         if (odx != null)
         {
@@ -531,7 +600,7 @@ public static class EdiChecker
         long.TryParse(f.H("CToSc"), out var tot);
         return new EdiBandSummary(band, f.H("PBand"), f.Records.Count(r => !r.IsDupe && !r.IsError), f.Records.Count(r => r.IsDupe), pts, tot,
             odx.Length > 0 ? odx[0] : "", odx.Length > 1 ? odx[1] : "", km, f.H("PSect"),
-            mine.Count(x => x.Severity == EdiSeverity.Error), mine.Count(x => x.Severity == EdiSeverity.Warning));
+            mine.Count(x => x.Severity == EdiSeverity.Error), mine.Count(x => x.Severity == EdiSeverity.Warning), f.Records.Count(r => r.IsError));
     }
 
     /// <summary>Rapporto in testo (da salvare accanto ai file EDI).</summary>
@@ -549,6 +618,8 @@ public static class EdiChecker
             var odx = s.OdxKm > 0 ? $"{s.OdxCall} {s.OdxWwl} {s.OdxKm} km" : "";
             sb.AppendLine($"{s.PBand,-12} {fileNames.GetValueOrDefault(b, ""),-25} {s.Qsos,4} {s.Dupes,6} {s.Points,10} {s.ClaimedScore,10}  {odx,-28} {s.Section,-9} {s.Errors,4} {s.Warnings,4}");
         }
+        int bad = files.Keys.Sum(b => Summarize(b, files[b], findings).ErrorRows), xq = findings.Count(x => x.Rule == "xqso");
+        if (bad > 0) sb.AppendLine($"Righe ERROR (0 punti, restano ora e numero inviato): {bad}, di cui {xq} segnate «Non contare» da te.");
         sb.AppendLine();
         int e = findings.Count(x => x.Severity == EdiSeverity.Error), w = findings.Count(x => x.Severity == EdiSeverity.Warning);
         sb.AppendLine(e == 0 && w == 0 ? "Nessun problema trovato." : $"{e} errori, {w} avvisi.");

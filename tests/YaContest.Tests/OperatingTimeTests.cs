@@ -157,8 +157,11 @@ public class OperatingTimeTests
         Assert.Equal(2, lim.MaxOperatingPeriods);
         var log = Every(T(0, 14, 0), T(0, 16, 0), 5).Concat(Every(T(0, 19, 0), T(0, 20, 0), 5)).Concat(Every(T(1, 6, 0), T(1, 7, 0), 5)).ToList();
         var r = OperatingTimeCalc.Compute(lim, log, null, null, T(1, 14, 0));
-        Assert.Equal(3, r.OnPeriods.Count);
-        Assert.Contains(r.Warnings, w => w.Contains("3 periodi di attività"));
+        // contano le prime 6 ore dal primo QSO: vale solo la prima pausa, quella della notte è attività e il mattino dopo è oltre
+        Assert.Equal(2, r.OnPeriods.Count);
+        Assert.Equal(12, r.QsosAfterLimit);
+        Assert.Contains(r.Warnings, w => w.Contains("vale solo la prima"));
+        Assert.Contains(r.Warnings, w => w.Contains("valgono 0 punti"));
     }
 
     [Fact]

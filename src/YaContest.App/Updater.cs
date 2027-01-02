@@ -292,14 +292,15 @@ public static partial class Updater
     /// Finché è aperto non si aggiorna: il setup lo chiuderebbe, magari in gara, e la copia dei file resterebbe a metà.
     /// Le AppImage hanno ognuna la sua cartella e non risultano: lì il file si cambia intero, senza danni per chi è aperto.
     /// </summary>
-    public static string? OtherCopy()
+    /// <param name="ignore">PID da non contare: il modulo VHF aperto dal programma, che lo chiude lui.</param>
+    public static string? OtherCopy(int ignore = 0)
     {
         try
         {
             int pid = Environment.ProcessId;
             // anche la propria cartella si legge dal sistema, perché i due percorsi siano scritti allo stesso modo
             var mine = Path.GetDirectoryName(ProgramPath(pid) ?? "");
-            return OtherCopy(string.IsNullOrEmpty(mine) ? AppContext.BaseDirectory : mine, pid, RunningCopies());
+            return OtherCopy(string.IsNullOrEmpty(mine) ? AppContext.BaseDirectory : mine, pid, RunningCopies().Where(r => r.Pid != ignore));
         }
         catch { return null; }   // mai un errore alla chiusura
     }

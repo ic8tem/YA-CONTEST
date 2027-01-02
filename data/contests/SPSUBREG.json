@@ -1,7 +1,9 @@
 {
  "id": "SPSUBREG",
  "name": "Próby Subregionalne I, II e III (PK-UKF/PZK, Polonia) 50 MHz e 144 MHz–245 GHz",
- "eligibleCountries": ["SP"],
+ "eligibleCountries": [
+  "SP"
+ ],
  "eligibleLabel": "in classifica solo stazioni in Polonia",
  "cabrillo": "SP-SUBREG",
  "sponsor": "PK-UKF (Polski Klub UKF) con il PZK",
@@ -147,7 +149,13 @@
     "label": "6 ore",
     "maxOperatingHours": 6,
     "minOffTimeMinutes": 120,
-    "notes": "Qualsiasi numero di operatori, solo 50, 145 e 435 MHz: al massimo 6 ore in non più di due periodi, pausa tra i periodi superiore a 2 ore; mandare il log completo, il robot estrae le 6 ore."
+    "notes": "Qualsiasi numero di operatori, solo 50, 145 e 435 MHz: al massimo 6 ore in non più di due periodi, pausa tra i periodi superiore a 2 ore; mandare il log completo, il robot estrae le 6 ore.",
+    "countFirstHours": "band",
+    "bands": [
+     "6",
+     "2",
+     "70cm"
+    ]
    },
    {
     "id": "CHECKLOG",
@@ -160,6 +168,7 @@
    "method": "robot",
    "address": "http://vhfcontests.pk-ukf.pl/?upload=true",
    "deadlineDays": 3,
+   "deadlineTimeUtc": "23:59",
    "format": "edi",
    "notes": "Un file EDI (REG1TEST) per banda con almeno PCall, PWWLo, PSect (SO, SO-LP, MO, MO-LP, 6H), PBand, RCall/MOpe1…, RHBBS, SPowe, SAnte, entro il primo mercoledì dopo il weekend della gara alle 23:59 UTC sul robot PK-UKF (riserva: sp7mtu@pgk.net.pl); i log in ritardo valgono solo per il controllo."
   },

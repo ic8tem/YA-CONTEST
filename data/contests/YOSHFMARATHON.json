@@ -164,6 +164,14 @@
    "method": "web",
    "address": "https://www.vhfdx.ro/index.php/yo-shf-marathon/log-upload/",
    "deadlineDays": 7,
+   "fileName": "{call}_{month}_{code}.edi",
+   "fileCodes": {
+    "23cm": "1296",
+    "13cm": "2300",
+    "6cm": "5700",
+    "3cm": "10368",
+    "1.2cm": "24048"
+   },
    "format": "edi",
    "notes": "Un log EDI per banda (PSect SINGLE o MULTI, PBand), nome file CALL_mese_banda.edi, entro 7 giorni dalla fine del turno; i log ricevuti sono elencati sul sito, quelli tardivi diventano check-log."
   },

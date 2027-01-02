@@ -253,6 +253,7 @@ public sealed partial class AppServices
             Diagnostics.Trace(LogTopic.All, "Aggiornamento", $"{p.Release.Tag} rimandato alla prossima chiusura: {hold}");
             return false;
         }
+        CloseOwnVhfModule();
         if (Updater.OtherCopy() is { } other)
         {
             // resta in attesa: il file scaricato non si cancella e si riprova alla prossima chiusura
@@ -318,7 +319,7 @@ public sealed partial class AppServices
     }
 
     /// <summary>Cosa chiudere prima di installare; null se si può procedere.</summary>
-    static string? OtherCopyText(string command = "Installa ora") => Updater.OtherCopy() switch
+    string? OtherCopyText(string command = "Installa ora") => Updater.OtherCopy(OwnVhfModule) switch
     {
         null => null,
         "YA-CONTEST-VHF" => $"Chiudi prima il modulo YA-CONTEST-VHF, poi scegli di nuovo «{command}».",

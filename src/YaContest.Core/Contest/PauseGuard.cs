@@ -63,6 +63,7 @@ public static class ContestNow
     public static bool Running(ContestDefinition def, string category, IReadOnlyCollection<Qso> log, DateTime nowUtc, DateTime? startOverrideUtc = null)
     {
         if (log.Count > 0) return Period(def, category, log, nowUtc, startOverrideUtc) != null;
+        if (startOverrideUtc == null && ContestRounds.Any(def)) return ContestRounds.Now(def, nowUtc) != null;
         var lim = TimeLimits.For(def, category);
         if (def.IsStationLog || lim.DurationHours <= 0) return false;
         bool In(DateTime start) => nowUtc >= start && nowUtc < start.AddHours(lim.DurationHours);
@@ -76,6 +77,15 @@ public static class ContestNow
         return false;
     }
 
+    /// <summary>Limiti, inizio e QSO della gara di adesso, per contare ore e pause; null se non è in corso. Nei contest a tornate la durata e
+    /// i QSO sono quelli della tornata, non di tutto il log.</summary>
+    public static (TimeLimits Limits, DateTime Start, IReadOnlyList<Qso> Qsos)? Piece(ContestDefinition def, string category, IReadOnlyList<Qso> log, DateTime nowUtc, DateTime? startOverrideUtc = null)
+    {
+        if (Period(def, category, log, nowUtc, startOverrideUtc) is not { } p) return null;
+        if (startOverrideUtc == null && ContestRounds.Any(def) && ContestRounds.Split(def, category, log).FirstOrDefault(x => x.Start == p.Start) is { Limits: not null } r) return (r.Limits, p.Start, r.Qsos);
+        return (TimeLimits.For(def, category), p.Start, log);
+    }
+
     /// <summary>
     /// Periodo di gara del log se <paramref name="nowUtc"/> ci cade dentro, altrimenti null. I QSO di prova della sera prima non fanno
     /// cominciare il contest: se l'edizione del calendario parte entro 24 ore, non è ancora iniziato.
@@ -83,6 +93,9 @@ public static class ContestNow
     public static (DateTime Start, DateTime End)? Period(ContestDefinition def, string category, IReadOnlyCollection<Qso> log, DateTime nowUtc, DateTime? startOverrideUtc = null)
     {
         if (def.IsStationLog || log.Count == 0) return null;
+        // tornate: quella di adesso, per il calendario o per i QSO fatti, non quella che ne ha di più
+        if (startOverrideUtc == null && ContestRounds.Any(def))
+            return (ContestRounds.Played(def, log).Select(x => x.Period).LastOrDefault(x => x.Has(nowUtc)) ?? ContestRounds.Now(def, nowUtc)) is { } r ? (r.Start, r.End) : null;
         var lim = TimeLimits.For(def, category);
         if (startOverrideUtc == null && lim.StartTimeOfDay != null)
         {

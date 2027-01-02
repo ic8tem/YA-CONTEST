@@ -1,7 +1,9 @@
 {
  "id": "ZRS50",
  "name": "ZRS 50 MHz tekmovanje",
- "eligibleCountries": ["S5"],
+ "eligibleCountries": [
+  "S5"
+ ],
  "eligibleLabel": "solo stazioni in Slovenia",
  "cabrillo": "ZRS-50",
  "sponsor": "ZRS (Zveza radioamaterjev Slovenije)",
@@ -100,7 +102,8 @@
   "submission": {
    "method": "robot",
    "address": "https://www.vhfmanager.net/",
-   "deadlineDays": 4,
+   "deadlineDays": 3,
+   "deadlineTimeUtc": "23:59",
    "format": "edi",
    "notes": "Solo EDI con foglio riassuntivo completo (TName, TDate, PCall, PWWLo, PAdr1, PSect, PBand, PClub, RName, RAdr, MOpe, SPowe, CQSOs, CQSOP, CToSc, STXEq, SRXEq, SAnte, ODX, RHBBS) sul robot ZRS entro il primo mercoledì dopo la gara, 23:59 UTC."
   },

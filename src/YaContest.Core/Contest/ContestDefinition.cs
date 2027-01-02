@@ -377,6 +377,8 @@ public sealed class ContestTiming
     public double? DurationHours { get; set; }
     /// <summary>Ore di attività al massimo (es. WPX single-op 36 su 48); null = tutte.</summary>
     public double? MaxOperatingHours { get; set; }
+    /// <summary>Contest a tornate: orari diversi per banda o per stagione (<see cref="ContestRounds"/>). Vincono su DurationHours e StartTimeUtc.</summary>
+    public List<ContestRound> Rounds { get; set; } = new();
     /// <summary>Pausa minima perché conti come «off-time» (es. 60 minuti); null = nessuna regola.</summary>
     public int? MinOffTimeMinutes { get; set; }
     /// <summary>Ora d'inizio UTC «HH:mm» (es. "00:00", "12:00"); null = dal testo di <c>when</c> o dal primo QSO.</summary>
@@ -409,6 +411,10 @@ public sealed class CategoryRule
     public string? Power { get; set; }
     public string? Assisted { get; set; }
     public string? Band { get; set; }
+    /// <summary>Bande interne di una categoria che ne copre più d'una ma non tutte (Romagna «1296F»: 23cm, 13cm, 6cm).</summary>
+    public List<string> Bands { get; set; } = new();
+    /// <summary>Codice da scrivere in PSect per banda, dove non è l'identificativo (IAC 5IT: 2,3 GHz → 51IT, 5,7 GHz → 52IT…).</summary>
+    public Dictionary<string, string> EdiSections { get; set; } = new();
     public string? Mode { get; set; }
     public string? Overlay { get; set; }
     /// <summary>CATEGORY-STATION (FIXED, PORTABLE…; più valori separati da «|») e CATEGORY-TIME (12-HOURS, 24-HOURS…).</summary>
@@ -423,6 +429,11 @@ public sealed class CategoryRule
     /// <summary>Limiti di tempo propri della categoria (sostituiscono quelli di Timing).</summary>
     public double? MaxOperatingHours { get; set; }
     public int? MinOffTimeMinutes { get; set; }
+    /// <summary>Le ore ammesse sono di seguito dal primo QSO, pause comprese (Marconi 144 «6 ore»): niente si scala.</summary>
+    public bool ConsecutiveHours { get; set; }
+    /// <summary>Contano solo le prime ore dal primo QSO (con le pause ammesse), quelle dopo valgono 0: «band» = ogni banda ha le sue, «log» = le
+    /// stesse per tutte. Null = la definizione non lo dice e si conta tutto.</summary>
+    public string? CountFirstHours { get; set; }
     /// <summary>Regola dei 10 minuti (multi-single): una banda per almeno 10 minuti dal primo QSO su di essa.</summary>
     public bool TenMinuteRule { get; set; }
     /// <summary>La regola dei 10 minuti vale anche per il cambio di modo (IARU HF: «band and mode»).</summary>
@@ -457,6 +468,14 @@ public sealed class LogSubmission
     public string Address { get; set; } = "";
     /// <summary>Giorni dalla fine del contest entro cui mandare il log.</summary>
     public int? DeadlineDays { get; set; }
+    /// <summary>Ora UTC «HH:mm» in cui scade l'ultimo giorno («entro le 23:59 del mercoledì»); assente = giorni esatti dalla fine.</summary>
+    public string? DeadlineTimeUtc { get; set; }
+    /// <summary>Ultimo giorno di caricamento su contest.ari.it (giorno d'inizio della gara → giorno, aaaa-MM-gg), se non è la scadenza del regolamento.</summary>
+    public Dictionary<string, string> RobotDeadlines { get; set; } = new();
+    /// <summary>Nome del file EDI voluto dal regolamento, con {call}, {section}, {code}, {month}, {yyyyMM}; assente = quello del programma.</summary>
+    public string? FileName { get; set; }
+    /// <summary>Valori di {code}: «sezione banda» o solo «banda» (Repubblica Ceca: «SO 2» → 01; Romagna: «1296F 13cm» → 2300F).</summary>
+    public Dictionary<string, string> FileCodes { get; set; } = new();
     /// <summary>cabrillo | edi | adif | other</summary>
     public string Format { get; set; } = "cabrillo";
     public string Notes { get; set; } = "";

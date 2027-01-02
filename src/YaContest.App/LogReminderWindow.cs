@@ -23,7 +23,7 @@ public sealed partial class MainWindow
                 && ContestPeriod.Running(s.Def, sv.RulesCategory(s), s.Log, DateTime.UtcNow, TimeSpan.Zero, s.StartOverrideUtc) == true) return;
             var open = _session; var defs = _defs.ToList();
             var list = await Task.Run(() => PendingLogs(defs, open?.FilePath, open?.ReadOnly == true));
-            if (list.Count > 0 && IsVisible) new LogReminderWindow(this, list).Show(this);
+            if (list.Count > 0) AfterGuide(() => { if (IsVisible) new LogReminderWindow(this, list).Show(this); });
         }
         catch (Exception ex) { Diagnostics.Write("Promemoria dei log", ex); }
     }

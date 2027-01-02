@@ -115,13 +115,15 @@
     "mode": "CW",
     "maxOperatingHours": 6,
     "minOffTimeMinutes": 121,
-    "notes": "Uno o più operatori; le 6 ore si possono dividere in due parti con una pausa di oltre 2 ore."
+    "notes": "Uno o più operatori; le 6 ore si possono dividere in due parti con una pausa di oltre 2 ore.",
+    "countFirstHours": "band"
    }
   ],
   "submission": {
    "method": "robot",
    "address": "https://www.hamradio.hr/vhfrobot/upload_edi.php",
    "deadlineDays": 3,
+   "deadlineTimeUtc": "23:59",
    "format": "edi",
    "notes": "EDI con i dati standard e il foglio riassuntivo con la dichiarazione; entro il primo mercoledì dopo il contest alle 23:59 UTC sul robot UKV HRS (in via eccezionale per e-mail all'amministratore del robot)."
   },

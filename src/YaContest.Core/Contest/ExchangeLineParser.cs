@@ -50,7 +50,7 @@ public static class ExchangeLineParser
     static bool IsRst(string t) => t.Length is 2 or 3 && t[0] is >= '1' and <= '5' && t[1] is >= '1' and <= '9' && (t.Length == 2 || t[2] is >= '1' and <= '9');
 
     /// <summary>Il valore va bene per il campo? (zona CQ 1–40, ITU 1–90, progressivo fino a 5 cifre, elenco…).</summary>
-    static bool Fits(ExchangeField f, string t, Func<string, string, bool>? inList)
+    internal static bool Fits(ExchangeField f, string t, Func<string, string, bool>? inList)
     {
         switch (f.Kind)
         {

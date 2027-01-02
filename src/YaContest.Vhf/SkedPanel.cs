@@ -35,6 +35,8 @@ public sealed class SkedPanel : DockPanel
     string _path = "";
     KeyModifiers _mods;
 
+    /// <summary>Le impostazioni sono cambiate altrove (procedura guidata).</summary>
+    public Action SyncSettings { get; }
     public SkedBook Book { get; private set; } = new();
     /// <summary>Uno sked è stato aggiunto o è cambiato (per il titolo/stato della finestra).</summary>
     public event Action? Changed;
@@ -56,6 +58,7 @@ public sealed class SkedPanel : DockPanel
         var rot = new CheckBox { Content = "Gira il rotore", IsChecked = s.SkedRotate };
         var snd = new CheckBox { Content = "Suono", IsChecked = s.SkedSound };
         ToolTip.SetTip(rot, "Al clic su «Vai» YA-CONTEST gira anche il rotore verso il locatore (se un rotore è configurato)");
+        SyncSettings = () => { rot.IsChecked = _s.SkedRotate; snd.IsChecked = _s.SkedSound; };
         ToolTip.SetTip(snd, "Suono di sistema quando arriva l'avviso di uno sked");
         rot.IsCheckedChanged += (_, _) => { _s.SkedRotate = rot.IsChecked == true; _s.Save(); };
         snd.IsCheckedChanged += (_, _) => { _s.SkedSound = snd.IsChecked == true; _s.Save(); };

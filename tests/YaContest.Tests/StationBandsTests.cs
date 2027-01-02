@@ -100,11 +100,28 @@ public class StationBandsTests
     [Fact]
     public void Il_modulo_VHF_serve_solo_con_una_banda_scelta_da_50_MHz_in_su()
     {
-        Assert.True(StationBands.WantsVhfModule(L("2", "70cm"), L("20", "2")));
-        Assert.True(StationBands.WantsVhfModule(L("20", "6"), L("20", "6")));
-        Assert.False(StationBands.WantsVhfModule(L("80", "40"), StationBands.Everything.ToList()));   // contest HF
-        Assert.False(StationBands.WantsVhfModule(L("2", "70cm"), HfOnly));
-        Assert.False(StationBands.WantsVhfModule(L("2"), null));   // mai scelte: come prima
+        Assert.True(StationBands.WantsVhfModule(L("2", "70cm"), L("20", "2"), "20"));   // contest VHF: subito, dovunque sia la radio
+        Assert.False(StationBands.WantsVhfModule(L("80", "40"), StationBands.Everything.ToList(), "2"));   // contest HF
+        Assert.False(StationBands.WantsVhfModule(L("2", "70cm"), HfOnly, "2"));
+        Assert.False(StationBands.WantsVhfModule(L("2"), null, "2"));   // mai scelte: come prima
+        Assert.False(StationBands.WantsVhfModule(L(), L("2"), "2"));
+    }
+
+    [Fact]
+    public void Nei_contest_con_HF_e_VHF_il_modulo_aspetta_che_si_vada_in_VHF()
+    {
+        var party = L("80", "40", "20", "6", "2"); var mine = HfOnly.Append("6").ToList();
+        Assert.False(StationBands.WantsVhfModule(party, mine, "20"));
+        Assert.True(StationBands.WantsVhfModule(party, mine, "6"));
+        Assert.False(StationBands.WantsVhfModule(party, mine, "2"));      // non è fra le bande scelte
+        Assert.False(StationBands.WantsVhfModule(party, StationBands.Everything.ToList(), "70cm"));   // non è del contest
+
+        // una volta sola: chiuso dall'utente, non torna tornando in VHF
+        var g = new VhfModuleGate();
+        VhfModuleStep On(string band, string contest = "QP_TX") => g.Next(contest, StationBands.WantsVhfModule(party, mine, band), false, false);
+        Assert.Equal(VhfModuleStep.None, On("20")); Assert.Equal(VhfModuleStep.Open, On("6"));
+        Assert.Equal(VhfModuleStep.None, On("20")); Assert.Equal(VhfModuleStep.None, On("6"));
+        Assert.Equal(VhfModuleStep.Open, On("6", "ARRLFD"));
     }
 
     [Fact]
@@ -116,8 +133,6 @@ public class StationBandsTests
         Assert.Equal(VhfModuleStep.None, g.Next("IARUVHF", true, false, false));   // chiuso dall'utente: non torna
         Assert.Equal(VhfModuleStep.None, g.Next("CQWW", false, false, false));
         Assert.Equal(VhfModuleStep.Open, g.Next("IARUVHF", true, false, false));   // contest cambiato e ripreso
-        g.Again();
-        Assert.Equal(VhfModuleStep.Open, g.Next("IARUVHF", true, false, false));
         // già aperto a mano: una copia sola, e chiudendolo non si riapre
         Assert.Equal(VhfModuleStep.None, g.Next("EDI2", true, true, true));
         Assert.Equal(VhfModuleStep.None, g.Next("EDI2", true, false, false));

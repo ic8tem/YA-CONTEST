@@ -49,6 +49,7 @@ public sealed partial class MainWindow
         if (e.Key == Key.G && e.KeyModifiers == KeyModifiers.Alt) { WriteNetMessage(); return true; }                          // messaggio alle postazioni
         if (e.Key == Key.N && e.KeyModifiers == KeyModifiers.Alt) { AskNote(); return true; }
         if (e.Key == Key.A && e.KeyModifiers == KeyModifiers.Alt) { StackEntry(); return true; }   // in attesa
+        if (e.Key == Key.V && e.KeyModifiers is KeyModifiers.Alt or (KeyModifiers.Alt | KeyModifiers.Shift)) { EditRst(e.KeyModifiers != KeyModifiers.Alt); return true; }   // rapporto vero
         if (e.Key == Key.F && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift)) { Services?.ToggleRigFilter(); return true; }   // filtro della radio stretto / largo
         if (e.Key == Key.N && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift)) { ToggleDenoise(); return true; }   // riduzione del rumore in SSB                                   // nota del QSO
         if (e.Key == Key.S && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift)) { EditSelectedOrLast(); return true; }   // progressivo inviato
@@ -298,7 +299,8 @@ public sealed partial class MainWindow
 
     /// <summary>
     /// Dubbi sullo scambio che non bloccano: locatore diverso da quello noto (fuori dai contest VHF, dove si chiede conferma),
-    /// IOTA, progressivo fuori scala, frequenza fuori banda. Il nominativo dubbio non ferma mai Invio (CheckCall).
+    /// IOTA, rapporto impossibile, progressivo fuori scala, frequenza fuori banda, nominativo che non può essere giusto («IK8?»). Quello solo
+    /// dubbio non ferma mai Invio (CheckCall).
     /// </summary>
     List<(int index, string message)> SoftWarnings()
     {
@@ -315,6 +317,7 @@ public sealed partial class MainWindow
                 if (v.Length == 0) continue;
                 switch (fields[i].Kind)
                 {
+                    case "rst" when RstCheck.Warning(v, _mode) is { } badRst: res.Add((i, badRst)); break;
                     case "iota" when Services != null:
                         foreach (var w in Services.Iotas.Warnings(call, v, Services.ExpectedIota(call))) res.Add((i, "IOTA: " + w));
                         break;
@@ -342,6 +345,8 @@ public sealed partial class MainWindow
                         break;
                 }
             }
+            if (RstCheck.Warning(_sentRstBox.Text, _mode, sent: true) is { } badSent) res.Add((-1, badSent));
+            if (EntryLine.BrokenCall(call) is { } broken) res.Add((-1, broken));
             if (Band.FromKHz(_freqKHz) == null) res.Add((-1, $"{_freqKHz.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)} kHz è fuori da ogni banda: nel log andrebbe nei {CurrentBand}"));
             // distanza VHF insolita: solo in File › Verifica del regolamento (RiskyQsos.ImplausibleDistance), non durante il traffico
         }
@@ -443,6 +448,7 @@ public sealed partial class MainWindow
                 warn.AddRange(iotas.Warnings(call, vals[ii], Services.ExpectedIota(call)));
             }
             warn.AddRange(CallWarnings(call));
+            if (VhfLocatorField(call) is >= 0 and var li && li < vals.Length && LocatorCountries.Applies(_session.Def) && Services.LocCountries?.Warning(call, vals[li]) is { } foreign) warn.Add(foreign);
             warn.AddRange(ZoneWarnings(call, fields, vals));
             warn.AddRange(YaContest.Core.Contest.RiskyQsos.OffListWarnings(_session.Engine, call, vals, Lists).Select(w => w + " — accettata come scritta"));
             // clic su una riga RTTY con ripetizioni discordanti: l'avviso resta finché i campi sono quelli letti
@@ -600,7 +606,7 @@ public sealed partial class MainWindow
         for (int i = 0; i < fields.Count && i < _exch.Count; i++)
         {
             if (fields[i].Kind is not ("locator" or "locator4")) continue;
-            _exch[i].Text = fields[i].Kind == "locator4" ? loc[..4] : loc;
+            Propose(_exch[i], fields[i].Kind == "locator4" ? loc[..4] : loc);   // viene dalla chat o dalla mappa: si conferma sentendolo
             return true;
         }
         return false;

@@ -53,6 +53,8 @@ public sealed class Qso
     public bool NoCat { get; set; }
     /// <summary>Registrato mentre la categoria multi-operatore vietava di trasmettere su questa banda (10 minuti, cambi finiti): da rivedere.</summary>
     public bool TxForbidden { get; set; }
+    /// <summary>Il locatore viene da una banca dati e non è stato copiato né confermato: da rivedere. Resta nel log, non va nelle esportazioni.</summary>
+    public bool LocUnconfirmed { get; set; }
 
     // Calcolati dal motore punteggi
     public int Points { get; set; }

@@ -13,7 +13,7 @@ public sealed partial class MainWindow
 {
     bool _bandsOpen;
     readonly HashSet<string> _bandTold = new();   // avvisati una volta, finché il programma è aperto
-    string _bandBarFor = "";
+    string _bandBarFor = "", _bandSeen = "";
     Border? _bandBar;
     readonly TextBlock _bandText = new() { Foreground = Brushes.White, FontSize = 13, FontWeight = FontWeight.Bold, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
 
@@ -50,9 +50,12 @@ public sealed partial class MainWindow
     {
         if (_bandsOpen) return;
         _bandsOpen = true;
+        using var hold = then == null ? HoldNotices() : null;   // all'avvio trattiene già la guida
         try
         {
-            var w = new StationBandsWindow(await BandsToTick(), _s.VhfModuleAuto, firstTime);
+            var tick = await BandsToTick();
+            while (DialogOpen || _holds > (then == null ? 1 : 0)) await Task.Delay(300);   // aperta intanto un'altra finestra (un contest nuovo): prima finisce quella
+            var w = new StationBandsWindow(tick, _s.VhfModuleAuto, firstTime);
             await w.ShowDialog(this);
             if (w.Result is { } bands)
             {
@@ -62,7 +65,7 @@ public sealed partial class MainWindow
         }
         catch (Exception ex) { Diagnostics.Write("Bande della postazione", ex); }
         finally { _bandsOpen = false; then?.Invoke(); }
-        if (!GuideOpen) _call.Focus();
+        if (!_guideWaiting && _guide == null) _call.Focus();
     }
 
     void SaveBands(List<string> bands)
@@ -75,7 +78,7 @@ public sealed partial class MainWindow
     void BandsChanged()
     {
         CheckStationBand(); SetBandStatus(_lastEv);
-        Services?.VhfModuleAgain();
+        Services?.CheckVhfModule();
     }
 
     MenuItem StationBandsToggleItem()
@@ -96,13 +99,13 @@ public sealed partial class MainWindow
     {
         string Label() => $"Modulo VHF da solo nei contest VHF: {(_s.VhfModuleAuto ? "sì" : "no")} — cambia";
         var it = new MenuItem { Header = Label() };
-        it.Click += (_, _) => { _s.VhfModuleAuto = !_s.VhfModuleAuto; _s.Save(); it.Header = Label(); if (_s.VhfModuleAuto) Services?.VhfModuleAgain(); };
+        it.Click += (_, _) => { _s.VhfModuleAuto = !_s.VhfModuleAuto; _s.Save(); it.Header = Label(); if (_s.VhfModuleAuto) Services?.CheckVhfModule(); };
         it.AttachedToVisualTree += (_, _) => it.Header = Label();
         return it;
     }
 
-    /// <summary>La tastiera torna nel nominativo (il modulo VHF appena aperto l'aveva presa).</summary>
-    internal void TakeKeyboardBack() { Activate(); _call.Focus(); }
+    /// <summary>La tastiera torna alla finestra che l'aveva (il modulo VHF appena aperto l'ha presa).</summary>
+    internal void TakeKeyboardBack(Window? last) { if (last is { IsVisible: true } && last != this) last.Activate(); else { Activate(); _call.Focus(); } }
 
     // ------------------------------------------------------------------ striscia
     Control StationBandBar()
@@ -126,6 +129,7 @@ public sealed partial class MainWindow
     void CheckStationBand()
     {
         var b = CurrentBand;
+        if (b != _bandSeen) { _bandSeen = b; if (StationBands.IsVhf(b)) Services?.CheckVhfModule(); }   // contest con HF e VHF: il modulo serve da adesso
         if (!StationBands.IsHidden(b, ChosenBands)) { if (_bandBarFor.Length > 0) HideBandBar(); return; }
         if (_bandBarFor.Length > 0 && _bandBarFor != b) HideBandBar();
         if (_bandBar == null || !_bandTold.Add(b)) return;

@@ -62,11 +62,11 @@ public static class RiskyQsos
     /// unici si segnalano tutti, senza il filtro di MASTER.SCP). <paramref name="history"/>: riga della call history.
     /// <paramref name="lists"/>: elenchi dei valori ammessi, per i campi accettati anche fuori elenco (ExchangeField.ListWarnOnly,
     /// es. sezione UBA non in elenco). <paramref name="unknownCountry"/>: nominativi che cty.dat non conosce; <paramref name="variants"/>:
-    /// stessa stazione collegata con e senza /P, /QRP, /M, /A.
+    /// stessa stazione collegata con e senza /P, /QRP, /M, /A; <paramref name="squares"/>: paesi noti in ogni quadrato.
     /// </summary>
     public static List<RiskyQso> Find(ScoringEngine engine, IReadOnlyList<Qso> log, Func<string, bool>? inScp,
         Func<string, IReadOnlyDictionary<string, string>?>? history = null, YaContest.Core.Data.ValueLists? lists = null,
-        bool unknownCountry = true, bool variants = true)
+        bool unknownCountry = true, bool variants = true, YaContest.Core.Data.LocatorCountries? squares = null)
     {
         var res = new List<RiskyQso>();
         var valid = log.Where(q => q.Counts && !string.IsNullOrWhiteSpace(q.Call)).OrderBy(q => q.TimeUtc).ToList();
@@ -81,6 +81,14 @@ public static class RiskyQsos
             var reasons = new List<string>();
             if (q.NoCat) reasons.Add(NoCatReason);
             if (q.TxForbidden) reasons.Add("registrato mentre la regola vietava di trasmettere: controlla i cambi di banda");
+            if (engine.LateWarning(q.TimeUtc) is { } late) reasons.Add(late);
+            if (engine.IsHalf(q)) reasons.Add("da completare, 0 punti: manca " + string.Join(", ", IncompleteQso.Missing(engine, q)));
+            if (q.LocUnconfirmed) reasons.Add(LocReason);
+            if (squares != null && Loc(engine, q) is { } loc && squares.Warning(call, loc) is { } foreign) reasons.Add(foreign);
+            if (EntryLine.BrokenCall(call) is { } broken) reasons.Add(broken);
+            if (RstCheck.Warning(Rst(engine, q), q.Mode) is { } badRst) reasons.Add(badRst);
+            if (RstCheck.Warning(q.SentRst, q.Mode, sent: true) is { } badSent) reasons.Add(badSent);
+            if (engine.BandWarning(q.Band) is { } badBand) reasons.Add(badBand);
             if (engine.ModeWarning(q.Mode) is { } badMode) reasons.Add(badMode);
             if (unknownCountry && engine.IsUnknownCountry(call)) reasons.Add("paese sconosciuto: controlla il nominativo");
             if (sameBase != null && sameBase.TryGetValue(CallVariants.Base(call), out var twins) && engine.WorkedVariant(q, twins) is { } twin)
@@ -134,6 +142,24 @@ public static class RiskyQsos
         // un doppio fatto col CAT perso può essere un QSO buono sulla banda sbagliata
         var dupes = log.Where(q => q.NoCat && q.IsDupe && !q.XQso).Select(q => new RiskyQso(q, new[] { NoCatReason, "doppio su questa banda" })).ToList();
         return dupes.Count == 0 ? res : res.Concat(dupes).OrderBy(x => x.Q.TimeUtc).ToList();
+    }
+
+    public const string LocReason = "locatore non confermato: viene da una banca dati";
+
+    /// <summary>Il locatore ricevuto, o null se il contest non lo scambia.</summary>
+    static string? Loc(ScoringEngine engine, Qso q)
+    {
+        var fs = engine.FieldsFor(q.Call, q.RcvdExch);
+        for (int i = 0; i < fs.Count; i++) if (fs[i].Kind is "locator" or "locator4") return q.Exch(i);
+        return null;
+    }
+
+    static string Rst(ScoringEngine engine, Qso q)
+    {
+        if (q.RcvdRst.Length > 0) return q.RcvdRst;
+        var fs = engine.FieldsFor(q.Call, q.RcvdExch);
+        for (int i = 0; i < fs.Count; i++) if (fs[i].Kind == "rst") return q.Exch(i);
+        return "";
     }
 
     const string NoCatReason = "registrato col CAT perso: controlla banda e frequenza";

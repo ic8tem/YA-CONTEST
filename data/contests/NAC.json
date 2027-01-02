@@ -49,6 +49,10 @@
  },
  "distance": {
   "method": "iaru",
+  "locator4Bands": [
+   "6",
+   "4"
+  ],
   "bandFactor": {
    "13cm": 2,
    "9cm": 3,
@@ -99,6 +103,16 @@
     "when": {
      "mode": [
       "AM"
+     ],
+     "band": [
+      "2",
+      "70cm",
+      "23cm",
+      "13cm",
+      "9cm",
+      "6cm",
+      "3cm",
+      "1.2cm"
      ]
     },
     "reason": "NAC: da 144 MHz in su solo SSB e CW (e digitali nelle ultime 2 ore)"

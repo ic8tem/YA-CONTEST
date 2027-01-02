@@ -21,8 +21,9 @@ public sealed partial class AppServices
 
     static bool VhfModuleRunning() => Updater.RunningCopies().Any(r => string.Equals(Path.GetFileNameWithoutExtension(r.Path), VhfModuleName, StringComparison.OrdinalIgnoreCase));
 
-    /// <summary>Contest aperto o cambiato: fra un attimo si guarda se serve il modulo (l'avvio e le altre finestre vengono prima).</summary>
-    void CheckVhfModule()
+    /// <summary>Contest, banda o scelta delle bande cambiati: fra un attimo si guarda se serve il modulo. Le altre finestre vengono prima, e una
+    /// banda attraversata girando la manopola non conta.</summary>
+    public void CheckVhfModule()
     {
         _vhfWait?.Stop();
         var t = _vhfWait = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1.5) };
@@ -37,7 +38,7 @@ public sealed partial class AppServices
             {
                 if (_w.Session is { Def.IsStationLog: false, ReadOnly: false } s)
                 {
-                    bool want = _s.VhfModuleAuto && _vhf != null && StationBands.WantsVhfModule(_w.PickedBands(), _w.SavedBands);
+                    bool want = _s.VhfModuleAuto && _vhf != null && StationBands.WantsVhfModule(_w.PickedBands(), _w.SavedBands, _w.CurrentBand);
                     bool running = want && await Task.Run(VhfModuleRunning);
                     if (_vhfWait != t) return;   // intanto è cambiato il contest, o il programma si chiude
                     step = _vhfGate.Next(s.Def.Id, want, _vhf is { Clients: > 0 }, running);
@@ -50,9 +51,6 @@ public sealed partial class AppServices
         };
         t.Start();
     }
-
-    /// <summary>L'utente ha appena cambiato le bande o acceso la voce: vale anche per il contest già aperto.</summary>
-    public void VhfModuleAgain() { _vhfGate.Again(); CheckVhfModule(); }
 
     /// <summary>Visualizza › Apri il modulo VHF.</summary>
     public void OpenVhfModuleFromMenu()
@@ -94,13 +92,14 @@ public sealed partial class AppServices
     /// </summary>
     void KeepKeyboard()
     {
-        var until = DateTime.UtcNow.AddSeconds(20); DateTime? seen = null, lost = _w.IsActive ? null : DateTime.MinValue;
+        Avalonia.Controls.Window? Active() => _w.IsActive ? _w : _w.OwnedWindows.FirstOrDefault(w => w.IsActive);
+        var until = DateTime.UtcNow.AddSeconds(20); DateTime? seen = null, lost = Active() == null ? DateTime.MinValue : null; var last = Active();
         var t = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(200) };
         t.Tick += (_, _) =>
         {
             if (_vhf is { Clients: > 0 }) seen ??= DateTime.UtcNow;
-            lost = _w.IsActive || _w.OwnedWindows.Any(w => w.IsActive) ? null : lost ?? DateTime.UtcNow;
-            if (seen is { } a && lost is { } b && Math.Abs((a - b).TotalSeconds) < 1.5) { t.Stop(); _w.TakeKeyboardBack(); return; }
+            if (Active() is { } now) { last = now; lost = null; } else lost ??= DateTime.UtcNow;
+            if (seen is { } a && lost is { } b && Math.Abs((a - b).TotalSeconds) < 1.5) { t.Stop(); _w.TakeKeyboardBack(last); return; }
             if (DateTime.UtcNow > until || seen is { } s && DateTime.UtcNow - s > TimeSpan.FromSeconds(2)) t.Stop();
         };
         t.Start();

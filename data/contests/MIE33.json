@@ -142,6 +142,21 @@
   "forbidden": [
    {
     "when": {
+     "mode": [
+      "FM"
+     ],
+     "band": [
+      "160",
+      "80",
+      "40",
+      "20",
+      "15"
+     ]
+    },
+    "reason": "MIE 33: FM solo da 28 MHz in su"
+   },
+   {
+    "when": {
      "my": "!MIEIN&!KENJIN",
      "his": "!HME&!HMEJ"
     },

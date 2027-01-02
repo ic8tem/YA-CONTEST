@@ -401,7 +401,7 @@ public class RadioTests
             set.Add(new RotorConfig { Name = "yagi", Type = "gs232", Bands = { "20" } }, r);
             Assert.Equal("yagi", set.For("20")[0].Name);
             Assert.Equal("dipolo", set.For("40")[0].Name);
-            Assert.Equal(2, set.For("10").Count);   // banda senza rotore suo: tutti
+            Assert.Empty(set.For("10"));   // banda senza rotore suo: non si muove niente
         }
         finally { stop = true; sim.Join(1000); p.Release(); }
     }

@@ -129,7 +129,7 @@ public sealed partial class AppServices
                 if (g == null || g.FreqKHz <= 0 || g.Call.Length < 3) return true;
                 var call = g.Call.Trim().ToUpperInvariant();
                 var si = _w.SpotsPanel.Spots.Where(x => string.Equals(x.Call, call, StringComparison.OrdinalIgnoreCase) && Math.Abs(x.FreqKHz - g.FreqKHz) < 1).OrderByDescending(x => x.Time).FirstOrDefault()
-                         ?? new SpotItem(g.FreqKHz, call, g.Source is PanLabel.Skimmer or PanLabel.Beacon ? "SKM" : "ON4KST", "", DateTime.UtcNow, "", g.Source is PanLabel.Skimmer or PanLabel.Beacon or SpotItem.Presence ? g.Source : "");
+                         ?? new SpotItem(g.FreqKHz, call, g.Source is PanLabel.Skimmer or PanLabel.Beacon ? "SKM" : g.Source == PanLabel.ClusterBeacon ? "cluster" : "ON4KST", "", DateTime.UtcNow, "", g.Source is PanLabel.Skimmer or PanLabel.Beacon or PanLabel.ClusterBeacon or SpotItem.Presence ? g.Source : "");
                 if (Transmitting) { _w.Toast("QSY dal modulo VHF non fatto: in trasmissione"); return true; }
                 GoToSpot(si);
                 return true;
@@ -207,5 +207,6 @@ public sealed partial class AppServices
             _w.Toast("Modulo VHF scollegato: l'SDR è di nuovo libero qui");
         }
         _vhfRigSent = "";
+        RotorVhfDropped();
     }
 }

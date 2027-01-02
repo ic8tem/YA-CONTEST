@@ -206,6 +206,10 @@ public static class RulesChecker
         foreach (var g in forb.GroupBy(t => t.why)) Add($"{g.Count()} QSO non ammessi: {g.Key} (es. {string.Join(", ", g.Take(5).Select(t => t.q.Call))}).", true, g.Select(t => t.q), $"QSO non ammesso: {g.Key}");
         foreach (var g in valid.Select(q => (q, why: engine.CautionFor(q))).Where(t => t.why != null).GroupBy(t => t.why))
             Add($"{g.Count()} QSO da controllare: {g.Key} (es. {string.Join(", ", g.Take(5).Select(t => t.q.Call))}).", true, g.Select(t => t.q), $"Da controllare: {g.Key}");
+        foreach (var g in valid.Select(q => (q, why: engine.BandWarning(q.Band))).Where(t => t.why != null).GroupBy(t => t.why))
+            Add($"{g.Count()} QSO: {g.Key} (es. {string.Join(", ", g.Take(5).Select(t => t.q.Call))}).", true, g.Select(t => t.q), g.Key!);
+        if (valid.Where(q => engine.LateWarning(q.TimeUtc) != null).ToList() is { Count: > 0 } late)
+            Add($"{late.Count} QSO dopo la fine della gara: 0 punti (es. {string.Join(", ", late.Take(5).Select(q => $"{q.TimeUtc:HHmm} {q.Call}"))}).", true, late, "QSO dopo la fine della gara: 0 punti");
         var segs = valid.Select(q => (q, why: engine.SegmentWarning(q))).Where(t => t.why != null).ToList();
         foreach (var g in segs.GroupBy(t => t.why)) Add($"{g.Count()} QSO fuori segmento: {g.Key}.", true, g.Select(t => t.q), $"Fuori segmento: {g.Key}");
 

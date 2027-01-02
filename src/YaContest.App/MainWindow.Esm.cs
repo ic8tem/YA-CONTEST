@@ -33,8 +33,25 @@ public partial class MainWindow
         ShowEsm();
     }
 
-    EsmState EsmNow(bool dupe, bool force = false) => new(_run, (_call.Text ?? "").Trim(), dupe, ExchangeComplete(), ExchangeTyped(), _esmCall,
-        _exch.Any(t => t.IsFocused) || _warnedSig.Length > 0 && _warnedSig == WarnSig(), force, _s.WorkDupes, MacroActions.KeyWith("B4", 7, k => MacroGroup() == "SSB" ? _s.VoiceFor(Vk(k))?.Label + " " + KeyText(k) : Macro(k)));   // «Invio di nuovo per registrare» vale anche se l'avviso ha portato il cursore sul nominativo
+    /// <summary>In RUN, se manca un pezzo solo dello scambio, si chiede quello: LOC? o NR? (messaggio vuoto = AGN come prima).</summary>
+    string MissingPiece()
+    {
+        if (!_run || _session == null || EntryCall.Length < 3) return "";
+        var m = IncompleteQso.Piece(_session.Engine, EntryCall, _exch.Select(t => t.Text ?? "").ToArray(), CurrentBand);
+        return m == "loc" && MacroGroup() != "SSB" && string.IsNullOrWhiteSpace(Macro(EsmFlow.LocKey)) ? "" : m;
+    }
+
+    int NrKey => MacroActions.KeyWith("NR?", 9, k => MacroGroup() == "SSB" ? _s.VoiceFor(Vk(k))?.Label + " " + KeyText(k) : Macro(k));
+
+    EsmState EsmNow(bool dupe, bool force = false)
+    {
+        var st = EsmBase(dupe, force);
+        var m = _s.EsmAskMissing ? MissingPiece() : "";
+        return m.Length == 0 ? st : st with { Missing = m, NrKey = NrKey, Complete = st.Complete && (force || m != "loc") };   // locatore a metà: non è completo
+    }
+
+    EsmState EsmBase(bool dupe, bool force) => new(_run, (_call.Text ?? "").Trim(), dupe, ExchangeComplete(), ExchangeTyped(), _esmCall,
+        _exch.Any(t => t.IsFocused) || _sentRstBox.IsFocused || _warnedSig.Length > 0 && _warnedSig == WarnSig(), force, _s.WorkDupes, MacroActions.KeyWith("B4", 7, k => MacroGroup() == "SSB" ? _s.VoiceFor(Vk(k))?.Label + " " + KeyText(k) : Macro(k)));   // «Invio di nuovo per registrare» vale anche se l'avviso ha portato il cursore sul nominativo
 
     // ------------------------------------------------------------------ di chi è lo scambio nei campi
     /// <summary>Nominativo per cui l'operatore ha scritto (o confermato) ogni campo.</summary>
@@ -154,6 +171,11 @@ public partial class MainWindow
         if (step.Keys.Length == 0) return;
         if (!step.Log)
         {
+            if (st.Missing.Length > 0 && MacroGroup() == "SSB" && step.Keys[0] is var ask && (ask == EsmFlow.LocKey || ask == st.NrKey) && Services?.HasVoice(Vk(ask), call) != true)
+            {   // in fonia senza il file non si trasmette silenzio
+                Toast($"Manca {(ask == EsmFlow.LocKey ? "il locatore" : "il numero")}: chiedilo a voce. Con un file WAV su «{(ask == EsmFlow.LocKey ? "LOC?" : "NR?")}» (Messaggi) lo chiede il programma");
+                return;
+            }
             if (step.Keys.Length == 1) SendKey(step.Keys[0]); else SendKeys(step.Keys);
             if (step.Keys[0] is 4 or 5) _esmCall = call;
             if (step.ToExchange) FocusNext(_call);

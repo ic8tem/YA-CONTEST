@@ -178,8 +178,16 @@ public static class StationBands
     }
 
     // ------------------------------------------------------------------ modulo VHF
-    /// <summary>Il contest usa almeno una delle bande scelte da 50 MHz in su. Senza una scelta: no, come prima di questa finestra.</summary>
-    public static bool WantsVhfModule(IEnumerable<string> contest, List<string>? chosen) => chosen != null && contest.Any(b => IsVhf(b) && !IsHidden(b, chosen));
+    /// <summary>
+    /// Il contest usa almeno una delle bande scelte da 50 MHz in su. Se ha anche bande HF (QSO party, Field Day, DX…) serve solo quando si va su
+    /// una di quelle: <paramref name="current"/> è la banda della radio, o scelta a mano. Senza una scelta: no, come prima di questa finestra.
+    /// </summary>
+    public static bool WantsVhfModule(IReadOnlyCollection<string> contest, List<string>? chosen, string current)
+    {
+        if (chosen == null) return false;
+        var vhf = contest.Where(b => IsVhf(b) && !IsHidden(b, chosen)).ToList();
+        return contest.All(IsVhf) ? vhf.Count > 0 : vhf.Contains(current, StringComparer.OrdinalIgnoreCase);
+    }
 }
 
 public enum VhfModuleStep { None, Wait, Open }
@@ -202,7 +210,4 @@ public sealed class VhfModuleGate
         _done = true;
         return connected || running ? VhfModuleStep.None : VhfModuleStep.Open;
     }
-
-    /// <summary>L'utente l'ha appena acceso: vale anche per il contest già aperto.</summary>
-    public void Again() { _done = false; _waits = 0; }
 }

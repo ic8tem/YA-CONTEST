@@ -18,15 +18,17 @@ public class SpePanelTests
         readonly MemoryPortTransport _t; readonly Thread _th; volatile bool _stop;
         public volatile bool Off, NoAck, Ignore, Tx, Operate; public volatile int Band = 5, Input = 1, Ant = 1; public char Level = 'L'; public string Id = "20K";
         public int DelayMs; public Action<byte>? Pressed;
+        /// <summary>L'impulso su RTS è finito: dal registro delle linee, che non ne perde anche col PC carico.</summary>
+        public Func<bool> Pulsed = () => false;
         public ConcurrentQueue<byte> Keys { get; } = new();
         public Sim(MemoryPortTransport t) { _t = t; t.Open(); _th = new Thread(Run) { IsBackground = true }; _th.Start(); }
         void Run()
         {
-            var buf = new List<byte>(); var rd = new byte[256]; bool rts = false;
+            var buf = new List<byte>(); var rd = new byte[256];
             while (!_stop)
             {
                 int n; try { n = _t.Read(rd, 0, rd.Length, 5); } catch { return; }
-                if (Off) { buf.Clear(); if (rts && !_t.RtsIn) Off = false; rts = _t.RtsIn; continue; }   // si accende alla fine dell'impulso
+                if (Off) { buf.Clear(); if (Pulsed()) Off = false; continue; }   // si accende alla fine dell'impulso
                 for (int i = 0; i < n; i++) buf.Add(rd[i]);
                 while (buf.Count >= 6) { byte c = buf[4]; buf.RemoveRange(0, 6); Do(c); }
             }
@@ -61,6 +63,7 @@ public class SpePanelTests
         public Bench(bool off = false, string id = "20K", Action<Sim>? set = null)
         {
             var (a, b) = MemoryPortTransport.CreatePair("SPE"); Near = a; Port = new SharedPort(a); S = new Sim(b) { Off = off, Id = id }; set?.Invoke(S);
+            S.Pulsed = () => { lock (a.LineLog) return a.LineLog.Any(x => x is { Line: "RTS", Level: false }); };
             A = new SpeExpertAmplifier(Port, new SpeExpertSettings { PollMs = 30, ReplyTimeoutMs = 150, MaxMissedReplies = 3, ReconnectDelayMs = 100 }, false) { PowerOnPulseMs = 120, PowerOnWaitMs = 3000 };
             var t = A.OpenAsync(); try { t.Wait(4000); } catch (AggregateException) { } Assert.Equal(!off, t.IsCompletedSuccessfully);
         }

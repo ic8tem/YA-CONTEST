@@ -2,7 +2,7 @@
 // Il primo log: chi non ne ha mai avuto uno sceglie da dove cominciare, invece di trovarsi dentro un contest scelto dal programma.
 namespace YaContest.Core.Contest;
 
-public enum StartChoice { None, Contest, Station, Practice }
+public enum StartChoice { None, Contest, Station, Practice, Arrival }
 
 public static class FirstStart
 {
@@ -23,4 +23,9 @@ public static class FirstStart
         (StartChoice.Station, "Log di stazione", "I QSO di tutti i giorni, fuori dai contest, sempre nello stesso log."),
         (StartChoice.Practice, "Log di prova", "Per imparare: i QSO si scrivono come in gara, ma non si trasmette, non si manda niente in rete e non si esporta. Si cancella quando vuoi."),
     };
+
+    /// <summary>Le tre scelte e, se non è spenta, la finestra per chi ha già log e messaggi altrove (File › Importa).</summary>
+    public static IEnumerable<(StartChoice Choice, string Button, string Text)> Offer(bool arrival) => arrival
+        ? Choices.Append((StartChoice.Arrival, "Arrivo da un altro programma", "Porta qui i log, i messaggi F1–F12 e le call history di N1MM, o un file Cabrillo, ADIF o EDI."))
+        : Choices;
 }

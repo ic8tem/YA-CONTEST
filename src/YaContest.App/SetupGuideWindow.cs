@@ -481,7 +481,7 @@ public sealed partial class SetupGuideWindow : Window
         }
         Say("Si può lavorare anche se resta qualcosa: queste impostazioni si cambiano quando vuoi dal menu Impostazioni, e questa guida si riapre da Aiuto › Verifica guidata delle impostazioni.");
         Say(_w.Session is { } open ? $"Da dove cominci? Se non scegli resta aperto il log di adesso: {open.Def.Name}." : "Da dove cominci?").FontWeight = FontWeight.Bold;
-        foreach (var (c, button, text) in FirstStart.Choices)
+        foreach (var (c, button, text) in FirstStart.Offer(_s.ArrivalOffer))
         {
             var b = new Button { Content = button, MinWidth = 190, HorizontalContentAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 0, 12, 0) };
             b.Click += (_, _) => { Choice = c; Finish(); };
@@ -489,7 +489,7 @@ public sealed partial class SetupGuideWindow : Window
             row.Children.Add(new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, FontSize = 13, VerticalAlignment = VerticalAlignment.Center }.Res(TextBlock.ForegroundProperty, "YaText"));
             _body.Children.Add(row);
         }
-        Say("Li ritrovi tutti e tre nel menu File.");
+        Say("Li ritrovi tutti nel menu File.");
     }
 
     // ------------------------------------------------------------------ pezzi

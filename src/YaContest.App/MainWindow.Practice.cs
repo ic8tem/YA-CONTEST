@@ -29,7 +29,7 @@ public sealed partial class MainWindow
             {
                 if (c == StartChoice.None)
                 {
-                    var d = new FirstLogDialog();
+                    var d = new FirstLogDialog(_s.ArrivalOffer);
                     await d.ShowDialog(this);
                     c = d.Choice;
                     if (c == StartChoice.None) { Toast("Nessun log aperto: comincia dal menu File"); break; }
@@ -39,6 +39,7 @@ public sealed partial class MainWindow
                     case StartChoice.Contest: await PickContest(next30: true); break;
                     case StartChoice.Station: OpenStationLog(); break;
                     case StartChoice.Practice: OpenPracticeLog(); break;
+                    case StartChoice.Arrival: await ShowArrival(); break;
                 }
                 c = StartChoice.None;
             } while (ask && _session == null);
@@ -102,9 +103,9 @@ public sealed partial class MainWindow
             try { gone = PracticeLog.Delete(file); } catch (Exception ex) { Diagnostics.Write("Log di prova", ex); }   // comunque si riapre, col suo blocco
             if (!OpenContest(PracticeLog.Id, file)) return;
             if (!gone) { Toast("Non cancellato: " + Path.GetFileName(file)); return; }
-            var d = new FirstLogDialog();
+            var d = new FirstLogDialog(_s.ArrivalOffer);
             await d.ShowDialog(this);
-            if (d.Choice is StartChoice.Contest or StartChoice.Station) await BeginAsync(d.Choice);
+            if (d.Choice is StartChoice.Contest or StartChoice.Station or StartChoice.Arrival) await BeginAsync(d.Choice);
             if (!PracticeLog.Active) PracticeLog.Delete(file);   // rimasto vuoto
             Toast(PracticeLog.Active ? "Log di prova vuoto: si ricomincia da capo" : "Log di prova cancellato");
         }
@@ -118,13 +119,13 @@ public sealed class FirstLogDialog : Window
 {
     public StartChoice Choice { get; private set; }
 
-    public FirstLogDialog()
+    public FirstLogDialog(bool arrival)
     {
         Title = "Da dove cominci?"; Width = 560; SizeToContent = SizeToContent.Height; WindowStartupLocation = WindowStartupLocation.CenterOwner; CanResize = false;
         this.Res(BackgroundProperty, "YaPanel");
         var sp = new StackPanel { Margin = new Thickness(18), Spacing = 12 };
         Button? first = null;
-        foreach (var (c, button, text) in FirstStart.Choices)
+        foreach (var (c, button, text) in FirstStart.Offer(arrival))
         {
             var b = new Button { Content = button, MinWidth = 190, HorizontalContentAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 0, 12, 0) };
             b.Click += (_, _) => { Choice = c; Close(); };
@@ -134,7 +135,7 @@ public sealed class FirstLogDialog : Window
             sp.Children.Add(row);
         }
         var later = new Button { Content = "Decido dopo", IsCancel = true, MinWidth = 110, HorizontalAlignment = HorizontalAlignment.Right };
-        ToolTip.SetTip(later, "Li ritrovi tutti e tre nel menu File (Esc)");
+        ToolTip.SetTip(later, "Li ritrovi tutti nel menu File (Esc)");
         later.Click += (_, _) => Close();
         sp.Children.Add(later);
         Content = sp;

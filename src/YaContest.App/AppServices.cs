@@ -246,6 +246,9 @@ public sealed partial class AppServices : IDisposable
         DataStatus = notes.Count == 0 ? "Nessuna banca dati (metti Master.dta, MASTER.SCP, call history in " + DataDir + " oppure Impostazioni › Scarica cty.dat e MASTER.SCP aggiornati)" : "Banche dati: " + string.Join(", ", notes);
     }
 
+    /// <summary>Dopo averne importata una.</summary>
+    internal void ReloadHistory() => _ = Task.Run(() => { LoadHistoryForContest(); InvalidateSpotHints(); });
+
     /// <summary>Call history: prima quella col nome del contest (es. CQWW_history.txt), poi quella generica.</summary>
     void LoadHistoryForContest()
     {
@@ -255,8 +258,7 @@ public sealed partial class AppServices : IDisposable
             var id = _w.Session?.Def.Id ?? "";
             var files = Directory.EnumerateFiles(DataDir, "*.txt")
                 .Where(f => Path.GetFileName(f).Contains("history", StringComparison.OrdinalIgnoreCase)).ToList();
-            var pick = files.FirstOrDefault(f => id.Length > 0 && Path.GetFileName(f).StartsWith(id, StringComparison.OrdinalIgnoreCase))
-                       ?? files.FirstOrDefault();
+            var pick = CallHistoryFiles.Pick(files.Select(f => (f, File.GetLastWriteTimeUtc(f))), id, _w.Definitions.Select(d => d.Id));
             _history = pick == null ? null : CallHistory.Load(pick);
             if (_history != null) lock (_locLock) _locators.LoadCallHistory(_history);
         }

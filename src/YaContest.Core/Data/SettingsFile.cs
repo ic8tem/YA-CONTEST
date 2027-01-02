@@ -68,6 +68,7 @@ public sealed class SettingsFile
                 _error = ex; State = SettingsRead.Busy; break;
             }
         }
+        PrivateFile.Restrict(_path); PrivateFile.Restrict(GoodCopy);   // dati personali, e fino alla 0.9.x password in chiaro: le legge solo l'utente
         if (State == SettingsRead.Ok) { _base = text; KeepGood(text!); return text; }
         if (State == SettingsRead.Broken) SetAside(nowUtc);
         try { if (ReadText(GoodCopy) is var good && Usable(good)) { FromGoodCopy = true; return good; } }
@@ -84,7 +85,7 @@ public sealed class SettingsFile
     void SetAside(DateTime nowUtc)
     {
         var to = Path.ChangeExtension(_path, $".illeggibile-{nowUtc:yyyyMMdd-HHmmss}.json");
-        try { File.Copy(_path, to, true); BrokenCopy = to; }
+        try { File.Copy(_path, to, true); PrivateFile.Restrict(to); BrokenCopy = to; }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
     }
 
@@ -95,6 +96,7 @@ public sealed class SettingsFile
         var tmp = path + ".tmp";
         using (var fs = new FileStream(tmp, FileMode.Create, FileAccess.Write, FileShare.None))
         {
+            PrivateFile.Restrict(tmp);   // prima di scriverci
             fs.Write(new UTF8Encoding(false).GetBytes(text)); fs.Flush(true);
         }
         for (int i = 0; ; i++)

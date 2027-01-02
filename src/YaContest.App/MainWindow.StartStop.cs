@@ -24,6 +24,7 @@ public sealed partial class MainWindow
             Diagnostics.Write("Impostazioni: " + bad, null);
             await new NoticeDialog("Impostazioni non lette", bad).ShowDialog(this);
         }
+        if (_s.SecretsProblem() is { } lost) { _s.Save(); await new NoticeDialog("Password da riscrivere", lost).ShowDialog(this); }
         if (gone) { if (await AskMissingLog()) StageAtStart(); }
         else if (_s.MissingLog.Length > 0 && File.Exists(_s.MissingLog)) await LogIsBack();
     }

@@ -564,6 +564,8 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
 
     /// <summary>Il file su disco, letto una volta sola: all'avvio le impostazioni servono prima al disegno, poi ai caratteri e alla finestra.</summary>
     static readonly SettingsFile Disk = new(FilePath, t => JsonSerializer.Deserialize<Settings>(t, Opts) != null);
+    /// <summary>Password e chiavi: in chiaro qui, cifrate nel file.</summary>
+    static readonly SettingsSecrets Secrets = SettingsSecrets.For(ConfigDir);
     static readonly Lazy<string?> Read = new(() => Disk.Load(TimeSpan.FromSeconds(3), DateTime.UtcNow));
 
     public static Settings Load()
@@ -572,7 +574,7 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
         {
             if (Read.Value is { } text)
             {
-                var s = JsonSerializer.Deserialize<Settings>(text, Opts)!;
+                var s = JsonSerializer.Deserialize<Settings>(Secrets.Open(text), Opts)!;
                 if (!s.VerboseSpotsAdded && s.VerboseTopics == 31) s.VerboseTopics = (int)LogTopic.All;
                 s.VerboseSpotsAdded = true;
                 s.FillDefaults(); return s;
@@ -595,6 +597,15 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
             _ => null,
         };
     }
+
+    /// <summary>Dove sono le password su questo PC (finestre delle impostazioni).</summary>
+    public static string SecretsNote => Secrets.Describe();
+    /// <summary>La voce era cifrata per un altro PC e all'avvio è rimasta vuota.</summary>
+    public static bool SecretLost(string name) => Secrets.IsLost(name);
+    /// <summary>Password da riscrivere, da dire all'avvio una volta sola per PC; null se non ce ne sono.</summary>
+    public string? SecretsProblem() => Secrets.LostNotice(LostTold, Environment.MachineName);
+    /// <summary>Avvisi già dati sulle password da riscrivere (impronte).</summary>
+    public List<string> LostTold { get; set; } = new();
 
     /// <summary>Il salvataggio non riesce; arriva da un altro thread, una volta sola finché non riprende.</summary>
     public static event Action<Exception>? SaveFailed { add => Disk.Failed += value; remove => Disk.Failed -= value; }
@@ -664,7 +675,7 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
         try
         {
             if (ReadOnly) return;
-            var text = JsonSerializer.Serialize(this, Opts);
+            var text = Secrets.Seal(JsonSerializer.Serialize(this, Opts));
             if (!wait) Disk.Save(text);
             else if (Disk.SaveNow(text) is { } ex) Diagnostics.Write("Salvataggio impostazioni", ex);
         }

@@ -88,7 +88,7 @@ public sealed class DetailLog : IDisposable
     }
 
     static readonly string[] SecretWords = { "Password", "Secret", "Token", "Email", "RemoteHost", "VrsUrl", "ClientId" };
-    static readonly Regex CallLike = new(@"^(?=.*[0-9])(?=.*[A-Za-z])[A-Za-z0-9/]{3,12}$", RegexOptions.CultureInvariant);
+    internal static readonly Regex CallLike = new(@"^(?=.*[0-9])(?=.*[A-Za-z])[A-Za-z0-9/]{3,12}$", RegexOptions.CultureInvariant);
 
     /// <summary>Il nome di un'impostazione dice che il valore è segreto o personale. Vale per il registro e per il file di diagnosi:
     /// ogni chiave («…Key») e ogni utente («…User») sono coperti senza doverli elencare.</summary>
@@ -104,10 +104,12 @@ public sealed class DetailLog : IDisposable
         void Walk(JsonElement e)
         {
             if (e.ValueKind == JsonValueKind.Array) { foreach (var x in e.EnumerateArray()) Walk(x); return; }
+            if (e.ValueKind == JsonValueKind.String) { sec.AddRange(UrlSecrets.Find(e.GetString())); return; }   // anche dentro un elenco di indirizzi
             if (e.ValueKind != JsonValueKind.Object) return;
             foreach (var p in e.EnumerateObject())
             {
-                if (p.Value.ValueKind != JsonValueKind.String) { Walk(p.Value); continue; }
+                Walk(p.Value);
+                if (p.Value.ValueKind != JsonValueKind.String) continue;
                 if (IsPrivateName(p.Name))
                 {
                     // un utente uguale a un nominativo non si toglie: sparirebbe il nominativo da tutto il registro
@@ -124,6 +126,7 @@ public sealed class DetailLog : IDisposable
     /// <summary>Cartella personale: contiene il nome utente del computer, che può essere un nome vero.</summary>
     static readonly string Home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile).TrimEnd('/', '\\');
     static readonly Regex Mail = new(@"[\w.+-]+@[\w-]+(\.[\w-]+)+", RegexOptions.CultureInvariant);
+    static readonly Regex UrlUser = new(@"(://)[^/\s?#""]+@", RegexOptions.CultureInvariant);   // https://utente:password@server
     static readonly Regex KeyValue = new(@"(?i)\b(pass(word|wd)?|pwd|api_?key|key|token|secret|code)(""?\s*[=:]\s*""?)([^\s&""',;]+)", RegexOptions.CultureInvariant);
 
     /// <summary>Toglie da un testo password, chiavi ed e-mail e accorcia il locatore preciso.</summary>
@@ -136,7 +139,7 @@ public sealed class DetailLog : IDisposable
             s = s.Replace(Home, "~", StringComparison.OrdinalIgnoreCase);
             if (Home.Contains('\\')) s = s.Replace(Home.Replace("\\", "\\\\"), "~", StringComparison.OrdinalIgnoreCase);   // nel JSON le barre sono raddoppiate
         }
-        if (s.IndexOf('@') >= 0) s = Mail.Replace(s, "(e-mail)");
+        if (s.IndexOf('@') >= 0) s = Mail.Replace(UrlUser.Replace(s, "$1(tolto)@"), "(e-mail)");
         if (s.IndexOf('=') >= 0 || s.IndexOf(':') >= 0) s = KeyValue.Replace(s, "$1$3(tolto)");
         return s;
     }

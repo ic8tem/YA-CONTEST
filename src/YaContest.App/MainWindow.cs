@@ -1623,7 +1623,7 @@ public sealed partial class MainWindow : Window
         var old = _exch.Select(t => t.Text).ToList();
         _exchPanel.Children.Clear(); _exch.Clear();
         // prima quello che invio: RST tx, numero e altri dati (in grassetto), poi quello che ricevo
-        if (_sentRstBox.FontFamily != Ui.Mono) { _sentRstBox.FontFamily = Ui.Mono; StyleInput(_sentRstBox); ToolTip.SetTip(_sentRstBox, "Rapporto che trasmetti: si può cambiare (es. QSO misto CW/SSB)"); }
+        if (_sentRstBox.FontFamily != Ui.Mono) { _sentRstBox.FontFamily = Ui.Mono; StyleInput(_sentRstBox); _sentRstBox.GotFocus += (_, _) => LeaveLine(); ToolTip.SetTip(_sentRstBox, "Rapporto che trasmetti: si può cambiare (es. QSO misto CW/SSB)"); }
         // l'RST tx resta lo stesso controllo: va staccato dal riquadro di prima (DL → SP nello SP DX RTTY cambia i campi)
         if (_sentRstBox.Parent is Panel oldParent) oldParent.Children.Remove(_sentRstBox);
         _exchPanel.Children.Add(Labeled("RST tx", _sentRstBox));
@@ -1643,7 +1643,7 @@ public sealed partial class MainWindow : Window
                     if (n != t) { int caret = tb.CaretIndex; tb.Text = n; tb.CaretIndex = Math.Min(caret, n.Length); }
                 };
             tb.TextChanged += (_, _) => { MarkProposed(tb); OnExchangeChanged(); ShowEsm(); };
-            tb.GotFocus += (_, _) => ShowEsm();
+            tb.GotFocus += (_, _) => { LeaveLine(); ShowEsm(); };
             if (f.Kind is "locator" or "locator4") tb.TextChanged += (_, _) => _check.UpdateLocator(tb.Text ?? "");
             _exch.Add(tb);
             var lab = f.Label.Length > 0 ? f.Label : f.Id;
@@ -1694,6 +1694,7 @@ public sealed partial class MainWindow : Window
         if (raw != raw.ToUpperInvariant()) return;
         _lineSeen = raw; ShowLine();
         var call = CallText.Trim().ToUpperInvariant();
+        if (_taken != null && call.Length > 0 && !EntryLine.SameStation(_taken.Call, call)) _taken = null;   // un'altra stazione; svuotato per riscriverlo è ancora lei
         _place.Typed(call, _freqKHz, CurrentBand, _mode, _run, DateTime.UtcNow);
         ShowDecodedHint(); CallTyped(call);
         if (_session == null) return;
@@ -1715,7 +1716,8 @@ public sealed partial class MainWindow : Window
         ShowEvaluation(ev);
         _lastEv = ev;
         // rotazione automatica (Impostazioni › Rotori d'antenna): dopo 1,2 s senza scrivere, verso il locatore noto
-        if (ev.Azimuth is int azNow && Services?.AutoRotateWanted(azNow) == true)
+        if (_taken != null) _autoRotTimer?.Stop();   // ripresa dai «Da finire»: l'antenna si gira solo dal tasto destro
+        else if (ev.Azimuth is int azNow && Services?.AutoRotateWanted(azNow) == true)
         {
             _autoRotTimer?.Stop();
             _autoRotTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1.2) };
@@ -1897,9 +1899,10 @@ public sealed partial class MainWindow : Window
     /// <param name="ready">QSO com'era quando è partito il messaggio finale; null = quello nei campi adesso.</param>
     /// <param name="keep">Nella riga c'è già un'altra stazione: resta com'è.</param>
     /// <param name="waiting">Falso: il primo in attesa resta in coda, nel campo va quello che si è già scritto.</param>
-    void LogNow(Qso? ready = null, bool keep = false, bool waiting = true)
+    void LogNow(Qso? ready = null, bool keep = false, bool waiting = true, UnfinishedQso? taken = null)
     {
         if (ready == null && !LineReady()) return;
+        if (ready == null) taken = _taken;
         if (_session == null || ready == null && CallText.Trim().Length < 3 || Refused()) return;
         var q = _session.Add(ready ?? Candidate());
         _lastLogged = (_session, q.Id);
@@ -1908,7 +1911,7 @@ public sealed partial class MainWindow : Window
         if (_session.Log.Count % 10 == 0) BackupLog();
         if (!keep) Wipe(); else ClearSerialReservation();
         // in RUN tocca al prossimo dei nominativi in attesa: va nel campo, non si trasmette niente
-        Stack.Remove(q.Call); TodoDone(q.Call, q.Band);
+        Stack.Remove(q.Call); TodoDone(q, taken);
         if (waiting && !keep && _run && Stack.Next(SkipQueued) is { } next) PutText(next);
         ShowStack();
     }
@@ -2015,7 +2018,7 @@ public sealed partial class MainWindow : Window
         _call.Text = "";
         foreach (var t in _exch) t.Text = "";
         _sentRstBox.Text = SentRstDefault;
-        _autoZone.Clear(); _exchFor.Clear(); _esmCall = ""; _lineCall = _lineSeen = "";
+        _autoZone.Clear(); _exchFor.Clear(); _esmCall = ""; _lineCall = _lineSeen = ""; _taken = null;
         _resNr = 0;   // il numero prenotato è nel log, o resta un buco se il QSO è saltato
         PrefillRst();
         _map.SetCurrent(0, 0);

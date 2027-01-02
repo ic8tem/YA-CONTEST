@@ -195,7 +195,7 @@ public sealed partial class MainWindow
         if (_session.Undo())
         {
             // alle altre postazioni e ai programmi collegati va come una cancellazione o una modifica qualsiasi (i QTC vanno da soli)
-            if (_session.Undone is { } u) { if (u.Removed) Services?.OnQsoDeleted(u.Q); else Services?.OnQsoUpdated(u.Q); }
+            if (_session.Undone is { } u) { if (u.Removed) { Services?.OnQsoDeleted(u.Q); TodoBack(u.Q.Id); } else Services?.OnQsoUpdated(u.Q); }
             foreach (var q in _session.UndoneMany) Services?.OnQsoDeleted(q);
             Toast("Annullato: " + _session.LastUndo);
         }

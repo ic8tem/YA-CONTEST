@@ -34,6 +34,8 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool GuideOn { get; set; } = true;
     public SetupGuideProgress Guide { get; set; } = new();
     public string EnterMode { get; set; } = "esm";   // esm | ct
+    /// <summary>Spazio salta i rapporti già scritti (Tab passa sempre per tutti i campi).</summary>
+    public bool SpaceSkipsRst { get; set; }
     /// <summary>Run/S&amp;P automatico in HF: F1 mette in RUN, girare il VFO via dal CQ mette in S&amp;P.</summary>
     public bool AutoRunSp { get; set; } = true;
     /// <summary>S&amp;P in HF: girando il VFO via da una stazione non ancora chiamata il campo si svuota (resta un segno nella band map).</summary>
@@ -326,6 +328,8 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public List<YaContest.Radio.Rotators.RotorConfig>? Rotors { get; set; }
     /// <summary>Riga dei rotori nella finestra principale (solo se ce n'è almeno uno).</summary>
     public bool RotorPanelOn { get; set; } = true;
+    /// <summary>Settori vietati in rosso sulle rose e sulla mappa.</summary>
+    public bool RotorShowSectors { get; set; } = true;
     /// <summary>STOP se il rotore è comandato e la posizione non cambia per questi secondi (0 = mai).</summary>
     public int RotorStallSec { get; set; } = 10;
     /// <summary>STOP dopo questi secondi di giro (0 = mai).</summary>

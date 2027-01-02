@@ -1656,6 +1656,7 @@ public sealed partial class MainWindow : Window
         if (ev.CqZone > 0) parts.Add($"zona CQ {ev.CqZone}");
         if (ev.DistanceKm is int km) parts.Add($"{km:N0} km");
         if (ev.Azimuth is int az) parts.Add($"{az}°");
+        else if (NoDirection(ev)) parts.Add(NoDirectionText);
         _info1.Text = _info1Base = string.Join(" · ", parts);
         ShowEvaluation(ev);
         _lastEv = ev;
@@ -1760,9 +1761,14 @@ public sealed partial class MainWindow : Window
         ShowEvaluation(ev);
         _lastEv = ev;
         SetBandStatus(ev);
-        if (ev.DistanceKm is int km) _info1.Text = _info1Base = $"{ev.Country} · {km:N0} km · {ev.Azimuth}° · {ev.Points} punti";
+        if (ev is { DistanceKm: int km, Azimuth: int az }) _info1.Text = _info1Base = $"{ev.Country} · {km:N0} km · {az}° · {ev.Points} punti";
+        else if (NoDirection(ev)) _info1.Text = _info1Base = $"{ev.Country} · {NoDirectionText} · {ev.Points} punti";
         UpdateIotaInfo((_call.Text ?? "").Trim().ToUpperInvariant());
     }
+
+    /// <summary>Da 50 MHz in su senza locatore la direzione non si sa: si dice, invece di puntare al centro del paese.</summary>
+    bool NoDirection(Evaluation ev) => ev.Azimuth == null && ev.Country.Length > 0 && Band.FromName(CurrentBand) is { LowKHz: >= 50000 } && _s.Station.Locator.Length >= 4;
+    const string NoDirectionText = "direzione sconosciuta: serve il locatore";
 
     Evaluation? _lastEv;
     public Evaluation? LastEvaluation => _lastEv;
@@ -2079,16 +2085,15 @@ public sealed partial class MainWindow : Window
         // ESC ferma la trasmissione ovunque sia il fuoco (log, spot, testo ricevuto…)
         if (e.Key == Key.Escape && e.KeyModifiers == KeyModifiers.None) { _pauseGuard.Stay(); StopCqLoop(); Services?.AbortTx(); e.Handled = true; if (FocusManager?.GetFocusedElement() is not TextBox) _call.Focus(); return; }
         if (GlobalKey(e)) { e.Handled = true; return; }
-        if (FocusManager?.GetFocusedElement() is not TextBox tb || (tb != _call && !_exch.Contains(tb))) return;
+        if (FocusManager?.GetFocusedElement() is not TextBox tb || (tb != _call && tb != _sentRstBox && !_exch.Contains(tb))) return;
         if (e.Key is Key.Enter or Key.Space or Key.Tab) ConfirmProposed(tb);
         switch (e.Key)
         {
             case Key.Enter: OnEnter(e.KeyModifiers.HasFlag(KeyModifiers.Control)); e.Handled = true; break;
             case Key.Space:
-                if (tb == _call || _exch.Contains(tb)) { FocusNext(tb); e.Handled = true; }
-                break;
+                FocusNext(tb, every: !_s.SpaceSkipsRst); e.Handled = true; break;
             case Key.Tab:
-                FocusNext(tb, e.KeyModifiers.HasFlag(KeyModifiers.Shift)); e.Handled = true; break;
+                FocusNext(tb, e.KeyModifiers.HasFlag(KeyModifiers.Shift), every: true); e.Handled = true; break;
             case Key.Insert:
                 if (PauseHold()) { e.Handled = true; break; }
                 if (MacroGroup() != "SSB") SendMacro("! {EXCH}"); else if (Repeated() != null) SendKey(2); else NoteTx(Services?.PlayVoice(new[] { Vk(5), Vk(2) }, Expand("!")));
@@ -2109,20 +2114,20 @@ public sealed partial class MainWindow : Window
         if (tb == _call && e.Key == Key.Enter) return;
     }
 
-    void FocusNext(TextBox from, bool back = false)
+    /// <summary>Campo seguente (o precedente) nella riga del QSO.</summary>
+    /// <param name="every">Tab e Spazio: si passa per tutti i campi; altrimenti (Invio, ESM) si saltano i rapporti già scritti.</param>
+    void FocusNext(TextBox from, bool back = false, bool every = false)
     {
         // in fonia il numero lo dice l'operatore: si prenota quando passa allo scambio, così quello che legge è il suo
         if (from == _call && !back && _mode is Mode.SSB or Mode.FM or Mode.AM && (_call.Text ?? "").Trim().Length >= 3) WithSerial(() => { });
-        var all = new List<TextBox> { _call }; all.AddRange(_exch);
-        // in avanti si saltano i campi RST già compilati
-        int i = all.IndexOf(from);
-        for (int k = 1; k <= all.Count; k++)
-        {
-            var j = (i + (back ? -k : k) + all.Count) % all.Count;
-            var f = _session?.Engine.FieldsFor(_call.Text ?? "");
-            if (!back && j > 0 && f != null && j - 1 < f.Count && f[j - 1].Kind == "rst" && !string.IsNullOrEmpty(all[j].Text)) continue;
-            all[j].Focus(); all[j].SelectAll(); return;
-        }
+        var f = _session?.Engine.FieldsFor(_call.Text ?? "");
+        bool Rst(int i) => f != null && i < f.Count && f[i].Kind == "rst";
+        int at = from == _call ? EntryFocus.Call : from == _sentRstBox ? EntryFocus.SentRst : EntryFocus.FirstRcvd + _exch.IndexOf(from);
+        int to = EntryFocus.Next(at, _exch.Select((t, i) => Rst(i) && !string.IsNullOrEmpty(t.Text)).ToList(), back, every);
+        var box = to == EntryFocus.Call ? _call : to == EntryFocus.SentRst ? _sentRstBox : _exch[to - EntryFocus.FirstRcvd];
+        box.Focus();
+        var (start, end) = EntryFocus.Selection(to == EntryFocus.SentRst || to >= EntryFocus.FirstRcvd && Rst(to - EntryFocus.FirstRcvd), box.Text);
+        box.CaretIndex = end; box.SelectionStart = start; box.SelectionEnd = end;
     }
 
     /// <summary>Comandi da scrivere nel campo nominativo e confermare con Invio, come in QARTest.</summary>
@@ -2230,8 +2235,12 @@ public sealed partial class MainWindow : Window
 
     void StopCqLoop() { _cqLoop = false; _rptTimer?.Stop(); }
 
+    /// <summary>CQ automatico acceso e in corso (anche nella pausa).</summary>
+    public bool CqLoopOn => _rpt && _cqLoop;
+
     void OnTxFinished()
     {
+        Services?.NoteMacroEnd();
         if (Cq.Active != null) DispatcherTimer.RunOnce(RefreshRadio, TimeSpan.FromSeconds(1));   // VFO girato durante il messaggio
         if (!_rpt || !_cqLoop) return;
         _rptTimer?.Stop();
@@ -2241,7 +2250,11 @@ public sealed partial class MainWindow : Window
             _rptTimer?.Stop();
             if (CqMoved()) RefreshRadio();   // spostata durante il CQ: lo ferma e lo dice
             // si ripete solo se si è ancora in RUN, col campo nominativo vuoto e senza un'altra macro nel frattempo
-            if (_rpt && _cqLoop && _run && string.IsNullOrWhiteSpace(_call.Text)) SendFKey(1, fromLoop: true);
+            if (_rpt && _cqLoop && _run && string.IsNullOrWhiteSpace(_call.Text))
+            {
+                if (Services?.CqWaitsRotor != true) { SendFKey(1, fromLoop: true); return; }
+                _txLine.Text = "CQ: aspetto che l'antenna arrivi"; _rptTimer!.Interval = TimeSpan.FromMilliseconds(250); _rptTimer.Start();
+            }
             else StopCqLoop();
         };
         _rptTimer.Start();
@@ -2263,7 +2276,9 @@ public sealed partial class MainWindow : Window
 
     TxAttempt? SendFKey(int k, bool fromLoop)
     {
-        if (!fromLoop && k == 1 && MacroSeries.F1CallsCq(_run, SpText(1))) NoteCq();
+        bool isCq = k == 1 && (fromLoop || MacroSeries.F1CallsCq(_run, SpText(1)));
+        if (!fromLoop && isCq) NoteCq();
+        Services?.NoteMacro(isCq);
         if (!fromLoop) { if (k == 1 && _rpt && _run) { _cqLoop = true; _cqKHz = TxKHz; } else StopCqLoop(); }
         var text = Macro(k);
         LastFKeyCaption = "F" + k;

@@ -61,7 +61,7 @@ public static class VhfToolsSettings
             Spacing = 6,
             Children =
             {
-                H("Strumenti VHF: nel fascio"), new TextBlock { Text = "Larghezza del fascio a −3 dB (gradi)" }, beams, L("Distanza massima (km)", maxKm), useDb,
+                H("Strumenti VHF: nel fascio"), new TextBlock { Text = "Larghezza del fascio a −3 dB (gradi). Finché il modulo è aperto vale anche per l'avviso «fuori dal fascio» e per la rotazione automatica di YA-CONTEST.", TextWrapping = TextWrapping.Wrap }, beams, L("Distanza massima (km)", maxKm), useDb,
                 H("Strumenti VHF: previsione tropo"), dl, regs, L("Indice", src), ltRow,
                 N("Le mappe sono di William Hepburn (dxinfocentre.com) e di F5LEN (tropo.f5len.org); il motore che le legge è quello di LIVETROPOVHF di IC8TEM. Se indichi la cartella di un LIVETROPOVHF installato e lì ci sono mappe recenti, il modulo usa quelle senza scaricare niente."),
                 N("«propria (GFS)» è la previsione propria di LIVETROPOVHF, calcolata qui dai profili del modello GFS: scelta questa, il modulo scarica da NOMADS (NOAA) circa 1000 km intorno al tuo quadratone, a ogni corsa nuova (4 al giorno, circa un minuto e mezzo)."),

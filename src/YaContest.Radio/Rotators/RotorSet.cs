@@ -30,10 +30,35 @@ public sealed class RotorConfig
     public int MaxAz { get; set; } = 360;
     /// <summary>Rotore «nord passante»: il fine corsa è a Sud.</summary>
     public bool NorthPassing { get; set; }
+    /// <summary>Gradi oltre il giro completo per un «nord passante» (l'overlap sta a Sud); per gli altri vale <see cref="MaxAz"/>.</summary>
+    public int NorthOverlap { get; set; }
     /// <summary>Bande servite (nomi di Band); vuoto = tutte.</summary>
     public List<string> Bands { get; set; } = new();
-    /// <summary>Settori vietati, in senso orario: «300-20; 90-110».</summary>
+    /// <summary>Settori vietati, in senso orario: «300-20; 90-110». Solo gradi: li leggono così anche le versioni precedenti.</summary>
     public string Sectors { get; set; } = "";
+    /// <summary>Gli stessi settori, uno per riga e col nome («120-150 tetto del vicino»); non vale se i gradi sono altri.</summary>
+    public string SectorNames { get; set; } = "";
+    /// <summary>Settori vietati da usare.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public IReadOnlyList<RotorSector> SectorList
+    {
+        get
+        {
+            if (_sectorKey == (Sectors, SectorNames) && _sectors != null) return _sectors;
+            var l = RotorSectors.Parse(Sectors, out _); var named = RotorSectors.Parse(SectorNames, out _);
+            _sectors = RotorSectors.Plain(named) == RotorSectors.Plain(l) ? named : l; _sectorKey = (Sectors, SectorNames);
+            return _sectors;
+        }
+    }
+    IReadOnlyList<RotorSector>? _sectors; (string, string) _sectorKey;
+    /// <summary>Settori come si scrivono nella finestra; falso se qualche riga non si legge (allora non cambia niente).</summary>
+    public bool SetSectors(string? text)
+    {
+        var l = RotorSectors.Parse(text, out bool ok);
+        if (!ok) return false;
+        Sectors = RotorSectors.Plain(l); SectorNames = l.Any(x => x.Name.Length > 0) ? RotorSectors.Lines(l) : "";
+        return true;
+    }
     public int BeamWidth { get; set; } = 30;
     public bool Bidirectional { get; set; }
     /// <summary>Rotore anche in elevazione (serve per inseguire la Luna).</summary>
@@ -52,6 +77,8 @@ public sealed class RotorConfig
     public bool KnowsPath => Type is "gs232" or "spid" or "easycomm" or "hamlib" or "prosistel" or "dcu1";
     /// <summary>Il controllore accetta comandi oltre 360°.</summary>
     public bool TakesOverlap => Type is "gs232" or "spid" or "easycomm" or "hamlib";
+    /// <summary>Anche oltre 540°, per l'overlap a Sud di un «nord passante» (il GS-232 si ferma a 450).</summary>
+    public bool TakesNorthOverlap => Type is "spid" or "easycomm" or "hamlib";
 
     /// <summary>Lista dal rotore unico delle versioni fino alla 0.9.1.</summary>
     public static List<RotorConfig> FromSingle(string type, int hamlibModel, string port, string host, int maxAz)
@@ -67,19 +94,7 @@ public sealed class RotorConfig
     /// <summary>Settori vietati scritti dall'utente; <paramref name="ok"/> falso se qualche pezzo non si legge.</summary>
     public static List<(double From, double Width)> ParseSectors(string? text, out bool ok)
     {
-        ok = true;
-        var l = new List<(double, double)>();
-        foreach (var part in (text ?? "").Split(new[] { ';', ',' }, StringSplitOptions.RemoveEmptyEntries))
-        {
-            var p = part.Trim();
-            if (p.Length == 0) continue;
-            var ab = p.Split('-', '–');
-            if (ab.Length != 2 || !double.TryParse(ab[0].Trim(' ', '°'), NumberStyles.None, CultureInfo.InvariantCulture, out var a)
-                || !double.TryParse(ab[1].Trim(' ', '°'), NumberStyles.None, CultureInfo.InvariantCulture, out var b) || a > 360 || b > 360) { ok = false; continue; }
-            double w = Bearing.Norm360(b - a);
-            if (w > 0) l.Add((Bearing.Norm360(a), w)); else ok = false;
-        }
-        return l;
+        return RotorSectors.Parse(text, out ok).Select(s => (s.From, s.Width)).ToList();
     }
 }
 
@@ -91,33 +106,31 @@ public static class RotorPlanner
     /// <summary>
     /// Comando per portare l'antenna a <paramref name="antennaAz"/> partendo dalla lettura <paramref name="reading"/> (null se
     /// sconosciuta): la strada più breve dentro la corsa, che non finisce in un settore vietato e, se la strada è nota, non lo
-    /// attraversa. Da dentro un settore vietato si può sempre uscire. null = rifiutato, con il motivo.
+    /// attraversa. Da dentro un settore vietato si può sempre uscire. null = rifiutato, con il motivo (e in <paramref name="hit"/> i settori).
     /// </summary>
-    public static double? Plan(RotorConfig c, double antennaAz, double? reading, out RotorRefusal why, double? el = null)
+    public static double? Plan(RotorConfig c, double antennaAz, double? reading, out RotorRefusal why, double? el = null, List<RotorSector>? hit = null)
     {
         // antenna alzata: il lobo di dietro guarda sotto terra, le due direzioni non sono più la stessa cosa
         bool both = c.Bidirectional && !(c.Elevation && el is > 5);
         why = RotorRefusal.None;
-        var sectors = RotorConfig.ParseSectors(c.Sectors, out _);
+        var sectors = c.SectorList;
         double wanted = Bearing.Norm360(antennaAz - c.AzOffset);
         if (!c.KnowsPath)
         {
             // il giro lo decide un altro programma: si controlla solo dove si va
             var ends = both ? new[] { wanted, Bearing.Norm360(wanted + 180) } : new[] { wanted };
             foreach (var e in ends.OrderBy(e => reading is double r ? Math.Abs(AngDiff(e, r)) : 0))
-                if (!sectors.Any(s => Inside(e + c.AzOffset, s))) return e;
+                if (!Hit(sectors.Where(s => s.Contains(e + c.AzOffset)))) return e;
             why = RotorRefusal.ForbiddenSector;
             return null;
         }
-        // corsa in gradi continui: di serie 0–360 (o fino a 450), col fine corsa a Sud 180–540
-        double min = c.NorthPassing ? 180 : Math.Clamp(c.MinAz, 0, 359);
-        double max = c.NorthPassing ? 540 : Math.Clamp(c.MaxAz, 1, c.TakesOverlap ? 450 : 360);
+        var (min, max) = Travel(c);
         double full = c.NorthPassing ? 540 : 360;   // il giro completo esatto coincide con l'inizio: 0, non 360
-        double? from = reading is double p && !double.IsNaN(p) ? c.NorthPassing ? 180 + Bearing.Norm360(p - 180) : p : null;
+        double? from = reading is double p && !double.IsNaN(p) ? Continuous(c, p) : null;
         double? best = null; bool any = false;
         for (double t = wanted; t <= max + 1e-9; t += both ? 180 : 360) Try(t);
         if (both && wanted >= 180) Try(wanted - 180);
-        if (best is double b) return c.NorthPassing ? Bearing.Norm360(b) : b;
+        if (best is double b) return Command(c, b);
         why = any ? RotorRefusal.ForbiddenSector : RotorRefusal.OutOfTravel;
         return null;
 
@@ -125,11 +138,28 @@ public static class RotorPlanner
         {
             if (t < min - 1e-9 || t > max + 1e-9 || (max <= full && t >= full - 1e-9)) return;
             any = true;
-            if (sectors.Any(s => Inside(t + c.AzOffset, s))) return;
-            if (from is double f && sectors.Any(s => !Inside(f + c.AzOffset, s) && Crosses(f + c.AzOffset, t + c.AzOffset, s))) return;
+            if (Hit(sectors.Where(s => s.Contains(t + c.AzOffset)))) return;
+            if (from is double f && Hit(sectors.Where(s => !s.Contains(f + c.AzOffset) && Crosses(f + c.AzOffset, t + c.AzOffset, s)))) return;
             if (best is not double cur || (from is double g ? Math.Abs(t - g) < Math.Abs(cur - g) - 1e-9 : t < cur)) best = t;
         }
+
+        bool Hit(IEnumerable<RotorSector> l)
+        {
+            bool found = false;
+            foreach (var s in l) { found = true; if (hit?.Contains(s) == false) hit.Add(s); }
+            return found;
+        }
     }
+
+    /// <summary>Corsa in gradi continui: di serie 0–360 (o fino a 450); col fine corsa a Sud 180–540, più l'overlap.</summary>
+    static (double Min, double Max) Travel(RotorConfig c) => c.NorthPassing ? (180, 540 + NorthOverlap(c)) : (Math.Clamp(c.MinAz, 0, 359), Math.Clamp(c.MaxAz, 1, c.TakesOverlap ? 450 : 360));
+    static int NorthOverlap(RotorConfig c) => c.NorthPassing && c.TakesNorthOverlap ? Math.Clamp(c.NorthOverlap, 0, 90) : 0;
+
+    /// <summary>Gradi da mandare al controllore: un «nord passante» riceve 0–360, e i gradi continui solo nell'overlap.</summary>
+    public static double Command(RotorConfig c, double t) => !c.KnowsPath || c.NorthPassing && !(NorthOverlap(c) > 0 && t >= 540) ? Bearing.Norm360(t) : t;
+
+    /// <summary>La lettura è nell'overlap, oltre il giro completo.</summary>
+    public static bool InOverlap(RotorConfig c, double reading) => c.KnowsPath && c.NorthPassing ? NorthOverlap(c) > 0 && reading > 540 : reading > 360;
 
     /// <summary>
     /// Giro libero: fin dove si può andare in quel verso (+1 orario, −1 antiorario) dalla lettura <paramref name="reading"/>,
@@ -138,12 +168,12 @@ public static class RotorPlanner
     /// </summary>
     public static double? FreeEnd(RotorConfig c, double reading, int dir)
     {
-        double min = c.NorthPassing ? 180 : Math.Clamp(c.MinAz, 0, 359), max = c.NorthPassing ? 540 : Math.Clamp(c.MaxAz, 1, c.TakesOverlap ? 450 : 360);
-        double from = c.NorthPassing ? 180 + Bearing.Norm360(reading - 180) : reading;
+        var (min, max) = Travel(c);
+        double from = Continuous(c, reading);
         // il giro completo esatto per il controllore è di nuovo l'inizio: ci si ferma un grado prima
         double end = dir > 0 ? (Math.Abs(max - min - 360) < 1e-9 || max is 360 or 540 ? max - 1 : max) : min;
         if (!c.KnowsPath) { from = Bearing.Norm360(reading); end = from + dir * 90; }
-        foreach (var s in RotorConfig.ParseSectors(c.Sectors, out _))
+        foreach (var s in c.SectorList)
         {
             // da dentro si può sempre uscire: la copia del settore che contiene l'antenna resta dietro, le altre fermano
             for (double f = s.From - c.AzOffset - 720; f <= 1080; f += 360)
@@ -154,11 +184,9 @@ public static class RotorPlanner
     }
 
     /// <summary>La lettura in gradi continui della corsa.</summary>
-    public static double Continuous(RotorConfig c, double reading) => c.KnowsPath && c.NorthPassing ? 180 + Bearing.Norm360(reading - 180) : reading;
+    public static double Continuous(RotorConfig c, double reading) => c.KnowsPath && c.NorthPassing && !(NorthOverlap(c) > 0 && reading >= 540) ? 180 + Bearing.Norm360(reading - 180) : reading;
 
-    static bool Inside(double az, (double From, double Width) s) { double d = Bearing.Norm360(az - s.From); return d > 1e-9 && d < s.Width - 1e-9; }
-
-    static bool Crosses(double a, double b, (double From, double Width) s)
+    static bool Crosses(double a, double b, RotorSector s)
     {
         double lo = Math.Min(a, b), hi = Math.Max(a, b);
         for (double f = s.From - 720; f < hi; f += 360) if (f + s.Width > lo + 1e-9 && f < hi - 1e-9) return true;
@@ -197,7 +225,7 @@ public sealed class RotorUnit : IDisposable
     /// <summary>Errore dell'ultimo comando; vuoto se è andato.</summary>
     public string CommandError { get; private set; } = "";
     /// <summary>La lettura è oltre il giro completo.</summary>
-    public bool InOverlap => Rotator.AzimuthDeg is > 360;
+    public bool InOverlap => Rotator.AzimuthDeg is double a && RotorPlanner.InOverlap(Config, a);
 
     public bool ServesBand(string band) => Config.Bands.Count == 0 || Config.Bands.Contains(band, StringComparer.OrdinalIgnoreCase);
 
@@ -227,15 +255,13 @@ public sealed class RotorUnit : IDisposable
         RampStart(now ?? DateTime.UtcNow, dir);
         lock (_lock)
         {
-            _coast = Moving ? 4 : 0; _free = dir; _way = Config.KnowsPath ? 0 : dir; _mark = p; _freeEnd = end; _nudge = null; _command = Bearing360(end);
+            _coast = Moving ? 4 : 0; _free = dir; _way = Config.KnowsPath ? 0 : dir; _mark = p; _freeEnd = end; _nudge = null; _command = RotorPlanner.Command(Config, end);
             _started = _moved = now ?? DateTime.UtcNow; _lastPos = p;
             Target = Bearing.Norm360(end + Config.AzOffset); Moving = true; Alarm = RotorAlarm.None; CommandError = ""; _repeats = 0;
         }
         Send(_command);
         return true;
     }
-
-    double Bearing360(double end) => Config.KnowsPath && !Config.NorthPassing ? end : Bearing.Norm360(end);
 
     (double Az, DateTime At)? _nudge;   // ultimo passo: i clic in fila si sommano
 
@@ -262,6 +288,14 @@ public sealed class RotorUnit : IDisposable
         if (no == RotorRefusal.None)
             lock (_lock) { _nudge = (to, t); if (!Config.KnowsPath) { _coast = was ? 4 : 0; _way = Math.Sign(RotorPlanner.AngDiff(_command, p)); _mark = p; } }
         return no;
+    }
+
+    /// <summary>Prova: 10° in senso orario, o antiorario se di là non si può. Dice il verso preso (0 = rifiutata da tutte e due le parti).</summary>
+    public (int Dir, RotorRefusal Why) TestTurn(DateTime? now = null)
+    {
+        _nudge = null;   // si parte da dov'è l'antenna, non dalla meta di un passo precedente
+        if (Nudge(10, now) is var why && why == RotorRefusal.None) return (1, why);
+        return Nudge(-10, now) == RotorRefusal.None ? (-1, RotorRefusal.None) : (0, why);
     }
 
     // ---- rampa di velocità (RotorRamp)
@@ -343,7 +377,7 @@ public sealed class RotorUnit : IDisposable
             if (_free != 0 && !Config.KnowsPath && Math.Abs(RotorPlanner.AngDiff(p, _command)) <= 45
                 && RotorPlanner.FreeEnd(Config, p, _free) is double go && Math.Abs(RotorPlanner.AngDiff(go, _command)) > 10)
             {   // la strada la decide un altro programma: si sposta la meta più avanti, sempre a meno di mezzo giro
-                _freeEnd = go; _command = Bearing360(go); Target = Bearing.Norm360(go + Config.AzOffset); again = _command;
+                _freeEnd = go; _command = RotorPlanner.Command(Config, go); Target = Bearing.Norm360(go + Config.AzOffset); again = _command;
             }
             // nel giro libero la meta può essere a quasi un giro da qui: si confrontano i gradi della corsa, non la direzione
             else if (_free != 0 && Config.KnowsPath ? Math.Abs(RotorPlanner.Continuous(Config, p) - _freeEnd) <= 5 : Math.Abs(RotorPlanner.AngDiff(p, _command)) <= 5)
@@ -396,17 +430,28 @@ public sealed class RotorSet : IDisposable
     public RotorUnit Add(RotorConfig c, IRotator r) { var u = new RotorUnit(c, r); _units.Add(u); return u; }
 
     /// <summary>
-    /// Rotori da muovere: quello scelto, altrimenti quelli della banda; se nessuno è associato alla banda, tutti.
+    /// Rotori da muovere: quello scelto, altrimenti quelli della banda. Vuoto se nessuno la serve: allora non si muove niente.
     /// </summary>
     public IReadOnlyList<RotorUnit> For(string band)
     {
         if (Selected is { } s && _units.Contains(s)) return new[] { s };
-        var l = _units.Where(u => u.ServesBand(band)).ToList();
-        return l.Count > 0 ? l : _units;
+        return _units.Where(u => u.ServesBand(band)).ToList();
+    }
+
+    string? _band;
+    /// <summary>Banda in uso: se è cambiata il comando passa ai rotori di quella banda. Nessuna antenna si muove né si ferma.</summary>
+    public void SetBand(string band)
+    {
+        if (_band != null && !_band.Equals(band, StringComparison.OrdinalIgnoreCase)) Selected = null;
+        _band = band;
     }
 
     /// <summary>Rotore di riferimento della banda (mappa, modulo VHF, RadioInfo): prima quelli legati proprio a lei.</summary>
     public RotorUnit? Primary(string band) => For(band).OrderBy(u => u.Config.Bands.Count == 0 ? 1 : 0).FirstOrDefault();
+
+    /// <summary>Perché <paramref name="u"/> ha rifiutato (con «Tutti» la sua direzione ha in più lo scostamento).</summary>
+    public string WhyNot(RotorUnit u, string band, double az, RotorRefusal why) =>
+        RotorSectors.WhyNot(u.Config, az + (For(band).Count > 1 ? u.Config.Offset : 0), u.Rotator.AzimuthDeg ?? u.Rotator.TargetDeg, why, u.Config.Elevation ? u.Rotator.ElevationDeg : null);
 
     /// <summary>Gira i rotori della banda; se sono più d'uno ognuno aggiunge il suo scostamento. Restituisce i rifiuti.</summary>
     public IReadOnlyList<(RotorUnit Unit, RotorRefusal Why)> Turn(string band, double az)

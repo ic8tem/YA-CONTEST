@@ -101,7 +101,7 @@ public sealed class BandMapView : Control
             double need = (mode is Mode.SSB or Mode.AM or Mode.FM ? S.BandmapGapWideHz : S.BandmapGapNarrowHz) / 1000.0;
             var gapBrush = ParseColor(S.BandmapGapColor, new SolidColorBrush(Color.FromArgb(0x33, 0x38, 0xB0, 0x00)));
             // tutti gli spot occupano la frequenza, anche i doppi, quelli grigi delle stazioni non collegabili e quelli nascosti dai filtri
-            foreach (var (from, to) in YaContest.Core.Contest.BandGaps.Free(OccupiedKHz ?? Items.Select(i => i.FreqKHz).ToList(), b.LowKHz, b.HighKHz, need))
+            foreach (var (from, to) in YaContest.Core.Contest.BandGaps.FreeForCq(OccupiedKHz ?? Items.Select(i => i.FreqKHz).ToList(), b.Name, b.LowKHz, b.HighKHz, need, mode is Mode.SSB or Mode.AM or Mode.FM))
                 if (to > fLo && from < fHi) DrawSpan(ctx, gapBrush, Math.Max(from, fLo), Math.Min(to, fHi), top, w);
         }
 

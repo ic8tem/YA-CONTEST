@@ -1,25 +1,16 @@
-# Ramo di sola diagnosi: com'è fatto un .dmg di Apple da un'immagine ISO. Non prepara e non pubblica niente.
+# Ramo di sola diagnosi: quale variante del .dmg si apre su un Mac. Non prepara e non pubblica niente.
 name: diagnosi-mac
 on: { push: { branches: ["prova/**"] } }
-permissions: { contents: read }
+permissions: { contents: read, actions: read }
 jobs:
-  formato:
-    runs-on: macos-latest
-    timeout-minutes: 10
+  varianti:
+    strategy: { fail-fast: false, matrix: { os: [macos-latest, macos-15, macos-15-intel] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    env: { SISTEMA: "${{ matrix.os }}" }
     steps:
-      - run: |
-          set +e
-          mkdir c; echo prova > c/uno.txt
-          hdiutil makehybrid -iso -joliet -o x.iso c; hdiutil convert x.iso -format UDZO -o a.dmg
-          cat > d.py <<'P'
-          import plistlib,struct,re
-          b=open('a.dmg','rb').read(); k=b[-512:]; o,l=struct.unpack('>QQ',k[216:232])
-          def n(t,m): print('::notice title='+t+'::'+m.replace('%','%25').replace('\n','%0A'))
-          z=lambda h: re.sub(r'(00){8,}',lambda m:'<%d zeri>'%(len(m[0])//2),h)
-          n('koly',f'file {len(b)} '+z(k.hex()))
-          x=b[o:o+l]; r=plistlib.loads(x)
-          n('chiavi',str({a:list(c) if isinstance(c,dict) else type(c).__name__ for a,c in r.items()})+' '+x[:260].decode())
-          for a,v in r['resource-fork'].items():
-              for e in v: n(a,str({p:(z(q.hex())[:1800]+' lung %d'%len(q) if isinstance(q,bytes) else q) for p,q in e.items()}))
-          P
-          python3 d.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with: { name: YA-CONTEST-pacchetti-mac, path: nuovo, run-id: 53318637600, github-token: "${{ github.token }}" }
+      - run: python3 varianti.py packaging/macos/mac.py nuovo/*-mac-apple-silicon.dmg

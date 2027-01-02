@@ -34,11 +34,10 @@ public sealed record CodeQuestion(string Call, AskRule Rule, string? Answer)
     /// <summary>Motivo fra i QSO da rivedere.</summary>
     public string Review => Text + " Finché non si sceglie non dà il moltiplicatore";
 
-    /// <summary>Il tasto di una risposta: l'iniziale del nome (L, T).</summary>
-    public static char Key(CodeChoice c) => char.ToUpperInvariant(c.Name[0]);
-
-    /// <summary>La risposta di un tasto («L»); null per tutti gli altri, Invio compreso.</summary>
-    public CodeChoice? ByKey(string key) => key.Length == 1 ? Choices.FirstOrDefault(c => Key(c) == char.ToUpperInvariant(key[0])) : null;
+    /// <summary>Alt+1, Alt+2: la risposta in quel posto. I tasti senza il solo Alt non scelgono mai: sono del nominativo che si sta scrivendo.</summary>
+    /// <param name="key">Nome del tasto («D1»); quelli del tastierino no, su Windows con Alt scrivono un carattere.</param>
+    /// <param name="alt">Alt premuto, e nessun altro modificatore.</param>
+    public CodeChoice? ByShortcut(string key, bool alt) => alt && key.Length == 2 && key[0] == 'D' && key[1] is >= '1' and <= '9' ? Choices.ElementAtOrDefault(key[1] - '1') : null;
 
     /// <summary>Dopo la scelta: «VO2AC: NL vale Labrador (LB)».</summary>
     public string Done(string code) => $"{Call}: {Rule.Value} vale {Choices.FirstOrDefault(c => c.Code == code)?.Name} ({code})";
@@ -61,5 +60,33 @@ public sealed record CodeQuestion(string Call, AskRule Rule, string? Answer)
             1 => $"⚠ {l[0]!.Text} Si sceglie con Ctrl+tasto destro sul QSO; fino ad allora niente moltiplicatore",
             _ => $"⚠ {l.Count} QSO con una sigla da chiarire ({l[0]!.Text}): sono fra i QSO da rivedere (File › Verifica del regolamento)",
         };
+    }
+}
+
+/// <summary>Le domande in attesa, una alla volta nell'ordine dei QSO. Cambiato log si ricomincia da capo.</summary>
+public sealed class CodeAsks
+{
+    readonly List<long> _ids = new();
+    object? _log;
+
+    public void Add(object log, long id)
+    {
+        if (!ReferenceEquals(log, _log)) { _ids.Clear(); _log = log; }
+        if (!_ids.Contains(id)) _ids.Add(id);
+    }
+
+    public void Done(long id) => _ids.Remove(id);
+
+    /// <summary>La prima ancora aperta. Salta i QSO cancellati, corretti, diventati doppi o già decisi da un'altra postazione; null = niente da chiedere.</summary>
+    public (long Id, CodeQuestion Ask)? Now(object? log, ScoringEngine? engine, IEnumerable<Qso>? qsos)
+    {
+        if (_ids.Count == 0) return null;
+        if (engine == null || qsos == null || !ReferenceEquals(log, _log)) { _ids.Clear(); return null; }
+        while (_ids.Count > 0)
+        {
+            if (qsos.FirstOrDefault(x => x.Id == _ids[0]) is { Counts: true } q && engine.QuestionFor(q) is { Open: true } ask) return (q.Id, ask);
+            _ids.RemoveAt(0);
+        }
+        return null;
     }
 }

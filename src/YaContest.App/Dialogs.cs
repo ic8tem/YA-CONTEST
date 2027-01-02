@@ -466,7 +466,7 @@ public sealed partial class RadioDialog : FormDialog
         _variant = Row("Con e senza /P", new CheckBox { IsChecked = s.CallVariantWarn, Content = "Avvisa se la stazione è già a log con o senza /P, /QRP, /M, /A" });
         _askMissing = Row("Manca un pezzo", new CheckBox { IsChecked = s.EsmAskMissing, Content = "Con ESM Invio chiede solo quello: LOC? o NR?" },
             "In RUN, nei contest col locatore. Spento, o se mancano tutt'e due: AGN. I testi si cambiano in Messaggi.");
-        _codeAsk = Row("NL dal Labrador", new CheckBox { IsChecked = s.CodeAsk, Content = "Chiede se vale Labrador o Terranova" },
+        _codeAsk = Row("NL dal Labrador", new CheckBox { IsChecked = s.CodeAsk, Content = "Chiede sotto i campi se vale Labrador (Alt+1) o Terranova (Alt+2)" },
             "Nei contest che li contano separati (CQ 160, ARRL DX, ARRL 10, ARRL RTTY, CQ WW RTTY). Spento: avvisa soltanto, e il QSO resta senza moltiplicatore finché non scegli con Ctrl+tasto destro sul QSO.");
         _workDupes = Row("Doppi in RUN", new CheckBox { IsChecked = s.WorkDupes, Content = "Lavora i doppi in RUN" },
             "Con ESM Invio fa il giro normale anche con un doppio: spesso chi richiama non ti ha nel suo log. Spento: Invio manda il tasto con «QSO B4» (di serie F7).");
@@ -1592,6 +1592,7 @@ public sealed class HelpDialog : Window
         ("", "da 50 MHz in su, se gli hai già risposto: fra i QSO «Da finire», col numero di nuovo libero; un clic rimette tutto"),
         ("Alt+D", "in gruppo (IAC), con «Copia dal log precedente» aperto: la prima stazione da rifare va nei campi"),
         ("Alt+V / Alt+Maiusc+V", "rapporto ricevuto / inviato: scrivi la seconda cifra (2 → 52); Invio o Spazio torna dov'eri"),
+        ("Alt+1 / Alt+2", "con la domanda «NL da VO2…» sotto i campi: Labrador / Terranova"),
         ("Ctrl+Maiusc+Z", "annulla l'ultima modifica al log"),
         ("", "TRASMISSIONE"),
         ("F1–F12", "macro (CW, RTTY) o messaggi vocali (SSB)"),

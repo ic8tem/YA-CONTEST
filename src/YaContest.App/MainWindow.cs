@@ -528,7 +528,7 @@ public sealed partial class MainWindow : Window
         row.Children.Add(_exchPanel);
         // pulsanti QTC (solo WAE): accanto ai campi, o sotto se la finestra è stretta
         var wrap = new WrapPanel(); row.Margin = new Thickness(0, 0, 14, 0); wrap.Children.Add(row); wrap.Children.Add(QtcButtons());
-        left.Children.Add(wrap); left.Children.Add(_lineInfo); left.Children.Add(RuleBar());
+        left.Children.Add(wrap); left.Children.Add(_lineInfo); left.Children.Add(RuleBar()); left.Children.Add(CodeBar());
         var info = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, Spacing = 2, Margin = new Thickness(2, 0, 0, 0) };
         info.Children.Add(_info1); info.Children.Add(_info2); info.Children.Add(_info3); info.Children.Add(_infoDec); info.Children.Add(_waitBar); info.Children.Add(_todoBar); info.Children.Add(_groupBar);
         _info2.TextWrapping = TextWrapping.Wrap; _info2.MaxLines = 2;   // avvisi e QTC insieme: su una finestra stretta vanno su due righe
@@ -1364,7 +1364,7 @@ public sealed partial class MainWindow : Window
         _radioInfo.Text = cut > 0 ? rs[..cut] + "\n" + rs[(cut + 3)..] : rs;
         ShowFKeys();
         SetBandStatus(_lastEv);
-        ShowEsm(); ShowRule(); ShowOther();
+        ShowEsm(); ShowRule(); ShowCode(); ShowOther();
     }
 
     static string Short(string? s) => string.IsNullOrEmpty(s) ? "" : s.Length > 14 ? s[..14] + "…" : s;

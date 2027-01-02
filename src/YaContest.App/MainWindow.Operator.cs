@@ -23,6 +23,7 @@ public sealed partial class MainWindow
     {
         if (e.Key == Key.Z && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift)) { UndoLast(); return true; }
         if (_vhfAlerts.HandleKey(e)) return true;   // avvisi del modulo VHF: Alt+O, Alt+P, Alt+X
+        if (CodeKey(e)) return true;                // «NL» dal Labrador: Alt+1, Alt+2, solo con la domanda a video
         // tasti come QARTest (le macro restano su F1–F12 senza modificatori)
         if (e.Key == Key.H && e.KeyModifiers == KeyModifiers.Alt) { _ = new HelpDialog().ShowDialog(this); return true; }
         if (e.Key is Key.F1 or Key.F2 && e.KeyModifiers == KeyModifiers.Control) { CycleMode(e.Key == Key.F1 ? 1 : -1); return true; }   // modo avanti/indietro

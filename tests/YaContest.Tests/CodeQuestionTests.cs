@@ -52,13 +52,9 @@ public class CodeQuestionTests
         Assert.Equal("NL da VO2AC: Labrador o Terranova?", ask.Text);
         Assert.Contains(RiskyQsos.Find(e, new[] { q }, null), r => r.Reasons.Contains(ask.Review));
 
-        // un tasto per risposta; Invio, spazio, Esc e le altre lettere non scelgono
-        Assert.Equal(labrador, ask.ByKey("L")!.Code); Assert.Equal(terranova, ask.ByKey("T")!.Code);
-        foreach (var k in new[] { "Return", "Enter", "Space", "Escape", "Tab", "N", "" }) Assert.Null(ask.ByKey(k));
-
-        foreach (var (key, code) in new[] { ("L", labrador), ("T", terranova) })
+        foreach (var (key, code) in new[] { ("D1", labrador), ("D2", terranova) })
         {
-            var a = CodeQuestion.With(q, ask.ByKey(key)!.Code);
+            var a = CodeQuestion.With(q, ask.ByShortcut(key, true)!.Code);
             Assert.Equal(new[] { code }, Mults(e, field, a));
             Assert.Equal(code, e.QuestionFor(a)!.Answer);
             Assert.DoesNotContain(RiskyQsos.Find(e, new[] { a }, null), r => r.Reasons.Any(x => x.StartsWith("NL da ")));
@@ -78,6 +74,34 @@ public class CodeQuestionTests
         foreach (var call in new[] { "VO2AC/P", "VO2AC/QRP", "VD2X" }) Assert.NotNull(e.QuestionFor(Q(e, call, field, "nl")));
         // due risposte diverse sono due moltiplicatori; la Terranova vera non si nasconde dietro un NL da decidere
         Assert.Equal(new[] { terranova, labrador }, Mults(e, field, Q(e, "VO2AA", field, "NL"), Q(e, "VO1AA", field, "NL"), CodeQuestion.With(Q(e, "VO2BB", field, "NL"), labrador)));
+    }
+
+    /// <summary>In gara si scrive già il nominativo dopo («LZ…», «TM…»): nessun tasto senza Alt sceglie, e con Alt solo 1 e 2.</summary>
+    [Fact]
+    public void ScrivendoIlNominativoDopo_NonSiSceglie()
+    {
+        var e = Engine("ARRLDXCW"); var ask = e.QuestionFor(Q(e, "VO2AC", "st", "NL"))!;
+        var typed = Enumerable.Range('A', 26).Select(c => ((char)c).ToString()).Concat(Enumerable.Range(0, 10).Select(n => "D" + n))
+            .Concat(new[] { "Return", "Enter", "Space", "Escape", "Tab", "Back", "Oem2", "NumPad1", "F1", "Down", "" }).ToList();
+        Assert.All(typed, k => Assert.Null(ask.ByShortcut(k, false)));
+        Assert.Equal(new[] { "D1", "D2" }, typed.Where(k => ask.ByShortcut(k, true) != null));
+    }
+
+    [Fact]
+    public void DomandeInFila_UnaAllaVolta_ESenzaQuelleGiaRisolte()
+    {
+        var e = Engine("ARRLDXCW"); var a = new CodeAsks(); object log1 = new(), log2 = new();
+        var log = new[] { "VO2AA", "VO2BB", "VO2CC", "VO2DD" }.Select((c, i) => { var q = Q(e, c, "st", "NL"); q.Id = i + 1; return q; }).ToList();
+        string? Now() => a.Now(log1, e, log)?.Ask.Call;
+        Assert.Null(Now());
+        foreach (var q in log) { a.Add(log1, q.Id); a.Add(log1, q.Id); }
+        Assert.Equal("VO2AA", Now()); Assert.Equal("VO2AA", Now());        // resta finché non si sceglie, anche registrando altri QSO
+        a.Done(1); Assert.Equal("VO2BB", Now());
+        log[1].RcvdAs = "LB"; Assert.Equal("VO2CC", Now());                // decisa da un'altra postazione
+        log.RemoveAt(2); Assert.Equal("VO2DD", Now());                     // cancellato
+        log[2].RcvdExch[e.FieldsFor("VO2DD").ToList().FindIndex(f => f.Id == "st")] = "LB"; Assert.Null(Now());   // corretto: «LB» si capisce
+        log[0].RcvdAs = null; a.Add(log1, 1); Assert.Equal("VO2AA", Now());
+        Assert.Null(a.Now(log2, e, log)); Assert.Null(Now());              // aperto un altro log
     }
 
     /// <summary>La risposta cambia un QSO già contato: il punteggio si aggiorna anche se il resto del log è lo stesso.</summary>

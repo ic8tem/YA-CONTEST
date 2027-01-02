@@ -81,4 +81,19 @@ public class LangTests : IDisposable
             Assert.Contains("7", Lang.T("QLog: invio di 7 QSO…"));
         }
     }
+
+    /// <summary>« per {0}» e simili si attaccano in coda ad altri testi: una frase che non si sa tradurre resta intera in italiano, non mescolata.</summary>
+    [Fact]
+    public void FraseNonTradotta_NonSiMescola()
+    {
+        Lang.DataDir = Path.Combine(Repo, "data", "lingue");
+        foreach (var code in new[] { "de", "ja", "ru" })
+        {
+            Lang.Load(code);
+            foreach (var s in new[] { "LOCATION: DX per le stazioni non USA", "Vietata qualsiasi assistenza per trovare QSO durante la gara", "le antenne delle stazioni ospiti restano montate" }) Assert.Equal(s.Split(": ")[^1], Lang.T(s).Split(": ")[^1]);
+            var note = Lang.T("Nella casella c'è già un messaggio per IK2ABC: mandalo o cancellalo, poi rispondi a 9A2AA");
+            Assert.DoesNotContain(" per ", note); Assert.Contains("IK2ABC", note); Assert.Contains("9A2AA", note);
+            Assert.NotEqual("IK2ABC delle 12:30", Lang.T("IK2ABC delle 12:30"));
+        }
+    }
 }

@@ -90,7 +90,7 @@ public sealed class SpePanelWindow : Window
     static Control Row(string label, params Control[] items)
     {
         var sp = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
-        if (label.Length > 0) { var l = Ui.Text(label, 13, false, "YaMuted"); l.Width = 110; sp.Children.Add(l); }
+        if (label.Length > 0) { var l = Ui.Text(label, 13, false, "YaMuted"); l.Width = 140; sp.Children.Add(l); }
         foreach (var c in items) { if (c is TextBlock t) t.Width = 90; sp.Children.Add(c); }
         return sp;
     }

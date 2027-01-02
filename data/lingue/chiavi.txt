@@ -2181,6 +2181,7 @@ superate di {0}
 senza pause finiscono alle {0} UTC
 bastano fino alla fine
 Pausa in corso
+oltre le {0} pause ammesse
 già valida
 valida alle {0} UTC
 Pause valide
@@ -3147,7 +3148,6 @@ Cambi di banda{0} al massimo: {1} per ora d'orologio{2}
  per trasmettitore
 {0} m: al massimo {1} minuti dal primo QSO, poi {2} minuti di pausa; un QSO su un'altra banda chiude la sessione
 Limiti provvisori: da confermare sul regolamento ufficiale
-oltre le {0} pause ammesse
 troppo corta (meno di {0} minuti)
 inizio
 prima del primo QSO

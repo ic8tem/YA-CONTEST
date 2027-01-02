@@ -2815,15 +2815,16 @@ public sealed partial class AppServices : IDisposable
     /// File di diagnosi da mandare a chi sviluppa, solo se l'utente lo vuole: errori registrati, informazioni sul
     /// sistema e impostazioni senza password né chiavi. Niente parte da solo: lo zip si salva dove sceglie l'utente.
     /// </summary>
-    public async Task CreateDiagnosticReportAsync()
+    /// <returns>Il percorso dello zip salvato; null se non si è fatto.</returns>
+    public async Task<string?> CreateDiagnosticReportAsync(Avalonia.Controls.Window? owner = null)
     {
-        var f = await _w.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+        var f = await (owner ?? _w).StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
         {
             Title = Lang.T("Salva il file di diagnosi"), SuggestedFileName = $"YA-CONTEST-diagnosi-{DateTime.UtcNow:yyyyMMdd-HHmm}.zip", ShowOverwritePrompt = true,
             FileTypeChoices = new[] { new FilePickerFileType("Zip") { Patterns = new[] { "*.zip" } } },
         });
         var path = f?.TryGetLocalPath();
-        if (path == null) return;
+        if (path == null) return null;
         try
         {
             var info = new StringBuilder();
@@ -2861,8 +2862,9 @@ public sealed partial class AppServices : IDisposable
                 Add("impostazioni-senza-password.json", Diagnostics.Detail.Scrub(node.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true })));
             }
             _w.Toast("File di diagnosi salvato: " + path);
+            return path;
         }
-        catch (Exception ex) { Diagnostics.Write("Diagnosi", ex); _w.Toast("File di diagnosi non creato: " + ex.Message); }
+        catch (Exception ex) { Diagnostics.Write("Diagnosi", ex); _w.Toast("File di diagnosi non creato: " + ex.Message); return null; }
     }
 
     /// <summary>Toglie da un JSON (anche annidato) password, chiavi, e-mail, utenti e indirizzi.</summary>

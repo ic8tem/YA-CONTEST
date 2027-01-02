@@ -493,6 +493,8 @@ public sealed partial class MainWindow : Window
             new Separator(),
             AppUpdMenu(),
             new Separator(),
+            Item("Segnala un problema…", () => new ProblemWindow(this).Show(this)),
+            Item("Mai provato dal vivo…", () => new UntestedWindow(_s, Services?.RigNameNow ?? "").Show(this)),
             VerboseMenu(),
             Item("Crea file di diagnosi (da mandare a chi sviluppa)…", () => _ = Services?.CreateDiagnosticReportAsync()),
             Item("Apri cartella della diagnosi", () => OpenFolder(Diagnostics.Folder)),

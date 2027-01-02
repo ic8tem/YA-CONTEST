@@ -489,6 +489,8 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool NewerLogWarn { get; set; } = true;
     /// <summary>All'avvio ricorda i log di gara finiti e non ancora mandati.</summary>
     public bool LogReminder { get; set; } = true;
+    /// <summary>«Mai provato dal vivo» accanto agli apparati e alle funzioni di data/mai-provati.json.</summary>
+    public bool UntestedNotes { get; set; } = true;
     /// <summary>Canc sul log chiede prima di togliere il QSO o il QTC (menu Modifica).</summary>
     public bool AskBeforeDelete { get; set; } = true;
     /// <summary>«Quale categoria?»: prima dell'invio si guarda quanti QSO sono fuori dalla categoria e il punteggio dichiarato è il suo.</summary>

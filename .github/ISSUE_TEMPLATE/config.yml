@@ -1,0 +1,6 @@
+# la segnalazione già compilata dal programma arriva senza modello: le Issue libere devono restare permesse
+blank_issues_enabled: true
+contact_links:
+  - name: Un apparato «mai provato dal vivo» funziona, o non funziona
+    url: https://github.com/ic8tem/YA-CONTEST/blob/main/conferme/LEGGIMI.md
+    about: Si racconta dal programma, con Aiuto › Mai provato dal vivo…

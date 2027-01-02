@@ -1,0 +1,31 @@
+# Controllo del formato delle conferme «funziona / non funziona» (cartella conferme/) proposte con una pull request.
+# Chiunque può proporne una, quindi: solo lettura, nessun segreto, e niente della pull request si esegue. Lo script e l'elenco delle voci
+# vengono dal progetto (il commit di partenza); i file proposti si leggono con git come dati. Mai «pull_request_target».
+name: conferme
+
+on:
+  pull_request:
+    paths: ["conferme/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  formato:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      - name: Formato delle conferme
+        env:
+          NUMERO: ${{ github.event.pull_request.number }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          PROPOSTA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git fetch --no-tags --filter=blob:none origin "refs/pull/$NUMERO/head"
+          python3 -I tools/controlla-conferme.py "$BASE" "$PROPOSTA"

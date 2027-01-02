@@ -24,6 +24,9 @@ public sealed class SpePanelWindow : Window
     readonly ProgressBar _bar = new() { Minimum = 0, Maximum = 1, MinWidth = 0, Height = 10 };
     readonly Button _powerOn;
     bool _busy;
+    // finché nessuno conferma (data/mai-provati.json); qui la casella che toglie le scritte non conta: è un avviso di sicurezza
+    static bool NeverTried => Untested.List.Find("ampli-spe-accensione") != null;
+    static string PowerOnTip => NeverTried ? "Accensione dal PC con il cavo USB: mai provata su un amplificatore vero" : "Accensione dal PC con il cavo USB";
 
     public SpePanelWindow(AppServices sv)
     {
@@ -53,9 +56,9 @@ public sealed class SpePanelWindow : Window
         }
         body.Children.Add(g);
 
-        _powerOn = Btn("Accendi…", "Accensione dal PC con il cavo USB: mai provata su un amplificatore vero"); _powerOn.Click += (_, _) => AskPowerOn();
+        _powerOn = Btn("Accendi…", PowerOnTip); _powerOn.Click += (_, _) => AskPowerOn();
         var off = Key("Spegni…", SpeAction.PowerOff, null, null, "Spegne l'amplificatore (chiede conferma)");
-        off.Click += (_, _) => new NoticeDialog("Spegnere l'Expert?", "L'amplificatore si spegne. Per riaccenderlo serve il suo interruttore, o «Accendi…» col cavo USB (mai provato su un amplificatore vero).", "Spegni", () => Do("Spegni", a => a.PanelPowerOff())).Show(this);
+        off.Click += (_, _) => new NoticeDialog("Spegnere l'Expert?", "L'amplificatore si spegne. Per riaccenderlo serve il suo interruttore, o «Accendi…» col cavo USB" + (NeverTried ? " (mai provato su un amplificatore vero)." : "."), "Spegni", () => Do("Spegni", a => a.PanelPowerOff())).Show(this);
         body.Children.Add(Row("", _powerOn, off));
         _msg.TextWrapping = TextWrapping.Wrap; _msg.MinHeight = 34; body.Children.Add(_msg);
         Content = body;
@@ -114,7 +117,7 @@ public sealed class SpePanelWindow : Window
     {
         if (_sv.Spe is not { } a) return;
         new NoticeDialog("Accendere l'Expert dal PC?",
-            "L'accensione dal PC non è mai stata provata da noi su un amplificatore vero: la sequenza viene dagli appunti di un radioamatore (M9XDT), che l'ha vista funzionare su un 2K-FA.\n\n" +
+            (NeverTried ? "L'accensione dal PC non è mai stata provata da noi su un amplificatore vero: la sequenza viene dagli appunti di un radioamatore (M9XDT), che l'ha vista funzionare su un 2K-FA.\n\n" : "") +
             "• Solo col cavo USB fra PC e amplificatore: non per rete, non con la RS-232.\n" +
             "• Non con il vecchio Expert 1K-FA (il suo tasto OFF può smettere di rispondere) e non con il Taurus 1.0K.\n" +
             $"• Controlla che {a.Port.Name} sia la porta dell'amplificatore: su quella di una radio lo stesso impulso può mandarla in trasmissione.\n" +
@@ -144,7 +147,7 @@ public sealed class SpePanelWindow : Window
         }
         var no = a == null ? "amplificatore non avviato" : ok ? "è già acceso" : a.WhyNoPowerOn;
         _powerOn.IsEnabled = no.Length == 0 && !_busy;
-        ToolTip.SetTip(_powerOn, no.Length > 0 ? no : "Accensione dal PC con il cavo USB: mai provata su un amplificatore vero");
+        ToolTip.SetTip(_powerOn, no.Length > 0 ? no : PowerOnTip);
         _bar.Value = Math.Clamp((s.ForwardW ?? 0) / SpePanelRules.RatedW(s.Model), 0, 1);
         string N(double? v, string f, string u) => v is double d ? d.ToString(f, CultureInfo.InvariantCulture) + u : "–";
         _val["Potenza d'uscita"].Text = N(s.ForwardW, "0", " W"); _val["ROS d'antenna"].Text = N(s.Swr, "0.00", ""); _val["ROS prima dell'ATU"].Text = N(s.SwrAtu, "0.00", "");

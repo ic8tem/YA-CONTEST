@@ -14,6 +14,7 @@ on:
     branches: [main, "claude/**"]
     tags: ["v*"]
   pull_request:
+    paths-ignore: ["conferme/**"]   # una conferma è un file di testo: la guarda conferme.yml
   workflow_dispatch:
     inputs:
       rilascio:

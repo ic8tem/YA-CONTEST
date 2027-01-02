@@ -437,7 +437,7 @@ public sealed partial class RadioDialog : FormDialog
         _lanUser = Row("Utente della radio", Tb(s.RigLanUser), "Icom: utente impostato nel menu Rete della radio. Kenwood: ID dell'amministratore o di un utente KNS.");
         _lanPass = Row("Password della radio", new TextBox { Text = s.RigLanPassword, PasswordChar = '•' });
         _lanAudio = Row("Audio dalla rete", new CheckBox { IsChecked = s.RigLanAudio, Content = "Ricezione (CW, RTTY, cascata) e AFSK in trasmissione via LAN, senza scheda audio" },
-            "Icom: flusso audio della radio (porta 50003). Kenwood: VoIP KNS (porta UDP 60001; nel menu della radio la sorgente di modulazione va su LAN). Da provare: formati presi da wfview e open890.");
+            "Icom: flusso audio della radio (porta 50003). Kenwood: VoIP KNS (porta UDP 60001; nel menu della radio la sorgente di modulazione va su LAN).");
         _lanAdmin = Row("Account Kenwood", new CheckBox { IsChecked = s.RigLanAdmin, Content = "Amministratore (TS-890S; il TS-990S ha un solo account)" }, "Tolto = utente registrato KNS. Se un altro programma (ARCP-890) è collegato alla radio, la radio rifiuta la connessione.");
         _baud = Row("Velocità", Num(s.RigBaud, 1200, 115200));
         _bridge = Row("Porta condivisa (ponte interno)", new CheckBox { IsChecked = s.RigShareThroughBridge, Content = "YA-CONTEST apre la porta e Hamlib passa dal ponte" }, "Necessario quando CAT, PTT e keying stanno sulla stessa porta (es. IC-7300).");
@@ -654,6 +654,7 @@ public sealed partial class RadioDialog : FormDialog
         var rotBtn = new Button { Content = "Rotori d'antenna…", HorizontalAlignment = HorizontalAlignment.Left };
         rotBtn.Click += (_, _) => w.OpenRotorSettings(this);
         Row("Rotori", rotBtn, "Da uno a quattro rotori, con bande, settori vietati, overlap e pannello nella finestra principale. Anche dal menu Impostazioni › Rotori d'antenna.");
+        BuildUntested(s, bandBtn, rotBtn);
     }
 
     static readonly Dictionary<string, string> RigTypes = new()
@@ -1032,12 +1033,14 @@ public sealed class NetworkDialog : FormDialog
         _qUser = Row("Utente QRZ", Tb(s.QrzUser));
         _qPass = Row("Password QRZ", new TextBox { Text = s.QrzPassword, PasswordChar = '•' });
         _qLog = Row("Invia i QSO al logbook QRZ", new CheckBox { IsChecked = s.QrzLogbookUpload, Content = "In tempo reale, nel log di stazione e in DXpedition" });
+        Untested.Attach(_qLog, s, () => "qrz-logbook");
         _qAll = Row("Anche nei contest", new CheckBox { IsChecked = s.QrzAllContests, Content = "In tempo reale anche durante i contest" }, "Spento: a contest finito c'è File › Invia i QSO a LoTW e QRZ.");
         _qKey = Row("Chiave API del logbook", Tb(s.QrzLogbookKey), "Si copia dalle impostazioni del proprio logbook su qrz.com; il logbook deve essere dello stesso nominativo.");
         Section("QLog");
         var ql = s.QLog ?? new YaContest.Core.Export.QLogSettings();
         _qlOn = Row("Invia i QSO a QLog", new CheckBox { IsChecked = ql.Enabled, Content = "Ogni QSO registrato va anche nel log di QLog" },
             "Solo i QSO nuovi: le correzioni e le cancellazioni fatte in YA-CONTEST non arrivano a QLog. Per il log intero: File › Invia tutto il log a QLog (salta i QSO già presenti).");
+        Untested.Attach(_qlOn, s, () => "qlog");
         _qlMethod = Row("Metodo", Combo(QLogMethods.Select(m => m.Label).ToList(), QLogMethods.FirstOrDefault(m => m.Key == ql.Method).Label ?? QLogMethods[0].Label),
             "Database: scrive direttamente in qlog.db (solo aggiunte, mai modifiche alle righe di QLog). Con QLog aperto i QSO nuovi compaiono nella sua tabella solo quando QLog la rilegge " +
             "(cambio di filtro o riavvio): QLog non si accorge da solo delle scritture di altri programmi. UDP: più sicuro con QLog aperto, QLog li registra come quelli di WSJT-X.");
@@ -1064,6 +1067,7 @@ public sealed class NetworkDialog : FormDialog
         Row("Verifica", new StackPanel { Spacing = 4, Children = { qlTest, qlStatus } }, "Apre qlog.db in sola lettura e ne controlla lo schema, senza scrivere.");
         Section("Multi-operatore (più PC in rete)");
         _moOn = Row("Collega più postazioni", new CheckBox { IsChecked = s.MultiOpEnabled, Content = "Log condiviso, chat e interlock di trasmissione" }, "Tutte le postazioni aprono lo stesso contest. Una fa da principale, le altre si collegano al suo indirizzo.");
+        Untested.Attach(_moOn, s, () => "multi-op");
         _moRole = Row("Questa postazione", Combo(new[] { "principale", "secondaria" }, s.MultiOpMaster ? "principale" : "secondaria"));
         _moStation = Row("Nome della postazione", Tb(s.MultiOpStation, true), "Es. RUN1, MULT; vuoto = nome del PC. Deve essere diverso su ogni postazione.");
         _moHost = Row("Indirizzo della principale", Tb(s.MultiOpHost), "Solo per le secondarie: IP o nome del PC principale (es. 192.168.1.10).");

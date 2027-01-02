@@ -79,6 +79,12 @@ Nel riepilogo del lavoro trovi:
 2. Scarica il file del tuo sistema e installalo.
 3. Provalo: il programma parte, il log si apre, la radio risponde.
 
+**Il Mac.** Il lavoro «prova-mac» apre il programma su un Mac di GitHub e scrive nel riepilogo com'è andata. Non ferma la bozza. Guardalo prima di pubblicare:
+
+- verde: il .dmg si apre, il programma parte e resta aperto;
+- rosso: leggi il motivo nel riepilogo e decidi tu se pubblicare lo stesso o correggere;
+- ancora in attesa («Queued»): GitHub non ha trovato un Mac libero. Puoi aspettare, riprovare con **Re-run jobs** o pubblicare senza questa prova.
+
 Se qualcosa non va non pubblicare: correggi e prepara di nuovo la bozza. I file si sostituiscono tutti, e anche le note: se le hai cambiate a mano sul sito, riportale in `packaging/note-release.md`.
 
 ## 4. Firma

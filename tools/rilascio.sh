@@ -113,6 +113,7 @@ bozza() {
     echo
     echo "Non è ancora pubblica. [Apri la bozza]($url), prova un pacchetto, poi:"
     echo
+    echo "- guarda com'è andato il lavoro «prova-mac»: non ferma niente. Se è rosso, o il Mac di GitHub non si è trovato, decidi tu se pubblicare;"
     if grep -q '[^[:space:]]' packaging/chiave-aggiornamenti.pub 2>/dev/null; then
       echo "1. scarica \`SHA256SUMS.txt\` e firmalo con \`tools/firma\`;"
       echo "2. carica \`SHA256SUMS.txt.sig\` nella bozza;"

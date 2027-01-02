@@ -374,6 +374,20 @@ internal sealed class PeerConnection : IDisposable
         return null;
     }
 
+    /// <summary>Dopo l'ultimo messaggio: non si manda altro e si aspetta che chiuda l'altro, al massimo un secondo. Chiudendo subito, coi suoi ping ancora
+    /// da leggere, il sistema butterebbe via anche il messaggio appena partito: non saprebbe perché è stato rifiutato, e riproverebbe.</summary>
+    public async Task FinishAsync()
+    {
+        try
+        {
+            _tcp.Client.Shutdown(SocketShutdown.Send);
+            using var stop = new CancellationTokenSource(1000);
+            var left = new byte[4096];
+            while (await _tcp.GetStream().ReadAsync(left.AsMemory(), stop.Token).ConfigureAwait(false) > 0) { }
+        }
+        catch (Exception) { }   // già chiuso, o non ha chiuso in tempo
+    }
+
     public void Dispose()
     {
         if (_closed) return;

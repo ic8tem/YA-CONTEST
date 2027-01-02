@@ -79,6 +79,8 @@ public sealed partial class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool LateZero { get; set; } = true;
     /// <summary>ESM in RUN: se manca solo il locatore o solo il numero, Invio chiede quello (LOC?, NR?) invece di AGN.</summary>
     public bool EsmAskMissing { get; set; } = true;
+    /// <summary>«NL» da una stazione del Labrador: chiede se vale Labrador o Terranova. Spento: solo l'avviso e il QSO fra quelli da rivedere.</summary>
+    public bool CodeAsk { get; set; } = true;
     public string LastContest { get; set; } = "CQWWCW";
     public string LastLogFile { get; set; } = "";
     /// <summary>Quel file c'era sul disco: se all'avvio non si trova ci si ferma e si chiede. Null = non si sa (impostazioni di prima).</summary>
@@ -137,6 +139,12 @@ public sealed partial class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool So2rSendBand { get; set; }
     /// <summary>SO2R: seconda radio, di serie spenta.</summary>
     public YaContest.Core.So2r.SecondRadio Radio2 { get; set; } = new();
+    /// <summary>Antenne banda per banda, di serie spente. Il numero d'uscita va in RadioInfo e, con AntennaAux, su AUX1/AUX2 al posto del codice di banda.</summary>
+    public bool AntennasOn { get; set; }
+    public List<AntennaRow>? Antennas { get; set; }
+    public bool AntennaAux { get; set; }
+    /// <summary>Ultima antenna scelta su ogni banda («1|20» = radio 1, 20 m).</summary>
+    public Dictionary<string, string>? AntennaLast { get; set; }
     public bool AmpFollowBand { get; set; } = true;     // banda dell'ampli dalla frequenza della radio     // Kenwood KNS: account amministratore (altrimenti utente registrato)
     public int RigBaud { get; set; } = 19200;
     public bool RigShareThroughBridge { get; set; } = true;
@@ -415,8 +423,13 @@ public sealed partial class Settings : YaContest.Panadapter.IPanadapterSettings
     /// <summary>Obiettivo della finestra «Andamento del rate» (0 = nessuno), in QSO o in punti.</summary>
     public long RateTarget { get; set; }
     public bool RateTargetIsScore { get; set; }
+    /// <summary>Tabella per operatore nella finestra del rate e nel riepilogo del punteggio, quando nel log ce n'è più d'uno.</summary>
+    public bool OperatorTable { get; set; } = true;
     public DateTime? LastAppUpdateCheck { get; set; }
     public string SkipAppVersion { get; set; } = "";
+    /// <summary>Su Windows 7, 8 e 8.1 dice fino a quando arrivano le novità (OldWindows).</summary>
+    public bool OldWindowsNotice { get; set; } = true;
+    public DateTime? OldWindowsTold { get; set; }
     /// <summary>Scarica da solo i pacchetti di regole dei contest firmati dall'autore (AppServices.Rules).</summary>
     public bool RulesAutoUpdate { get; set; } = true;
     /// <summary>Pacchetto lasciato da parte con «Torna alle regole del programma»: si usa solo uno con un numero più alto.</summary>
@@ -433,6 +446,12 @@ public sealed partial class Settings : YaContest.Panadapter.IPanadapterSettings
     /// <summary>Mappa dei locatori: nomi dei quadrati (JN70…) e coste/confini.</summary>
     public bool MapLocatorLabels { get; set; } = true;
     public bool MapBorders { get; set; } = true;
+    /// <summary>Planisferi: giorno, crepuscolo e notte.</summary>
+    public bool MapGrayLine { get; set; } = true;
+    /// <summary>Mappa dei locatori: stazioni degli spot dai 50 MHz in su.</summary>
+    public bool MapSpots { get; set; } = true;
+    /// <summary>Pulsante «Apri il tabellone» nel riquadro del punteggio.</summary>
+    public bool ScoreboardButton { get; set; } = true;
     /// <summary>Larghezze delle colonne scelte trascinando le divisioni, per disposizione automatica.</summary>
     public Dictionary<string, string> AutoLayoutWidths { get; set; } = new();
     // band map (stile QARTest): ordine, righello cliccabile, spazi liberi per chiamare
@@ -511,6 +530,8 @@ public sealed partial class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool LogMultiSelect { get; set; } = true;
     /// <summary>Casella «Cerca nel log» sopra il log.</summary>
     public bool LogSearchBox { get; set; } = true;
+    /// <summary>Log «Attivazione»: sotto i campi, a nominativo vuoto, quanti QSO mancano per l'attivazione valida.</summary>
+    public bool ActivationProgress { get; set; } = true;
     /// <summary>Voci «Aggiungi un QSO…» e «Modo carta» nel menu Modifica. Il modo carta acceso non si salva: riaprendo il programma è spento.</summary>
     public bool ManualQsoMenu { get; set; } = true;
     /// <summary>«Quale categoria?»: prima dell'invio si guarda quanti QSO sono fuori dalla categoria e il punteggio dichiarato è il suo.</summary>

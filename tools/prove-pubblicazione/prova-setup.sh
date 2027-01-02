@@ -100,5 +100,14 @@ prova "rifatto dopo un guasto: i file sono i nuovi" grep -q 2.0.0 "$APP/data/zzz
 prova "il file dell'utente resta" grep -q mio "$APP/data/mio.txt"
 for i in 1 2 3 4 5 6 7 8 9 10; do [ -f "$APP/visto.txt" ] && break; sleep 1; done
 prova "il programma si riapre a cose finite" grep -qx pulito "$APP/visto.txt"
+
+# disinstallazione in silenzio: non chiede e non toglie niente. Il profilo è di prova, nella cartella del programma (portable.txt)
+touch "$APP/portable.txt"; mkdir -p "$APP/profilo/log"
+for f in impostazioni.json impostazioni.buona.json messaggi.json modulo-vhf.json log/gara.yalog; do echo mio > "$APP/profilo/$f"; done
+prima="$(cd "$APP/profilo" && find . -type f -exec sha256sum {} + | sort -k2)"
+"$APP/unins000.exe" /VERYSILENT /SUPPRESSMSGBOXES
+for i in {1..50}; do [ -f "$APP/unins000.exe" ] || break; sleep 0.2; done
+prova "disinstallato" test ! -f "$APP/YA-CONTEST.exe"
+prova "in silenzio impostazioni e log restano" test "$prima" = "$(cd "$APP/profilo" && find . -type f -exec sha256sum {} + | sort -k2)"
 [ $male = 0 ] || sed -n '$p' "$T/log.txt"
 exit $male

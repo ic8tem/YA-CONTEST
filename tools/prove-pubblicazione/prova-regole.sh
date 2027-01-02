@@ -56,11 +56,14 @@ rm -rf "$T/p/data"; mkdir -p "$T/p/data/contests" "$T/p/data/lists"; echo '{"num
 def() { printf '{"id":"%s","name":"Contest %s%s","rulesUrl":"%s"}' "$1" "$1" "${3:-}" "$2" > "$T/p/data/contests/$1.json"; }
 def UNO "$base/uno"; def DUE "$base/due"; def NO "$base/privato/x"; def ARI "http://www.ari.it/x"
 printf 'User-agent: *\nDisallow: /privato/\n' > "$T/web/robots.txt"; echo '<p>regole uno</p>' > "$T/web/uno"; echo '<p>regole due</p>' > "$T/web/due"
-g() { PAUSA=0 pr regolamenti "$T/stato.json" "$T/rap.md" "$@"; }
+g() { PAUSA=0 SEGNALAZIONE="$T/segn" pr regolamenti "$T/stato.json" "$T/rap.md" "$@"; }
+vuoto() { [ -f "$1" ] && [ ! -s "$1" ]; }
 bene "primo controllo dei regolamenti" g; dice "è la partenza" "Primo controllo" "$T/rap.md"; dice "robots.txt rispettato" "non vogliono essere letti dai programmi: 1" "$T/rap.md"; dice "www.ari.it escluso" "Siti esclusi: 1" "$T/rap.md"
+bene "la partenza non si segnala" vuoto "$T/segn/corpo.md"
 if grep -q privato "$T/letti"; then false; fi; esito $? "la pagina vietata non è stata letta"
 echo '<p>regole uno, punti doppi</p>' > "$T/web/uno"; bene "secondo" g; dice "dice quale è cambiato" '(`UNO`)' "$T/rap.md"; dice "uno solo" "**1 da riguardare.**" "$T/rap.md"
-bene "terzo, senza cambiamenti" g; dice "resta da riguardare" '(`UNO`)' "$T/rap.md"
-bene "riguardato" g UNO; dice "non c'è più" "Nessun regolamento da riguardare" "$T/rap.md"
+dice "nella segnalazione nome e indirizzo" "- Contest UNO: <$base/uno>" "$T/segn/commento.md"; if grep -q "punti doppi" "$T/segn/corpo.md" "$T/segn/commento.md"; then false; fi; esito $? "niente testo preso dalla pagina"
+bene "terzo, senza cambiamenti" g; dice "resta da riguardare" '(`UNO`)' "$T/rap.md"; bene "niente di nuovo da dire" vuoto "$T/segn/commento.md"; dice "resta nella segnalazione" "Contest UNO" "$T/segn/corpo.md"
+bene "riguardato" g UNO; dice "non c'è più" "Nessun regolamento da riguardare" "$T/rap.md"; bene "la segnalazione si chiude" vuoto "$T/segn/corpo.md"
 echo '<p>altro</p>' > "$T/web/due"; g > /dev/null 2>&1; def DUE "$base/due" " corretto"; bene "definizione corretta" g; dice "esce da solo" "Nessun regolamento da riguardare" "$T/rap.md"
 [ $male = 0 ] && echo "  tools/regole: tutto riuscito" || exit 1

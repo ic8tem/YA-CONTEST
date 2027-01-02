@@ -27,27 +27,26 @@ public sealed partial class MacroDialog
         _sayNumber = Row("Progressivo detto", new CheckBox { IsChecked = _s.VoiceNumber, Content = "I messaggi col segno «numero» dicono il progressivo" },
             "Cifra per cifra, con le registrazioni da 0 a 9 e con gli zeri davanti come in CW (comandi LZ e NOLZ). Se manca una registrazione il messaggio non parte e il programma lo dice. Spento: il numero lo dici tu.");
         var rec = new Button { Content = "Registra la voce…", IsVisible = _s.VoiceGuideOn };
-        ToolTip.SetTip(rec, "Lettere, cifre, barra e messaggi F1–F12, uno alla volta col microfono del PC. Non trasmette mai");
+        ToolTip.SetTip(rec, "Lettere, cifre, barra e messaggi F1–F12 di RUN e di S&P, uno alla volta col microfono del PC. Non trasmette mai");
         rec.Click += async (_, _) =>
         {
             Window? w = this; while (w != null && w is not MainWindow) w = w.Owner as Window;
             if (w is not MainWindow main) return;
-            string Now(int i) => _s.Voice.GetValueOrDefault($"F{i}")?.WavPath ?? "";
-            var before = Enumerable.Range(1, 12).ToDictionary(i => i, i => Now(i));
-            await main.OpenVoiceGuide(this);
-            foreach (var (i, was) in before)   // OK non deve rimettere il file di prima: nei campi, o nella copia dei generali se si sta cambiando un'altra serie
-            {
-                if (Now(i) == was) continue;
-                if (_cur.From == MessageSource.General) _v[$"F{i}"].wav.Text = Now(i);
-                else if (_genVoice.GetValueOrDefault($"F{i}") is { } g) g.WavPath = Now(i);
-                else _genVoice[$"F{i}"] = new VoiceMessage { WavPath = Now(i) };
-            }
-            ShowUnder();
+            var id = _s.InUse.Contest;
+            Keep();   // si lavora sulle copie: contano anche i messaggi del contest appena scritti
+            var kept = await main.OpenVoiceGuide(this, VoiceTarget.Ask(_store, id));
+            foreach (var (to, k) in kept)   // OK non deve rimettere il file di prima
+                if (_s.OwnVoice(to, k) is not { } now) continue;
+                else if (to == MessageSource.Contest) _store.SetVoice(id, _s.InUse.ContestName, k, VoiceTarget.Merge(_store.Contests.GetValueOrDefault(id)?.Voice.GetValueOrDefault(k), now));
+                else _genVoice[k] = VoiceTarget.Merge(_genVoice.GetValueOrDefault(k), now);
+            Fill();
         };
         _guideOn = new CheckBox { IsChecked = _s.VoiceGuideOn, Content = "Tieni «Registra la voce…» qui e nel menu Impostazioni" };
         var p = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12 }; p.Children.Add(rec); p.Children.Add(_guideOn);
         Row("Registrazione guidata", p);
     }
+
+    internal static string StationVoiceNote(Settings s) => $"Il file è copiato per la stazione {s.VoiceCall} e vale solo con lei, subito. Il nome scritto nel messaggio resta quello delle altre stazioni.";
 
     void ApplyVoiceRows()
     {

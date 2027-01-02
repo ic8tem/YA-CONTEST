@@ -24,7 +24,8 @@ public class StationBookTests
         Assert.True(b.IsDefault); Assert.False(b.Many); Assert.Equal("STATION_log.yalog", b.StationLogNow);
         Assert.False(b.Follow(S("IC8TST"))); Assert.True(b.IsDefault);   // il file non nasce
         Assert.Null(b.Match("IC8TST")); Assert.False(b.IsOrphanLog("STATION_log.yalog")); Assert.False(b.IsOrphanLog("STATION_IQ8ZZ_log.yalog"));
-        Assert.Empty(b.OtherVoices(new[] { ("F1", "cq.wav") }, "IQ8ZZ"));
+        b.LearnVoices(new[] { "cq.wav" }); b.Recorded("cq.wav", "IC8TST"); b.VoicesFit(new[] { "cq.wav" }, "IC8TST");
+        Assert.Empty(b.Voices); Assert.Equal("", b.VoiceOf("cq.wav", "IQ8ZZ", false)); Assert.Equal("", b.VoiceFolder("IQ8ZZ"));
     }
 
     [Fact]
@@ -103,17 +104,29 @@ public class StationBookTests
     public void UnContoDiUnAltroNominativoNonRiceveNiente(string account, string station, bool ok) => Assert.Equal(ok, StationBook.Mine(account, station));
 
     [Fact]
-    public void VociRegistrateDaUnAltraStazione()
+    public void DiChiEUnaRegistrazione()
     {
-        var b = Two(out var club); var m = new[] { ("F1", "cq.wav"), ("F4", "sub\\Mio.wav"), ("F8", "agn.wav"), ("F5", "") };
-        b.LearnVoices(m.Select(x => x.Item2));
-        Assert.Empty(b.OtherVoices(m, "IC8TST")); Assert.Empty(b.OtherVoices(m, "IC8TST/P"));
-        b.Now = club;
-        Assert.Equal(new[] { ("F1", "IC8TST"), ("F4", "IC8TST"), ("F8", "IC8TST") }, b.OtherVoices(m, "IQ8ZZ").Select(x => (x.Key, x.Call)));
-        b.Recorded("C:\\profilo\\WAV\\CQ.wav", "IQ8ZZ"); b.VoicesFit(new[] { "agn.wav" }, "IQ8ZZ");
-        Assert.Equal(new[] { "F4" }, b.OtherVoices(m, "IQ8ZZ").Select(x => x.Key));
-        Assert.Equal(new[] { "F1" }, b.OtherVoices(m, "IC8TST").Select(x => x.Key));   // «AGN» va bene per tutte e due, il CQ adesso è dell'altra
-        b.LearnVoices(new[] { "nuovo.wav" }); Assert.Empty(b.OtherVoices(new[] { ("F2", "nuovo.wav") }, "IQ8ZZ"));
+        var b = Two(out var club); string Of(string f, string call, bool sure = false) => b.VoiceOf(f, call, sure);
+        b.LearnVoices(new[] { "cq.wav", "sub\\Agn.wav", "" });
+        Assert.Equal("", Of("CQ.wav", "IC8TST")); Assert.Equal("", Of("cq.wav", "IC8TST/P")); Assert.Equal("IC8TST", Of("cq.wav", "IQ8ZZ")); Assert.Equal("IC8TST", Of("sub/agn.wav", "IQ8ZZ"));
+        Assert.Equal("IC8TST", Of("mai-visto.wav", "IQ8ZZ")); Assert.Equal("", Of("mai-visto.wav", "IQ8ZZ", true));   // nel dubbio un file generale non è suo
+        b.VoicesFit(new[] { "sub/agn.wav" }, "IQ8ZZ"); Assert.Equal("", Of("sub/agn.wav", "IQ8ZZ")); Assert.Equal("", Of("sub/agn.wav", "IC8TST"));
+        b.Recorded("sub/agn.wav", "IC8TST"); Assert.Equal("IC8TST", Of("sub/agn.wav", "IQ8ZZ"));   // rifatta: si riascolta da capo
+        b.CopiedVoice("cq.wav", "copia.wav"); b.Now = club; b.LearnVoices(new[] { "copia.wav", "nuovo.wav" });
+        Assert.Equal("IC8TST", Of("copia.wav", "IQ8ZZ")); Assert.Equal("IQ8ZZ", Of("nuovo.wav", "IC8TST"));   // scelto adesso, è della stazione in uso
+        // rimasta una stazione sola, la voce di quella tolta non diventa sua
+        var first = b.Match("IC8TST")!; Assert.True(b.Remove(first)); Assert.Equal("IC8TST", Of("cq.wav", "IQ8ZZ"));
+    }
+
+    [Fact]
+    public void CartellaDelleRegistrazioni()
+    {
+        var b = Two(out var club);
+        Assert.Equal("", b.VoiceFolder("IC8TST")); Assert.Equal("", b.VoiceFolder("IC8TST/P")); Assert.Equal("stazione_IQ8ZZ", b.VoiceFolder("IQ8ZZ"));
+        Assert.Equal("stazione_II8TST", b.VoiceFolder("II8TST")); Assert.Equal("stazione_II8TST", b.VoiceFolder("II8TST/P"));   // nominativo speciale fuori dall'elenco
+        b.Edit(club, S("IQ8ZY")); Assert.Equal("stazione_IQ8ZZ", b.VoiceFolder("IQ8ZY"));   // nominativo corretto: le registrazioni si ritrovano
+        Assert.Equal("stazione_IC8TST-P", b.Stations[b.Add(S("IC8TST/P"), S("x"))].VoiceFolder); Assert.Equal("stazione_IC8TST-P", b.VoiceFolder("IC8TST/P")); Assert.Equal("", b.VoiceFolder("IC8TST"));
+        Assert.DoesNotContain("VoiceFolder", b.ToText());
     }
 
     /// <summary>Cambiare stazione non tocca i dati di un log già fatto: dentro sono scritti per esteso.</summary>

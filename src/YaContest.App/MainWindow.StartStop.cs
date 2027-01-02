@@ -7,6 +7,7 @@ using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
 using YaContest.Core.Contest;
+using YaContest.Core.Update;
 
 namespace YaContest.App;
 
@@ -36,8 +37,17 @@ public sealed partial class MainWindow
         }
         if (_s.SecretsProblem() is { } keys) { _s.Save(); await new NoticeDialog("Password da riscrivere", keys).ShowDialog(this); }
         await TellProfileMove();
+        await TellOldWindows();
         if (gone) { if (await AskMissingLog()) StageAtStart(); }
         else if (_s.MissingLog.Length > 0 && File.Exists(_s.MissingLog)) await LogIsBack();
+    }
+
+    /// <summary>Windows 7, 8 e 8.1: fino a quando arrivano le novità. Al massimo una volta al mese, mai in gara.</summary>
+    async Task TellOldWindows()
+    {
+        if (!OldWindows.Tell(OldWindows.IsHere, _s.OldWindowsNotice, _s.OldWindowsTold, DateTime.UtcNow, ContestForUpdate())) return;
+        _s.OldWindowsTold = DateTime.UtcNow; _s.Save();
+        await new NoticeDialog("YA-CONTEST su questo Windows", OldWindows.Text(DateTime.UtcNow), "Non dirlo più", () => { _s.OldWindowsNotice = false; _s.Save(); }, false).ShowDialog(this);
     }
 
     /// <summary>Il log dell'ultima volta non si trova: si aspetta la scelta dell'operatore. Vero se alla fine si è aperto quello.</summary>

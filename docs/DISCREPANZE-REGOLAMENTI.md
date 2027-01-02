@@ -46,7 +46,7 @@ toccati: questo è l'elenco delle correzioni da fare, con la fonte.
 - **ARRL10**: mancano i moltiplicatori regione ITU delle /MM.
 - **AGCWQRPP**: le note danno intervalli su 40/15/10 m che il regolamento non indica (solo 80 e 20 m).
 - **ARI4080**: rulesUrl corretto (contest.ari.it/hf_web/rules/).
-- **AGBNEMIGA, AGBPARTY, AGBNYSB**: solo fonti vecchie (2002–2005).
+- **AGBNEMIGA, AGBPARTY, AGBNYSB**: rivisti il 2027-01-02 su ev5agb.com; nessuna classifica dopo il 2022.
 - **ALARA**: tipo OM dedotto dal campo socio (Y, YL, A, M, ALARA = YL).
 
 ## Gruppo 3
@@ -54,7 +54,7 @@ toccati: questo è l'elenco delle correzioni da fare, con la fonte.
 - **NSARA**: logFormat "adif" ma il regolamento chiede carta, testo o ASCII.
 - **LABREDX**: doppi per modo da confermare.
 - **MQC144**: QRP o QRO nello scambio inviato dalla potenza della stazione (fino a 5 W QRP, e ogni QSO vale doppio); fra due QRP il raddoppio si applica una volta sola (×2): il regolamento non dice se sono due.
-- **LAZIOVHF**: ariroma.it irraggiungibile, regole parziali. **OPENUKRRTTY**: solo fonte 2001.
+- **LAZIOVHF**: ariroma.it irraggiungibile, regole parziali. **OPENUKRRTTY**: rivisto il 2027-01-02 sul regolamento UARL 2026.
 
 ## Gruppo 5
 - **QRP ARCI** (Fall, Spring, Hoot Owl, Summer, Holiday): gli SPC sembrano contare per banda; oggi una volta nel contest.
@@ -81,3 +81,9 @@ toccati: questo è l'elenco delle correzioni da fare, con la fonte.
 - IARU 70 MHz: locatore di 4 caratteri solo a 50 MHz. ARI4080: rulesUrl.
 - Bande millimetriche aggiunte al programma: 4mm (75G), 2.5mm (122G), 2mm (134G), 1.2mm (241G).
 - OKOMDXCW/SSB: paesi DXCC + WAE per banda per tutte le stazioni, /MM 5 punti e non moltiplicatori (regolamento 2026).
+
+## Ricontrollati (2027-01-02)
+- EUHFC: regolamento del 30.6.2026, punti e scambio già giusti; data 2027 e indirizzo d'invio.
+- OKOMDXSSB: regolamento 2026; data (secondo weekend completo di aprile), scadenza alle 23:59 UTC, 1500 W, Terra di Francesco Giuseppe fra i QSO annullati. OKOMDXCW ha ancora la lista dei paesi senza R1FJ e la scadenza senza ora.
+- PORTUGALDAY: pagina in vigore fino al 2030; per i portoghesi 2 punti con gli altri continenti (esempi ufficiali), scadenza 30 giugno.
+- HELVETIA: resta da verificare sull'edizione di marzo 2026, dietro un controllo anti-robot; corretti data e invio (portale).

@@ -13,6 +13,9 @@ public sealed class StationProfile
     public StationInfo Info { get; set; } = new();
     /// <summary>Nome del file del suo log di stazione. Resta quello anche se il nominativo si corregge.</summary>
     public string StationLog { get; set; } = "";
+    /// <summary>Cartella delle sue registrazioni dentro WAV; "" per la prima stazione, che usa i file generali. Viene dal log di stazione: unica come quello, e una stazione rimessa la ritrova.</summary>
+    public string VoiceFolder => StationLog == StationBook.FirstLog ? "" : StationBook.VoiceFolderOf(
+        StationLog.StartsWith("STATION_", StringComparison.Ordinal) && StationLog.EndsWith("_log.yalog", StringComparison.Ordinal) && StationLog.Length > 18 ? StationLog[8..^10] : Info.Call);
     /// <summary>Dati e categoria scelti con questa stazione, contest per contest, mentre se ne usa un'altra. Qui non si guardano.</summary>
     public Dictionary<string, JsonObject> Contests { get; set; } = new();
 }
@@ -28,7 +31,7 @@ public sealed class StationBook
     public string Now { get; set; } = "";
     /// <summary>Nominativo della stazione che c'era prima dell'elenco: sono suoi il log di stazione di sempre, i log vecchi senza nominativo e la chiave QRZ.</summary>
     public string First { get; set; } = "";
-    /// <summary>Nome del file WAV → nominativi per cui va bene.</summary>
+    /// <summary>File WAV (percorso dentro la cartella WAV) → nominativi per cui va bene. La voce lo legge da un altro thread: si cambia rimettendone uno intero.</summary>
     public Dictionary<string, List<string>> Voices { get; set; } = new();
 
     /// <summary>Più di una stazione: solo allora si vede qualcosa.</summary>
@@ -148,26 +151,39 @@ public sealed class StationBook
     public static bool Mine(string account, string station) => account.Trim().Length == 0 || Same(account, station);
 
     // ------------------------------------------------------------------ voce registrata
-    static string VoiceKey(string file) => file[(file.LastIndexOfAny(new[] { '/', '\\' }) + 1)..].Trim().ToLowerInvariant();
+    // anche se di stazioni ne è rimasta una: le registrazioni possono essere di quella tolta
+    static string VoiceKey(string file) => file.Trim().Replace('\\', '/').ToLowerInvariant();
 
-    /// <summary>I file mai visti sono della stazione in uso: di quando c'era solo lei, o scelti adesso.</summary>
-    public void LearnVoices(IEnumerable<string> files)
+    public static string VoiceFolderOf(string call) => "stazione_" + Contest.OperatorVoice.FolderName(call);
+    /// <summary>La cartella delle registrazioni per questo nominativo; "" = i file generali. Un nominativo che non è nell'elenco ne ha una sua.</summary>
+    public string VoiceFolder(string call) => IsDefault || call.Trim().Length == 0 ? "" : Match(call) is { } id ? Stations[id].VoiceFolder : VoiceFolderOf(EdiChecker.BaseCall(call));
+
+    void SetVoices(IEnumerable<string> files, Func<List<string>?, List<string>?> change)
     {
-        if (!Many || Current is not { } c) return;
-        foreach (var k in files.Select(VoiceKey)) if (k.Length > 0) Voices.TryAdd(k, new() { Up(c.Info.Call) });
+        var all = new Dictionary<string, List<string>>(Voices); bool any = false;
+        foreach (var k in files.Select(VoiceKey).Distinct())
+            if (k.Length > 0 && change(all.GetValueOrDefault(k)) is { } l) { all[k] = l; any = true; }
+        if (any) Voices = all;
     }
 
+    /// <summary>I file generali mai visti sono della stazione in uso: di quando c'era solo lei, o scelti adesso.</summary>
+    public void LearnVoices(IEnumerable<string> files) { if (Current is { } c) SetVoices(files, l => l == null ? new() { Up(c.Info.Call) } : null); }
+
     /// <summary>File appena registrato: dice il nominativo di adesso, non più quello di prima.</summary>
-    public void Recorded(string file, string call) { if (Many && VoiceKey(file) is { Length: > 0 } k) Voices[k] = new() { Up(call) }; }
+    public void Recorded(string file, string call) { if (!IsDefault) SetVoices(new[] { file }, _ => new() { Up(call) }); }
+
+    /// <summary>Copia di un file: va bene per gli stessi.</summary>
+    public void CopiedVoice(string from, string to) { if (Voices.TryGetValue(VoiceKey(from), out var was)) SetVoices(new[] { to }, _ => was.ToList()); }
 
     /// <summary>L'operatore ha detto che questi file vanno bene anche per <paramref name="call"/>.</summary>
     public void VoicesFit(IEnumerable<string> files, string call)
     {
-        foreach (var k in files.Select(VoiceKey).Distinct()) if (Voices.TryGetValue(k, out var l) && !l.Any(x => Same(x, call))) Voices[k] = l.Append(Up(call)).ToList();
+        if (!IsDefault) SetVoices(files, l => l?.Any(x => Same(x, call)) == true ? null : (l ?? new()).Append(Up(call)).ToList());
     }
 
-    /// <summary>Fra i messaggi (tasto, file) quelli registrati per un'altra stazione, e per quale.</summary>
-    public List<(string Key, string File, string Call)> OtherVoices(IEnumerable<(string Key, string File)> messages, string call) =>
-        !Many || call.Length == 0 ? new() : messages.Where(m => m.File.Length > 0 && Voices.TryGetValue(VoiceKey(m.File), out var l) && l.Count > 0 && !l.Any(x => Same(x, call)))
-            .Select(m => (m.Key, m.File, Voices[VoiceKey(m.File)][0])).ToList();
+    /// <summary>Per quale altra stazione è registrato un file; "" se va bene per <paramref name="call"/>.</summary>
+    /// <param name="sure">Che cosa vale se non si sa: vero = va bene.</param>
+    public string VoiceOf(string file, string call, bool sure) =>
+        IsDefault ? "" : Voices.TryGetValue(VoiceKey(file), out var l) && l.Count > 0 ? l.Any(x => Same(x, call)) ? "" : l[0]
+        : sure ? "" : First.Length > 0 && !Same(First, call) ? First : "un'altra stazione";
 }

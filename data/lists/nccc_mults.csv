@@ -1,0 +1,117 @@
+# NCCC Sprint: le voci di naqp_mults.csv più i paesi che conta solo lui (https://ncccsprint.com/rules.html, letto il 2027-01-02).
+# «Netherlands Antilles (PJ0-4 and PJ9)» nel regolamento è una voce sola: PJ2.
+code;name
+AL;Alabama
+AK;Alaska
+AZ;Arizona
+AR;Arkansas
+CA;California
+CO;Colorado
+CT;Connecticut
+DE;Delaware
+DC;District of Columbia
+FL;Florida
+GA;Georgia
+HI;Hawaii
+ID;Idaho
+IL;Illinois
+IN;Indiana
+IA;Iowa
+KS;Kansas
+KY;Kentucky
+LA;Louisiana
+ME;Maine
+MD;Maryland
+MA;Massachusetts
+MI;Michigan
+MN;Minnesota
+MS;Mississippi
+MO;Missouri
+MT;Montana
+NE;Nebraska
+NV;Nevada
+NH;New Hampshire
+NJ;New Jersey
+NM;New Mexico
+NY;New York
+NC;North Carolina
+ND;North Dakota
+OH;Ohio
+OK;Oklahoma
+OR;Oregon
+PA;Pennsylvania
+RI;Rhode Island
+SC;South Carolina
+SD;South Dakota
+TN;Tennessee
+TX;Texas
+UT;Utah
+VT;Vermont
+VA;Virginia
+WA;Washington
+WV;West Virginia
+WI;Wisconsin
+WY;Wyoming
+AB;Alberta (VE6)
+BC;British Columbia (VE7)
+MB;Manitoba (VE4)
+NB;New Brunswick (VE9)
+NL;Newfoundland and Labrador (VO1/VO2)
+NS;Nova Scotia (VE1)
+NT;Northwest Territories (VE8)
+NU;Nunavut (VY0)
+ON;Ontario (VE3)
+PE;Prince Edward Island (VY2)
+QC;Quebec (VE2)
+SK;Saskatchewan (VE5)
+YT;Yukon (VY1)
+4U1U;Nazioni Unite, New York
+6Y;Giamaica
+8P;Barbados
+C6;Bahamas
+CM;Cuba
+CY9;St. Paul
+CY0;Sable
+FG;Guadalupa
+FJ;Saint Barthélemy
+FM;Martinica
+FO;Clipperton
+FP;Saint-Pierre e Miquelon
+FS;Saint-Martin
+HH;Haiti
+HK0;San Andrés
+HP;Panama
+HR;Honduras
+J3;Grenada
+J6;Saint Lucia
+J7;Dominica
+J8;Saint Vincent
+KG4;Guantanamo
+KP1;Navassa
+KP2;Isole Vergini USA
+KP4;Porto Rico
+KP5;Desecheo
+OX;Groenlandia
+PJ5;Saba e St. Eustatius
+PJ7;Sint Maarten
+TG;Guatemala
+TI;Costa Rica
+TI9;Cocos
+V2;Antigua
+V3;Belize
+V4;Saint Kitts
+VP2E;Anguilla
+VP2M;Montserrat
+VP2V;Isole Vergini britanniche
+VP5;Turks e Caicos
+VP9;Bermuda
+XE;Messico
+XF4;Revillagigedo
+YN;Nicaragua
+YS;El Salvador
+YV0;Aves
+ZF;Cayman
+HI3;Repubblica Dominicana (HI è la sigla delle Hawaii)
+9Y;Trinidad e Tobago (anche 9Z)
+P4;Aruba
+PJ2;Curaçao e Bonaire (PJ0-PJ4, PJ9)

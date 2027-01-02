@@ -20,13 +20,16 @@ public static class RulesChecker
         if (myTypes != null) cats = cats.Where(c => string.IsNullOrEmpty(c.For) || (c.For[0] == '!' ? !myTypes.Contains(c.For[1..]) : myTypes.Contains(c.For))).ToList();
         if (cats.Count == 0) return null;
         var words = cabrilloCategory.ToUpperInvariant().Split(new[] { ' ', ',', ';' }, StringSplitOptions.RemoveEmptyEntries).ToHashSet();
-        int Score(CategoryRule c)
+        bool Says(string? f) => !string.IsNullOrEmpty(f) && f.ToUpperInvariant().Split('|').Any(words.Contains);
+        // voci di cui la categoria scelta non dice niente di noto al regolamento («SINGLE-OP 20M HIGH» dove c'è solo ALL): non sono contro chi ha operatore e potenza giusti
+        bool txSilent = !cats.Any(c => Says(c.Transmitter)), asSilent = !cats.Any(c => Says(c.Assisted)), bandSilent = !cats.Any(c => Says(c.Band)), modeSilent = !cats.Any(c => Says(c.Mode));
+        int Score(CategoryRule c, bool strict)
         {
-            int n = 0;
-            foreach (var f in new[] { c.Operator, c.Transmitter, c.Power, c.Assisted, c.Band, c.Mode, c.Overlay, c.Station, c.Time })
+            int n = 0; strict |= !Says(c.Operator) || !string.IsNullOrEmpty(c.Power) && !Says(c.Power);
+            foreach (var (f, silent) in new[] { (c.Operator, false), (c.Transmitter, txSilent), (c.Power, false), (c.Assisted, asSilent), (c.Band, bandSilent), (c.Mode, modeSilent), (c.Overlay, false), (c.Station, false), (c.Time, false) })
             {
                 if (string.IsNullOrEmpty(f)) continue;
-                if (f.ToUpperInvariant().Split('|').Any(words.Contains)) n += 2; else n -= 1;
+                if (Says(f)) n += 2; else if (strict || !silent) n -= 1;
             }
             // categorie a tempo senza CATEGORY-TIME nella definizione («12 ore», con il solo limite): «12-HOURS» le indica lo stesso
             if (string.IsNullOrEmpty(c.Time) && c.MaxOperatingHours is double h && (words.Contains($"{h:0}-HOURS") || words.Contains($"{h:0}H"))) n += 2;
@@ -35,8 +38,9 @@ public static class RulesChecker
             else if (c.Id.Contains(' ') && (" " + cabrilloCategory.ToUpperInvariant() + " ").Contains(" " + c.Id.ToUpperInvariant() + " ")) n += 5;
             return n;
         }
-        var best = cats.OrderByDescending(Score).First();
-        return Score(best) > 0 || words.Contains(best.Id.ToUpperInvariant()) ? best : null;
+        // chi dice di meno non vince solo perché ha meno voci che mancano (un overlay col solo operatore toglieva le ore all'ARRL RTTY)
+        return cats.Where(c => Score(c, true) > 0 || Says(c.Power) && Score(c, false) > 0 || words.Contains(c.Id.ToUpperInvariant()))
+            .OrderByDescending(c => Score(c, false)).ThenByDescending(c => Score(c, true)).FirstOrDefault();
     }
 
     /// <summary>Ore d'orologio che contano nella categoria scelta (null = tutte).</summary>

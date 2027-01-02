@@ -257,7 +257,7 @@ public sealed class ContestHeaderDialog : FormDialog
     readonly Settings _s;
     readonly string _id;
     readonly TextBox _name, _email, _club, _ops, _hCall, _hLoc, _ant, _addr;
-    readonly TextBox? _sec, _prov, _asc, _iota, _member;
+    readonly TextBox? _sec, _prov, _asc, _iota, _member, _refs;
     readonly NumericUpDown _cq, _itu, _pwr;
     readonly ContestDefinition? _def;
     readonly bool _start;
@@ -298,6 +298,13 @@ public sealed class ContestHeaderDialog : FormDialog
         if (Sends("province")) _prov = Row("Provincia", Tb(now.Province, true), "Sigla della provincia da cui operi (es. NA).");
         if (Sends("asc") || def?.Cabrillo is "ARI-SEZ" or "ARI-40-80") _asc = Row("Codice ASC Sezione ARI", Tb(now.AriAsc, true), "Es. C08; vuoto = non socio (NM).");
         if (Sends("iota") || def?.Cabrillo == "RSGB-IOTA") _iota = Row("Riferimento IOTA", Tb(now.IotaRef, true), "Solo se trasmetti da un'isola (es. EU-031).");
+        if (def != null && Activation.Is(def))
+        {
+            var refs = _refs = Row("Le mie referenze", Tb(h.MyRefs, true), "Anche più d'una, separate da virgola: IT-1234 (POTA), I/LO-001 (SOTA), IFF-0001 (WWFF), DCI-CN001 e I-00001 (castello DCI e WCA). Se cambi posto, cambiale qui: i QSO già fatti tengono quelle di prima.");
+            var odd = Wide(Ui.Text("", 12, true, "YaMult1")); odd.TextWrapping = TextWrapping.Wrap; odd.Margin = new Thickness(220, 0, 0, 4);
+            void Look() { var w = Activation.Warnings(refs.Text, mine: true); odd.Text = w.Count == 0 ? "" : "⚠ " + string.Join("; ", w) + ". Si può continuare lo stesso."; odd.IsVisible = w.Count > 0; }
+            Look(); refs.TextChanged += (_, _) => Look();
+        }
         if (Sends("member", "memberOpt", "memberNm")) _member = Row("Club e numero socio", Tb(now.MemberNr, true), "Come lo manda questo contest (es. INORC 123, MF 456).");
         _cq = Row("Zona CQ", Num(now.CqZone ?? 0, 0, 40), "Ricavata dal nominativo; cambiala solo se operi da un'altra zona.");
         _itu = Row("Zona ITU", Num(now.ItuZone ?? 0, 0, 90));
@@ -446,6 +453,7 @@ public sealed class ContestHeaderDialog : FormDialog
         h.Call = Up(_hCall); h.Locator = Up(_hLoc); if (_start) h.TakeOver(h.Call, before); h.CqZone = (int)(_cq.Value ?? 0); h.ItuZone = (int)(_itu.Value ?? 0); h.PowerW = (double)(_pwr.Value ?? 0);
         h.Antenna = (_ant.Text ?? "").Trim(); h.Address = (_addr.Text ?? "").Trim();
         if (_sec != null) h.Section = Up(_sec); if (_prov != null) h.Province = Up(_prov); if (_asc != null) h.AriAsc = Up(_asc); if (_iota != null) h.IotaRef = Up(_iota); if (_member != null) h.MemberNr = Up(_member);
+        if (_refs != null) h.MyRefs = Activation.Clean(_refs.Text);
         h.Unpin(_s.GeneralStation());   // uguale a quello generale = segue quello generale
         static List<string> Picked(List<CheckBox> cbs) => cbs.All(c => c.IsChecked == true) ? new() : cbs.Where(c => c.IsChecked == true).Select(c => (string)c.Tag!).ToList();
         if (_bandChecks.Count > 0) h.Bands = Picked(_bandChecks);
@@ -480,7 +488,7 @@ public sealed partial class RadioDialog : FormDialog
     readonly ComboBox _incomplete;
     static readonly Dictionary<string, string> EnterModes = new() { ["esm"] = "ESM (come N1MM)", ["ct"] = "Stile CT/QARTest" };
     readonly CheckBox _nrOn; readonly ComboBox _nrOut; readonly NumericUpDown _nrMix, _nrBuf, _recBef, _recAft, _recGb; readonly CheckBox _recOn, _heardOn;
-    readonly CheckBox _autoRun, _clearQsy, _tuNow, _spaceSkips, _freeEntry, _workDupes, _askMissing, _ruleBanner, _lateZero, _todo, _opBar, _markLoc, _locCty, _unkCty, _variant, _bridge, _cwDec, _cwDeep, _cutNr, _swRender, _cwAutoCall, _askOn, _callRes, _catWarn;
+    readonly CheckBox _autoRun, _clearQsy, _tuNow, _spaceSkips, _freeEntry, _workDupes, _askMissing, _codeAsk, _ruleBanner, _lateZero, _todo, _opBar, _markLoc, _locCty, _unkCty, _variant, _bridge, _cwDec, _cwDeep, _cutNr, _swRender, _cwAutoCall, _askOn, _callRes, _catWarn;
     readonly NumericUpDown _askCh, _askSnr;
     readonly TextBox _rigctld, _hamlibPath;
     readonly CheckBox _sdrOn, _sdrDiv, _sdrAgc, _sdrXvtr, _sdrXvtrInv, _sdrSameXvtr, _sdrLoLock, _txBeacons;
@@ -541,6 +549,8 @@ public sealed partial class RadioDialog : FormDialog
         _variant = Row("Con e senza /P", new CheckBox { IsChecked = s.CallVariantWarn, Content = "Avvisa se la stazione è già a log con o senza /P, /QRP, /M, /A" });
         _askMissing = Row("Manca un pezzo", new CheckBox { IsChecked = s.EsmAskMissing, Content = "Con ESM Invio chiede solo quello: LOC? o NR?" },
             "In RUN, nei contest col locatore. Spento, o se mancano tutt'e due: AGN. I testi si cambiano in Messaggi.");
+        _codeAsk = Row("NL dal Labrador", new CheckBox { IsChecked = s.CodeAsk, Content = "Chiede sotto i campi se vale Labrador (Alt+1) o Terranova (Alt+2)" },
+            "Nei contest che li contano separati (CQ 160, ARRL DX, ARRL 10, ARRL RTTY, CQ WW RTTY). Spento: avvisa soltanto, e il QSO resta senza moltiplicatore finché non scegli con Ctrl+tasto destro sul QSO.");
         _workDupes = Row("Doppi in RUN", new CheckBox { IsChecked = s.WorkDupes, Content = "Lavora i doppi in RUN" },
             "Con ESM Invio fa il giro normale anche con un doppio: spesso chi richiama non ti ha nel suo log. Spento: Invio manda il tasto con «QSO B4» (di serie F7).");
         _ruleBanner = Row("Modo o banda non ammessi", new CheckBox { IsChecked = s.RuleBanner, Content = "Avviso sotto i campi, guardando la banda in uso" }, "Solo un avviso: il QSO si registra lo stesso.");
@@ -560,7 +570,7 @@ public sealed partial class RadioDialog : FormDialog
         _rttyLead = Row("Ritardo PTT → RTTY (ms)", Num(s.RttyLeadMs, 0, 2000), "Prima del primo carattere RTTY: in AFSK la nota del mark, in FSK il PTT chiuso sul mark, così chi riceve si aggancia (es. 150–300 ms).");
         _pttTail = Row("Coda del PTT (ms)", Num(s.PttTailMs, 0, 2000), "Il PTT resta chiuso per questo tempo dopo la fine del messaggio.");
         _readTx = Row("Trasmissione letta dalla radio", new CheckBox { IsChecked = s.ReadRadioTx, Content = "chiedi alla radio se sta trasmettendo" },
-            "Vale con la radio via CAT: se premi il PTT del microfono o il pedale si fermano il giro d'ascolto e la rotazione automatica, e un clic su uno spot non sposta la radio. Se la radio non lo dice il programma smette di chiederlo. Spegnilo se la radio risulta sempre in trasmissione.");
+            "Vale con la radio via CAT: se premi il PTT del microfono o il pedale si fermano il giro d'ascolto e la rotazione automatica, e un clic su uno spot non sposta la radio. Serve anche al commutatore SO2R e alle antenne, che cambiano solo in ricezione. Se la radio non lo dice il programma smette di chiederlo. Spegnilo se la radio risulta sempre in trasmissione.");
         _followMain = Row("IC-9700: MAIN e SUB", new CheckBox { IsChecked = s.FollowMain, Content = "log, numeri e rotore sempre sul MAIN" },
             "Il SUB si vede accanto come «ascolto»: un clic li scambia. Spento: il programma segue il ricevitore scelto sulla radio.");
         _txMax = Row("Tempo massimo di trasmissione (s)", Num(s.TxMaxSeconds, 0, 3600), "Ferma messaggi e PTT comandati dal programma se restano in aria più a lungo; avvisa 10 s prima. Riparte a ogni messaggio e a ogni carattere scritto in diretta. 0 = nessun limite; sotto i 15 vale 15. Non tocca il microfono né il tasto della radio.");
@@ -851,7 +861,7 @@ public sealed partial class RadioDialog : FormDialog
         _s.AutoRunSp = _autoRun.IsChecked == true; _s.ClearOnQsy = _clearQsy.IsChecked == true; _s.CwTuNow = _tuNow.IsChecked == true; _s.WorkDupes = _workDupes.IsChecked == true; _s.CatLostWarn = _catWarn.IsChecked == true;
         _s.TxMaxSeconds = (int)(_txMax.Value ?? 120);
         _s.RigDataMeans = DataMeans.FirstOrDefault(a => a.Label == _dataMeans.SelectedItem as string).Key ?? "contest";
-        _s.EsmAskMissing = _askMissing.IsChecked == true; _s.RuleBanner = _ruleBanner.IsChecked == true; _s.LateZero = _lateZero.IsChecked == true;
+        _s.EsmAskMissing = _askMissing.IsChecked == true; _s.CodeAsk = _codeAsk.IsChecked == true; _s.RuleBanner = _ruleBanner.IsChecked == true; _s.LateZero = _lateZero.IsChecked == true;
         _s.UnfinishedList = _todo.IsChecked == true; _s.OperatorBar = _opBar.IsChecked == true; _s.MarkUnconfirmedLoc = _markLoc.IsChecked == true; _s.LocatorCountryWarn = _locCty.IsChecked == true;
         _s.UnknownCountryWarn = _unkCty.IsChecked == true; _s.CallVariantWarn = _variant.IsChecked == true;
         if (_rigs.FirstOrDefault(r => r.Label == _modelCb.SelectedItem as string) is { } rig) _s.HamlibModel = rig.Model;
@@ -974,7 +984,7 @@ public sealed class NetworkDialog : FormDialog
     readonly TextBox _bmColor;
     readonly NumericUpDown _bmNarrow, _bmWide, _bmVhfMin, _bmVhfMax, _bmFar, _ssbSec, _bmPeople, _bmAuto;
     readonly CheckBox _updOn, _updAuto, _rulesAuto;
-    readonly CheckBox _auto, _n1mm, _vhfLink, _wsjt, _wsjtOther, _upload, _upThis, _upCosb, _upRun, _upScope, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn, _moBan, _moYield, _moQtc, _moDown;
+    readonly CheckBox _auto, _n1mm, _vhfLink, _wsjt, _wsjtOther, _upload, _upThis, _upCosb, _upRun, _upScope, _upBoard, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn, _moBan, _moYield, _moQtc, _moDown;
     readonly ComboBox _moRole, _moRules, _moTx;
     readonly NumericUpDown _moPort;
     readonly NumericUpDown _wport, _mins, _riThr;
@@ -1062,6 +1072,8 @@ public sealed class NetworkDialog : FormDialog
             "Server che accettano lo stesso XML <dynamicresults> (POST text/xml).");
         _custUser = Row("Utente altri server", Tb(os.CustomUser));
         _custPass = Row("Password altri server", SecretUi.Box(os.CustomPassword, nameof(os.CustomPassword)));
+        _upBoard = Row("Tabellone", new CheckBox { IsChecked = s.ScoreboardButton, Content = "Pulsante «Apri il tabellone» nel riquadro Punteggio" },
+            "Apre nel browser la pagina principale del sito scelto qui sopra (senza scelte contestonlinescore.com), anche se non mandi il tuo punteggio. Resta anche in Visualizza.");
         var stTxt = new TextBlock { Text = scoreStatus ?? "", TextWrapping = TextWrapping.Wrap };
         var now = new Button { Content = "Invia ora", IsEnabled = sendScoreNow != null };
         now.Click += async (_, _) =>
@@ -1200,6 +1212,7 @@ public sealed class NetworkDialog : FormDialog
         os.AllContests = _upload.IsChecked == true; os.Minutes = (int)(_mins.Value ?? 5);
         if (_contestId != null) os.SetEnabledFor(_contestId, _upThis.IsChecked == true);
         os.ContestScope = _upScope.IsChecked == true; os.Cosb = _upCosb.IsChecked == true || os.ContestScope; os.ContestRun = _upRun.IsChecked == true;
+        _s.ScoreboardButton = _upBoard.IsChecked == true;
         os.CosbUser = (_cosbUser.Text ?? "").Trim().ToUpperInvariant(); os.CosbPassword = _cosbPass.Text ?? "";
         os.ContestRunUser = (_runUser.Text ?? "").Trim(); os.ContestRunPassword = _runPass.Text ?? "";
         os.CustomUrls = (_servers.Text ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList();
@@ -1292,19 +1305,17 @@ public sealed partial class MacroDialog : FormDialog
                 try
                 {
                     // come WavPTT: il file sta nella cartella WAV dei dati, così le impostazioni restano valide
-                    Directory.CreateDirectory(Settings.WavDir);
-                    var name = Path.GetFileName(path);
-                    var target = Path.Combine(Settings.WavDir, name);
-                    if (!string.Equals(Path.GetFullPath(path), Path.GetFullPath(target), StringComparison.OrdinalIgnoreCase)) File.Copy(path, target, true);
-                    wav.Text = name;
+                    if (_s.TakeWav(path, _cur.From == MessageSource.Contest ? _cur.Id : "", id) is { } name) wav.Text = name;
+                    else _ = new NoticeDialog("File WAV", StationVoiceNote(_s)).ShowDialog(this);
                 }
+                catch (Exception ex) when (_s.StationVoiceNow is { Own: true }) { _ = new NoticeDialog("File WAV", "File non copiato: " + ErrorText.Of(ex)).ShowDialog(this); }   // il messaggio è anche delle altre stazioni: non si tocca
                 catch { wav.Text = path; }
             };
             var play = new Button { Content = "▶" };
             ToolTip.SetTip(play, "Ascolto di prova sulla scheda audio predefinita, senza PTT, con volume, filtro e compressore scelti qui");
             play.Click += (_, _) =>
             {
-                try { AppServices.PreviewVoice(wav.Text ?? "", (int)_vol.Value, _filter.SelectedIndex, CompDb(_compDb.SelectedIndex)); }
+                try { AppServices.PreviewVoice(_s.StationWav(_cur.From == MessageSource.Contest ? _cur.Id : "", id) is { Length: > 0 } mine ? mine : wav.Text ?? "", (int)_vol.Value, _filter.SelectedIndex, CompDb(_compDb.SelectedIndex)); }
                 catch (Exception ex) { ToolTip.SetTip(play, "Ascolto non riuscito: " + ex.Message); }
             };
             var stop = new Button { Content = "■" };
@@ -1526,9 +1537,9 @@ public sealed class QsoEditDialog : FormDialog
     readonly string? _time0, _freq0;
     readonly TextBox _call, _freq, _time, _sentExch, _sentNr, _sentRst;
     readonly List<(TextBox Box, string Kind)> _rcvd = new();
-    readonly TextBox? _rcvdExtra;
+    readonly TextBox? _rcvdExtra, _myRefs;
     readonly ComboBox _mode;
-    readonly ComboBox? _tx;
+    readonly ComboBox? _tx, _as;
     readonly CheckBox _xqso; readonly CheckBox? _noCat, _locUnc;
     public QsoEditDialog(Qso q, ContestSession s) : base("Modifica QSO", 600, 470)
     {
@@ -1556,6 +1567,12 @@ public sealed class QsoEditDialog : FormDialog
         }
         if (q.RcvdExch.Length > fields.Count || fields.Count == 0)
             _rcvdExtra = Row("Ricevuto: altro (separato da spazi)", Tb(string.Join(" ", q.RcvdExch.Skip(fields.Count)), true));
+        if (Activation.Is(s.Def)) _myRefs = Row("Le mie referenze", Tb(q.MyRefs ?? s.Header?.MyRefs, true), "Dove ero in questo QSO; più d'una separate da virgola.");
+        if (s.Engine.QuestionFor(q) is { } ask)
+        {
+            var names = ask.Choices.Select(c => c.Name).Prepend("da decidere").ToArray();
+            _as = Row($"{ask.Rule.Value} vale", Combo(names, names[1 + ask.Choices.ToList().FindIndex(c => c.Code == ask.Answer)]), "Quale moltiplicatore conta. Lo scambio ricevuto resta quello scritto sopra.");
+        }
         if (q.LocUnconfirmed) _locUnc = Row("Locatore non confermato", new CheckBox { IsChecked = true, Content = "Viene da una banca dati, non sentito" }, "Togli il segno se l'hai sentito davvero; cambiando il locatore si toglie da solo.");
         _sentRst = Row("RST inviato", Tb(q.SentRst));
         _sentNr = Row("Progressivo inviato", Tb(q.SentNr.ToString()));
@@ -1608,6 +1625,8 @@ public sealed class QsoEditDialog : FormDialog
         if (_rcvdExtra != null) rc.AddRange((_rcvdExtra.Text ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(x => x.ToUpperInvariant()));
         while (rc.Count > 0 && rc[^1].Length == 0) rc.RemoveAt(rc.Count - 1);
         _q.RcvdExch = rc.ToArray();
+        if (_myRefs != null && Activation.Clean(_myRefs.Text) is var mr && mr != (_orig.MyRefs ?? _s.Header?.MyRefs ?? "")) _q.MyRefs = mr;
+        if (_as != null) _q.RcvdAs = _s.Engine.QuestionFor(_q)?.Choices.ElementAtOrDefault(_as.SelectedIndex - 1)?.Code;   // nominativo o sigla corretti: non serve più
         int li = _rcvd.FindIndex(r => r.Kind is "locator" or "locator4");
         _q.LocUnconfirmed = _locUnc?.IsChecked == true && li >= 0 && _q.Exch(li) == _orig.Exch(li).ToUpperInvariant();
         int ri = _rcvd.FindIndex(r => r.Kind == "rst");
@@ -1661,6 +1680,7 @@ public sealed class HelpDialog : Window
         ("", "da 50 MHz in su, se gli hai già risposto: fra i QSO «Da finire», col numero di nuovo libero; un clic rimette tutto"),
         ("Alt+D", "in gruppo (IAC), con «Copia dal log precedente» aperto: la prima stazione da rifare va nei campi"),
         ("Alt+V / Alt+Maiusc+V", "rapporto ricevuto / inviato: scrivi la seconda cifra (2 → 52); Invio o Spazio torna dov'eri"),
+        ("Alt+1 / Alt+2", "con la domanda «NL da VO2…» sotto i campi: Labrador / Terranova"),
         ("Ctrl+Maiusc+Z", "annulla l'ultima modifica al log"),
         ("", "TRASMISSIONE"),
         ("F1–F12", "macro (CW, RTTY) o messaggi vocali (SSB)"),
@@ -2131,16 +2151,15 @@ public sealed class MacroPopup : Window
                 var path = f.FirstOrDefault()?.TryGetLocalPath(); if (path == null) return;
                 try
                 {
-                    Directory.CreateDirectory(Settings.WavDir);
-                    var target = Path.Combine(Settings.WavDir, Path.GetFileName(path));
-                    if (!string.Equals(Path.GetFullPath(path), Path.GetFullPath(target), StringComparison.OrdinalIgnoreCase)) File.Copy(path, target, true);
-                    wav.Text = Path.GetFileName(path);
+                    if (s.TakeWav(path, from == MessageSource.Contest ? s.InUse.Contest : "", pre + id) is { } file) wav.Text = file;
+                    else _ = new NoticeDialog("File WAV", MacroDialog.StationVoiceNote(s)).ShowDialog(this);
                 }
+                catch (Exception ex) when (s.StationVoiceNow is { Own: true }) { _ = new NoticeDialog("File WAV", "File non copiato: " + ErrorText.Of(ex)).ShowDialog(this); }
                 catch { wav.Text = path; }
             };
             var play = new Button { Content = "▶" };
             ToolTip.SetTip(play, "Ascolto di prova sulla scheda audio predefinita, senza PTT");
-            play.Click += (_, _) => { try { AppServices.PreviewVoice(wav.Text ?? "", s.VoiceVolume, s.VoiceFilter, s.VoiceCompDb); } catch { } };
+            play.Click += (_, _) => { try { AppServices.PreviewVoice(s.StationWav(from == MessageSource.Contest ? s.InUse.Contest : "", pre + id) is { Length: > 0 } mine ? mine : wav.Text ?? "", s.VoiceVolume, s.VoiceFilter, s.VoiceCompDb); } catch { } };
             var stop = new Button { Content = "■" };
             stop.Click += (_, _) => AppServices.StopPreview();
             var row = new DockPanel();

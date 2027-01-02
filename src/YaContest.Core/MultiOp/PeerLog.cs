@@ -343,8 +343,8 @@ internal static class PeerJson
         var c = new Qso
         {
             Id = q.Id, TimeUtc = q.TimeUtc, FreqKHz = q.FreqKHz, Band = q.Band, Mode = q.Mode, Call = q.Call, SentRst = q.SentRst, SentExch = q.SentExch, RcvdRst = q.RcvdRst,
-            RcvdExch = q.RcvdExch?.ToArray() ?? Array.Empty<string>(), SentNr = q.SentNr, Operator = q.Operator, Radio = q.Radio, IsRun = q.IsRun, Comment = q.Comment, Station = q.Station,
-            XQso = q.XQso, NoCat = q.NoCat, TxForbidden = q.TxForbidden, DigitalMode = q.DigitalMode, PropMode = q.PropMode, LocUnconfirmed = q.LocUnconfirmed,
+            RcvdExch = q.RcvdExch?.ToArray() ?? Array.Empty<string>(), RcvdAs = q.RcvdAs, SentNr = q.SentNr, Operator = q.Operator, Radio = q.Radio, IsRun = q.IsRun, Comment = q.Comment, Station = q.Station,
+            XQso = q.XQso, NoCat = q.NoCat, TxForbidden = q.TxForbidden, DigitalMode = q.DigitalMode, PropMode = q.PropMode, MyRefs = q.MyRefs, LocUnconfirmed = q.LocUnconfirmed,
             Points = q.Points, IsDupe = q.IsDupe, Country = q.Country, Continent = q.Continent, CqZone = q.CqZone, ItuZone = q.ItuZone, DistanceKm = q.DistanceKm,
         };
         c.NewMults.AddRange(newMults);

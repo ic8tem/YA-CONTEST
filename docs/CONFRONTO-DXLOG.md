@@ -69,7 +69,7 @@ alta (si usa in ogni gara), media (utile a molti), bassa (casi particolari).
 | Spot nascosti se la categoria è unassisted (la connessione resta per l'autospot) | no | alta | Il cluster mostra spot anche in SINGLE-OP non assistito: va bloccato per regolamento |
 | Elenco annunci del cluster con priorità (molt nuovo, banda nuova) | parziale — elenco spot | media | Ordinare per valore |
 | Finestra S&P / blocco note di stazioni da richiamare | no | bassa | — |
-| Mappa del mondo con zona d'ombra (greyline) e spot di sé stessi | parziale — `MapPanel` con zone, senza greyline | bassa | Terminatore calcolato dall'ora UTC |
+| Mappa del mondo con zona d'ombra (greyline) e spot di sé stessi | parziale — `MapPanel` con zone e linea grigia, senza spot di sé stessi | bassa | Terminatore calcolato dall'ora UTC (`SunLine`) |
 | Orologio con stato Run/S&P, operatore, minuto 59 evidenziato (cambio banda imminente) | parziale — barra di stato | bassa | — |
 | Note di banda (file `BandNotes.txt`: accordatura ampli per segmento) | no | bassa | Utile con amplificatori senza CAT: testo mostrato in base alla frequenza |
 | Informazioni extra da file per nominativo (`.xdt`) | parziale — call history | bassa | — |

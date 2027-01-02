@@ -37,6 +37,7 @@ public sealed class VoicePlan
     readonly Func<string, bool> _exists;
     readonly List<string> _missing = new();
     bool _noNumber;
+    string _denied = "";
 
     /// <summary>I file da suonare, nell'ordine; "" = una pausa.</summary>
     public List<string> Files { get; } = new();
@@ -69,6 +70,9 @@ public sealed class VoicePlan
             }
     }
 
+    /// <summary>Un pezzo che non deve andare in aria (la voce di un'altra stazione): il messaggio non parte.</summary>
+    public void Deny(string why) { if (_denied.Length == 0) _denied = why; }
+
     /// <summary>Testo detto lettera per lettera, con una pausa allo spazio; i segni che non si registrano («?») si saltano.</summary>
     public void Spell(string text)
     {
@@ -87,7 +91,8 @@ public sealed class VoicePlan
 
     /// <summary>Perché il messaggio non può partire; "" se va bene.</summary>
     public string Why(string keys) =>
-        _noNumber ? "il messaggio dice il progressivo, ma qui non c'è un numero da mandare"
+        _denied.Length > 0 ? _denied
+        : _noNumber ? "il messaggio dice il progressivo, ma qui non c'è un numero da mandare"
         : _missing.Count == 1 ? "manca la registrazione di " + _missing[0]
         : _missing.Count > 1 ? "mancano le registrazioni di " + string.Join(", ", _missing.Take(6)) + (_missing.Count > 6 ? "…" : "")
         : Files.All(f => f.Length == 0) ? NoFile(keys) : "";

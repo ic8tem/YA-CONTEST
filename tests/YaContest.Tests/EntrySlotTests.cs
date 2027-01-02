@@ -10,7 +10,7 @@ public class EntrySlotTests
 {
     /// <summary>Campi comuni alle due righe: finestra, barre, pannelli, log, avvisi. Il modo carta c'è solo nella riga della radio 1 (PaperHere).</summary>
     const string Common = """
-        _afterGuide _altCombo _ampStatus _askedLoc _autoRotTimer _backup _bandBar _bandBarFor _bandNote _bandPanel _bandSeen _bandText _bandTold
+        _afterGuide _altCombo _ampStatus _antBtn _antShown _antText _askedLoc _autoRotTimer _backup _bandBar _bandBarFor _bandNote _bandPanel _bandSeen _bandText _bandTold
         _bandmapColWidth _bandmapHidden _bandsOpen _bkBar _bkNever _bkText _cabWin _catAsking _catShown _catText _catWin _check _clock _closeAsking _closeOk
         _copyFrom _copyOn _cqNo _cqWhy _cty _defs _digital _doubtTimer _ediWin _endNote _esmBtn _esmRun _filterStatus _fitQueued _fitStrip _fk _fkeys _freq
         _grid _groupBar _groupDrawn _guide _guideWaiting _heardStatus _heardWin _holds _joinDlg _layout _line _lists _locAsking _logBox _logLock _main _map
@@ -19,9 +19,10 @@ public class EntrySlotTests
         _rowsSession _row2 _rpt _rptTimer _ruleBar _ruleNote _ruleText _runBtn _s _score _scoreStatus _serials2 _session _shown _spots _station _status _tabs _tag1 _tag2 _timesPlace _title
         _toDo _toastShown _toastTimer _todoBar _todoDrawn _todoGone _todoGoneOf _told _tuneBtn _tuneTimer _txBan _txClosing _txLine _verBar _verLog _verText
         _vhfAlerts _visiting _wpmBox _wpmDown _wpmText _wpmUp _zoom
+        _codeAsks _codeText _codeBtns _codeBar _codeId _codeAt
         _find _findInfo _findClose _findBar _search _found _findTimer _toPublish _publishing _addWin _addItem
         _paper _rigNow _paperKHz _paperFile _paperTold _paperBar _paperBox _paperDate _paperNrLabel _paperTime _paperNr _paperItem
-        _followWait _wpmSet _netLine _firstLog _practiceBanner _rules _logRules
+        _followWait _wpmSet _netLine _firstLog _practiceBanner _rules _logRules _refLists _saidStation _voicesSaid
         """;
 
     static string AppDir => Path.Combine(ContestRoundsTests.Root(), "src", "YaContest.App");

@@ -4,7 +4,7 @@
  "cabrillo": "9A-OTOKIVANIC",
  "sponsor": "Radio klub «Ivanić» 9A1CEQ/9A1I, Ivanić Grad",
  "rulesUrl": "https://www.hrvhf.net/index.php/9a-activity-contest/otok-ivanic",
- "rulesVersion": "Pravila «Otok Ivanić 2020» (RK Ivanić 9A1CEQ, 27-02-2020) su hrvhf.net, ultima edizione pubblicata; gara svolta anche il 19-07-2026 (7° periodo del 9A Activity, robot UKV HRS e annuncio dei risultati 2026 su hrvhf.net) · verificato il 2026-12-21",
+ "rulesVersion": "Pravila «Otok Ivanić 2020» (RK Ivanić 9A1CEQ, 27-02-2020) su hrvhf.net, ultima edizione pubblicata; gara svolta anche il 19-07-2026 (7° periodo del 9A Activity, robot UKV HRS e annuncio dei risultati 2026 su hrvhf.net) · verificato il 2026-12-21 · scadenza dalle decisioni HRS per il 2027, lette il 2027-01-02",
  "when": "domenica del 7° periodo del 9A Activity (terza domenica di luglio), 07:00–12:00 UTC. 2026: 19/7; 2027 (presunta, non annunciata): 18/7",
  "modes": [
   "CW",
@@ -53,9 +53,9 @@
  },
  "score": "sumPoints",
  "logFormat": "edi",
- "notes": "Organizza il Radio klub «Ivanić» 9A1CEQ/9A1I di Ivanić Grad, con il 7° periodo del 9A Activity. Il regolamento pubblicato è quello del 2020, ma la gara si è svolta ogni anno fino al 2026 (risultati e hamfest annunciati su hrvhf.net): verificare eventuali novità. Possono partecipare tutte le stazioni licenziate croate e dei paesi membri IARU. Solo 144 MHz, da 144,000 a 145,550 MHz secondo il band plan IARU R1. Modi CW, SSB e FM; Non valgono EME, meteor scatter, satelliti, transponder, ripetitori e cross-band. Potenza: quella della propria licenza. Scambio: RST + progressivo + locatore WW (es. 59(9)001 JN75VU). Punti: 1 km = 1 punto, un solo QSO con la stessa stazione qualunque sia il modo; i doppi restano nel log, segnati e a 0 punti. Categorie: A singolo operatore tutti i modi, B multi operatore tutti i modi (unica per le stazioni di club), C singolo operatore solo FM, D YL qualunque modo, E stazioni fuori 9A qualunque modo; possibile premio al miglior concorrente sotto i 18 anni. Log EDI sul robot UKV www.hrvhf.net (Contest → Upload EDI) entro 8 giorni. Risultati non ufficiali sul sito del club (web.hamradio.hr/9a1ceq) entro 15 giorni dalla scadenza, reclami scritti entro 8 giorni; per il resto regolamento IARU R1. Premi: coppa o targa ai primi tre di A, B, C, D, diploma fino al decimo posto, ai primi cinque della E e attestato a tutti; consegna in un hamfest a Ivanić Grad. Se la gara coincide con un periodo del 9A Activity di norma lo stesso EDI a 144 MHz vale per entrambe (il robot UKV HRS le elenca insieme): per il 9A Activity nel 2027 il log va caricato entro 48 ore, quindi conviene caricarlo subito. Regole generali HRS 2027 (annuncio sul forum hrvhf.net del 19-12-2026): self-spot ammesso alla prima chiamata CQ su una nuova frequenza e poi al massimo uno ogni 10 minuti.",
+ "notes": "Organizza il Radio klub «Ivanić» 9A1CEQ/9A1I di Ivanić Grad, con il 7° periodo del 9A Activity. Il regolamento pubblicato è quello del 2020, ma la gara si è svolta ogni anno fino al 2026 (risultati e hamfest annunciati su hrvhf.net): verificare eventuali novità. Possono partecipare tutte le stazioni licenziate croate e dei paesi membri IARU. Solo 144 MHz, da 144,000 a 145,550 MHz secondo il band plan IARU R1. Modi CW, SSB e FM; Non valgono EME, meteor scatter, satelliti, transponder, ripetitori e cross-band. Potenza: quella della propria licenza. Scambio: RST + progressivo + locatore WW (es. 59(9)001 JN75VU). Punti: 1 km = 1 punto, un solo QSO con la stessa stazione qualunque sia il modo; i doppi restano nel log, segnati e a 0 punti. Categorie: A singolo operatore tutti i modi, B multi operatore tutti i modi (unica per le stazioni di club), C singolo operatore solo FM, D YL qualunque modo, E stazioni fuori 9A qualunque modo; possibile premio al miglior concorrente sotto i 18 anni. Log EDI sul robot UKV www.hrvhf.net (Contest → Upload EDI; il regolamento 2020 dava 8 giorni). Risultati non ufficiali sul sito del club (web.hamradio.hr/9a1ceq) entro 15 giorni dalla scadenza, reclami scritti entro 8 giorni; per il resto regolamento IARU R1. Premi: coppa o targa ai primi tre di A, B, C, D, diploma fino al decimo posto, ai primi cinque della E e attestato a tutti; consegna in un hamfest a Ivanić Grad. Lo stesso EDI a 144 MHz vale anche per il 9A Activity (il robot UKV HRS le elenca insieme). Dal 2027 HRS ha accorciato i termini di tutte le gare 9A: 48 ore per il 9A Activity e il primo mercoledì alle 23:59 UTC per le altre; qui valgono le 48 ore, perché il log è lo stesso. Regole generali HRS 2027 (annuncio sul forum hrvhf.net del 19-12-2026): self-spot ammesso alla prima chiamata CQ su una nuova frequenza e poi al massimo uno ogni 10 minuti.",
  "rules": {
-  "source": "https://www.hrvhf.net/index.php/9a-activity-contest/otok-ivanic (letto con Chromium, regolamento 2020), annuncio hrvhf.net dei risultati 2026, elenco gare del robot UKV HRS (2026), verificato il 2026-12-21",
+  "source": "https://www.hrvhf.net/index.php/9a-activity-contest/otok-ivanic (letto con Chromium, regolamento 2020), annuncio hrvhf.net dei risultati 2026, elenco gare del robot UKV HRS (2026), verificato il 2026-12-21; decisioni HRS 2027 https://www.hrvhf.net/forum/index.php?topic=4298.0, lette il 2027-01-02",
   "forbidden": [
    {
     "when": {
@@ -126,9 +126,9 @@
   "submission": {
    "method": "robot",
    "address": "https://www.hamradio.hr/vhfrobot/upload_edi.php",
-   "deadlineDays": 8,
+   "deadlineDays": 2,
    "format": "edi",
-   "notes": "Solo EDI, sul robot UKV www.hrvhf.net (Contest → Upload EDI) entro 8 giorni dalla gara (per il 9A Activity 2027 entro 48 ore). Testata EDI con categoria, locatore e dichiarazione di rispetto del regolamento e dell'ham spirit. I doppi restano nel log a 0 punti."
+   "notes": "Solo EDI, sul robot UKV www.hrvhf.net (Contest → Upload EDI) entro 48 ore dalla fine, come il 9A Activity che usa lo stesso log (il regolamento 2020 dava 8 giorni). Testata EDI con categoria, locatore e dichiarazione di rispetto del regolamento e dell'ham spirit. I doppi restano nel log a 0 punti."
   },
   "checks": {
    "serialIncreasing": true

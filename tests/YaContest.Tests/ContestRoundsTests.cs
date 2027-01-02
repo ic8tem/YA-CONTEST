@@ -114,6 +114,9 @@ public class ContestRoundsTests
     [InlineData("RSGBUKAC", 2027, 1, 5, 22, 2027, 1, 12, 23, 59)]
     [InlineData("TROFEOARIVHF", 2027, 3, 7, 14, 2027, 3, 10, 21, 59)]  // 23:59 ora italiana, la più prudente (estiva)
     [InlineData("IAC", 2027, 1, 5, 22, 2027, 1, 8, 21, 59)]           // «tre giorni»: esatti
+    [InlineData("OKOMDXSSB", 2027, 4, 11, 12, 2027, 4, 18, 23, 59)]   // «APRIL 19, 2026, 2359 UTC», non le 11:59
+    [InlineData("PORTUGALDAY", 2027, 6, 13, 12, 2027, 6, 30, 22, 59)] // 30 giugno, 23:59 portoghesi
+    [InlineData("EUHFC", 2027, 8, 8, 0, 2027, 8, 9, 23, 59)]          // «Monday 23.59 UTC»
     public void Scadenza_AllOraDelRegolamento(string id, int y, int m, int d, int h, int y2, int m2, int d2, int h2, int min2) =>
         Assert.Equal(U(y2, m2, d2, h2, min2), ContestPeriod.Deadline(Def(id), U(y, m, d, h)));
 

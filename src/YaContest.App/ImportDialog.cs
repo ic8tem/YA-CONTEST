@@ -86,7 +86,8 @@ public sealed partial class AppServices
             s.Import(add, addT);
             // le altre postazioni li ricevono subito, come quelli registrati a mano (i QTC partono da soli)
             foreach (var q in add) try { _link?.PublishAdd(q); } catch (Exception ex) { Diagnostics.Write("Multi-op", ex); break; }
-            _w.Toast($"Importati {add.Count} QSO{(addT.Count > 0 ? $" e {addT.Count} QTC" : "")}. «Annulla l'ultima modifica» li toglie tutti insieme{(copy.Length > 0 ? "; copia del log di prima: " + Path.GetFileName(copy) : "")}");
+            var ask = YaContest.Core.Contest.CodeQuestion.Pending(s.Engine, add);
+            _w.Toast((ask.Length > 0 ? ask + ". " : "") + $"Importati {add.Count} QSO{(addT.Count > 0 ? $" e {addT.Count} QTC" : "")}. «Annulla l'ultima modifica» li toglie tutti insieme{(copy.Length > 0 ? "; copia del log di prima: " + Path.GetFileName(copy) : "")}");
         }
         catch (Exception ex) { Diagnostics.Write("Importazione", ex); _w.Toast("Importazione non riuscita: " + ErrorText.Of(ex)); }
     }

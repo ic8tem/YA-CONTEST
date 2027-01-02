@@ -60,7 +60,7 @@ public static class InterlockDefinition
         ("EUHFC", "1,2,8", Note.ModeChange),
         ("BARTGHF BARTGSPRINT", "MS", Note.Min5),
         ("OKDXRTTY", "C", Note.Min5),
-        ("OPENUKRRTTY", "D", Note.Min10),
+        ("OPENUKRRTTY", "MO", Note.Min5),
         ("IARUHF", "HQ", Note.PerMode),
         ("QP_FL", "MM-*", Note.PerMode),
         ("QP_ID", "MM", Note.PerMode),
@@ -102,7 +102,7 @@ public static class InterlockDefinition
     /// <param name="matched">La categoria della definizione, se è già stata trovata; senza, si cerca quella che somiglia di più.</param>
     public static InterlockRules For(ContestDefinition def, string category, CategoryRule? matched = null)
     {
-        if (def.IsStationLog || def.Id == "DXPEDITION")   // non sono contest: nessuna regola sui trasmettitori
+        if (def.IsStationLog || def.Id is "DXPEDITION" or Activation.ContestId)   // non sono contest: nessuna regola sui trasmettitori
             return InterlockPresets.Unlimited with { Name = $"{def.Name}: un segnale per banda", Source = "Fuori dai contest: un segnale per banda." };
         var words = (category ?? "").ToUpperInvariant().Split(new[] { ' ', ',', ';' }, StringSplitOptions.RemoveEmptyEntries).ToHashSet();
         bool multi = words.Any(w => w.StartsWith("MULTI", StringComparison.Ordinal));

@@ -157,6 +157,8 @@ Il giorno 3 di ogni mese GitHub legge la pagina del regolamento di ogni contest 
 
 Il risultato è nel riepilogo di **Actions › regolamenti** e in **Releases**, nella bozza «Regolamenti da riguardare». Quella bozza la vedi solo tu e **non va pubblicata**: tiene anche la memoria per il mese dopo. La prima volta registra soltanto la situazione di partenza.
 
+Se c'è qualcosa da riguardare trovi anche una segnalazione in **Issues**, «Regolamenti dei contest da riguardare», e GitHub ti avvisa per posta se segui il progetto (**Watch**). È sempre una sola: si aggiorna, prende un commento quando cambia un altro regolamento, e si chiude da sola quando l'elenco è vuoto. È pubblica, e dentro ci sono solo i nomi dei contest e gli indirizzi dei regolamenti. Se la chiudi a mano si riapre al prossimo cambiamento.
+
 GitHub non interpreta i regolamenti: dice quali pagine sono diverse. Per ognuna:
 
 - se è cambiata una regola, correggi il contest in `data/contests`: al controllo dopo esce dall'elenco da solo;

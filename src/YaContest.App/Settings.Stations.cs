@@ -4,6 +4,7 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
+using YaContest.Core.Audio;
 using YaContest.Core.Contest;
 using YaContest.Core.Data;
 using YaContest.Core.Model;
@@ -104,12 +105,36 @@ public sealed partial class Settings
     }
 
     // ------------------------------------------------------------------ voce
-    /// <summary>I file WAV di tutti i messaggi, generali e dei contest.</summary>
-    IEnumerable<string> VoiceFiles() => Voice.Values.Concat(Messages.Contests.Values.SelectMany(c => c.Voice.Values)).Select(v => v.WavPath ?? "");
+    /// <summary>Il nominativo che si dice in fonia. Dove ognuno usa il suo è quello del titolare: la voce degli altri sta nelle cartelle degli operatori.</summary>
+    [JsonIgnore]
+    public string VoiceCall => !OwnCalls || !ContestHeaders.TryGetValue(LastContest, out var h) ? Station.Call : h.Call.Length > 0 ? h.Call : GeneralCall;
 
-    /// <summary>I messaggi F1–F12 in uso registrati per un'altra stazione.</summary>
-    public List<(string Key, string File, string Call)> OtherVoices() =>
-        Stations.OtherVoices(Enumerable.Range(1, 12).Select(i => (K: $"F{i}", V: VoiceFor(i))).Where(x => x.V is { Composed: false }).Select(x => (x.K, x.V!.WavPath ?? "")), Station.Call);
+    /// <summary>La voce della stazione in uso; null senza elenco: allora tutto è come sempre.</summary>
+    [JsonIgnore]
+    public StationVoice? StationVoiceNow => Stations.IsDefault ? null : new(Stations, VoiceCall, WavDir, VoiceFolderNow, Messages.ContestsOn ? InUse.Contest : "", File.Exists);
+
+    static string VoiceId(string path) => StationVoice.Id(path, WavDir);
+    /// <summary>I file WAV generali di tutti i messaggi, anche dei contest.</summary>
+    IEnumerable<string> VoiceFiles() => Voice.Values.Concat(Messages.Contests.Values.SelectMany(c => c.Voice.Values)).Select(v => VoiceId(WavFile((v.WavPath ?? "").Trim())));
+    public void VoiceRecorded(string path) { if (!Stations.IsDefault) Stations.Recorded(VoiceId(path), VoiceCall); }
+    public void VoiceCopied(string from, string to) { if (!Stations.IsDefault) Stations.CopiedVoice(VoiceId(from), VoiceId(to)); }
+
+    /// <summary>I messaggi vocali in uso registrati per un'altra stazione: non si trasmettono.</summary>
+    public List<(string Key, string File, string Path, string Of)> OtherVoices() => StationVoiceNow?.Others(Voice, Messages.Contest(InUse.Contest), WavFile) ?? new();
+
+    /// <summary>La registrazione di questo tasto fatta per la stazione in uso, per esteso; "" se non c'è.</summary>
+    /// <param name="contest">Id del contest di cui si guardano i messaggi; "" = quelli generali.</param>
+    public string StationWav(string contest, string key) => StationVoiceNow is { Own: true } st ? (st with { Contest = contest }).Recorded(contest.Length > 0, key) : "";
+
+    /// <summary>File WAV scelto per un tasto: si copia fra i dati. Restituisce il nome da scrivere nel messaggio; null se vale solo per la stazione in uso, e il messaggio resta com'è.</summary>
+    public string? TakeWav(string path, string contest, string key)
+    {
+        bool own = StationVoiceNow is { Own: true };
+        var dir = own ? StationVoiceNow!.Write : WavDir; var name = own ? StationVoice.Name(contest, key) : Path.GetFileName(path); var to = Path.Combine(dir, name);
+        Directory.CreateDirectory(dir);
+        if (!string.Equals(Path.GetFullPath(path), Path.GetFullPath(to), StringComparison.OrdinalIgnoreCase)) { File.Copy(path, to, true); VoiceRecorded(to); }
+        return own ? null : name;
+    }
 
     // ------------------------------------------------------------------ file
     void SaveStations(bool wait)

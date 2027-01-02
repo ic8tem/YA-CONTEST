@@ -100,6 +100,7 @@ Finestra("stazione", () => new StationDialog(s, main.Cty));
 Finestra("dati-contest", () => new ContestHeaderDialog(s, ses.Def.Id, ses.Def.Name, ses.Def, true, main.Cty));
 Finestra("radio", () => new RadioDialog(s, main));
 Finestra("rete", () => new NetworkDialog(s, ses.Def, svc.ScoreUploadStatus));
+Finestra("internet", () => new InternetWindow(s, main));
 Finestra("macro", () => new MacroDialog(s));
 Finestra("nuovo-contest", () => new ContestPicker(main.Definitions));
 if (ses.Log.Count > 0) Finestra("modifica-qso", () => new QsoEditDialog(ses.Log[^1], ses));

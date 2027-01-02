@@ -25,6 +25,11 @@ public sealed class ContestDefinition
     public string RulesVersion { get; set; } = "";
     /// <summary>Regola della data, testo libero per il calendario (es. "ultimo weekend completo di novembre").</summary>
     public string When { get; set; } = "";
+    /// <summary>Perché il contest non si propone più (nessuna classifica da più di 3 anni); vuoto = si propone. La definizione resta:
+    /// i log già fatti si aprono, si contano e si importano come prima.</summary>
+    public string Retired { get; set; } = "";
+    /// <summary>I contest da proporre per un log nuovo.</summary>
+    public static List<ContestDefinition> Offered(IEnumerable<ContestDefinition> all) => all.Where(d => d.Retired.Length == 0).ToList();
     public List<string> Modes { get; set; } = new();
     public List<string> Bands { get; set; } = new();
 
@@ -208,7 +213,7 @@ public sealed class ExchangeField
 {
     public string Id { get; set; } = "";
     public string Label { get; set; } = "";
-    /// <summary>rst | serial | cqzone | ituzone | locator | locator4 | section | state | province | asc | iota | power | year | text | number | qth</summary>
+    /// <summary>rst | serial | cqzone | ituzone | locator | locator4 | section | state | province | asc | iota | power | year | text | number | qth | ref (referenza di POTA, SOTA, WWFF o castelli: <see cref="Activation"/>)</summary>
     public string Kind { get; set; } = "text";
     /// <summary>Nome di un elenco di valori ammessi (es. "it_prov", "asc", "arrl_sections").</summary>
     public string? List { get; set; }
@@ -219,6 +224,12 @@ public sealed class ExchangeField
     /// <summary>Sigle che in questo contest sono lo stesso moltiplicatore: sigla scritta → sigla che conta (ARRL DX: NL → NF).
     /// Nel log resta quella scritta. Sta qui e non nell'elenco perché in altri contest le stesse sigle sono separate.</summary>
     public Dictionary<string, string>? Same { get; set; }
+    /// <summary>Sigle che da certi nominativi possono voler dire due moltiplicatori: si chiede all'operatore (CQ 160, ARRL DX: «NL» da un VO2).
+    /// Vince su <see cref="Same"/>, che resta per chi ha un programma più vecchio.</summary>
+    public List<AskRule>? Ask { get; set; }
+    /// <summary>Nel Cabrillo va la sigla dell'elenco ufficiale e non quella ricevuta, se il regolamento lo chiede (Sweepstakes, regola 4.5: «send and
+    /// log the abbreviations in the ARRL Contest Multipliers List»): NT → TER. Nel log resta quella ricevuta.</summary>
+    public bool CabrilloListCode { get; set; }
     /// <summary>Campo "ituzone" in cui le stazioni delle associazioni mandano la loro sigla invece della zona (IARU HF: DARC, AC, R1).</summary>
     public bool Hq { get; set; }
 
@@ -300,7 +311,7 @@ public sealed class MultRule
     /// <summary>cqzone | ituzone | dxcc | waeDxcc | waeCallArea | wpx | locator4 | continent | rcvd:&lt;campo&gt; | callArea | commonwealthArea | call
     /// | firstLetter:&lt;campo&gt; (prima lettera del campo ricevuto, cifre iniziali saltate: distretto DARC dal DOK nel WAG, "60CHILD" → C)</summary>
     public string Source { get; set; } = "dxcc";
-    /// <summary>band | bandmode | mode | contest</summary>
+    /// <summary>band | bandmode | mode | contest | bandperiod (banda e turno di <see cref="ContestDefinition.DupePeriodMinutes"/>)</summary>
     public string Per { get; set; } = "band";
     /// <summary>La finestra dei moltiplicatori mostra i modi fatti anche se il moltiplicatore vale una volta per banda (ARI DX).</summary>
     public bool ShowModes { get; set; }

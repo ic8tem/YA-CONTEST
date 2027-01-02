@@ -159,8 +159,14 @@ public sealed class ScorePanel : UserControl
         sp.Children.Add(Ui.Text("Punteggio", 11, false, "YaMuted"));
         sp.Children.Add(_total); sp.Children.Add(_formula); sp.Children.Add(_hours); sp.Children.Add(_overlay); sp.Children.Add(_rate);
         _hours.TextWrapping = _overlay.TextWrapping = _rate.TextWrapping = Avalonia.Media.TextWrapping.Wrap; _hours.IsVisible = _overlay.IsVisible = false;
-        Content = Ui.Panel("Punteggio", new ScrollViewer { Content = sp }, manualChapter: 3);
+        ToolTip.SetTip(_board, "Apre nel browser il tabellone coi punteggi degli altri. Se sei NON-ASSISTED controlla che il regolamento lo permetta");
+        _board.Click += (_, _) => BoardAsked?.Invoke(_board);
+        Content = Ui.Panel("Punteggio", new ScrollViewer { Content = sp }, _board, manualChapter: 3);
     }
+
+    readonly Button _board = new() { Content = "Apri il tabellone", FontSize = 11, Padding = new Thickness(8, 1), IsVisible = false, Focusable = false };
+    public event Action<Control?>? BoardAsked;
+    public bool BoardShown { set => _board.IsVisible = value; }
 
     public void Update(ContestSession s, int rate10, int rate100, string rulesCategory = "", bool allowedHours = false)
     {
@@ -1561,23 +1567,44 @@ public sealed class MapPanel : UserControl
 {
     readonly MapCanvas _canvas = new();
     readonly ComboBox _kind = new() { FontSize = 11, ItemsSource = new[] { "Locatori (VHF)", "Zone CQ", "Zone ITU", "Stati USA", "Isole IOTA" }, SelectedIndex = 0 };
-    readonly CheckBox _labels = new() { Content = "Etichette", FontSize = 11, IsChecked = true }, _borders = new() { Content = "Confini", FontSize = 11, IsChecked = true };
+    readonly CheckBox _labels = new() { Content = "Etichette", FontSize = 11, IsChecked = true }, _borders = new() { Content = "Confini", FontSize = 11, IsChecked = true },
+        _sun = new() { Content = "Linea grigia", FontSize = 11, IsChecked = true }, _stations = new() { Content = "Spot", FontSize = 11, IsChecked = true };
     Settings? _s;
     public MapPanel()
     {
-        _kind.SelectionChanged += (_, _) => { _canvas.Kind = (MapKind)_kind.SelectedIndex; _canvas.InvalidateVisual(); };
+        _kind.SelectionChanged += (_, _) => { _canvas.Kind = (MapKind)_kind.SelectedIndex; ShowSwitches(); _canvas.InvalidateVisual(); };
         ToolTip.SetTip(_labels, "Nomi dei quadrati dei locatori (JN70…) sulla mappa");
         ToolTip.SetTip(_borders, "Coste e confini di Stato");
         _labels.IsCheckedChanged += (_, _) => { _canvas.ShowLabels = _labels.IsChecked == true; if (_s != null) { _s.MapLocatorLabels = _canvas.ShowLabels; _s.Save(); } _canvas.InvalidateVisual(); };
         _borders.IsCheckedChanged += (_, _) => { _canvas.ShowBorders = _borders.IsChecked == true; if (_s != null) { _s.MapBorders = _canvas.ShowBorders; _s.Save(); } _canvas.InvalidateVisual(); };
-        var right = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _labels, _borders, _kind } };
+        ToolTip.SetTip(_sun, "Giorno, crepuscolo e notte adesso; la linea gialla è l'alba e il tramonto. Calcolata dal programma, si aggiorna ogni minuto");
+        ToolTip.SetTip(_stations, "Stazioni degli spot sulla banda in uso, dai 50 MHz in su: cluster e, in viola, chat ON4KST. Solo chi ha un locatore certo; segno vuoto = si sa solo il quadrato. Un clic porta la stazione nel campo, se la riga è vuota");
+        _sun.IsCheckedChanged += (_, _) => { _canvas.ShowSun = _sun.IsChecked == true; if (_s != null) { _s.MapGrayLine = _canvas.ShowSun; _s.Save(); } _canvas.InvalidateVisual(); };
+        _stations.IsCheckedChanged += (_, _) => { _canvas.ShowStations = StationsStale = _stations.IsChecked == true; if (_s != null) { _s.MapSpots = _canvas.ShowStations; _s.Save(); } _canvas.InvalidateVisual(); };
+        _canvas.StationClicked += c => StationClicked?.Invoke(c);
+        // riquadro stretto: gli interruttori vanno su due righe invece di finire fuori
+        var right = new WrapPanel { Children = { _labels, _borders, _sun, _stations, _kind } };
+        foreach (var c in right.Children) c.Margin = new Thickness(8, 0, 0, 0);
+        ShowSwitches();
         Content = Ui.Panel("Mappa", _canvas, right, manualChapter: 3);
     }
-    /// <summary>Le scelte della mappa (etichette, confini) restano nelle impostazioni.</summary>
+
+    public event Action<string>? StationClicked;
+    /// <summary>Solo gli interruttori che servono alla mappa scelta.</summary>
+    void ShowSwitches() { _labels.IsVisible = _stations.IsVisible = Kind == MapKind.Locators; _sun.IsVisible = _canvas.IsWorld; StationsStale = true; }
+    /// <summary>La mappa si vede: con un'altra scheda davanti non si prepara niente.</summary>
+    public bool OnScreen => TopLevel.GetTopLevel(this) != null && IsEffectivelyVisible;
+    public bool WantsStations => Kind == MapKind.Locators && _canvas.ShowStations;
+    /// <summary>Stazioni da rifare al prossimo secondo.</summary>
+    public bool StationsStale { get; private set; } = true;
+    public void SetStations(IReadOnlyList<MapStation> l, bool more) { StationsStale = more; if (_canvas.Stations.SequenceEqual(l)) return; _canvas.Stations = l; _canvas.InvalidateVisual(); }
+    public void SunTick(DateTime utc) => _canvas.SunTick(utc);
+    /// <summary>Le scelte della mappa (etichette, confini, linea grigia, spot) restano nelle impostazioni.</summary>
     public void Bind(Settings s)
     {
         _labels.IsChecked = s.MapLocatorLabels; _borders.IsChecked = s.MapBorders;
         _canvas.ShowLabels = s.MapLocatorLabels; _canvas.ShowBorders = s.MapBorders;
+        _sun.IsChecked = _canvas.ShowSun = s.MapGrayLine; _stations.IsChecked = _canvas.ShowStations = s.MapSpots;
         _s = s;
     }
     public MapKind Kind { get => _canvas.Kind; set => _kind.SelectedIndex = (int)value; }
@@ -1684,7 +1711,7 @@ public sealed class ZoneMap
     }
 }
 
-public sealed class MapCanvas : Control
+public sealed partial class MapCanvas : Control
 {
     public IReadOnlyList<Qso> Log { get; set; } = Array.Empty<Qso>();
     public string MyLoc { get; set; } = "";
@@ -1729,6 +1756,7 @@ public sealed class MapCanvas : Control
         {
             if (Kind != MapKind.Locators || !e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
             var at = e.GetPosition(this);
+            if (ClickStation(at)) { e.Handled = true; return; }
             var hit = _dots.Where(d => Math.Abs(d.P.X - at.X) <= 7 && Math.Abs(d.P.Y - at.Y) <= 7)
                            .OrderBy(d => Math.Abs(d.P.X - at.X) + Math.Abs(d.P.Y - at.Y)).Select(d => (Qso?)d.Q).FirstOrDefault();
             if (hit != null)
@@ -1856,6 +1884,7 @@ public sealed class MapCanvas : Control
             var (lo, la) = Locator.Center(loc);
             ctx.DrawRectangle(null, new Pen(new SolidColorBrush(Color.Parse("#C792EA")), 2), new Rect(P(lo, la) - new Point(4, 4), new Size(8, 8)));
         }
+        DrawStations(ctx, P);
         ctx.DrawEllipse(Brushes.White, new Pen(Brushes.Black, 2), me, 6, 6);
         DrawText(ctx, MyLoc.ToUpperInvariant(), me + new Point(9, -7), 12, Themes.Brush("YaMapTextStrong"));
         if (odx != null && odx.DistanceKm > 0) DrawText(ctx, $"ODX {odx.Call} {odx.DistanceKm} km", new Point(10, b.Height - 20), 12, Themes.Brush("YaMult"));
@@ -1919,6 +1948,7 @@ public sealed class MapCanvas : Control
                 ctx.DrawGeometry(null, coast, geo);
             }
         }
+        DrawSun(ctx, P, latTop, latBot);
         var worked = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var q in Log.Where(q => q.Counts))
             foreach (var x in q.RcvdExch)
@@ -2049,6 +2079,7 @@ public sealed class MapCanvas : Control
                 ctx.DrawGeometry(null, ln.Coast ? coast : state, geo);
             }
         }
+        DrawSun(ctx, P, latTop, latBot);   // sopra le zone lavorate, sotto i numeri
         foreach (var z in map.Zones)
         {
             var lp = P(z.LabelLon, z.LabelLat);

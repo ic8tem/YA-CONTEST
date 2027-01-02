@@ -64,7 +64,10 @@
      "LB": "NL",
      "PQ": "QC",
      "QUE": "QC",
-     "PEI": "PE"
+     "PEI": "PE",
+     "NT": "TER",
+     "NU": "TER",
+     "YT": "TER"
     }
    }
   ]

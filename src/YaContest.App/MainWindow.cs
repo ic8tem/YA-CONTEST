@@ -111,7 +111,7 @@ public sealed partial class MainWindow : Window
     public MainWindow(Settings s)
     {
         _s = s;
-        _map.Bind(s);
+        _map.Bind(s); HookMap();
         MapCanvas.IotaProvider = () => Services?.IotaDb;
         ManualWindow.Language = string.IsNullOrEmpty(s.ManualLanguage) ? Lang.Code : s.ManualLanguage;
         ManualWindow.LanguageChanged += l => { _s.ManualLanguage = l; _s.Save(); };
@@ -383,6 +383,7 @@ public sealed partial class MainWindow : Window
                 Item("Cabrillo…", () => _ = Services!.ExportAsync("cabrillo")),
                 Item("ADIF…", () => _ = Services!.ExportAsync("adif")),
                 Item("EDI (VHF)…", () => _ = Services!.ExportAsync("edi")),
+                Item("File per POTA, SOTA, WWFF e castelli…", ShowActivationFiles),
                 Item("CSV (Excel)…", () => _ = Services!.ExportAsync("csv")),
                 Item("Etichette QSL (CSV per la stampa)…", () => _ = Services!.ExportAsync("qsl")),
                 Item("Riepilogo punteggio…", () => _ = Services!.ExportAsync("summary"))),
@@ -440,6 +441,7 @@ public sealed partial class MainWindow : Window
             Item("Ore di attività e pause…", OpenOffTimeWindow, G(Key.O, KeyModifiers.Control)),
             Item("Andamento del rate…", OpenRateWindow, G(Key.R, KeyModifiers.Control)),
             Item("Punteggio", () => ShowPanel(_score), G(Key.S, KeyModifiers.Alt)),
+            Item("Apri il tabellone dei punteggi nel browser", () => OpenScoreboard(null)),
             Item("Band map: mostra / nascondi", ToggleBandmap, G(Key.A, KeyModifiers.Control)),
             Item("Panadapter (SDRplay / IC-7610)…", OpenPanadapter),
             Item("Log sopra e spettro sotto", ArrangeWithPanadapter),
@@ -448,6 +450,7 @@ public sealed partial class MainWindow : Window
             Item("Filtro della radio: stretto / largo", () => Services?.ToggleRigFilter(), G(Key.F, KeyModifiers.Control | KeyModifiers.Shift)),
             new Separator(),
             mapItem = Item(MapLabel(), () => { _s.ShowVhfMap = !_s.ShowVhfMap; _s.Save(); mapItem!.Header = MapLabel(); RelayoutNow(); }),
+            ActivationToggle(),
             _rowsItem = rowsItem = Item(RowsLabel(), () =>
             {
                 int[] opts = LogRowOptions;
@@ -471,8 +474,10 @@ public sealed partial class MainWindow : Window
             new Separator(),
             Item("Radio, keyer e audio…", () => OpenRadioSettings()),
             Item("Rotori d'antenna…", () => OpenRotorSettings()),
+            Item("Antenne per banda…", OpenAntennas),
             SpePanelItem(),
             Item("Rete (cluster, UDP, punteggio online, Club Log, QRZ)…", () => _ = new NetworkDialog(_s, _session?.Def, Services?.ScoreUploadStatus, Services == null ? null : Services.SendScoreNowAsync, Services?.RulesPanel()).ShowDialog<bool>(this).ContinueWith(t => { if (t.Result) Dispatcher.UIThread.Post(() => Services?.Restart()); })),
+            Item("Collegamenti a internet…", () => _ = new InternetWindow(_s, this).ShowDialog(this)),
             Item("Macro e messaggi vocali…", () => OpenMacros(0)),
             VoiceGuideItem(),
             new Separator(),
@@ -528,7 +533,7 @@ public sealed partial class MainWindow : Window
         row.Children.Add(_exchPanel);
         // pulsanti QTC (solo WAE): accanto ai campi, o sotto se la finestra è stretta
         var wrap = new WrapPanel(); row.Margin = new Thickness(0, 0, 14, 0); wrap.Children.Add(row); wrap.Children.Add(QtcButtons());
-        left.Children.Add(wrap); left.Children.Add(_lineInfo); left.Children.Add(RuleBar());
+        left.Children.Add(wrap); left.Children.Add(_lineInfo); left.Children.Add(RuleBar()); left.Children.Add(CodeBar());
         var info = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, Spacing = 2, Margin = new Thickness(2, 0, 0, 0) };
         info.Children.Add(_info1); info.Children.Add(_info2); info.Children.Add(_info3); info.Children.Add(_infoDec); info.Children.Add(_waitBar); info.Children.Add(_todoBar); info.Children.Add(_groupBar);
         _info2.TextWrapping = TextWrapping.Wrap; _info2.MaxLines = 2;   // avvisi e QTC insieme: su una finestra stretta vanno su due righe
@@ -994,7 +999,7 @@ public sealed partial class MainWindow : Window
 
     async Task PickContest(bool next30 = false)
     {
-        var dlg = new ContestPicker(_defs, _s, _cty, next30);
+        var dlg = new ContestPicker(ContestDefinition.Offered(_defs), _s, _cty, next30);
         var id = await dlg.ShowDialog<string?>(this);
         if (id == ContestDefinition.StationLogId) await OpenStationLog();
         else if (id != null) await NewContest(id);
@@ -1152,7 +1157,7 @@ public sealed partial class MainWindow : Window
         _score.Update(s, Rate(10), Rate(100), (_s.EdiSectionFor(s.Def.Id) + " " + _s.Category).Trim(), _s.AllowedHoursScore);
         _multWin?.Fill();
         _rateWin?.Fill();
-        _map.Update(s, _s.Station.Locator);
+        _map.Update(s, _s.Station.Locator); ShowBoardButton();
         _qtc.Refresh(); RefreshQtcButtons();
         RefreshRadio();
         OnCallChanged();
@@ -1348,7 +1353,7 @@ public sealed partial class MainWindow : Window
         if (_visiting) return;      // da qui in giù è la finestra, che mostra la radio col fuoco
         Services?.RadioMoved();
         _freq.Text = PaperOn ? PaperFreqText : _freqKHz.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
-        ShowCat();
+        ShowCat(); ShowAntenna();
         _modeBtn.Content = _mode.ToString();
         _runBtn.Content = _run ? "RUN" : "S&P";
         _wpmText.Text = $"{_s.WpmNow} WPM";
@@ -1376,7 +1381,7 @@ public sealed partial class MainWindow : Window
         _radioInfo.Text = cut > 0 ? rs[..cut] + "\n" + rs[(cut + 3)..] : rs;
         ShowFKeys();
         SetBandStatus(_lastEv);
-        ShowEsm(); ShowRule(); ShowOther();
+        ShowEsm(); ShowRule(); ShowCode(); ShowOther();
     }
 
     static string Short(string? s) => string.IsNullOrEmpty(s) ? "" : s.Length > 14 ? s[..14] + "…" : s;
@@ -1609,6 +1614,7 @@ public sealed partial class MainWindow : Window
         {
             var lc = new MenuItem { Header = "Locatore confermato" }; lc.Click += (_, _) => ConfirmLocator(lq); menu.Items.Add(lc);
         }
+        if (!isQtc && (_grid.SelectedItem as LogRow)?.Q is { } nq && CodeItem(nq) is { } ci) menu.Items.Add(ci);
         if (!isQtc && (_grid.SelectedItem as LogRow)?.Q is { } cq) foreach (var mi in CallExceptionItems(cq.Call)) menu.Items.Add(mi);
         if (!isQtc && (_grid.SelectedItem as LogRow)?.Q is { } rq && Services is { } sv)
         {
@@ -1705,7 +1711,7 @@ public sealed partial class MainWindow : Window
         UpdateSentInfo();
         foreach (var f in fields)
         {
-            var tb = new TextBox { FontFamily = Ui.Mono, FontSize = 20, Height = 38, Width = f.Kind switch { "rst" => 64, "serial" => 76, "locator" => 112, "iota" => 100, "ituzone" when f.Hq => 88, "cqzone" or "ituzone" => 64, _ => 96 }, Tag = f.Id };
+            var tb = new TextBox { FontFamily = Ui.Mono, FontSize = 20, Height = 38, Width = f.Kind switch { "rst" => 64, "serial" => 76, "locator" => 112, "iota" => 100, "ituzone" when f.Hq => 88, "cqzone" or "ituzone" => 64, "ref" => 170, _ => 96 }, Tag = f.Id };
             StyleInput(tb);
             if (f.Kind == "serial")
                 tb.TextChanged += (_, _) => InLine(line, () =>
@@ -1775,7 +1781,7 @@ public sealed partial class MainWindow : Window
         BuildExchangeFields(call);
         if (!_visiting) { _check.Update(call); if (_qtc.Active) _qtc.Refresh(); }
         _qrzCts?.Cancel(); _qrzCts = null; _info3.Text = "";
-        if (call.Length < 3) { _info1.Text = ""; _info2.Text = ""; _lastEv = null; if (!_visiting) { SetBandStatus(null); _map.SetCurrent(0, 0); } _call.Res(TextBox.ForegroundProperty, "YaText"); return; }
+        if (call.Length < 3) { _info1.Text = ActivationLine(); _info2.Text = ""; _lastEv = null; if (!_visiting) { SetBandStatus(null); _map.SetCurrent(0, 0); } _call.Res(TextBox.ForegroundProperty, "YaText"); return; }
         PrefillZones(call);
         var ev = _session.Engine.Evaluate(Candidate(), _session.Log);
         var parts = new List<string>();
@@ -1981,7 +1987,7 @@ public sealed partial class MainWindow : Window
         if (PaperOn) { PaperLog(taken); return; }
         var q = _session.Add(ready ?? Candidate());
         _lastLogged = (_session, q.Id); if (_other != null) TwoSerials.Logged(_line, q.SentNr);
-        if (!AskCatBand(q)) Services?.OnQsoLogged(q);   // CAT perso: prima la banda giusta, poi il QSO va in rete
+        if (!AskCatBand(q)) { Services?.OnQsoLogged(q); AskCode(q); }   // CAT perso: prima la banda giusta, poi il QSO va in rete
         QtcReminder(q);
         if (_session.Log.Count % 10 == 0) BackupLog();
         if (!keep) Wipe(); else { _resNr = 0; UpdateSentInfo(); }

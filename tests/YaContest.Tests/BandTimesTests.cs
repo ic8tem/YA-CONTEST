@@ -67,7 +67,7 @@ public class BandTimesTests
     [Fact]
     public void PeriodoSenzaOraDInizio()
     {
-        var def = PauseGuardTests.Def("OKOMDXSSB"); var log = new List<Qso> { Q(3, "20") };
+        var def = PauseGuardTests.Def("OKOMDXSSB"); def.When = ""; var log = new List<Qso> { Q(3, "20") };
         Assert.NotNull(ContestNow.Period(def, "MULTI-OP ONE", log, M(30)));
         Assert.Null(ContestNow.Period(def, "MULTI-OP ONE", log, M(60 * 72)));
     }

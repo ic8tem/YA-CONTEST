@@ -40,6 +40,10 @@ public sealed class Qso
     public string RcvdRst { get; set; } = "";
     /// <summary>Scambio ricevuto, campo per campo (es. ["15"] per CQ WW, ["JN70FQ"] per VHF).</summary>
     public string[] RcvdExch { get; set; } = Array.Empty<string>();
+    /// <summary>La sigla che conta al posto di quella ricevuta, scelta dall'operatore dove una sola può voler dire due moltiplicatori («NL» dal
+    /// Labrador: LB o NF, vedi <see cref="Contest.CodeQuestion"/>). In <see cref="RcvdExch"/> resta quella ricevuta. Null = non scelta o non serve.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string? RcvdAs { get; set; }
     public int SentNr { get; set; }
     public string Operator { get; set; } = "";
     public int Radio { get; set; } = 1;
@@ -59,6 +63,9 @@ public sealed class Qso
     /// <summary>Propagazione con la sigla ADIF (EME, MS, ES…), se il programma che ha fatto il QSO la dice.</summary>
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public string? PropMode { get; set; }
+    /// <summary>Log «Attivazione»: le mie referenze quando ho fatto il QSO («IT-1234, IFF-0001»). Null = quelle del log.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string? MyRefs { get; set; }
     /// <summary>Il locatore viene da una banca dati e non è stato copiato né confermato: da rivedere. Resta nel log, non va nelle esportazioni.</summary>
     public bool LocUnconfirmed { get; set; }
 

@@ -174,17 +174,33 @@ public class ScoringTests_Digi
         Assert.Equal(76, r.Score);
     }
 
-    [Fact] public void OpenUkraineRtty_ToursAndQthBonus()
+    /// <summary>FT8 e FT4: QSO senza numero, 1 punto anche fuori continente, nessun moltiplicatore; ogni modo digitale è un QSO a parte.</summary>
+    [Theory]
+    [InlineData("AGBNYSB", "80")]
+    [InlineData("AGBNEMIGA", "40")]
+    [InlineData("AGBPARTY", "40")]
+    public void Agb_Ft8OnePointNoMult(string id, string band)
     {
-        var me = Me(); me.Province = "NA";
-        var e = new ScoringEngine(Def("OPENUKRRTTY"), me, Cty);
-        Assert.Equal("NA 001", e.SentExchange(1, Mode.RTTY));
+        var e = new ScoringEngine(Def(id), Me(), Cty);
         var r = e.Score(new[] {
-            QT("2205", "UT1ABC", "80", Mode.RTTY, "PO", "001"), QT("2210", "UR5XYZ", "80", Mode.RTTY, "PO", "002"),
-            QT("2230", "UT1ABC", "80", Mode.RTTY, "PO", "003"), QT("2240", "UT1ABC", "160", Mode.RTTY, "PO", "004"),
-            QT("2305", "UT1ABC", "80", Mode.RTTY, "PO", "010") });
+            QT("0001", "DL1ABC", band, Mode.CW, "599", "012"), QT("0002", "K1AR", band, Mode.FT8), QT("0003", "K1AR", band, Mode.FT4),
+            QT("0004", "DL1ABC", band, Mode.RTTY, "599", "013"), QT("0005", "K1AR", band, Mode.FT8) });
+        Assert.Equal(1, r.Dupes);
+        Assert.Equal(1 + 1 + 1 + 1, r.Points);
+        Assert.Equal(1, r.Mults);   // DL, una volta
+    }
+
+    [Fact] public void UkraineRtty_ToursAndRegionBonus()
+    {
+        var me = Me(); me.Province = "ZP";
+        var e = new ScoringEngine(Def("OPENUKRRTTY"), me, Cty);
+        Assert.Equal("ZP 001", e.SentExchange(1, Mode.RTTY));
+        var r = e.Score(new[] {
+            QT("1705", "UT1ABC", "80", Mode.RTTY, "PO", "001"), QT("1710", "UR5XYZ", "80", Mode.RTTY, "PO", "002"),
+            QT("1729", "UT1ABC", "80", Mode.RTTY, "PO", "003"), QT("1720", "UT1ABC", "40", Mode.RTTY, "PO", "004"),
+            QT("1730", "UT1ABC", "80", Mode.RTTY, "PO", "010") });
         Assert.Equal(1, r.Dupes);
         Assert.Equal(8, r.Points);
-        Assert.Equal(28, r.Score);   // + 10 per PO su 80 e su 160
+        Assert.Equal(8 + 3 * 5, r.Score);   // regione PO nuova su 80 e su 40, e di nuovo su 80 nel secondo turno
     }
 }

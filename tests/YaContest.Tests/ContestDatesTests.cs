@@ -35,6 +35,14 @@ public class ContestDatesTests
     [InlineData("", "—")]
     public void Next_date(string when, string expected) => Assert.Equal(expected, ContestDates.Next(when, Array.Empty<string>(), Today).ToString());
 
+    /// <summary>Date 2027 dei quattro contest ricontrollati il 2027-01-02.</summary>
+    [Theory]
+    [InlineData("OKOMDXSSB", "≈ sab 10–11 apr 2027")]
+    [InlineData("HELVETIA", "sab 24–25 apr 2027")]
+    [InlineData("PORTUGALDAY", "sab 12–13 giu 2027")]
+    [InlineData("EUHFC", "sab 7 ago 2027")]
+    public void Date_2027_DalleDefinizioni(string id, string expected) => Assert.Equal(expected, ContestDates.Next(PauseGuardTests.Def(id), Today).ToString());
+
     [Fact]
     public void Text_shared_by_two_modes()
     {

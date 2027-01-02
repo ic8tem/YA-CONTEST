@@ -285,8 +285,30 @@ public sealed class ScoringEngine
     {
         for (int i = 0; i < x.Fields.Count; i++)
             if (x.Fields[i].Id == id || x.Fields[i].Kind == id)
-                return i < x.Q.RcvdExch.Length ? x.Fields[i].Canonical(x.Q.RcvdExch[i]) : "";
+                return i < x.Q.RcvdExch.Length ? Counted(x.Fields[i], x.Q, i) : "";
         return "";
+    }
+
+    /// <summary>Il valore che conta per punti e moltiplicatori; "" se la sigla va chiesta all'operatore e non ha ancora risposto.</summary>
+    static string Counted(ExchangeField f, Qso q, int i) =>
+        AskOf(f, q, i) is { } a ? a.Choices.FirstOrDefault(c => c.Code.Equals(q.RcvdAs, StringComparison.OrdinalIgnoreCase))?.Code ?? "" : f.Canonical(q.RcvdExch[i]);
+
+    static AskRule? AskOf(ExchangeField f, Qso q, int i)
+    {
+        if (f.Ask == null || i >= q.RcvdExch.Length) return null;
+        var v = (q.RcvdExch[i] ?? "").Trim();
+        return f.Ask.FirstOrDefault(a => a.Value.Equals(v, StringComparison.OrdinalIgnoreCase) && Rx(a.Call).IsMatch(CtyDat.EffectiveCall(q.Call.Trim().ToUpperInvariant())));
+    }
+
+    /// <summary>La domanda da fare all'operatore su questo QSO (<see cref="ExchangeField.Ask"/>), con la risposta se c'è già; null = niente da chiedere.</summary>
+    public CodeQuestion? QuestionFor(Qso q)
+    {
+        if (!Def.Rcvd.Values.Any(l => l.Any(f => f.Ask != null))) return null;
+        var fs = FieldsFor(q.Call, q.RcvdExch);
+        for (int i = 0; i < fs.Count; i++)
+            if (AskOf(fs[i], q, i) is { } a)
+                return new CodeQuestion(q.Call.Trim().ToUpperInvariant(), a, Counted(fs[i], q, i) is { Length: > 0 } code ? code : null);
+        return null;
     }
 
     /// <summary>Riferimento IOTA nella forma ufficiale "EU-031": "EU031", "eu 31" e simili sono lo stesso
@@ -570,8 +592,15 @@ public sealed class ScoringEngine
         return country + d;
     }
 
+    string? _ownRefs;
+    /// <summary>Log «Attivazione»: le mie referenze di adesso. Cambiando parco la stessa stazione non è più un doppio.</summary>
+    public string? OwnRefs { get => _ownRefs; set { if (value == _ownRefs) return; _ownRefs = value; _state = null; } }
+
     /// <summary>Chiave dei doppi; con DupePeriodMinutes la stessa stazione torna lavorabile in ogni periodo (AGB: 15 minuti).</summary>
-    string DupeKey(Qso q) => DupeKeyBase(q) + RoverGrid(q) + (Def.DupePeriodMinutes is int pm && pm > 0 ? $"|{(long)(q.TimeUtc - DateTime.UnixEpoch).TotalMinutes / pm}" : "");
+    string DupeKey(Qso q) => DupeKeyBase(q) + RoverGrid(q) + (Activation.Is(Def) ? "|" + (q.MyRefs ?? OwnRefs) : "") + (Def.DupePeriodMinutes is int pm && pm > 0 ? $"|{(long)(q.TimeUtc - DateTime.UnixEpoch).TotalMinutes / pm}" : "");
+
+    /// <summary>Turno di DupePeriodMinutes in cui cade l'ora (0 se il contest non ha turni).</summary>
+    static long PeriodOf(ContestDefinition def, DateTime utc) => def.DupePeriodMinutes is int pm && pm > 0 ? (long)(utc - DateTime.UnixEpoch).TotalMinutes / pm : 0;
 
     /// <summary>cty.dat non conosce il nominativo (e il regolamento non prevede stazioni senza paese, come le /MM del CQ WW).</summary>
     public bool IsUnknownCountry(string call) => _cty != null && call.Trim().Length >= 3 && !IsZoneOnly(call) && _cty.Lookup(call) == null;
@@ -620,6 +649,7 @@ public sealed class ScoringEngine
         "bandmode" => $"{r.Id}|{q.Band}|{ModeGroup(q.Mode)}|{v}",
         "mode" => $"{r.Id}|{ModeGroup(q.Mode)}|{v}",
         "contest" => $"{r.Id}|{v}",
+        "bandperiod" => $"{r.Id}|{q.Band}|{v}|{PeriodOf(Def, q.TimeUtc)}",   // campionato ucraino: regioni nuove a ogni turno
         _ => $"{r.Id}|{q.Band}|{v}",
     };
 
@@ -670,10 +700,10 @@ public sealed class ScoringEngine
     /// <summary>Punteggio di un operatore dopo l'ultimo calcolo; di tutto il log dove non si opera ognuno col suo nominativo.</summary>
     public ScoreResult ScoreOf(string op) => _state is { } st ? Finish(Part(st, op), null) : new ScoreResult();
 
-    readonly record struct QsoPrint(Qso Q, string Call, string Band, Mode Mode, string[] Rcvd, DateTime Time, bool XQso)
+    readonly record struct QsoPrint(Qso Q, string Call, string Band, Mode Mode, string[] Rcvd, string? As, string? MyRefs, DateTime Time, bool XQso)
     {
-        public static QsoPrint Of(Qso q) => new(q, q.Call, q.Band, q.Mode, q.RcvdExch, q.TimeUtc, q.XQso);
-        public bool Same(Qso q) => ReferenceEquals(q, Q) && ReferenceEquals(q.Call, Call) && ReferenceEquals(q.Band, Band) && q.Mode == Mode && ReferenceEquals(q.RcvdExch, Rcvd) && q.TimeUtc == Time && q.XQso == XQso;
+        public static QsoPrint Of(Qso q) => new(q, q.Call, q.Band, q.Mode, q.RcvdExch, q.RcvdAs, q.MyRefs, q.TimeUtc, q.XQso);
+        public bool Same(Qso q) => ReferenceEquals(q, Q) && ReferenceEquals(q.Call, Call) && ReferenceEquals(q.Band, Band) && q.Mode == Mode && ReferenceEquals(q.RcvdExch, Rcvd) && q.RcvdAs == As && q.MyRefs == MyRefs && q.TimeUtc == Time && q.XQso == XQso;
     }
 
     readonly record struct StationPrint(string Call, string Country, string Continent, int Cq, int Itu, string Locator, string Iota, string Province, double Power, string Member, string State, string Section)
@@ -1294,12 +1324,14 @@ public sealed class ScoringEngine
     /// <summary>Progressivo a 3 cifre: gli zeri mancanti si aggiungono davanti ("7" → "007"), mai dietro ("102" resta "102").</summary>
     public static string PadSerial(string v) => v.Length is > 0 and < 3 && v.All(char.IsDigit) ? v.PadLeft(3, '0') : v;
 
-    /// <summary>Scambio ricevuto con i progressivi a 3 cifre, per il Cabrillo.</summary>
+    /// <summary>Scambio ricevuto come va nel Cabrillo: progressivi a 3 cifre e, dove il regolamento la chiede, la sigla dell'elenco ufficiale
+    /// (<see cref="ExchangeField.CabrilloListCode"/>).</summary>
     public string[] RcvdWithPaddedSerials(Qso q)
     {
         var f = FieldsFor(q.Call, q.RcvdExch);
         var r = (string[])q.RcvdExch.Clone();
-        for (int i = 0; i < r.Length && i < f.Count; i++) if (f[i].Kind == "serial" && r[i] != null) r[i] = PadSerial(r[i]);
+        for (int i = 0; i < r.Length && i < f.Count; i++)
+            if (r[i] != null) r[i] = f[i].Kind == "serial" ? PadSerial(r[i]) : f[i].CabrilloListCode ? f[i].Canonical(r[i]) : r[i];
         return r;
     }
 

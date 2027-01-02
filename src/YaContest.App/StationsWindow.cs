@@ -14,6 +14,8 @@ public sealed class StationsWindow : Window
     readonly Settings _s;
     readonly YaContest.Core.Geo.CtyDat? _cty;
     readonly StackPanel _list = new() { Spacing = 6 };
+    /// <summary>Apre i messaggi vocali registrati per un'altra stazione.</summary>
+    public Action<Window>? Voices { get; init; }
 
     /// <summary>«IQ8XX, JN70CN»: come si legge una stazione in un elenco.</summary>
     public static string Describe(StationInfo s) => s.Call + (s.Locator.Length > 0 ? ", " + s.Locator : "");
@@ -24,12 +26,13 @@ public sealed class StationsWindow : Window
         Title = "Stazioni"; Width = 600; SizeToContent = SizeToContent.Height; MaxHeight = 700; WindowStartupLocation = WindowStartupLocation.CenterOwner;
         this.Res(BackgroundProperty, "YaPanel");
         var sp = new StackPanel { Margin = new Thickness(18), Spacing = 12 };
-        var how = Ui.Text("La stazione si sceglie creando un contest. Aprendo un log già fatto va in uso quella con cui è nato. Radio, messaggi, finestre e password sono le stesse per tutte.", 12, false, "YaMuted");
+        var how = Ui.Text("La stazione si sceglie creando un contest. Aprendo un log già fatto va in uso quella con cui è nato. Radio, messaggi, finestre e password sono le stesse per tutte; la voce registrata no, ogni stazione ha la sua.", 12, false, "YaMuted");
         how.TextWrapping = TextWrapping.Wrap; sp.Children.Add(how);
         sp.Children.Add(_list);
         var add = new Button { Content = "Aggiungi una stazione…" }; add.Click += async (_, _) => { await new StationDialog(_s, _cty, add: true).ShowDialog<bool>(this); Fill(); };
+        var voices = new Button { Content = "Messaggi vocali…" }; ToolTip.SetTip(voices, "Quelli registrati per un'altra stazione, che adesso non partono"); voices.Click += (_, _) => Voices?.Invoke(this);
         var close = new Button { Content = "Chiudi", IsCancel = true, IsDefault = true, MinWidth = 100 }; close.Click += (_, _) => Close();
-        sp.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { add, close } });
+        sp.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { add, voices, close } });
         Content = new ScrollViewer { Content = sp };
         Opened += (_, _) => close.Focus();
         Fill();

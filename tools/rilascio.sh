@@ -11,6 +11,7 @@
 #   tools/rilascio.sh regole-uscite <tag>         dopo la pubblicazione: controlla la firma, e che non sembri una versione del programma
 #   tools/rilascio.sh regolamenti-leggi <…/regolamenti.json>     stato del controllo mensile, dalla bozza «regolamenti»
 #   tools/rilascio.sh regolamenti-scrivi <…/regolamenti.json> <rapporto.md>
+#   tools/rilascio.sh regolamenti-segnala <cartella>   apre, aggiorna o chiude l'unica segnalazione (Issue), da corpo.md e commento.md
 # Servono gh (GH_TOKEN, GH_REPO) e jq. GPL-3.0-or-later.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -224,6 +225,27 @@ regolamenti_scrivi() {
   cat "$2" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
 }
 
+# una segnalazione sola, pubblica. Il titolo è quello di RulesIssue.cs; vale solo quella aperta da questo lavoro, non una con lo stesso titolo
+# scritta da altri. Il testo passa sempre da un file, mai in un comando
+regolamenti_segnala() {
+  local titolo="Regolamenti dei contest da riguardare" n x
+  [ -f "$1/corpo.md" ] && [ -f "$1/commento.md" ] || err "mancano corpo.md e commento.md"
+  n="$(gh api --paginate "repos/{owner}/{repo}/issues?state=open&per_page=100" --jq ".[] | select(.title == \"$titolo\" and .user.login == \"github-actions[bot]\" and (.pull_request | not)) | .number")" || err "GitHub non risponde"
+  n="$(sort -n <<< "$n" | sed -n 1p)"
+  x="$(mktemp)"
+  if [ ! -s "$1/corpo.md" ]; then
+    if [ -n "$n" ]; then jq -n '{state: "closed", state_reason: "completed"}' > "$x"; gh api -X PATCH "repos/{owner}/{repo}/issues/$n" --input "$x" --jq .number > /dev/null; echo "segnalazione $n chiusa"; fi
+  elif [ -n "$n" ]; then
+    jq -Rs '{body: .}' "$1/corpo.md" > "$x"; gh api -X PATCH "repos/{owner}/{repo}/issues/$n" --input "$x" --jq .number > /dev/null
+    # cambiare il testo non avvisa nessuno, un commento sì: solo se c'è qualcosa di nuovo
+    if [ -s "$1/commento.md" ]; then jq -Rs '{body: .}' "$1/commento.md" > "$x"; gh api -X POST "repos/{owner}/{repo}/issues/$n/comments" --input "$x" --jq .id > /dev/null; fi
+    echo "segnalazione $n aggiornata"
+  elif [ -s "$1/commento.md" ]; then   # chiusa a mano con qualcosa ancora in elenco: si riapre solo per un cambiamento nuovo
+    jq -Rs --arg t "$titolo" '{title: $t, body: .}' "$1/corpo.md" > "$x"; gh api -X POST "repos/{owner}/{repo}/issues" --input "$x" --jq .number > /dev/null; echo "segnalazione aperta"
+  fi
+  rm -f "$x"
+}
+
 # errori passeggeri di GitHub: si riprova
 carica() {
   local n
@@ -282,5 +304,6 @@ case "$c" in
   regole-uscite) regole_uscite "$1" ;;
   regolamenti-leggi) regolamenti_leggi "$1" ;;
   regolamenti-scrivi) regolamenti_scrivi "$1" "$2" ;;
-  *) echo "uso: tools/rilascio.sh decidi | prima <versione> | bozza <versione> <cartella> <note> | apt <tag> | regole-prima <zip> | regole-bozza <cartella> <nota> | regole-uscite <tag> | regolamenti-leggi <stato> | regolamenti-scrivi <stato> <rapporto>" >&2; exit 2 ;;
+  regolamenti-segnala) regolamenti_segnala "$1" ;;
+  *) echo "uso: tools/rilascio.sh decidi | prima <versione> | bozza <versione> <cartella> <note> | apt <tag> | regole-prima <zip> | regole-bozza <cartella> <nota> | regole-uscite <tag> | regolamenti-leggi <stato> | regolamenti-scrivi <stato> <rapporto> | regolamenti-segnala <cartella>" >&2; exit 2 ;;
 esac

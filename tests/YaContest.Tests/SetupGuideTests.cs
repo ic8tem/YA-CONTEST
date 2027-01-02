@@ -184,7 +184,7 @@ public class SetupGuideTests : IDisposable
     {
         var f = new SetupFacts { Call = "IC8TEM" };
         var r = Ev(GuideStep.Network, f);
-        Assert.Equal(GuideState.Unused, r.State); Assert.Contains("niente a nessuno", r.Text);
+        Assert.Equal(GuideState.Unused, r.State); Assert.Contains("Nessun servizio riceve", r.Text); Assert.Contains("Collegamenti a internet", r.Text);
         Assert.Contains("Club Log", Ev(GuideStep.Network, f with { Outgoing = new[] { "Club Log" } }).Text);
         Assert.Equal(GuideState.Ok, Ev(GuideStep.Network, f with { ClusterOn = true, ClusterHost = "dxc.ve7cc.net:23" }).State);
         Assert.Equal(GuideState.Check, Ev(GuideStep.Network, f with { ClusterOn = true }).State);
@@ -219,7 +219,7 @@ public class SetupGuideTests : IDisposable
     [Fact]
     public void AvantiEIndietroSiFermanoAiBordi()
     {
-        Assert.Equal(16, SetupGuide.Steps.Count);
+        Assert.Equal(17, SetupGuide.Steps.Count);
         Assert.Equal(GuideStep.Language, GuideOptions.Move(GuideStep.Language, -1, SetupGuide.Steps));
         Assert.Equal(GuideStep.Summary, GuideOptions.Move(GuideStep.Summary, 1, SetupGuide.Steps));
         Assert.Equal(GuideStep.Station, GuideOptions.Move(GuideStep.Language, 1, SetupGuide.Steps));

@@ -175,6 +175,20 @@ echo '{"uno":1}' > "$S"; bene "scrive lo stato" scrive bash tools/rilascio.sh re
 echo '{"due":2}' > "$S"; bene "la seconda volta aggiorna la stessa" scrive bash tools/rilascio.sh regolamenti-scrivi "$S" "$T/rap"; bene "sempre una" [ "$(stato regolamenti)" = "true 1" ]
 rm "$S"; bene "rilegge" scrive bash tools/rilascio.sh regolamenti-leggi "$S"; dice "è l'ultimo" '"due"' "$S"
 bene "chi può solo leggere non la vede" [ -z "$(legge gh api "repos/{owner}/{repo}/releases" --jq '.[] | select(.tag_name == "regolamenti")')" ]
+
+echo "== segnalazione dei regolamenti cambiati"
+G="$T/segn"; mkdir -p "$G"; : > "$G/corpo.md"; : > "$G/commento.md"
+sg() { scrive bash tools/rilascio.sh regolamenti-segnala "$G"; }
+issue() { legge gh api "repos/{owner}/{repo}/issues?state=${2:-open}" --jq "[.[] | select(.user.login == \"github-actions[bot]\")] | $1"; }
+bene "niente da riguardare" sg; bene "niente segnalazione" [ "$(issue length all)" = 0 ]
+echo '- Contest "uno" è $(touch /tmp/no): <https://a.it/x>' > "$G/corpo.md"; bene "in elenco ma niente di nuovo" sg; bene "non si apre" [ "$(issue length all)" = 0 ]
+GH_ENTERPRISE_TOKEN=altro-scrive gh api -X POST "repos/{owner}/{repo}/issues" -f title="Regolamenti dei contest da riguardare" -f body="di un altro" > /dev/null
+echo '- uno' > "$G/commento.md"; bene "un cambiamento" sg; bene "se ne apre una, non si usa quella di un altro" [ "$(issue length)" = 1 ]
+dice "il testo passa com'è" '$(touch /tmp/no)' <(issue '.[0].body'); bene "chi l'ha scritta non viene toccato" [ "$(legge gh api "repos/{owner}/{repo}/issues" --jq '.[] | select(.user.login == "un-altro") | .body')" = "di un altro" ]
+bene "il mese dopo, un altro cambiamento" sg; bene "sempre una, con un commento" [ "$(issue 'length, (.[0].commenti | length)' | tr '\n' ' ')" = "1 1 " ]
+: > "$G/commento.md"; echo '- due' > "$G/corpo.md"; bene "niente di nuovo" sg; bene "testo nuovo, nessun commento in più" [ "$(issue '.[0].body, (.[0].commenti | length)' | tr -s '\n' ' ')" = "- due 1 " ]
+: > "$G/corpo.md"; bene "tutti riguardati" sg; bene "si chiude" [ "$(issue length)/$(issue length all)" = 0/1 ]
+rm "$G/corpo.md"; sbaglia "senza i file si ferma" "mancano" sg
 rm packaging/chiave-aggiornamenti.pub
 
 echo "== mac-nativi.sh"

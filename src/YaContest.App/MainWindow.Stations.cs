@@ -12,7 +12,7 @@ public sealed partial class MainWindow
     /// <summary>Impostazioni › Stazione: con una sola i suoi dati, con più d'una l'elenco.</summary>
     void OpenStations()
     {
-        Window w = _s.ManyStations ? new StationsWindow(_s, _cty) : new StationDialog(_s, _cty);
+        Window w = _s.ManyStations ? new StationsWindow(_s, _cty) { Voices = o => ShowVoices(o, true) } : new StationDialog(_s, _cty);
         _ = w.ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(HeaderChanged));
     }
 
@@ -61,22 +61,22 @@ public sealed partial class MainWindow
     /// <summary>A log aperto: se la stazione è cambiata lo dice, e se i messaggi vocali sono di un'altra avvisa.</summary>
     void SayStation()
     {
-        var call = _session?.Engine.Group?.Owner ?? _s.Station.Call; var was = _saidStation;
+        var call = _s.VoiceCall; var was = _saidStation;
         _saidStation = call;
         if (was == null) { _voicesSaid = call; return; }   // all'avvio: la stazione è quella di prima
-        if (!_s.ManyStations) return;
-        if (was != call) { _voicesSaid = ""; Toast($"Stazione in uso: {call}"); }
+        if (_s.Stations.IsDefault) return;
+        if (was != call) { _voicesSaid = ""; if (_s.ManyStations) Toast($"Stazione in uso: {call}"); }
         if (_voicesSaid == call || !ContestModes().Any(m => m is Mode.SSB or Mode.FM or Mode.AM)) return;
         _voicesSaid = call;
-        AfterGuide(TellVoices);
+        AfterGuide(() => { if (IsVisible) ShowVoices(this, false); });
     }
 
-    void TellVoices()
+    /// <summary>I messaggi che sono la voce di un'altra stazione: non partono finché non li si registra o non si dice che vanno bene.</summary>
+    /// <param name="asked">L'ha chiesto l'operatore: se non ce ne sono lo si dice.</param>
+    void ShowVoices(Window owner, bool asked)
     {
-        var l = _s.OtherVoices(); var call = _s.Station.Call;
-        if (l.Count == 0 || !IsVisible) return;
-        var text = $"I messaggi vocali {string.Join(", ", l.Select(x => x.Key))} sono registrati per {string.Join(", ", l.Select(x => x.Call).Distinct())}, e adesso la stazione è {call}. Se dicono il nominativo, in fonia andrebbe in onda quello sbagliato.\n\n"
-            + "Registrali di nuovo con Impostazioni › Registra la voce…, oppure scegli altri file nelle macro. Se il nominativo non lo dicono, premi «Vanno bene così».";
-        _ = new NoticeDialog("Messaggi vocali di un'altra stazione", text, "Vanno bene così", () => { _s.Stations.VoicesFit(l.Select(x => x.File), call); _s.Save(); }, false).ShowDialog(this);
+        var l = _s.OtherVoices();
+        if (l.Count > 0) _ = new VoiceFitWindow(_s, l, Services).ShowDialog(owner);
+        else if (asked) _ = new NoticeDialog("Messaggi vocali", $"Nessun messaggio è la voce di un'altra stazione: con {_s.VoiceCall} partono tutti quelli che hai.").ShowDialog(owner);
     }
 }

@@ -1,0 +1,19 @@
+{
+ "id": "ATTIVAZIONE",
+ "name": "Attivazione (POTA, SOTA, WWFF, castelli)",
+ "cabrillo": "ATTIVAZIONE",
+ "modes": ["CW", "SSB", "FM", "RTTY", "FT8", "FT4", "DIGI"],
+ "bands": ["160", "80", "60", "40", "30", "20", "17", "15", "12", "10", "6", "4", "2", "70cm", "23cm"],
+ "dupe": "bandExactMode",
+ "dupePeriodMinutes": 1440,
+ "sent": { "*": ["rst"] },
+ "rcvd": {
+  "*": [
+   { "id": "rst", "kind": "rst", "label": "RST" },
+   { "id": "ref", "kind": "ref", "label": "Referenza", "optional": true }
+  ]
+ },
+ "points": [ { "when": { "rel": "any" }, "points": 1 } ],
+ "mults": [],
+ "score": "sumPoints"
+}

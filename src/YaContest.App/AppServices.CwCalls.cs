@@ -149,6 +149,7 @@ public sealed partial class AppServices
         if (old.Any(x => Math.Abs(x.FreqKHz - rf) < 0.3 && (now - x.Time).TotalSeconds < 60 && x.Spotter == spotter)) return false;
         _w.SpotsPanel.Remove(x => old.Contains(x));
         _w.SpotsPanel.Add(new SpotItem(rf, call, spotter, comment, now, "CW", beacon ? SpotItem.Beacon : SpotItem.Skimmer));
+        if (!beacon) ShareSpot(call, rf, "CW", true, comment);
         return true;
     }
 }

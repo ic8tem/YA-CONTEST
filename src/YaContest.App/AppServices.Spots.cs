@@ -66,7 +66,7 @@ public sealed partial class AppServices
     internal const string LeftMark = "left";
 
     /// <summary>
-    /// Segno tenue nella band map per una stazione lasciata senza chiamarla: resta qui, non va al cluster né alle altre postazioni.
+    /// Segno tenue nella band map per una stazione lasciata senza chiamarla: non va al cluster; alle altre postazioni sì (<see cref="ShareSpot"/>).
     /// Falso se lì c'è già il suo spot (che resta com'è).
     /// </summary>
     public bool MarkLeft(string call, double khz, Mode mode)
@@ -76,6 +76,7 @@ public sealed partial class AppServices
         if (_w.SpotsPanel.Spots.Any(x => x.Source != LeftMark && x.Call == call && Math.Abs(x.FreqKHz - khz) < 1 && SpotFresh(x, now))) return false;
         _w.SpotsPanel.Remove(x => x.Source == LeftMark && x.Call == call && Band.FromKHz(x.FreqKHz)?.Name == band.Name);
         _w.SpotsPanel.Add(new SpotItem(Math.Round(khz, 2), call, "", "", now, NormalizeSpotMode(mode.ToString()), LeftMark));
+        ShareSpot(call, Math.Round(khz, 2), NormalizeSpotMode(mode.ToString()), false);
         return true;
     }
 
@@ -218,7 +219,7 @@ public sealed partial class AppServices
     }
 
     // il segno di una stazione lasciata senza chiamarla resta mezz'ora, qualunque sia la scelta per gli spot
-    TimeSpan SpotKeep(SpotItem s) => s.Source == LeftMark ? TimeSpan.FromMinutes(30) : SpotAge.Keep(SourceOf(s), _s.SpotMinutesPeople, _s.SpotMinutesAuto);
+    TimeSpan SpotKeep(SpotItem s) => s.Source == LeftMark ? TimeSpan.FromMinutes(30) : SpotAge.Keep(s.IsSkimmer ? SpotSource.Skimmer : SourceOf(s), _s.SpotMinutesPeople, _s.SpotMinutesAuto);
 
     /// <summary>Lo spot non è ancora scaduto (Impostazioni › Rete › Band map).</summary>
     public bool SpotFresh(SpotItem s, DateTime now) => now - s.Time < SpotKeep(s);
@@ -287,7 +288,7 @@ public sealed partial class AppServices
     }
 
     /// <summary>Lo spot per <see cref="OneSpot"/>; il segno di una stazione lasciata non sposta gli spot né viene spostato.</summary>
-    internal SpotPlace SpotPlaceOf(SpotItem s) => new(s.FreqKHz, SpotMode(s), s.Time, SourceOf(s), s.IsBeacon || s.Source == LeftMark, s.IsSkimmer && _skimUnsure.ContainsKey(s.Call));
+    internal SpotPlace SpotPlaceOf(SpotItem s) => new(s.FreqKHz, SpotMode(s), s.Time, s.IsSkimmer ? SpotSource.Skimmer : SourceOf(s), s.IsBeacon || s.Source == LeftMark, s.IsSkimmer && _skimUnsure.ContainsKey(s.Call));
 
     /// <summary>«forse PY2ABC»: il nominativo spottato è quasi di sicuro sbagliato.</summary>
     bool Suspect(SpotItem s) => _s.BandmapOneSpot && BustedHint(s) is { Length: > 0 };
@@ -317,9 +318,10 @@ public sealed partial class AppServices
         MaxKm = _s.BandmapHideFar ? Math.Max(1, _s.BandmapFarKm) : 0,
     }.WithSources(SpotFilter.ParseSources(_s.BandmapHiddenSources));
 
-    /// <summary>Fonte dello spot: skimmer di questo PC, RBN/skimmer del cluster, chat ON4KST o cluster.</summary>
+    /// <summary>Fonte dello spot: altra postazione, skimmer di questo PC, RBN/skimmer del cluster, chat ON4KST o cluster.</summary>
     public static SpotSource SourceOf(SpotItem s) =>
         s.Source == SpotItem.Worked ? SpotSource.Log
+        : s.IsFromNet ? SpotSource.Net
         : s.IsSkimmer ? SpotSource.Skimmer
         : s.Spotter.StartsWith("RBN", StringComparison.OrdinalIgnoreCase) ? SpotSource.Rbn
         : s.Spotter.StartsWith("ON4KST", StringComparison.OrdinalIgnoreCase) ? SpotSource.Kst

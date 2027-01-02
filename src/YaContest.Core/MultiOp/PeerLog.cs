@@ -91,6 +91,9 @@ public sealed class PeerLog
     /// <summary>QTC del WAE condivisi con le altre postazioni.</summary>
     public PeerQtcLog Qtcs { get; }
 
+    /// <summary>Paesi corretti a mano, uguali per tutti. Non stanno nel file della condivisione: li tiene il log, che li usa anche a rete spenta.</summary>
+    public YaContest.Core.Geo.LogCountries Countries { get; set; } = new();
+
     public PeerLog(string station)
     {
         Station = (station ?? "").Trim().ToUpperInvariant();

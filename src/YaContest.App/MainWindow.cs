@@ -925,6 +925,7 @@ public sealed partial class MainWindow : Window
             return false;
         }
         LogOpened(logLock);
+        UseLogCountries(_session);
         var opened = _session; opened.OperatorsChanged += () => OperatorsFound(opened);
         CheckLogVersion(_session);   // prima di scriverci
         if (!def.IsStationLog && _s.Station.Call.Length > 0) WriteHeader(_session, _s.HeaderForLog(def.Id));

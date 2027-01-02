@@ -51,7 +51,7 @@ public sealed record PassedCall(string Call, double FreqKHz, Mode Mode)
 /// Busta: { "t": tipo, "from": stazione mittente, "seq": progressivo per connessione, "ts": ms unix, "b": corpo JSON (stringa), "mac": HMAC }.
 /// Con un segreto condiviso, "mac" = Base64(HMAC-SHA256(segreto, t \n from \n seq \n ts \n b)); i messaggi senza mac valido,
 /// con seq non crescente o con ora fuori di ±10 minuti vengono scartati.
-/// Tipi: hello, welcome, qso, sync, serialreq, serial, chat, status, peers, txreq, txres, txrel, txstate, ping, pong, error, qtc, qtcsync, calls.
+/// Tipi: hello, welcome, qso, sync, serialreq, serial, chat, status, peers, txreq, txres, txrel, txstate, ping, pong, error, qtc, qtcsync, calls, spots, ctry, ctrysync.
 /// Con le chiavi dei PC (<see cref="PeerTrust"/>): chal e proof fra hello e welcome; join1, join2, join3, joinwait, joinok per chi non ha la parola.
 /// Un tipo sconosciuto e i campi in più si ignorano: così una versione vecchia resta in rete con una nuova.
 /// </summary>
@@ -67,6 +67,8 @@ public static class PeerProtocol
     public static readonly TimeSpan MaxClockSkew = TimeSpan.FromMinutes(10);
 
     public const string StopCq = "stopcq";
+    /// <summary>Stazioni viste in casa; paesi corretti a mano, uno per volta o tutti (chi si collega li manda, la principale risponde coi suoi).</summary>
+    public const string Spots = "spots", Countries = "ctry", CountrySync = "ctrysync";
     public const string Hello = "hello", Welcome = "welcome", QsoMsg = "qso", Sync = "sync", SerialReq = "serialreq", Serial = "serial",
         Chat = "chat", Status = "status", Peers = "peers", TxReq = "txreq", TxRes = "txres", TxRel = "txrel", TxState = "txstate",
         Ping = "ping", Pong = "pong", Error = "error", QtcMsg = "qtc", QtcSync = "qtcsync", Calls = "calls",
@@ -107,7 +109,9 @@ public static class PeerProtocol
         /// <summary>Chi si collega è in un'altra casa: il suo permesso di trasmettere scade da solo (<see cref="WelcomeBody.LeaseMs"/>).</summary>
         public bool Far { get; set; }
         /// <summary>Non conosce ancora la chiave della principale: anche se lei lo conosce, il codice va confrontato.</summary>
-        public bool NewHere { get; set; } }
+        public bool NewHere { get; set; }
+        /// <summary>Sa scambiare le stazioni viste in casa e i paesi corretti (versioni vecchie: no).</summary>
+        public bool Share { get; set; } }
     public sealed class WelcomeBody { public string Station { get; set; } = ""; public string Contest { get; set; } = ""; public string Rules { get; set; } = ""; public List<StationStatus> Peers { get; set; } = new(); public bool Qtc { get; set; }
         /// <summary>Le regole che applica il master: le secondarie ci calcolano «TX vietato» (null = versione vecchia).</summary>
         public InterlockRules? RuleSet { get; set; }
@@ -118,7 +122,9 @@ public static class PeerProtocol
         /// <summary>La firma della principale (<see cref="PeerPairing.Proof"/>); null = versione vecchia.</summary>
         public byte[]? Sig { get; set; }
         /// <summary>Per quanti ms dall'ultimo segno di vita la principale tiene alla secondaria il permesso di trasmettere; 0 = rete locale, a linea caduta lo libera subito.</summary>
-        public long LeaseMs { get; set; } }
+        public long LeaseMs { get; set; }
+        /// <summary>Vedi <see cref="HelloBody.Share"/>.</summary>
+        public bool Share { get; set; } }
     /// <summary>I dati delle chiavi: ogni messaggio usa quelli che gli servono.</summary>
     public sealed class KeyBody { public byte[]? Commit { get; set; } public byte[]? Eph { get; set; } public byte[]? Nonce { get; set; } public byte[]? Key { get; set; } public byte[]? Sig { get; set; } public byte[]? Word { get; set; } }
     public sealed class QsoBody { public SharedQso Rec { get; set; } = new(); }
@@ -277,6 +283,20 @@ internal sealed class PeerConnection : IDisposable
         if (bit == 1 && body.T1 is { } t1) lock (_pings) { if (_pings.Count >= 20) _pings.Dequeue(); _pings.Enqueue((t1.Ticks, NowMs)); }
         _ = Go();
         async Task Go() { try { await SendAsync(type, body).ConfigureAwait(false); } finally { Interlocked.And(ref _clockOut, ~bit); } }
+    }
+
+    /// <summary>Sa scambiare stazioni viste in casa e paesi corretti.</summary>
+    public bool Shares { get; set; }
+    /// <summary>Quante stazioni si accettano da questa postazione: il doppio di quante ne manda chi si comporta bene.</summary>
+    public SpotBudget SpotsIn { get; } = new(HomeSpotBox.PerMinute * 2, HomeSpotBox.PerMessage * 2);
+    int _spotsOut;
+    /// <summary>Stazioni viste in casa, senza aspettare che partano. Se le ultime sono ancora in fila (un pezzo di log, una linea lenta) quelle sentite dagli
+    /// skimmer si saltano, tanto si ridicono; quelle segnate dall'operatore no.</summary>
+    public void SendSpots(List<HomeSpot> spots)
+    {
+        if (Interlocked.CompareExchange(ref _spotsOut, 1, 0) == 0) { _ = Go(); return; }
+        if (spots.Where(s => !s.Heard).ToList() is { Count: > 0 } marked) _ = SendAsync(PeerProtocol.Spots, new HomeSpotsBody { Spots = marked });
+        async Task Go() { try { await SendAsync(PeerProtocol.Spots, new HomeSpotsBody { Spots = spots }).ConfigureAwait(false); } finally { Volatile.Write(ref _spotsOut, 0); } }
     }
 
     readonly Queue<(long T1, long At)> _pings = new();

@@ -190,6 +190,7 @@ public sealed class BandMapView : Control
             if (bust != null) st = bust.Length > 0 ? "forse " + bust : "da verificare";
             if (extra.Length > 0) st = st.Length > 0 ? st + " · " + extra : extra;
             if (s.IsSkimmer && !s.IsBeacon) st = (st.Length > 0 ? st + " · " : "") + (s.HeardInQso ? "in QSO · " : s.Comment.Contains(" dB CQ", StringComparison.Ordinal) ? "CQ · " : "") + "SKM " + (s.Mode == "RTTY" ? "RTTY" : s.Comment.Split(" WPM")[0] + " wpm");
+            if (s.IsFromNet) st = (st.Length > 0 ? st + " · " : "") + s.Spotter;   // la postazione che l'ha segnata o sentita
             if (st.Length > 0)
             {
                 var sft = new FormattedText(Lang.T(st), CultureInfo.InvariantCulture, FlowDirection.LeftToRight, tf, 10 * k, mult ? color : muted);

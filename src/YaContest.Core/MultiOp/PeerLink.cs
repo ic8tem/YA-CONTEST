@@ -176,7 +176,8 @@ public sealed partial class PeerLink : IDisposable
     /// <summary>Il proprio log, a pezzi: il master fonde e risponde con il log completo.</summary>
     async Task JoinAsync(PeerConnection conn)
     {
-        await conn.SendAsync(PeerProtocol.QtcSync, new PeerProtocol.QtcBody { Records = Log.Qtcs.Snapshot() }).ConfigureAwait(false);   // un master vecchio lo ignora
+        await SendCountriesAsync(conn).ConfigureAwait(false);   // prima dei QSO: si contano già col paese giusto
+        await conn.SendAsync(PeerProtocol.QtcSync, new PeerProtocol.QtcBody { Records = Log.Qtcs.Snapshot() }).ConfigureAwait(false);   // un master vecchio li ignora
         var mine = Log.Snapshot();
         int chunk = ChunkFor(conn);
         for (int i = 0; ; i += chunk)
@@ -596,7 +597,7 @@ public sealed partial class PeerLink : IDisposable
             var hello = given?.T == PeerProtocol.Hello ? given.Body<PeerProtocol.HelloBody>() : null;
             if (hello == null || hello.Station.Trim().Length == 0) { if (!far) SetState("Connessione rifiutata: " + (conn.LastDropReason.Length > 0 ? conn.LastDropReason : "hello mancante")); return; }
             var name = hello.Station.Trim().ToUpperInvariant();
-            conn.Instance = hello.Instance;
+            conn.Instance = hello.Instance; conn.Shares = hello.Share;
             if (conn.Key is { } proven)   // la chiave è quella con cui si è aperta la linea, non quella che uno scrive
             {
                 if (hello.Key is { } said && !said.AsSpan().SequenceEqual(proven)) { await RefuseAsync(conn, name, "", "la chiave di questo PC non è stata dimostrata").ConfigureAwait(false); return; }
@@ -624,9 +625,10 @@ public sealed partial class PeerLink : IDisposable
                 _peers[station] = new StationStatus { Station = station, Operator = hello.Operator, Version = hello.Version, TimeUtc = DateTime.UtcNow };
             }
             old?.Dispose();   // la stessa stazione si è ricollegata
-            await conn.SendAsync(PeerProtocol.Welcome, new PeerProtocol.WelcomeBody { Station = Station, Contest = Options.ContestId, Rules = Options.Rules.Name, Peers = Peers.ToList(), Qtc = true, RuleSet = Options.Rules, Term = Log.Term, Log = Log.Summary(Options.LogCall), Sig = sig, LeaseMs = conn.Far ? (long)Options.TxLeaseTimeout.TotalMilliseconds : 0 }).ConfigureAwait(false);
+            await conn.SendAsync(PeerProtocol.Welcome, new PeerProtocol.WelcomeBody { Station = Station, Contest = Options.ContestId, Rules = Options.Rules.Name, Peers = Peers.ToList(), Qtc = true, RuleSet = Options.Rules, Term = Log.Term, Log = Log.Summary(Options.LogCall), Sig = sig, LeaseMs = conn.Far ? (long)Options.TxLeaseTimeout.TotalMilliseconds : 0, Share = true }).ConfigureAwait(false);
             await conn.SendAsync(PeerProtocol.TxState, new PeerProtocol.TxStateBody { Holders = Interlock!.Holders.ToList() }).ConfigureAwait(false);
-            SetState($"{station} collegato" + (Options.UsesQtc && !hello.Qtc ? OldQtc : "") + (hello.Log == null ? OldLog : ""));
+            var notes = (Options.UsesQtc && !hello.Qtc ? OldQtc : "") + (hello.Log == null ? OldLog : "");
+            SetState($"{station} collegato" + notes + (hello.Share ? "" : OldShare(notes)));
             BroadcastPeers();
             if (status != null) await HandleFromClientAsync(conn, station, status).ConfigureAwait(false);
 
@@ -713,6 +715,16 @@ public sealed partial class PeerLink : IDisposable
                 if (e.Body<PeerProtocol.CallsBody>()?.To is not { Count: > 0 } calls) break;
                 Broadcast(PeerProtocol.Calls, new PeerProtocol.CallsBody { To = calls }, conn);
                 Raise(CallsCorrected, calls);
+                break;
+            case PeerProtocol.Spots:
+                OnSpots(e.Body<HomeSpotsBody>(), conn, station);
+                break;
+            case PeerProtocol.Countries:
+                OnCountries(e.Body<CountriesBody>(), conn);
+                break;
+            case PeerProtocol.CountrySync:
+                OnCountries(e.Body<CountriesBody>(), conn);
+                await SendCountriesAsync(conn).ConfigureAwait(false);
                 break;
             case PeerProtocol.QtcMsg:
                 ApplyQtcs(e.Body<PeerProtocol.QtcBody>(), conn);
@@ -843,7 +855,7 @@ public sealed partial class PeerLink : IDisposable
         bool welcomed = false; var nonce = System.Security.Cryptography.RandomNumberGenerator.GetBytes(16); PeerProtocol.KeyBody? chal = null;
         if (!HostIsKnown(conn, out bool newHere)) return false;
         if (newHere) conn.Secret = "";
-        await conn.SendAsync(PeerProtocol.Hello, new PeerProtocol.HelloBody { Enc = CanCipher, Far = conn.Far, NewHere = newHere, Key = Options.Identity?.PublicKey, Nonce = Options.Identity == null ? null : nonce, Station = Station, Operator = Options.Operator, Version = Options.Version, Contest = Options.ContestId, Instance = Options.Instance, Qtc = true, Term = Log.Term, Master = _masterStation, Log = Log.Summary(Options.LogCall) }).ConfigureAwait(false);
+        await conn.SendAsync(PeerProtocol.Hello, new PeerProtocol.HelloBody { Enc = CanCipher, Far = conn.Far, NewHere = newHere, Key = Options.Identity?.PublicKey, Nonce = Options.Identity == null ? null : nonce, Station = Station, Operator = Options.Operator, Version = Options.Version, Contest = Options.ContestId, Instance = Options.Instance, Qtc = true, Share = true, Term = Log.Term, Master = _masterStation, Log = Log.Summary(Options.LogCall) }).ConfigureAwait(false);
         StationStatus self;
         lock (_lock) self = _self.Clone();
         await conn.SendAsync(PeerProtocol.Status, self).ConfigureAwait(false);
@@ -890,6 +902,7 @@ public sealed partial class PeerLink : IDisposable
                             TxAfterWelcome(conn, w.LeaseMs);
                             lock (_lock) { _downSince = null; _why = ""; }
                             _oldLog = w.Log == null ? OldLog : "";
+                            _masterShares = w.Share; _noShare = w.Share ? "" : OldShare(_noQtc + _oldLog);
                             _joinAsk = w.Log is { } theirs ? LogCheck.Compare(Log.Summary(Options.LogCall), theirs) : null;
                             if (_joinAsk is { } ask)
                             {
@@ -927,12 +940,19 @@ public sealed partial class PeerLink : IDisposable
                             synced = true; conn.Synced = true; IsConnected = true;
                             foreach (var r in merged.Values.OrderBy(r => r.Deleted)) await conn.SendAsync(PeerProtocol.QsoMsg, new PeerProtocol.QsoBody { Rec = r }).ConfigureAwait(false);
                             while (_chatQueue.TryDequeue(out var m)) await conn.SendAsync(PeerProtocol.Chat, m).ConfigureAwait(false);
-                            SetState($"Collegato al master {_masterStation}, log sincronizzato ({Log.Count} QSO)" + _noQtc + _oldLog);
+                            SetState($"Collegato al master {_masterStation}, log sincronizzato ({Log.Count} QSO)" + _noQtc + _oldLog + _noShare);
                             Raise(SyncCompleted, _changes - changes0);
                         }
                         break;
                     case PeerProtocol.Calls:
                         if (_joined && e.Body<PeerProtocol.CallsBody>()?.To is { Count: > 0 } calls) Raise(CallsCorrected, calls);
+                        break;
+                    case PeerProtocol.Spots:
+                        if (_joined) OnSpots(e.Body<HomeSpotsBody>(), conn, "");
+                        break;
+                    case PeerProtocol.Countries:
+                    case PeerProtocol.CountrySync:
+                        if (_joined) OnCountries(e.Body<CountriesBody>(), null);
                         break;
                     case PeerProtocol.QtcMsg:
                     case PeerProtocol.QtcSync:

@@ -173,5 +173,6 @@ public sealed partial class AppServices
         _w.SpotsPanel.Remove(x => old.Contains(x));
         if (rtty) _skimRtty++; else _skimDecodes++;
         _w.SpotsPanel.Add(new SpotItem(rf, call, spotter, comment, now, mode, beacon ? SpotItem.Beacon : SpotItem.Skimmer));
+        if (!beacon) ShareSpot(call, rf, mode, true, comment);
     }
 }

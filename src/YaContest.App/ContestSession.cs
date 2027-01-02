@@ -137,6 +137,8 @@ public sealed class ContestSession
         public string? C { get; set; } public ContestHeader? H { get; set; }
         /// <summary>«todo»: tutto l'elenco dei QSO da finire; vale l'ultimo.</summary>
         public List<UnfinishedQso>? U { get; set; }
+        /// <summary>«cty»: tutti i paesi corretti di questo log; vale l'ultimo.</summary>
+        public List<LogCountry>? Y { get; set; }
     }
     static readonly JsonSerializerOptions J = new() { IncludeFields = false };
 
@@ -166,8 +168,22 @@ public sealed class ContestSession
                 case "sent" when r.V != null && r.K != null: Sent(r.V).UnionWith(r.K); break;
                 case "submitted": SubmittedUtc = r.S; break;
                 case "todo" when r.U != null: Unfinished = r.U; break;
+                case "cty" when r.Y != null: Countries.Load(r.Y); break;
             }
         }
+    }
+
+    // ------------------------------------------------------------------ paesi corretti a mano, uguali su tutte le postazioni
+    /// <summary>Solo nei log fatti in multi-operatore; negli altri è vuoto e valgono le eccezioni dell'operatore. Le versioni di prima saltano questa riga.</summary>
+    public LogCountries Countries { get; } = new();
+    bool _countriesToWrite;
+
+    /// <summary>Scrive nel log i paesi corretti. Se il file non c'è ancora si scrivono col primo QSO.</summary>
+    public void SaveCountries()
+    {
+        if (ReadOnly) return;
+        _countriesToWrite = true;
+        if (File.Exists(FilePath)) Append(Array.Empty<Rec>());
     }
 
     // ------------------------------------------------------------------ dati di base del log (nominativo, locatore, categoria…)
@@ -425,12 +441,14 @@ public sealed class ContestSession
     void Append(IReadOnlyCollection<Rec> recs)
     {
         foreach (var r in recs) Track(r);
+        bool cty = _countriesToWrite;
+        if (cty) { recs = recs.Prepend(new Rec { Op = "cty", Y = Countries.All }).ToList(); _countriesToWrite = false; }
         var head = _headToWrite;
         if (head != null) recs = recs.Prepend(head).ToList();
         if (recs.Count == 0) return;
         var t = System.Diagnostics.Stopwatch.StartNew();
         try { AppendToDisk(recs); }
-        catch (Exception ex) { Diagnostics.Trace(LogTopic.Contest, "Log", "SCRITTURA NON RIUSCITA: " + ex.Message); throw; }
+        catch (Exception ex) { Diagnostics.Trace(LogTopic.Contest, "Log", "SCRITTURA NON RIUSCITA: " + ex.Message); _countriesToWrite |= cty; throw; }
         if (ReferenceEquals(head, _headToWrite)) _headToWrite = null;   // solo adesso è davvero nel log
         if (Diagnostics.On(LogTopic.Contest))
         {

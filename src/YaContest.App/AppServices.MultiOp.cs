@@ -24,7 +24,7 @@ public sealed partial class AppServices
     void MultiOpTick()
     {
         if (_link == null) return;
-        UpdateTxBan(); UpdateNetBar(); SendStatus(); ShowLine();
+        UpdateTxBan(); UpdateNetBar(); SendStatus(); ShowLine(); HomeTick(_link);
     }
 
     /// <summary>Banda o modo cambiati: il riquadro non aspetta il secondo dopo.</summary>
@@ -177,6 +177,7 @@ public sealed partial class AppServices
                 ("Diventa principale", () => _w.AskBecomeMaster(l.MasterStation, since, BecomeMaster)), AloneButton(l));
         else if (l == null && _notJoined.Length > 0)
             _w.ShowNetBar($"Non collegato a {_notJoined}: il log di qui non è quello della rete", ("Collega", StartLink));
+        else if (l != null && CountryBar()) { }
         else if (_clashes.Count > 0)
             _w.ShowNetBar(_clashes.Count == 1 ? "Un progressivo ripetuto fra postazioni mentre la rete era caduta" : $"{_clashes.Count} progressivi ripetuti fra postazioni mentre la rete era caduta",
                 ("Vedi", () => { var list = _clashes; _clashes = new(); UpdateNetBar(); _w.ShowSerialClashes(list); }));

@@ -231,10 +231,13 @@ public sealed record SpotItem(double FreqKHz, string Call, string Spotter, strin
     /// <summary>Scritto a me nella chat, o con uno sked: la distanza non lo nasconde.</summary>
     public bool Keep { get; init; }
     public bool IsBeacon => Source is Beacon or ClusterBeacon;
-    public bool IsSkimmer => Source is Skimmer or Beacon;
+    public bool IsSkimmer => Source is Skimmer or Beacon or NetSkimmer;
+    /// <summary>Da un'altra postazione del multi-operatore (il suo nome è in <see cref="Spotter"/>): segnata dall'operatore, o sentita dal suo skimmer.</summary>
+    public const string Net = "net", NetSkimmer = "netskim";
+    public bool IsFromNet => Source is Net or NetSkimmer;
     /// <summary>Segno nel commento degli spot dello skimmer: il nominativo si è sentito, ma non stava chiamando CQ.</summary>
     public const string InQso = "QSO";   // non «in QSO»: nei commenti «IN» si legge come Indiana
-    public bool HeardInQso => Source == Skimmer && Comment.Contains(" dB " + InQso, StringComparison.Ordinal);
+    public bool HeardInQso => Source is Skimmer or NetSkimmer && Comment.Contains(" dB " + InQso, StringComparison.Ordinal);
 }
 
 public sealed class SpotPanel : UserControl
@@ -307,7 +310,8 @@ public sealed class SpotPanel : UserControl
         menu.Items.Add(new Separator());
         var hidden = YaContest.Core.Contest.SpotFilter.ParseSources(s.BandmapHiddenSources);
         foreach (var (src, label) in new[] { (YaContest.Core.Contest.SpotSource.Cluster, "Spot del cluster"), (YaContest.Core.Contest.SpotSource.Rbn, "RBN e skimmer del cluster"),
-                                             (YaContest.Core.Contest.SpotSource.Skimmer, "Skimmer di questo PC"), (YaContest.Core.Contest.SpotSource.Kst, "Chat ON4KST (panadapter)") })
+                                             (YaContest.Core.Contest.SpotSource.Skimmer, "Skimmer di questo PC"), (YaContest.Core.Contest.SpotSource.Kst, "Chat ON4KST (panadapter)"),
+                                             (YaContest.Core.Contest.SpotSource.Net, "Altre postazioni (segnate o sentite)") })
             menu.Items.Add(Check(label, !hidden.Contains(src), v =>
             {
                 var h = YaContest.Core.Contest.SpotFilter.ParseSources(s.BandmapHiddenSources);

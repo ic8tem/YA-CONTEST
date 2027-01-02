@@ -9,7 +9,7 @@ public sealed partial class AppServices
 {
     bool _netOff;   // rete ferma per il log di prova
 
-    string NoCluster => PracticeLog.Active ? PracticeLog.NotSent : "Cluster non collegato";
+    string NoCluster => PracticeLog.Silent ? PracticeLog.WhyNotSent : "Cluster non collegato";
 
     /// <summary>Vero (e lo dice) se è aperto il log di prova: niente esportazioni e niente invii.</summary>
     bool PracticeRefused() => _w.PracticeRefused();
@@ -17,7 +17,7 @@ public sealed partial class AppServices
     /// <summary>Il log aperto è cambiato: la rete si ferma entrando nel log di prova e riparte uscendone.</summary>
     void PracticeNetwork()
     {
-        if (PracticeLog.Active == _netOff) return;
+        if (PracticeLog.Silent == _netOff) return;
         if (_netOff) { StartNetwork(); return; }
         _netOff = true;
         AbortTx();   // un messaggio partito nel log di prima

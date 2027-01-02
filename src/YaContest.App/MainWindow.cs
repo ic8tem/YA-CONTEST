@@ -115,7 +115,7 @@ public sealed partial class MainWindow : Window
         MapCanvas.IotaProvider = () => Services?.IotaDb;
         ManualWindow.Language = string.IsNullOrEmpty(s.ManualLanguage) ? Lang.Code : s.ManualLanguage;
         ManualWindow.LanguageChanged += l => { _s.ManualLanguage = l; _s.Save(); };
-        Title = "YA-CONTEST";
+        Title = Trial.Titled("YA-CONTEST");
         Width = 1366; Height = 768; MinWidth = 1000; MinHeight = 640; WindowState = WindowState.Maximized;
         this.Res(BackgroundProperty, "YaBg");
         _check = new CheckPanel(this);
@@ -164,6 +164,7 @@ public sealed partial class MainWindow : Window
             _station.Attach(Services);
             Services.Start();
             using (HoldNotices()) await AskAtStart(gone);
+            if (!IsVisible) return;   // si chiude per mettere a posto il profilo copiato nella prova
             void NoCall() { if (string.IsNullOrWhiteSpace(_s.Station.Call)) _ = new StationDialog(_s, _cty).ShowDialog(this).ContinueWith(_ => Dispatcher.UIThread.Post(() => { HeaderChanged(); AskFirstLog(); })); else AskFirstLog(); }
             if (!GuideAtStart(NoCall)) NoCall();
             _call.Focus();
@@ -236,11 +237,13 @@ public sealed partial class MainWindow : Window
         right.Children.Add(_netLine); right.Children.Add(_endNote); right.Children.Add(_pauseNote); right.Children.Add(_bandNote); right.Children.Add(_clock);
         DockPanel.SetDock(right, Dock.Right); top.Children.Add(right);
         DockPanel.SetDock(menu, Dock.Left); top.Children.Add(menu);
+        if (TrialProfile.On) top.Children.Add(TrialMark());
         // il titolo prende il posto che resta: con le scritte dei tempi, su uno schermo stretto, si accorcia lui
         _title.HorizontalAlignment = HorizontalAlignment.Right; _title.TextTrimming = TextTrimming.CharacterEllipsis; _title.Margin = new Thickness(10, 0, 14, 0);
         top.Children.Add(_title);
         var topB = new Border { Child = top, BorderThickness = new Thickness(0, 0, 0, 1) }.Res(Border.BackgroundProperty, "YaBar").Res(Border.BorderBrushProperty, "YaBarBorder");
         DockPanel.SetDock(topB, Dock.Top); root.Children.Add(topB);
+        if (TrialProfile.On) root.Children.Add(OtherBar());
         root.Children.Add(PracticeBanner());
         root.Children.Add(ReadOnlyBanner());
         root.Children.Add(NetBar());
@@ -910,6 +913,7 @@ public sealed partial class MainWindow : Window
         if (def == null) return false;
         if (string.IsNullOrEmpty(file) || !File.Exists(file) && _session?.Def.Id != id)
             file = practice ? PracticeFile : def.IsStationLog ? StationLogFile : Path.Combine(Settings.LogDir, $"{def.Id}_{DateTime.UtcNow:yyyy}.yalog");
+        if (TrialProfile.On) { if (TrialLog(file) is not { } own) return false; file = own; }   // un log vero si apre in copia
         var rules = practice ? null : RulesOfLog(def.Id, file);   // quelle con cui il log è nato; il log di prova non ne ha
         if (rules != null) def = rules.Def;
         FlushUpdates();   // correzioni del log di adesso ancora da mandare alle altre postazioni
@@ -1132,7 +1136,7 @@ public sealed partial class MainWindow : Window
         if (Bounds.Width > 0) ApplyLayout(Bounds.Width);   // dopo le impostazioni (es. decodificatore CW acceso/spento)
         var s = _session;
         _title.Text = $"{s.Def.Name} · {_s.Station.Call}" + (s.Def.Distance != null && _s.Station.Locator.Length > 0 ? $" · {_s.Station.Locator}" : "");
-        Title = $"YA-CONTEST — {s.Def.Name} — {Path.GetFileName(s.FilePath)}" + (s.ReadOnly ? " — SOLA LETTURA" : "");
+        Title = Trial.Titled($"YA-CONTEST — {s.Def.Name} — {Path.GetFileName(s.FilePath)}" + (s.ReadOnly ? " — SOLA LETTURA" : ""));
         var r = s.Score;
         RefreshRows(s, r); ShowGroup();
         _status.Text = $"QSO {r.Qsos}   Punti {r.Points:N0}" + (_session?.Def.Mults.Count > 0 ? $"   Molt. {r.Mults:0.#}" : "") + (r.Qtcs > 0 ? $"  QTC {r.Qtcs}" : "") + $"  Rate {Rate(10)}/h";

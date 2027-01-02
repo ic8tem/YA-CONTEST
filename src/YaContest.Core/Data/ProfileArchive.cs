@@ -192,6 +192,10 @@ public sealed class ProfileExport
     public ProfileSummary Summary { get; }
     /// <summary>File che non si possono portare (nome o tipo non ammesso).</summary>
     public List<string> Left { get; } = new();
+    /// <summary>Password e chiavi che nel profilo ci sono ma qui non si aprono.</summary>
+    public IReadOnlyList<string> Lost { get; }
+    internal IReadOnlyList<ProfileItem> Items => _items;
+    internal IReadOnlyDictionary<string, string> Texts => _texts;
     /// <summary>Registrazioni dei QSO che ci sono nel profilo, byte: per la casella che le comprende.</summary>
     public long RecordingsHere { get; }
 
@@ -237,7 +241,13 @@ public sealed class ProfileExport
                 foreach (var x in new[] { LogBackup.ShareExt, ".qtc.json", ".qtc2.json", ".qtctx.json", ".qtctx2.json" }) if (new FileInfo(full + x) is { Exists: true } s) Put(new(s.FullName, folder + "/" + s.Name, s.Length), full);
             return name;
         }
-        foreach (var i in settings) _texts[i.Name] = ProfileSettings.ForTravel(SettingsSecrets.For(profile).Open(ReadText(i.Source)), secrets, Pack, _removed);   // sul disco sono cifrate per questo PC
+        var lost = new List<string>();
+        foreach (var i in settings)
+        {
+            var keys = SettingsSecrets.For(profile);   // sul disco sono cifrate per questo PC
+            _texts[i.Name] = ProfileSettings.ForTravel(keys.Open(ReadText(i.Source)), secrets, Pack, _removed); lost.AddRange(keys.Lost);
+        }
+        Lost = lost;
 
         int logs = 0, qsos = 0;
         foreach (var i in _items.Where(i => ProfileNames.IsLog(i.Name))) { var q = new QsoCounter(); using var s = Open(i.Source); ProfilePump.Run(s, Stream.Null, long.MaxValue, q); logs++; qsos += q.Count; }
@@ -249,7 +259,7 @@ public sealed class ProfileExport
     }
 
     internal static bool IsVoice(ProfileItem i) => i.Name.StartsWith("WAV/", StringComparison.Ordinal) || i.Name.StartsWith("voce/", StringComparison.Ordinal);
-    static FileStream Open(string file) => new(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+    internal static FileStream Open(string file) => new(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
     internal static string ReadText(string file) { using var r = new StreamReader(Open(file)); return r.ReadToEnd(); }
 
     public static string FileNameFor(string call, DateTime nowUtc) => $"YA-CONTEST_{ProfileNames.Clean(call.Trim().Length > 0 ? call.Trim().Replace('/', '-') : "profilo")}_{nowUtc:yyyyMMdd-HHmm}.yaprofilo";
@@ -291,7 +301,7 @@ public sealed class ProfileExport
     }
 
     /// <summary>Fin dove arrivano le righe intere: una scritta a metà resta fuori, come nelle copie di sicurezza.</summary>
-    static long WholeLines(FileStream s)
+    internal static long WholeLines(FileStream s)
     {
         long n = s.Length; var b = new byte[1];
         for (; n > 0; n--) { s.Seek(n - 1, SeekOrigin.Begin); if (s.Read(b, 0, 1) == 1 && b[0] == '\n') break; }

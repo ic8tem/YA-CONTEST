@@ -274,7 +274,7 @@ internal sealed class PeerConnection : IDisposable
 
     public async Task<bool> SendAsync(string type, object body)
     {
-        if (_closed || PracticeLog.Active) return false;
+        if (_closed || PracticeLog.Silent) return false;
         await _wl.WaitAsync().ConfigureAwait(false);
         try
         {

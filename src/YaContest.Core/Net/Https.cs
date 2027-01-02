@@ -23,9 +23,9 @@ public static class Https
     internal sealed class OnlyReads : DelegatingHandler
     {
         public OnlyReads(HttpMessageHandler inner) : base(inner) { }
-        static bool Stops(HttpRequestMessage r) => PracticeLog.Active && r.Method != HttpMethod.Get && r.Method != HttpMethod.Head;
-        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage r, CancellationToken ct) => Stops(r) ? Task.FromException<HttpResponseMessage>(new HttpRequestException(PracticeLog.NotSent)) : base.SendAsync(r, ct);
-        protected override HttpResponseMessage Send(HttpRequestMessage r, CancellationToken ct) => Stops(r) ? throw new HttpRequestException(PracticeLog.NotSent) : base.Send(r, ct);
+        static bool Stops(HttpRequestMessage r) => PracticeLog.Silent && r.Method != HttpMethod.Get && r.Method != HttpMethod.Head;
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage r, CancellationToken ct) => Stops(r) ? Task.FromException<HttpResponseMessage>(new HttpRequestException(PracticeLog.WhyNotSent)) : base.SendAsync(r, ct);
+        protected override HttpResponseMessage Send(HttpRequestMessage r, CancellationToken ct) => Stops(r) ? throw new HttpRequestException(PracticeLog.WhyNotSent) : base.Send(r, ct);
     }
 
     /// <summary>windows: versione di Windows (6.1 = 7, 6.2 = 8, 6.3 = 8.1); null sugli altri sistemi. None: sceglie il sistema.</summary>

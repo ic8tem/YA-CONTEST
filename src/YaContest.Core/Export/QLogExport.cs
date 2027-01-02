@@ -352,7 +352,7 @@ public sealed class QLogSender : IDisposable
     /// <param name="meOf">La stazione di chi ha fatto il QSO e il suo paese (in un gruppo cambia da un QSO all'altro).</param>
     public QLogResult Send(IReadOnlyList<Qso> qsos, Func<Qso, (StationInfo Me, int Dxcc)> meOf, AdifOptions o, Func<string, QLogDxcc?>? dxcc, bool group)
     {
-        if (PracticeLog.Active) return new QLogResult(0, 0, null);
+        if (PracticeLog.Silent) return new QLogResult(0, 0, null);
         var list = qsos.Where(q => !q.IsDupe && q.Call.Trim().Length > 0).ToList();
         if (_udp != null)
         {

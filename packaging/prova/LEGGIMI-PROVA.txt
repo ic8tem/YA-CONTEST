@@ -1,0 +1,41 @@
+YA-CONTEST — PROVA 1.0
+======================
+
+Questa è una versione di prova: può avere dei difetti. Per una gara vera usa la versione pubblicata.
+Ha una sua cartella e un suo profilo. Se usi già YA-CONTEST, il tuo programma, le tue impostazioni e i tuoi
+log non vengono toccati. Se non l'hai mai usato va bene lo stesso: parti da zero.
+
+Come si comincia
+1. Decomprimi TUTTA la cartella in un posto tuo (Documenti, Scrivania). Non dentro la cartella di un altro
+   YA-CONTEST e non in Programmi: lì non potrebbe scrivere.
+2. Aprila e avvia:
+   - Windows: YA-CONTEST.exe (se Windows avvisa: Ulteriori informazioni › Esegui comunque).
+   - Linux: ./YA-CONTEST
+   - Mac: nel Terminale, dentro la cartella:  xattr -dr com.apple.quarantine .   e poi   ./YA-CONTEST
+3. In alto si legge sempre «PROVA 1.0». Se non c'è, hai aperto l'altro programma.
+4. Se su questo PC c'è già YA-CONTEST, la prima volta ti propone di copiare impostazioni e log. Dal tuo
+   programma legge e basta, anche mentre è aperto. Puoi dire di no, e farlo dopo con un clic su «PROVA 1.0».
+
+Che cosa è spento
+Punteggio in linea, Club Log, QRZ.com, QLog, invio dei QSO ad altri programmi, collegamento al cluster,
+multi-operatore e aggiornamento del programma. LoTW, QRZ, Club Log, QLog e gli spot mandati a mano chiedono
+conferma la prima volta. Li riaccendi tu, uno per uno: da quel momento partono davvero, a nome tuo.
+
+Insieme all'altro YA-CONTEST
+Se è aperto quello che usi di solito, la prova lo dice con una striscia in alto e gli lascia radio, PTT, porte e
+rete. Riprende da sola quando lo chiudi. Cede sempre la prova, anche se l'avevi aperta per prima: se era già
+collegata alla radio ci mette circa un secondo, quindi prima di una gara è meglio chiuderla.
+
+Dove stanno le cose
+- Il programma: questa cartella.
+- Il profilo (impostazioni, log, diagnosi): la cartella «profilo», qui dentro.
+- «profilo-prima-…», se c'è: il profilo che la prova aveva prima della copia.
+- I file «profilo-di-prova» e «portable.txt» sono il segno che questa è la prova: non toglierli.
+
+Come si toglie
+Chiudi la prova e cancella questa cartella. Prima salva altrove i log fatti in prova che vuoi tenere
+(profilo/log). Non c'è niente da disinstallare.
+
+Se qualcosa non va
+Accendi Aiuto › Registro dettagliato, rifai la cosa che non va, poi Aiuto › Crea file di diagnosi. Manda il file a
+IC8TEM con due righe su che cosa facevi.

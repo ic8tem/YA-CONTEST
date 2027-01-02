@@ -121,10 +121,11 @@ public sealed partial class AppServices : IDisposable
     // ================================================================== avvio e arresto
     public void Start()
     {
+        StartTrial();   // versione di prova: prima di prendere radio, porte e rete guarda se è aperto l'altro programma
         _ = Task.Run(LoadDatabases);
         // banche dati incluse nel pacchetto: al primo avvio (e poi ogni 7 giorni) si aggiornano da internet dove è permesso
         if (_s.AutoUpdateDatabases && (_s.LastDbUpdate is not { } last || DateTime.UtcNow - last > TimeSpan.FromDays(7)))
-            _ = Task.Delay(TimeSpan.FromSeconds(8)).ContinueWith(_ => UpdateDatabasesAsync(quiet: true));
+            _ = Task.Delay(TimeSpan.FromSeconds(8)).ContinueWith(_ => PracticeLog.Held ? Task.CompletedTask : UpdateDatabasesAsync(quiet: true));
         ScheduleRulesUpdate();
         ScheduleAppUpdateCheck();
         ScheduleClockCheck();
@@ -162,7 +163,7 @@ public sealed partial class AppServices : IDisposable
         PanadapterSourceChanged();   // sorgente del panadapter cambiata dalle impostazioni
     }
 
-    public void Dispose() { Faults.Watch(null); _txWatch?.Dispose(); StopAll(); Safe(() => _tciOff?.Dispose()); CloseIcomIq(); Safe(() => _vhf?.Dispose()); _vhf = null; StopGuard(); }   // IC-7610: I/Q spento (1A 0B 00) anche all'uscita
+    public void Dispose() { _otherTimer?.Dispose(); Faults.Watch(null); _txWatch?.Dispose(); StopAll(); Safe(() => _tciOff?.Dispose()); CloseIcomIq(); Safe(() => _vhf?.Dispose()); _vhf = null; StopGuard(); }   // IC-7610: I/Q spento (1A 0B 00) anche all'uscita
 
     int _startGen;
 
@@ -569,6 +570,7 @@ public sealed partial class AppServices : IDisposable
     // ================================================================== amplificatore
     void StartAmp()
     {
+        if (PracticeLog.Held) return;
         try
         {
             var a = AmpAdapter.Create(_s);
@@ -625,6 +627,7 @@ public sealed partial class AppServices : IDisposable
     // ================================================================== radio
     void StartRadio()
     {
+        if (PracticeLog.Held) { GuardSay(TxGuard.Line(new List<GuardTarget>())); return; }   // versione di prova: la radio è dell'altro programma, e nemmeno il guardiano la tocca
         try
         {
             Diagnostics.Trace(LogTopic.Radio, "Radio", $"tipo {_s.RigType}, {RigName(_s.HamlibModel)} (modello Hamlib {_s.HamlibModel}), porta {_s.RigPort} {_s.RigBaud} baud, ponte interno {(_s.RigShareThroughBridge ? "sì" : "no")}, PTT {_s.PttMethod} {_s.PttPort}, CW {_s.CwKeyer} {_s.CwPort}, RTTY {_s.RttyTx} {_s.RttyFskPort}");
@@ -1610,6 +1613,7 @@ public sealed partial class AppServices : IDisposable
     /// <summary>Accende il decodificatore del modo corrente (RTTY o CW) e spegne l'altro: usano lo stesso ingresso audio.</summary>
     void UpdateRx(Mode m)
     {
+        if (PracticeLog.Held) return;
         // prima si spegne, poi si accende: la scheda audio passa da uno all'altro
         if (m is not Mode.CW) UpdateCwRx(m);
         UpdateRttyRx(m);
@@ -1940,7 +1944,7 @@ public sealed partial class AppServices : IDisposable
     // ================================================================== rete
     void StartNetwork()
     {
-        _netOff = PracticeLog.Active; if (_netOff) return;   // riparte aprendo un altro log (PracticeNetwork)
+        _netOff = PracticeLog.Silent; if (_netOff) return;   // riparte aprendo un altro log (PracticeNetwork)
         StartCluster();
         StartLocalNetwork();
         StartScoreUpload();
@@ -2126,6 +2130,7 @@ public sealed partial class AppServices : IDisposable
     async Task SendCluster(string cmd, string done)
     {
         if (_w.PaperOn) { _w.Toast(PaperMode.NoNet); return; }
+        if (cmd.StartsWith("DX ", StringComparison.OrdinalIgnoreCase) && !await Trial.MaySend(_w, _s, "gli spot al cluster")) return;
         bool ok = false;
         try { if (_cluster is { } c) ok = await c.SendAsync(cmd).ConfigureAwait(false); } catch (ObjectDisposedException) { }
         _w.Toast(ok ? done : "Cluster non collegato, non inviato: " + cmd);
@@ -2179,7 +2184,7 @@ public sealed partial class AppServices : IDisposable
     void StartLink()
     {
         var session = _w.Session;
-        if (PracticeLog.Active) { _linkWaits = false; return; }   // lo riavvia PracticeNetwork
+        if (PracticeLog.Silent) { _linkWaits = false; return; }   // lo riavvia PracticeNetwork
         if (!_s.MultiOpEnabled) return;
         if (session == null) { _linkWaits = true; return; }   // il log non si è aperto: si parte col prossimo
         // log in sola lettura: il collegamento lo tiene l'altra copia; riparte aprendo un log in cui si può scrivere
@@ -2278,7 +2283,7 @@ public sealed partial class AppServices : IDisposable
     /// <param name="tx">Il messaggio che aspetta il permesso: se è negato gli si dice perché.</param>
     async Task<bool> TxGate(TxAttempt? tx = null)
     {
-        if (PracticeLog.Active) { _w.Toast(PracticeLog.NoTx); tx?.Fail(PracticeLog.NoTx); return false; }   // TUNE, tastiera CW, RTTY in diretta
+        if (PracticeLog.Silent) { _w.Toast(PracticeLog.WhyNoTx); tx?.Fail(PracticeLog.WhyNoTx); return false; }   // TUNE, tastiera CW, RTTY in diretta
         if (PaperNoTx(tx)) return false;
         StopReplay();   // il riascolto di un QSO lascia il posto alla trasmissione
         if (!await TxGateCore(tx).ConfigureAwait(false)) return false;
@@ -2511,6 +2516,7 @@ public sealed partial class AppServices : IDisposable
         var s = _w.Session;
         if (PracticeRefused()) return;
         if (s == null || s.Log.Count == 0) { _w.Toast("Nessun QSO da inviare"); return; }
+        if (!await Trial.MaySend(_w, _s, "Club Log")) return;
         var cl = _clublog ?? new ClubLogClient
         {
             Email = _s.ClubLogEmail, Password = _s.ClubLogPassword, ApiKey = _s.ClubLogApiKey, ProgramVersion = Version,
@@ -2620,7 +2626,7 @@ public sealed partial class AppServices : IDisposable
     void StartScoreUpload()
     {
         var os = _s.OnlineScore ??= new OnlineScoreSettings();
-        if (os.AnyEnabled && _upload == null && !PracticeLog.Active)
+        if (os.AnyEnabled && _upload == null && !PracticeLog.Silent)
         {
             try
             {
@@ -2685,7 +2691,7 @@ public sealed partial class AppServices : IDisposable
     /// <summary>«Invia ora» dalle impostazioni: un invio subito, fuori dall'intervallo.</summary>
     public async Task<string> SendScoreNowAsync()
     {
-        if (PracticeLog.Active) return PracticeLog.NotSent;
+        if (PracticeLog.Silent) return PracticeLog.WhyNotSent;
         if (_w.PaperOn) return "Modo carta acceso: il punteggio non parte finché non lo spegni";
         UpdateScoreXml(true);
         if (_upload == null) return "Punteggio online spento";

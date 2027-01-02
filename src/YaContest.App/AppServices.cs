@@ -2131,6 +2131,7 @@ public sealed partial class AppServices : IDisposable
             try
             {
                 if (cl.Blocked || !cl.Configured || !_clQueue.TryPeek(out var x)) { await Task.Delay(2000, ct); continue; }
+                if (x.Log == null) cl.Callsign = (_s.ClubLogCallsign.Length > 0 ? _s.ClubLogCallsign : x.Me.Call).ToUpperInvariant();   // il nominativo può cambiare da un contest all'altro
                 var r = await cl.UploadQsoAsync(x.Q, x.Me, ct, x.Log);
                 if (r.Status == ClubLogStatus.Ok) { _clQueue.TryDequeue(out _); await Task.Delay(500, ct); continue; }
                 if (r.Status == ClubLogStatus.Rejected) { Dispatcher.UIThread.Post(() => _w.Toast(r.Message)); continue; }
@@ -2465,7 +2466,7 @@ public sealed partial class AppServices : IDisposable
             Callsign = ClubLogCall(s),
         };
         if (!cl.Configured) { _w.Toast("Club Log: mancano e-mail, password, nominativo o chiave API (Impostazioni › Rete)"); return; }
-        cl.Reset();
+        cl.Reset(); cl.Callsign = ClubLogCall(s);
         var valid = s.Log.Where(q => !q.IsDupe).OrderBy(q => q.TimeUtc).ToList();
         bool group = s.Engine.Group != null; var call = ClubLogCall(s);
         var share = YaContest.Core.Contest.OwnCalls.Share(s.Engine, valid, call); var log = share.Qsos;
@@ -2748,7 +2749,7 @@ public sealed partial class AppServices : IDisposable
         sb.AppendLine($"Categoria: {_s.Category}");
         sb.AppendLine();
         sb.AppendLine("Banda      QSO   Punti   Molt.");
-        foreach (var b in r.ByBand) sb.AppendLine(b.ToString());
+        foreach (var b in r.ByBand) sb.AppendLine($"{b.Band,-8} {b.Qsos,5} {b.Points,7} {b.Mults.Values.Sum(),7}");
         sb.AppendLine();
         sb.AppendLine($"QSO validi {r.Qsos}  doppi {r.Dupes}  QTC {r.Qtcs}");
         sb.AppendLine($"Punti {r.Points:N0}  Moltiplicatori {r.Mults:0.#}");

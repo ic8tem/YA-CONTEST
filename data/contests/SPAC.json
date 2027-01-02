@@ -94,7 +94,33 @@
    }
   ],
   "timing": {
-   "durationHours": 4
+   "durationHours": 4,
+   "rounds": [
+    {
+     "months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "startTimeUtc": "17:00",
+     "durationHours": 4
+    },
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "startTimeUtc": "18:00",
+     "durationHours": 4
+    }
+   ]
   },
   "categories": [
    {

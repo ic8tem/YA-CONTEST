@@ -17,7 +17,8 @@ public sealed class EdiPackageWindow : Window
     readonly AppServices _svc;
     string _dir;
     readonly TextBox _dirBox = new() { IsReadOnly = true, MinWidth = 420 };
-    readonly TextBlock _status = Ui.Text("", 12);
+    readonly TextBlock _status = Ui.Text("", 12), _errors = Ui.Text("", 12);
+    readonly SubmissionPanel _send;
     readonly StackPanel _sectionBar = new() { Orientation = Orientation.Horizontal, Spacing = 10, IsVisible = false };
     readonly TextBlock _sectionText = Ui.Text("", 12, true);
     readonly Grid _summary = new() { Margin = new Thickness(0, 4) };
@@ -27,8 +28,9 @@ public sealed class EdiPackageWindow : Window
 
     public EdiPackageWindow(MainWindow w, AppServices svc)
     {
-        _w = w; _svc = svc; _dir = svc.DefaultEdiFolder();
-        Title = "Log EDI per l'invio"; Width = 980; Height = 680; WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        _w = w; _svc = svc; _dir = svc.DefaultEdiFolder(); _send = new SubmissionPanel(this, t => _w.Toast(t));
+        _status.TextWrapping = _errors.TextWrapping = TextWrapping.Wrap;
+        Title = "Log EDI per l'invio"; Width = 1040; Height = 740; WindowStartupLocation = WindowStartupLocation.CenterOwner;
         this.Res(BackgroundProperty, "YaPanel");
 
         var change = new Button { Content = "Cambia cartella…" };
@@ -56,13 +58,16 @@ public sealed class EdiPackageWindow : Window
         open.Click += (_, _) => _w.OpenFolderPublic(_dir);
         var hdr2 = new Button { Content = "Dati e categoria…" };
         hdr2.Click += (_, _) => _w.OpenContestHeader(Rebuild);
+        var bands = new Button { Content = "Stazione per banda…" };
+        ToolTip.SetTip(bands, "Potenza, antenna, altezza e radio di ogni banda, per l'intestazione dei file");
+        bands.Click += async (_, _) => await _svc.EditBandStationsAsync(this, Rebuild);
         var close = new Button { Content = "Chiudi", IsCancel = true };
         close.Click += (_, _) => Close();
         var btns = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Right };
-        btns.Children.Add(hdr2); btns.Children.Add(again); btns.Children.Add(open); btns.Children.Add(_w.SubmittedButton()); btns.Children.Add(close);
+        btns.Children.Add(hdr2); btns.Children.Add(bands); btns.Children.Add(again); btns.Children.Add(open); btns.Children.Add(_w.SubmittedButton()); btns.Children.Add(close);
 
         var head = new StackPanel { Spacing = 8 };
-        head.Children.Add(top); head.Children.Add(_status); head.Children.Add(_sectionBar); head.Children.Add(_summary);
+        head.Children.Add(top); head.Children.Add(_status); head.Children.Add(_sectionBar); head.Children.Add(_summary); head.Children.Add(_errors); head.Children.Add(_send);
         head.Children.Add(Ui.Text("Segnalazioni (clic = seleziona il QSO nel log)", 12, true));
         var dp = new DockPanel { Margin = new Thickness(16) };
         DockPanel.SetDock(head, Dock.Top); dp.Children.Add(head);
@@ -93,10 +98,27 @@ public sealed class EdiPackageWindow : Window
         Fill(p);
     }
 
+    /// <summary>Scelta della sezione di una banda: nei Trofei ARI chi è in 01 a 144 è in 03 a 432. Null se il regolamento non ne ha.</summary>
+    Control? SectionBox(EdiPackage p, EdiBandSummary s)
+    {
+        if (_w.Session is not { } ses || EdiSections.For(ses.Def, s.Band) is not { Count: > 0 } cats || !p.BandSections.TryGetValue(s.Band, out var now)) return null;
+        var box = new ComboBox { FontSize = 12, MaxWidth = 250, MinHeight = 0, Padding = new Thickness(6, 1), Margin = new Thickness(0, 1, 16, 1) };
+        box.ItemsSource = new[] { now.Chosen ? Lang.T("come il contest") : s.Section }.Concat(cats.Select(c => $"{EdiSections.Code(c, s.Band)} – {c.Label}")).ToList();
+        box.SelectedIndex = now.Chosen ? 1 + cats.FindIndex(c => c.Id == now.Id) : 0;
+        if (p.SectionMissing) box.Foreground = ErrBrush;
+        ToolTip.SetTip(box, "Sezione scritta nel file di questa banda. La prima voce segue la sezione scelta per il contest.");
+        box.SelectionChanged += (_, _) => { if (box.SelectedIndex >= 0) _svc.SetEdiSection(s.Band, box.SelectedIndex == 0 ? "" : cats[box.SelectedIndex - 1].Id, Rebuild); };
+        return box;
+    }
+
     void Fill(EdiPackage p)
     {
         _sectionBar.IsVisible = p.SectionMissing;
         _sectionText.Text = $"Sezione del regolamento non scelta: nei file c'è «{p.Section}» di ripiego. Sceglila prima di inviare.";
+
+        _errors.IsVisible = p.NotCounted > 0;
+        _errors.Text = p.NotCounted == 1 ? "1 QSO segnato «Non contare» esce come ERROR: 0 punti, restano ora e numero inviato." : $"{p.NotCounted} QSO segnati «Non contare» escono come ERROR: 0 punti, restano ora e numero inviato.";
+        _send.Show(p.Submission, p.DeadlineUtc, p.RulesUrl, p.RobotDeadline);
 
         // riepilogo per banda
         _summary.Children.Clear(); _summary.RowDefinitions.Clear(); _summary.ColumnDefinitions.Clear();
@@ -117,7 +139,9 @@ public sealed class EdiPackageWindow : Window
             Cell(row, 0, s.PBand); Cell(row, 1, p.FileNames.GetValueOrDefault(s.Band, "")); Cell(row, 2, s.Qsos.ToString()); Cell(row, 3, s.Dupes.ToString());
             Cell(row, 4, s.Points.ToString("N0")); Cell(row, 5, s.ClaimedScore.ToString("N0"));
             Cell(row, 6, s.OdxKm > 0 ? $"{s.OdxCall} {s.OdxWwl} {s.OdxKm} km" : "");
-            Cell(row, 7, s.Section, false, p.SectionMissing ? ErrBrush : null); Cell(row, 8, p.Category);
+            if (SectionBox(p, s) is { } box) { Grid.SetRow(box, row); Grid.SetColumn(box, 7); _summary.Children.Add(box); }
+            else Cell(row, 7, s.Section, false, p.SectionMissing ? ErrBrush : null);
+            Cell(row, 8, p.Category);
             Cell(row, 9, s.Errors.ToString(), s.Errors > 0, s.Errors > 0 ? ErrBrush : null); Cell(row, 10, s.Warnings.ToString());
             row++;
         }

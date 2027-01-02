@@ -120,6 +120,7 @@
    "method": "web",
    "address": "https://www.rsgbcc.org/cgi-bin/vhfenter.pl",
    "deadlineDays": 7,
+   "deadlineTimeUtc": "23:59",
    "format": "edi",
    "notes": "Log entro le 23:59:59 del 7° giorno dopo il contest sul portale RSGB (scegliere il contest nell'elenco); formato preferito EDI REG1TEST (accettati anche Cabrillo e i formati SDV/G0GJV), con un indirizzo e-mail controllato: se il giudice non riceve risposta il log diventa check-log."
   },

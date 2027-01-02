@@ -465,7 +465,7 @@ public class ScoringTests
             var r6 = e6.Score(new[] { Q("W1AW", band, Mode.CW, "599", "001", "FN31MM") });
             Assert.True(r4.Points > 6000, $"{id} {band}: {r4.Points}");
             Assert.Equal(r6.Points, r4.Points);
-            Assert.True(e.AllowsLocator4(band));
+            Assert.Equal(band == "6", e.AllowsLocator4(band, "W1AW"));   // Handbook 11.01: di 4 caratteri solo a 50 MHz
         }
         var v = new ScoringEngine(Def("IARUR1VHF"), new StationInfo { Call = "IK8ABC", Locator = "JN70FQ" }, Cty);
         Assert.False(v.AllowsLocator4("2"));   // a 145 MHz il locatore resta di 6 caratteri

@@ -114,7 +114,95 @@
   ],
   "timing": {
    "durationHours": 24,
-   "notes": "Categorie 59 e 60: al massimo 6 ore dal primo QSO in non più di due periodi separati da almeno 2 ore di pausa; contano solo i QSO delle 6 ore."
+   "notes": "Categorie 59 e 60: al massimo 6 ore dal primo QSO in non più di due periodi separati da almeno 2 ore di pausa; contano solo i QSO delle 6 ore.",
+   "rounds": [
+    {
+     "name": "Città di Livorno",
+     "dates": [
+      "2027-03-06"
+     ],
+     "startTimeUtc": "14:00",
+     "durationHours": 24
+    },
+    {
+     "name": "Contest Lario",
+     "dates": [
+      "2027-05-01"
+     ],
+     "startTimeUtc": "14:00",
+     "durationHours": 24
+    },
+    {
+     "name": "Contest Canavese",
+     "dates": [
+      "2027-06-05"
+     ],
+     "bands": [
+      "23cm",
+      "13cm",
+      "6cm",
+      "3cm",
+      "1.2cm",
+      "6mm",
+      "4mm"
+     ],
+     "startTimeUtc": "14:00",
+     "durationHours": 24
+    },
+    {
+     "name": "Contest Apulia",
+     "dates": [
+      "2027-07-03"
+     ],
+     "startTimeUtc": "14:00",
+     "durationHours": 24
+    },
+    {
+     "name": "IARU R1 VHF",
+     "dates": [
+      "2027-09-04"
+     ],
+     "bands": [
+      "2"
+     ],
+     "startTimeUtc": "14:00",
+     "durationHours": 24
+    },
+    {
+     "name": "IARU R1 UHF & Up",
+     "dates": [
+      "2027-10-02"
+     ],
+     "bands": [
+      "70cm",
+      "23cm",
+      "13cm",
+      "6cm",
+      "3cm",
+      "1.2cm",
+      "6mm",
+      "4mm"
+     ],
+     "startTimeUtc": "14:00",
+     "durationHours": 24
+    },
+    {
+     "name": "Marconi Memorial 144 MHz CW",
+     "dates": [
+      "2027-11-06"
+     ],
+     "bands": [
+      "2"
+     ],
+     "startTimeUtc": "14:00",
+     "durationHours": 24
+    },
+    {
+     "weekday": "Saturday",
+     "startTimeUtc": "14:00",
+     "durationHours": 24
+    }
+   ]
   },
   "categories": [
    {
@@ -298,7 +386,8 @@
    "address": "https://contest.ari.it",
    "deadlineDays": 3,
    "format": "edi",
-   "notes": "Entro le 23:59 del primo mercoledì dopo il contest, solo EDI IARU R1, un log per banda. Obbligatori RCall, RHBBS (email), SAnte, SPowe (numero senza unità) e, per i multi-op, l'elenco degli operatori; PSect = codice di categoria; TDate e date dei QSO uguali alla data del contest. Log in ritardo, senza progressivi/orari/rapporti/locatore o con orari non UTC = control log. SWL: foglio Excel a trofei_vuhf@ari.it."
+   "notes": "Entro le 23:59 del primo mercoledì dopo il contest, solo EDI IARU R1, un log per banda. Obbligatori RCall, RHBBS (email), SAnte, SPowe (numero senza unità) e, per i multi-op, l'elenco degli operatori; PSect = codice di categoria; TDate e date dei QSO uguali alla data del contest. Log in ritardo, senza progressivi/orari/rapporti/locatore o con orari non UTC = control log. SWL: foglio Excel a trofei_vuhf@ari.it.",
+   "deadlineTimeUtc": "21:59"
   },
   "checks": {
    "serialIncreasing": true

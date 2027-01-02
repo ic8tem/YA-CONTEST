@@ -1,7 +1,9 @@
 {
  "id": "DARCVUS",
  "name": "DARC VHF-, UHF-, SHF-Wettbewerb (marzo, maggio, luglio)",
- "eligibleCountries": ["DL"],
+ "eligibleCountries": [
+  "DL"
+ ],
  "eligibleLabel": "in classifica solo stazioni in Germania",
  "cabrillo": "DARC-VHF-UHF-SHF",
  "sponsor": "DARC (Referat Conteste)",
@@ -125,6 +127,7 @@
    "method": "web",
    "address": "https://dxhf2.darc.de/~ukwlog/upload.cgi?form=referat&lang=de",
    "deadlineDays": 7,
+   "deadlineTimeUtc": "23:59",
    "format": "edi",
    "notes": "Un file EDI (REG1TEST) per banda sul DARC-Contest-Hub (Log Upload) entro la domenica dopo il contest alle 23:59 UTC. Campi essenziali: PCall, PWWLo, RCall, MOpe1/MOpe2 (senza prefissi/suffissi), PBand («145 MHz», «2,3 GHz»…), PSect (Single, Multi, Checklog), PClub (DOK, NM per i non soci), facoltativi RPhon e RHBBS (riceve la conferma)."
   },

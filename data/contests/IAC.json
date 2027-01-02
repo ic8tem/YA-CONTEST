@@ -134,7 +134,33 @@
  "rules": {
   "source": "I.A.C. - Italian Activity Contest 2027, regolamento ARI, https://www.ari.it/contest-vhf-up/iac/8943.html (annulla e sostituisce i precedenti), verificato il 2026-12-21",
   "timing": {
-   "durationHours": 4
+   "durationHours": 4,
+   "rounds": [
+    {
+     "months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "startTimeUtc": "17:00",
+     "durationHours": 4
+    },
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "startTimeUtc": "18:00",
+     "durationHours": 4
+    }
+   ]
   },
   "categories": [
    {
@@ -164,7 +190,23 @@
    {
     "id": "5IT",
     "label": "OM italiani 2,3 GHz e superiori (4° martedì del mese)",
-    "notes": "Un file EDI per banda con PSect 51IT (2,3 GHz), 52IT (5,7), 53IT (10), 54IT (24), 55IT (47)…; fattori: 2,3 GHz ×2, 5,7 ×3, 10 ×1, 24 GHz e oltre ×5. Vietato aggiungere /QRP, /P o /M al nominativo (control log). Vietate emissioni simultanee su più porzioni di banda."
+    "notes": "Un file EDI per banda con PSect 51IT (2,3 GHz), 52IT (5,7), 53IT (10), 54IT (24), 55IT (47)…; fattori: 2,3 GHz ×2, 5,7 ×3, 10 ×1, 24 GHz e oltre ×5. Vietato aggiungere /QRP, /P o /M al nominativo (control log). Vietate emissioni simultanee su più porzioni di banda.",
+    "bands": [
+     "13cm",
+     "9cm",
+     "6cm",
+     "3cm",
+     "1.2cm",
+     "6mm",
+     "4mm"
+    ],
+    "ediSections": {
+     "13cm": "51IT",
+     "6cm": "52IT",
+     "3cm": "53IT",
+     "1.2cm": "54IT",
+     "6mm": "55IT"
+    }
    },
    {
     "id": "6IT",
@@ -199,7 +241,23 @@
    {
     "id": "5EC",
     "label": "OM stranieri 2,3 GHz e superiori (4° martedì del mese)",
-    "notes": "Un file EDI per banda; fattori: 2,3 GHz ×2, 5,7 ×3, 10 ×1, 24 GHz e oltre ×5. Vietato aggiungere /QRP, /P o /M al nominativo (control log). Vietate emissioni simultanee su più porzioni di banda."
+    "notes": "Un file EDI per banda; fattori: 2,3 GHz ×2, 5,7 ×3, 10 ×1, 24 GHz e oltre ×5. Vietato aggiungere /QRP, /P o /M al nominativo (control log). Vietate emissioni simultanee su più porzioni di banda.",
+    "bands": [
+     "13cm",
+     "9cm",
+     "6cm",
+     "3cm",
+     "1.2cm",
+     "6mm",
+     "4mm"
+    ],
+    "ediSections": {
+     "13cm": "51EC",
+     "6cm": "52EC",
+     "3cm": "53EC",
+     "1.2cm": "54EC",
+     "6mm": "55EC"
+    }
    },
    {
     "id": "6EC",

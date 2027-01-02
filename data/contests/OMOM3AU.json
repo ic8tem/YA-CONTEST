@@ -109,6 +109,7 @@
    "method": "web",
    "address": "https://vkv.szr.sk",
    "deadlineDays": 3,
+   "deadlineTimeUtc": "23:59",
    "format": "edi",
    "notes": "Un log EDI per banda entro il primo mercoledì dopo il contest (23:59:59 UTC) tramite il modulo web di vkv.szr.sk; eccezionalmente via e-mail a vkvlogy@gmail.com."
   },

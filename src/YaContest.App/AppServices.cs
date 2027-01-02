@@ -2518,18 +2518,6 @@ public sealed partial class AppServices : IDisposable
         catch (Exception ex) { Diagnostics.Write("Collegamento VHF", ex); }
     }
 
-    /// <summary>
-    /// Sezione per il campo PSect dell'EDI: quella scelta in «Dati e categoria», altrimenti la categoria del regolamento
-    /// che corrisponde alla categoria scelta, altrimenti SINGLE/MULTI.
-    /// </summary>
-    string EdiSection(ContestDefinition def)
-    {
-        var sec = _s.EdiSectionFor(def.Id);
-        if (sec.Length > 0) return sec;
-        if (RulesChecker.MatchCategory(def, _s.Category) is { } c) return c.Id;
-        return _s.Category.ToUpperInvariant().Contains("MULTI") ? "MULTI" : "SINGLE";
-    }
-
     public void OnQsoLogged(Qso q)
     {
         if (_w.Session?.ReadOnly == true) return;
@@ -2715,7 +2703,7 @@ public sealed partial class AppServices : IDisposable
                     break;
                 case "edi":
                 {
-                    var files = EdiWriter.WriteAll(_s.Station, EdiOptionsFor(s, log), log);
+                    var files = EdiFor(s, log).Write();
                     if (files.Count == 0) { _w.Toast("Nessun QSO da esportare"); return; }
                     var folders = await _w.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title = Lang.T("Cartella per i file EDI (uno per banda)") });
                     var dir = folders.FirstOrDefault()?.TryGetLocalPath();

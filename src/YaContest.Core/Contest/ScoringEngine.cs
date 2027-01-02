@@ -279,6 +279,12 @@ public sealed class ScoringEngine
         return Math.Max(dx, Math.Abs(ay - by)) + 1;
     }
 
+    /// <summary>Locatore come si scambia e come sta nell'EDI: al più 6 caratteri. Con 8 i km partirebbero da un altro punto.</summary>
+    static string Six(string loc) => loc.Length > 6 ? loc[..6] : loc;
+
+    /// <summary>Km dei contest ARI: raggio 6378,137 km, arrotondati, minimo 1, dai centri dei locatori di 6 caratteri.</summary>
+    public static int AriKm(string my, string his) => Math.Max(1, (int)Math.Round(Locator.Km(Six(my), Six(his)) / 111.2 * (6378.137 * Math.PI / 180), MidpointRounding.AwayFromZero));
+
     int BasePoints(Ctx x)
     {
         if (Def.Distance?.Method == "raem") return RaemPoints(x);
@@ -311,7 +317,7 @@ public sealed class ScoringEngine
                 case "ari":
                     // come QARTest nei contest ARI (IAC, Lazio...): raggio 6378,137 km, arrotondato, minimo 1.
                     // Verificato su 162 QSO di 4 log EDI: coincide su tutti.
-                    x.Q.DistanceKm = Math.Max(1, (int)Math.Round(Locator.Km(Me.Locator, loc) / 111.2 * (6378.137 * Math.PI / 180), MidpointRounding.AwayFromZero));
+                    x.Q.DistanceKm = AriKm(Me.Locator, loc);
                     pts = x.Q.DistanceKm; break;
                 case "squareRing":
                     // Contest Lombardia: anelli di quadrati (locatore a 4 caratteri) attorno al proprio: 1 punto nello stesso
@@ -320,7 +326,7 @@ public sealed class ScoringEngine
                 case "arrl":
                     // ARRL 222 MHz e Up / 10 GHz e Up: km tra i centri dei locatori arrotondati, stesso locatore = 1 km
                     // (verificato sull'esempio del regolamento 222 MHz: 147, 5, 346, 347, 1 km)
-                    x.Q.DistanceKm = Math.Max(1, (int)Math.Round(Locator.Km(Me.Locator, loc), MidpointRounding.AwayFromZero));
+                    x.Q.DistanceKm = Math.Max(1, (int)Math.Round(Locator.Km(Six(Me.Locator), Six(loc)), MidpointRounding.AwayFromZero));
                     pts = x.Q.DistanceKm; break;
                 case "arrlDigi":
                     // ARRL International Digital: 1 punto + 1 ogni 500 km (per eccesso, minimo 1) tra i centri dei quadrati a 4 car.
@@ -1110,7 +1116,7 @@ public sealed class ScoringEngine
                 "serial" => serial.ToString("000"),
                 "cqzone" => Me.CqZone.ToString("00"),
                 "ituzone" => Me.ItuZone.ToString("00"),
-                "locator" => Me.Locator.ToUpperInvariant(),
+                "locator" => Six(Me.Locator).ToUpperInvariant(),
                 "locator4" => Me.Locator.Length >= 4 ? Me.Locator[..4].ToUpperInvariant() : "",
                 "province" => Me.Province.Length > 0 ? Me.Province : Me.Section == "DX" ? "" : Me.Section,
                 "asc" => Me.AriAsc.Length > 0 ? Me.AriAsc : Me.Section == "DX" ? "" : Me.Section,
@@ -1153,8 +1159,10 @@ public sealed class ScoringEngine
     public string IaruLocator(string loc, string band) =>
         Def.Distance?.Method == "iaru" && loc.Length == 4 && band is "6" or "4" ? loc.ToUpperInvariant() + "MM" : loc;
 
-    /// <summary>Il locatore di 4 caratteri è ammesso su questa banda (IARU R1 50/70 MHz, QSO fuori Regione 1).</summary>
-    public bool AllowsLocator4(string band) => Def.Distance?.Method == "iaru" && band is "6" or "4";
+    /// <summary>Il locatore di 4 caratteri è ammesso solo a 50 MHz e da stazioni fuori dalla Regione 1 (Handbook 11.01): Europa e Africa
+    /// ne fanno parte; l'Asia solo in parte, quindi lì si accetta. Senza nominativo si guarda solo la banda.</summary>
+    public bool AllowsLocator4(string band, string? call = null) =>
+        Def.Distance?.Method == "iaru" && band == "6" && (string.IsNullOrEmpty(call) || _cty?.Lookup(call)?.Continent is not ("EU" or "AF"));
 
     /// <summary>Numeri abbreviati del CW nel progressivo: N = 9, T = 0 (anche O), A = 1 ("1TN" → "109"). Solo se il risultato è tutto cifre.</summary>
     public static string CutNumbers(string v)

@@ -17,23 +17,46 @@ public sealed class EdiPackage
     public string Section { get; init; } = "";
     /// <summary>La sezione non è stata scelta in «Dati e categoria di questo contest» (in PSect c'è un ripiego).</summary>
     public bool SectionMissing { get; init; }
+    /// <summary>Sezione di ogni banda: id della categoria (vuoto = nessuna) e se l'ha scelta l'operatore per quella banda.</summary>
+    public Dictionary<string, (string Id, bool Chosen)> BandSections { get; init; } = new(StringComparer.OrdinalIgnoreCase);
     public Dictionary<string, string> Files { get; init; } = new(StringComparer.OrdinalIgnoreCase);
     public Dictionary<string, string> FileNames { get; init; } = new(StringComparer.OrdinalIgnoreCase);
     public List<EdiFinding> Findings { get; init; } = new();
     public List<EdiBandSummary> Summaries { get; init; } = new();
     public string ReportName { get; init; } = "";
     public string Report { get; init; } = "";
+    /// <summary>QSO «Non contare», usciti come riga ERROR.</summary>
+    public int NotCounted { get; init; }
+    public DateTime? DeadlineUtc { get; init; }
+    public DateOnly? RobotDeadline { get; init; }
+    public LogSubmission? Submission { get; init; }
+    public string RulesUrl { get; init; } = "";
 }
 
 public sealed partial class AppServices
 {
-    /// <summary>Intestazione EDI del contest aperto (la stessa per l'esportazione e per i log da inviare).</summary>
-    EdiOptions EdiOptionsFor(ContestSession s, IReadOnlyList<Qso> log) => new()
+    /// <summary>File EDI del contest aperto (gli stessi per l'esportazione e per i log da inviare).</summary>
+    EdiContest EdiFor(ContestSession s, IReadOnlyList<Qso> log) => new(s.Engine, _s.Station, log)
     {
-        TName = s.Def.Name, StartDate = log.FirstOrDefault()?.TimeUtc, EndDate = log.LastOrDefault()?.TimeUtc,
-        PSect = EdiSection(s.Def), PClub = _s.Station.Club, RName = _s.Station.Name, RCall = _s.Station.Call,
-        RAdr1 = _s.Station.Address,
+        Section = _s.EdiSectionFor(s.Def.Id), BandSections = _s.HeaderFor(s.Def.Id).EdiSections, Category = RulesCategory(s), Stations = _s.BandStations, StartOverrideUtc = s.StartOverrideUtc,
     };
+
+    /// <summary>Sezione di una banda scelta dall'operatore; vuota = di nuovo quella che corrisponde alla sezione del contest.</summary>
+    public void SetEdiSection(string band, string id, Action after)
+    {
+        if (_w.Session is not { } s || _w.Refused()) return;
+        var h = _s.HeaderFor(s.Def.Id);
+        if (id.Length == 0) h.EdiSections.Remove(band); else h.EdiSections[band] = id;
+        _s.Save();
+        _w.ApplyHeader(after);
+    }
+
+    /// <summary>Tabella «Stazione per banda»: le bande del contest aperto, o tutte quelle da 50 MHz in su.</summary>
+    public async Task EditBandStationsAsync(Avalonia.Controls.Window owner, Action? after = null)
+    {
+        var bands = _w.Session?.Def.Bands is { Count: > 0 } b ? b : Band.All.Where(x => x.LowKHz >= 50_000).Select(x => x.Name).ToList();
+        if (await new BandStationsDialog(_s, bands).ShowDialog<bool>(owner)) after?.Invoke();
+    }
 
     /// <summary>Locatore del nominativo nelle banche dati (call history, MasterVHF, CALL3, EME, vhf.csv), senza guardare il log.</summary>
     string? DatabaseLocator(string call)
@@ -75,21 +98,6 @@ public sealed partial class AppServices
         lock (_locLock) return _locators.Lookup(call).Candidates.Select(x => (x.Locator, x.Count)).ToList();
     }
 
-    /// <summary>Punti attesi di un QSO nei contest a distanza con un metodo che il controllo sa rifare (IARU e ARI, con fattore di banda).</summary>
-    static Func<string, string, string, int?>? ExpectedPoints(ContestDefinition def)
-    {
-        var d = def.Distance;
-        if (d == null || d.ItalianAreaFactor || d.Method is not ("iaru" or "ari")) return null;
-        return (band, my, his) =>
-        {
-            double km = d.Method == "ari"
-                ? Math.Max(1, (int)Math.Round(Locator.Km(my, his) / 111.2 * (6378.137 * Math.PI / 180), MidpointRounding.AwayFromZero))
-                : Locator.IaruKm(my, his);
-            if (d.BandFactor.TryGetValue(band, out var bf)) km *= bf;
-            return (int)Math.Round(km);
-        };
-    }
-
     /// <summary>Cartella proposta (nella versione portatile, dentro il profilo): Documenti/YA-CONTEST/EDI/&lt;contest&gt;_&lt;nominativo&gt;_&lt;locatore&gt;_&lt;data del primo QSO&gt;.</summary>
     public string DefaultEdiFolder()
     {
@@ -108,32 +116,28 @@ public sealed partial class AppServices
         var s = _w.Session;
         if (s == null) return null;
         var log = s.Log.OrderBy(q => q.TimeUtc).ToList();
-        var o = EdiOptionsFor(s, log);
-        var files = EdiWriter.WriteAll(_s.Station, o, log);
+        var ec = EdiFor(s, log);
+        var files = ec.Write();
         var call = LogNames.Export(_s.Station.Call, _s.Station.Locator, "", log.FirstOrDefault()?.TimeUtc ?? DateTime.UtcNow);
         var names = files.Keys.ToDictionary(b => b, b => EdiWriter.FileName(call, b), StringComparer.OrdinalIgnoreCase);
-        var cats = s.Def.Rules?.Categories.Select(c => c.Id).Where(x => x.Length > 0).ToList() ?? new List<string>();
-        bool chosen = _s.EdiSectionFor(s.Def.Id).Length > 0;
-        var co = new EdiCheckOptions
-        {
-            KnownLocator = DatabaseLocator, KnownCall = KnownInDatabases, CallsFrom = CallsByLocator(), LocatorHistory = LocatorCounts,
-            DurationHours = s.Def.Rules?.Timing?.DurationHours,
-            AllowedSections = cats,
-            // senza categorie nel regolamento SINGLE/MULTI vanno bene; con le categorie la sezione va scelta
-            SectionChosen = chosen || cats.Count == 0,
-            MultiOp = _s.Category.Contains("MULTI", StringComparison.OrdinalIgnoreCase),
-            ExpectedPoints = ExpectedPoints(s.Def),
-        };
+        var co = ec.CheckOptions();
+        co.KnownLocator = DatabaseLocator; co.KnownCall = KnownInDatabases; co.CallsFrom = CallsByLocator(); co.LocatorHistory = LocatorCounts;
+        var secs = files.Keys.ToDictionary(b => b, b => ec.SectionOf(b), StringComparer.OrdinalIgnoreCase);
+        var sect = string.Join(", ", secs.Values.Select(x => x.Code).Distinct());
+        var own = _s.HeaderFor(s.Def.Id).EdiSections;
+        var end = ContestPeriod.LastEnded(s.Def, RulesCategory(s), log, DateTime.UtcNow, s.StartOverrideUtc) ?? ContestPeriod.Find(s.Def, RulesCategory(s), log, s.StartOverrideUtc);
         var findings = EdiChecker.CheckAll(files, log, co);
         var title = $"{s.Def.Name} — {_s.Station.Call} — {_s.Station.Locator}";
         var cat = _s.Category;
         var reportName = $"{call}_{s.Def.Id}_controllo.txt";
         return new EdiPackage
         {
-            Title = title, Category = cat, Section = o.PSect, SectionMissing = !co.SectionChosen, Files = files, FileNames = names, Findings = findings,
+            Title = title, Category = cat, Section = sect, SectionMissing = !co.SectionChosen, BandSections = secs.ToDictionary(x => x.Key, x => (x.Value.Rule?.Id ?? "", own.ContainsKey(x.Key)), StringComparer.OrdinalIgnoreCase),
+            Files = files, FileNames = names, Findings = findings,
             Summaries = files.Keys.OrderBy(b => Band.FromName(b)?.LowKHz ?? double.MaxValue).Select(b => EdiChecker.Summarize(b, files[b], findings)).ToList(),
-            ReportName = reportName,
-            Report = EdiChecker.Report(title, $"{cat}   sezione EDI (PSect): {o.PSect}", files, names, findings) + $"\r\nCreato con YA-CONTEST {Version}\r\n",
+            ReportName = reportName, NotCounted = log.Count(q => q.XQso && EdiWriter.BandOf(q).Length > 0),
+            DeadlineUtc = end is { } p ? ContestPeriod.Deadline(s.Def, p.End) : null, RobotDeadline = end is { } e ? ContestPeriod.RobotDeadline(s.Def, e.Start) : null, Submission = s.Def.Rules?.Submission, RulesUrl = s.Def.RulesUrl,
+            Report = EdiChecker.Report(title, $"{cat}   sezione EDI (PSect): {sect}", files, names, findings) + $"\r\nCreato con YA-CONTEST {Version}\r\n",
         };
     }
 

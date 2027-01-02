@@ -15,28 +15,24 @@ public sealed class CabrilloWindow : Window
     readonly MainWindow _w;
     readonly AppServices _svc;
     readonly CategoryPanel _cat;
-    readonly TextBlock _status = Ui.Text("", 12), _score = Ui.Text("", 15, true), _scoreNote = Ui.Text("", 12, false, "YaMuted"), _send = Ui.Text("", 12), _sendNote = Ui.Text("", 11, false, "YaMuted");
-    readonly Button _open = new() { Content = "Apri", FontSize = 11, Padding = new Thickness(8, 1) };
+    readonly TextBlock _status = Ui.Text("", 12), _score = Ui.Text("", 15, true), _scoreNote = Ui.Text("", 12, false, "YaMuted");
+    readonly SubmissionPanel _send;
     readonly ListBox _list = new() { MinHeight = 160 };
-    string _url = "";
 
     static readonly IBrush ErrBrush = new SolidColorBrush(Color.Parse("#E5484D"));
 
     public CabrilloWindow(MainWindow w, AppServices svc)
     {
-        _w = w; _svc = svc; _cat = new CategoryPanel(svc, Rebuild);
+        _w = w; _svc = svc; _cat = new CategoryPanel(svc, Rebuild); _send = new SubmissionPanel(this, t => _w.Toast(t));
         Title = "Cabrillo per l'invio"; Width = 980; Height = 740; WindowStartupLocation = WindowStartupLocation.CenterOwner;
         this.Res(BackgroundProperty, "YaPanel");
-        foreach (var t in new[] { _status, _scoreNote, _send, _sendNote }) t.TextWrapping = TextWrapping.Wrap;
-        _open.Click += (_, _) => { try { _ = Launcher.LaunchUriAsync(new Uri(_url)); } catch (UriFormatException) { _w.Toast("Indirizzo non valido: " + _url); } };
+        foreach (var t in new[] { _status, _scoreNote }) t.TextWrapping = TextWrapping.Wrap;
         _list.DoubleTapped += (_, _) => { if (_list.SelectedItem is ListBoxItem { Tag: long id }) Edit(id); };
 
-        var send = new DockPanel();
-        DockPanel.SetDock(_open, Dock.Right); send.Children.Add(_open); send.Children.Add(_send);
         var head = new StackPanel { Spacing = 8 };
         head.Children.Add(Ui.Text("Categoria", 13, true)); head.Children.Add(_cat);
         head.Children.Add(_score); head.Children.Add(_scoreNote);
-        head.Children.Add(send); head.Children.Add(_sendNote); head.Children.Add(_status);
+        head.Children.Add(_send); head.Children.Add(_status);
         head.Children.Add(Ui.Text("Segnalazioni (doppio clic = correggi il QSO)", 12, true));
 
         var hdr = new Button { Content = "Dati e categoria…" }; hdr.Click += (_, _) => _w.OpenContestHeader(Rebuild);
@@ -95,16 +91,7 @@ public sealed class CabrilloWindow : Window
         _scoreNote.Text = p.ClaimedScore == p.LogScore ? "" : $"È quello della tua categoria: con tutto il log sarebbe {p.LogScore:N0}. Se cambi categoria qui sopra cambia anche il punteggio scritto nel file.";
         _scoreNote.IsVisible = _scoreNote.Text.Length > 0;
 
-        var sub = p.Submission;
-        _url = sub == null || sub.Address.Length == 0 ? p.RulesUrl : sub.Address;
-        if (_url.Contains('@') && !_url.Contains("://")) _url = "mailto:" + _url; else if (_url.Length > 0 && !_url.Contains("://")) _url = "https://" + _url;
-        _open.IsVisible = Uri.TryCreate(_url, UriKind.Absolute, out var u) && u.Scheme is "http" or "https" or "mailto" && !_url.Contains(' ');
-        bool late = p.DeadlineUtc < DateTime.UtcNow;
-        _send.Text = (sub is { Address.Length: > 0 } ? $"Dove si manda: {sub.Address}" : "Dove si manda: la definizione del contest non lo dice, guarda il regolamento.")
-            + (p.DeadlineUtc is DateTime d ? $"   Scadenza: {d:dd/MM/yyyy HH:mm} UTC" + (late ? " — PASSATA" : "") : sub?.DeadlineDays is int n ? $"   Scadenza: {n} giorni dalla fine del contest" : "   Scadenza: non indicata");
-        if (late) _send.Foreground = ErrBrush; else _send.Res(TextBlock.ForegroundProperty, "YaText");
-        _sendNote.Text = (p.DeadlineUtc != null ? "Scadenza calcolata dal regolamento: controllala sul sito del contest. " : "") + (sub?.Notes ?? "");
-        _sendNote.IsVisible = _sendNote.Text.Trim().Length > 0;
+        _send.Show(p.Submission, p.DeadlineUtc, p.RulesUrl);
 
         int e = p.Findings.Count(x => x.Severity == EdiSeverity.Error), a = p.Findings.Count(x => x.Severity == EdiSeverity.Warning);
         _status.Text = e == 0 && a == 0 ? "Nessun problema trovato: pronto per l'invio." : $"{e} errori e {a} avvisi da guardare prima dell'invio. Il file si può salvare comunque.";

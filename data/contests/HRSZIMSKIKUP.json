@@ -1,7 +1,9 @@
 {
  "id": "HRSZIMSKIKUP",
  "name": "Hrvatski zimski UKV kup (HRS) – Coppa invernale croata VHF/UHF/SHF",
- "eligibleCountries": ["9A"],
+ "eligibleCountries": [
+  "9A"
+ ],
  "eligibleLabel": "in classifica solo stazioni in Croazia",
  "cabrillo": "9A-ZIMSKIKUP",
  "sponsor": "HRS (Hrvatski radioamaterski savez)",
@@ -262,6 +264,7 @@
    "method": "robot",
    "address": "https://www.hamradio.hr/vhfrobot/upload_edi.php",
    "deadlineDays": 3,
+   "deadlineTimeUtc": "23:59",
    "format": "edi",
    "notes": "Robot UKV HRS (www.hrvhf.net → Contest → Upload EDI), un EDI per banda (NOMINATIVO.EDI, max 80 KB), entro il primo mercoledì dopo il contest alle 23:59 UTC; controllare sul robot PSect (categoria) e PBand prima di confermare. In via eccezionale EDI per e-mail all'amministratore del robot."
   },

@@ -146,6 +146,7 @@
    "method": "robot",
    "address": "http://vhfcontests.pk-ukf.pl/?upload=true",
    "deadlineDays": 3,
+   "deadlineTimeUtc": "23:59",
    "format": "edi",
    "notes": "Un file EDI (REG1TEST) per banda con almeno PCall, PWWLo, PSect (SO, SO-LP, MO, MO-LP, 6H), PBand, RCall/MOpe1…, RHBBS, SPowe, SAnte, entro il primo mercoledì dopo il weekend della gara alle 23:59 UTC sul robot PK-UKF; i log in ritardo valgono solo per il controllo."
   },

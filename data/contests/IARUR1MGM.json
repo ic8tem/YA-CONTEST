@@ -83,6 +83,7 @@
    "method": "robot",
    "address": "https://iarulogs.rsgbcc.org/cgi-bin/vhfenter.pl",
    "deadlineDays": 3,
+   "deadlineTimeUtc": "23:59",
    "format": "adif",
    "notes": "ADIF di WSJT-X o MSHV (o EDI) entro il primo mercoledì dopo il weekend del contest alle 23:59:59 UTC; sulla pagina del robot si dichiarano PCall, PWWLo, PSect, PBand, operatori, RHBBS, SPowe, SAnte. Ogni QSO MGM con codice modo EDI 7. 50 MHz MGM: 3° sabato di aprile; 70 MHz MGM: 3° sabato di maggio."
   }

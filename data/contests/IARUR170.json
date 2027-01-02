@@ -80,6 +80,7 @@
    "method": "robot",
    "address": "https://iaru.oevsv.at",
    "deadlineDays": 3,
+   "deadlineTimeUtc": "23:59",
    "format": "edi",
    "notes": "Un file EDI per banda (PCall, PWWLo, PSect, PBand, RCall/MOpe1…, RHBBS, SPowe, SAnte) entro il primo mercoledì dopo il weekend del contest alle 23:59:59 UTC (i log in ritardo diventano check-log); di solito tramite il VHF manager nazionale, che li manda al robot IARU R1 entro il secondo lunedì. Niente ripetitori attivi né EME. Autospot solo al primo QSO su una nuova frequenza e poi non più di uno ogni 10 minuti."
   },

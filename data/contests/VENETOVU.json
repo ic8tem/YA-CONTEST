@@ -5,7 +5,7 @@
  "sponsor": "Comitato Regionale ARI Veneto / ARI Montebelluna",
  "rulesUrl": "https://www.ari.it/component/content/article/312-altri-regolamenti/8699-contest-veneto-v-u-shf-2026.html",
  "rulesVersion": "Contest Veneto V-U-SHF 2026 – Memorial I3ZHN Silvio Mazzon (PDF https://www.ari.it/images/stories/VHF2026/veneto-vhf-uhf.pdf) · verificato il 2026-12-21 sul PDF fornito dall'operatore; regolamento 2027 non ancora pubblicato (calendario ARI 2027: 8 maggio UHF & Sup 12:00–16:00, 9 maggio VHF 07:00–11:00 UTC)",
- "when": "maggio: sabato 432/1296 MHz (2026: 9 maggio 11:00–16:00 UTC), domenica 144 MHz (2026: 10 maggio 07:00–11:00 UTC)",
+ "when": "maggio: sabato 432/1296 MHz, domenica 144 MHz. 2027 (contest.ari.it): 8 maggio 12:00–16:00 UTC 432/1296 MHz, 9 maggio 07:00–11:00 UTC 144 MHz; 2026: 9 maggio 11:00–16:00 UTC e 10 maggio 07:00–11:00 UTC",
  "modes": [
   "SSB",
   "CW"
@@ -78,6 +78,52 @@
  "notes": "1 punto/km, ×2 se il QSO è in CW; ogni stazione una volta per banda indipendentemente dal modo. Moltiplicatori: quadratoni (locatore a 4 caratteri) collegati la prima volta; log separati per banda, quindi il programma calcola banda per banda km × quadratoni e somma. Categoria 2Q (QRP ≤5 W): i QSO con soci dell'I QRP Club valgono doppio (elenco su www.arimontebelluna.it): il programma non lo sa fare. Potenza della categoria 2Q non controllata. Soci ARI: codice Sezione nella riga PClub dell'EDI (es. W02) per il Trofeo Sezioni (vince la Sezione con più partecipanti). Ammesso nominativo/call-area fuori dal proprio QTH, ma mai cambiare nominativo durante la gara. Distanza come QARTest (metodo 'ari'), da confermare su un log reale. Premi: primi tre con almeno 12 log per categoria, altrimenti solo il primo. Squalifiche e riduzioni per abusi decise dagli organizzatori, inappellabili.",
  "rules": {
   "source": "Regolamento Contest Veneto V-U-SHF 2026 – Memorial I3ZHN Silvio Mazzon (Comitato Regionale Veneto, gestito da ARI Montebelluna), PDF fornito dall'operatore, verificato il 2026-12-21",
+  "timing": {
+   "rounds": [
+    {
+     "dates": [
+      "2027-05-08"
+     ],
+     "bands": [
+      "70cm",
+      "23cm"
+     ],
+     "startTimeUtc": "12:00",
+     "durationHours": 4
+    },
+    {
+     "dates": [
+      "2027-05-09"
+     ],
+     "bands": [
+      "2"
+     ],
+     "startTimeUtc": "07:00",
+     "durationHours": 4
+    },
+    {
+     "dates": [
+      "2026-05-09"
+     ],
+     "bands": [
+      "70cm",
+      "23cm"
+     ],
+     "startTimeUtc": "11:00",
+     "durationHours": 5
+    },
+    {
+     "dates": [
+      "2026-05-10"
+     ],
+     "bands": [
+      "2"
+     ],
+     "startTimeUtc": "07:00",
+     "durationHours": 4
+    }
+   ]
+  },
   "forbidden": [
    {
     "when": {
@@ -136,6 +182,10 @@
   "submission": {
    "method": "robot",
    "address": "https://www.arimontebelluna.it",
+   "robotDeadlines": {
+    "2027-05-08": "2027-05-18",
+    "2027-05-09": "2027-05-19"
+   },
    "deadlineDays": 7,
    "format": "edi",
    "notes": "Contest robot sul sito di ARI Montebelluna; 2026: entro il 17 maggio. Un file EDI per banda con la categoria e il codice Sezione ARI in PClub. Informazioni: contestveneto(at)arimontebelluna.it."

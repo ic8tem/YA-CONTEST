@@ -76,7 +76,9 @@ public sealed partial class PeerLink
     async Task RefuseAsync(PeerConnection conn, string station, string code, string text, bool join = false)
     {
         await conn.SendAsync(PeerProtocol.Error, new PeerProtocol.ErrorBody { Text = text, Code = code, Join = join, Station = Station }).ConfigureAwait(false);
-        if (!join) SetState($"Rifiutata la connessione di {station}: {text}");
+        if (join) return;
+        SetState($"Rifiutata la connessione di {station}: {text}");
+        await conn.FinishAsync().ConfigureAwait(false);
     }
 
     readonly Dictionary<string, DateTime> _refusedUntil = new();   // per indirizzo, sotto _lock

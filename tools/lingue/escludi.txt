@@ -1240,3 +1240,142 @@ Open-Meteo
 YA-GFS-1
 propria_gfs.bin
 nat
+Loc1
+LOC1
+loc1
+Watt
+rtty
+SSB S&P F{0}
+Ins
+Alt+G
+Alt+A
+Alt+D
+Alt+O
+Alt+P
+Alt+X
+OPON
+CLEARLOG
+ · RUN
+edi-op
+{0} ({1} QSO{2})
+PClub
+{0}  ({1}){2}   CQ {3}  ITU {4}
+LOC?
+{0} {1}   {2} UTC
+green
+orange
+barfore
+{0} UTC · {1} kHz {2}
+{0}   {1} UTC
+DL1ABC
+{0} TU NOW {1}
+--prova-aggiornamento
+RTTY.F20
+LOC? LOC?
+kHz
+RTTY.F{0}
+_aggiornamento
+RIPRISTINA-YA-CONTEST.cmd
+ripristina-ya-contest.sh
+/d /e:on /v:off /s /c ""%YA_COPIONE%""
+@echo off\nsetlocal EnableExtensions DisableDelayedExpansion\n{0}
+echo Rimetto la versione precedente di YA-CONTEST...\nset "YA_APP=%~dp0."\nset "YA_MODO=a-mano"\nset "YA_PID="\nset "YA_RIAPRI=1"\n
+@echo off\nsetlocal EnableExtensions DisableDelayedExpansion\n{0}start "" /wait "%YA_SETUP%" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS /RIAVVIA=%YA_RIAPRI%\nset "R=%ERRORLEVEL%"\nif "%R%"=="0" exit /b 0\nset /a C=1000+%R%\n>"%YA_ESITO%" echo %YA_VERSIONE% %C%\nif "%YA_RIAPRI%"=="1" if exist "%YA_APP%\YA-CONTEST.exe" start "" /D "%YA_APP%" "%YA_APP%\YA-CONTEST.exe"\nexit /b %R%\n
+--indietro
+YA-CONTEST-prova
+deb
+rpm
+Arch
+arch
+Slackware
+slackware
+apt-get
+apt
+zypper
+dnf
+pkexec
+_{0}.deb
+-{0}-1_ic8tem.txz
+sudo apt-get install {0}
+sudo dnf install {0}
+sudo zypper install --allow-unsigned-rpm {0}
+sudo pacman -U {0}
+sudo upgradepkg {0}
+-aarch64.AppImage
+-x86_64.AppImage
+ascolto_{0}_{1}_{2}.wav
+ARRL10G
+local
+Power
+TNX
+PSE
+RST tx {0}
+{LOC}
+{LOG}
+CALLING
+SIG
+LOC
+Loc2
+Callsign
+CALLSIGN
+OPERATORS
+pclub
+station
+callsign
+ AND upper(station_callsign) = upper($s)
+eccezioni-nominativi.txt
+copy
+HHmm
+{0}: {1} kHz, {2}.
+WinKeyer
+--aperto-da-ya-contest
+50 MHz
+70 MHz
+144 MHz
+222 MHz
+432 MHz
+902 MHz
+1296 MHz
+10 GHz
+24 GHz
+47 GHz
+76 GHz
+122 GHz
+134 GHz
+241 GHz
+ MHz
+ GHz
+CQWWCW CQWWSSB CQWWRTTY CQMMDX
+AADXCW AADXSSB
+WAECW WAESSB WAERTTY WAG
+B-World
+IARUHF
+KS-CLUB
+OK-FIXED-MULTI-MULTI
+WA-CLUB-MO2T,EXP-MO2T
+MULTI-MULTI
+MULTI-UNLIMITED
+MULTI-DISTRIBUTED
+IARU HF HQ
+sync
+{FREQ}
+PROP_MODE
+{0} · {1} UTC
+ · {0} MHz
+wait
+close
+{0} {1} · {2} {3} UTC
+SHA256SUMS.txt
+SHA256SUMS.txt.sig
+rig_get_func
+rig_parse_func
+rig_vfo_op
+rig_set_cache_timeout_ms
+(RPRT
+RPRT -5
+RPRT -6
+cache_timeout
+Loc
+{0} MHz {1}°
+JSON
+⚠ YA-CONTEST: {0}

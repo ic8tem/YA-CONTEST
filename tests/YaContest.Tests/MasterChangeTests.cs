@@ -16,11 +16,11 @@ public class MasterChangeTests
     static int FreeUdp() { using var u = new UdpClient(new IPEndPoint(IPAddress.Loopback, 0)); return ((IPEndPoint)u.Client.LocalEndPoint!).Port; }
     static readonly Dictionary<string, int> Udp = new() { ["A"] = FreeUdp(), ["B"] = FreeUdp(), ["C"] = FreeUdp() };
 
-    static PeerLink Link(PeerLog log, int masterPort = 0, string contest = "CQWWCW", string secret = "")
+    static PeerLink Link(PeerLog log, int masterPort = 0, string contest = "CQWWCW", string secret = "", string call = "")
     {
         var l = new PeerLink(new PeerLinkOptions
         {
-            Station = log.Station, IsMaster = masterPort == 0, Port = masterPort, MasterHost = "127.0.0.1", BindAddress = IPAddress.Loopback, ContestId = contest, Secret = secret,
+            Station = log.Station, IsMaster = masterPort == 0, Port = masterPort, MasterHost = "127.0.0.1", BindAddress = IPAddress.Loopback, ContestId = contest, Secret = secret, LogCall = call,
             Instance = Guid.NewGuid().ToString(), PingInterval = TimeSpan.FromMilliseconds(200), PeerTimeout = TimeSpan.FromSeconds(3),
             ReconnectMinDelay = TimeSpan.FromMilliseconds(50), ReconnectMaxDelay = TimeSpan.FromMilliseconds(200),
             Discovery = true, DiscoveryPort = Udp[log.Station], DiscoveryInterval = TimeSpan.FromMilliseconds(100),
@@ -97,6 +97,14 @@ public class MasterChangeTests
         using var c = Link(new PeerLog("C") { Term = 5 }, secret: "x");
         await Task.Delay(500);
         Assert.Null(a.Rival); Assert.Null(b.Rival);
+    }
+
+    /// <summary>Due PC lasciati «principale», ognuno con la parola che si è creato: sono della stessa stazione, e lo si dice.</summary>
+    [Fact]
+    public async Task OtherSecret_SameCallAndContest_IsARival()
+    {
+        using var a = Link(new PeerLog("A"), secret: "x", call: "IC8TEM"); using var b = Link(new PeerLog("B") { Term = 5 }, secret: "y", call: "ic8tem");
+        await Until(() => a.Rival?.Station == "B", "A se ne accorge"); Assert.Null(b.Rival);
     }
 
     [Fact]

@@ -74,7 +74,7 @@ public sealed partial class AppServices : IDisposable
     readonly SendQueue<(Qso Q, StationInfo Me, string? Log)> _clQueue = new();
     CancellationTokenSource? _clCts;
     YaContest.Core.MultiOp.PeerLink? _link;
-    string? _linkFile;
+    YaContest.Core.MultiOp.PeerLogSaver? _linkSaver;
     public string MultiOpStatus => _link?.StatusText ?? "";
     QrzClient? _qrz;
     QrzLogbookClient? _qrzLog;
@@ -2017,7 +2017,8 @@ public sealed partial class AppServices : IDisposable
             try
             {
                 var mc = System.Net.IPAddress.TryParse(_s.WsjtxMulticast.Trim(), out var g) ? g : null;
-                _wsjtx = new WsjtxServer(_s.WsjtxPort, null, mc);
+                _wsjtx = new WsjtxServer(_s.WsjtxPort, null, mc) { ThisPcOnly = !_s.WsjtxOtherPcs };
+                _wsjtx.OtherPcIgnored += ip => Ui(() => _w.Toast($"WSJT-X: QSO arrivato da un altro PC ({ip}) e non registrato. Se il tuo WSJT-X gira lì, accendi «Da un altro PC» in Impostazioni › Rete"));
                 _wsjtx.QsoLogged += m => { if (m.Id != QsoRouter.ClientId) Ui(() => LogFromWsjtx(m)); };   // mai i propri QSO rimandati indietro
                 // con un client WSJT-X attivo le decodifiche si mostrano sempre (anche se la radio dice USB/DATA)
                 _wsjtx.Decoded += _ => Interlocked.Increment(ref _wsjtxPackets);
@@ -2158,17 +2159,18 @@ public sealed partial class AppServices : IDisposable
     /// <summary>Invia a Club Log i QSO in coda, uno per volta (realtime.php); se la rete manca riprova ogni minuto.</summary>
     async Task ClubLogLoop(ClubLogClient cl, CancellationToken ct)
     {
+        var sender = new ClubLogSender<(Qso Q, StationInfo Me, string? Log)>(cl, _clQueue, (x, c) =>
+        {
+            var to = x.Log ?? (_s.ClubLogCallsign.Length > 0 ? _s.ClubLogCallsign : x.Me.Call).ToUpperInvariant();   // il nominativo può cambiare da un contest all'altro
+            return cl.UploadQsoAsync(x.Q, x.Me, c, to, sign: x.Log != null);
+        }, x => $"{x.Q.Call} delle {x.Q.TimeUtc:HH:mm}");
+        sender.Say += t => { Diagnostics.Write("Club Log", new Exception(t)); Ui(() => _w.Toast(t)); };
+        sender.Failed += t => Diagnostics.Write("Club Log", new Exception(t));
         while (!ct.IsCancellationRequested)
         {
             try
             {
-                if (cl.Blocked || !cl.Configured || !_clQueue.TryPeek(out var x)) { await Task.Delay(2000, ct); continue; }
-                var to = x.Log ?? (_s.ClubLogCallsign.Length > 0 ? _s.ClubLogCallsign : x.Me.Call).ToUpperInvariant();   // il nominativo può cambiare da un contest all'altro
-                var r = await cl.UploadQsoAsync(x.Q, x.Me, ct, to, sign: x.Log != null);
-                if (r.Status == ClubLogStatus.Ok) { _clQueue.Remove(x); await Task.Delay(500, ct); continue; }
-                if (r.Status == ClubLogStatus.Rejected) { Dispatcher.UIThread.Post(() => _w.Toast(r.Message)); continue; }
-                Diagnostics.Write("Club Log", new Exception(r.Message));
-                await Task.Delay(TimeSpan.FromMinutes(1), ct);
+                await Task.Delay(await sender.StepAsync(ct), ct);
             }
             catch (OperationCanceledException) { return; }
             catch (Exception ex) { Diagnostics.Write("Club Log", ex); try { await Task.Delay(TimeSpan.FromMinutes(1), ct); } catch { return; } }
@@ -2190,20 +2192,23 @@ public sealed partial class AppServices : IDisposable
         {
             var station = (_s.MultiOpStation.Length > 0 ? _s.MultiOpStation : Environment.MachineName).ToUpperInvariant();
             var log = new YaContest.Core.MultiOp.PeerLog(station);
-            _linkFile = session.FilePath + YaContest.Core.Data.LogBackup.ShareExt;
-            Safe(() => log.Load(_linkFile));
+            var linkFile = session.FilePath + YaContest.Core.Data.LogBackup.ShareExt;
+            Safe(() => log.Load(linkFile));
             // primo collegamento con un log già pieno: i QSO esistenti partono con la prima sincronizzazione
             var share = new YaContest.Core.MultiOp.QsoShare(log, () => session.Log, q => session.FromNetwork(() => session.Add(q)), q => session.FromNetwork(() => session.Update(q)),
-                id => session.FromNetwork(() => session.Delete(id)), session.ForgetUndo, () => ReferenceEquals(_w.Session, session) && ReferenceEquals(_link?.Log, log), session.WasDeleted);
+                id => session.FromNetwork(() => session.Delete(id)), session.ForgetUndo, () => ReferenceEquals(_w.Session, session) && ReferenceEquals(_link?.Log, log), session.WasDeleted,
+                many => session.FromNetwork(() => session.AddRange(many)));
             var rules = (_s.MultiOpRules == AutoRules ? null : YaContest.Core.MultiOp.InterlockPresets.ByName(_s.MultiOpRules))
                         ?? RulesForContest(session.Def, RulesCategory(session));
             _w.Toast("Multi-op: regole «" + rules.Name + "»");
+            var (identity, trust) = NetKeys();
             var link = _link = new YaContest.Core.MultiOp.PeerLink(new YaContest.Core.MultiOp.PeerLinkOptions
             {
                 Station = station, Operator = _s.Station.Call, ContestId = session.Def.Id, Version = Version, Secret = _s.MultiOpSecret,
                 IsMaster = _s.MultiOpMaster, MasterHost = _s.MultiOpHost, Port = _s.MultiOpPort, Rules = rules,
                 SerialPerBand = session.SerialPerBand, UsesQtc = session.Def.Qtc?.Enabled == true,
                 Discovery = true, DiscoveryPort = _s.MultiOpPort, LogCall = session.Header?.Call ?? _s.Station.Call,
+                Identity = identity, Trust = trust,
             }, log);
             if (_s.MultiOpMaster) link.SerialFloor = b => session.NextSerial(b) - 1;
             // dove ognuno usa il suo nominativo: ogni QSO va in rete con scritto chi l'ha fatto, e quelli degli altri restano loro
@@ -2211,7 +2216,7 @@ public sealed partial class AppServices : IDisposable
             foreach (var q in session.SignForNetwork(FromOther)) if (log.GidOf(q.Id) != null) log.RecordLocal(YaContest.Core.MultiOp.PeerChangeKind.Updated, q, q.Id);
             if (share.Start() is { } notWritten) LinkNotWritten(notWritten);
             session.MeetRemote(FromOther);
-            link.QsoChanged += c => Ui(() => ApplyRemote(link, session, share, c));
+            QsosFromNetwork(link, session, share);
             link.CallsCorrected += to => Ui(() => { if (_link == link) _w.CorrectedElsewhere(session, to); });
             link.TransmitHoldersChanged += _ => Ui(UpdateTxBan);
             link.CqPreempted += who => Ui(() => PreemptCq(link, who));
@@ -2221,7 +2226,8 @@ public sealed partial class AppServices : IDisposable
             link.ClockSample += PeerClockSample;
             WatchNetwork(link);
             StartQtcShare(link, session);
-            if (_linkFile != null) Safe(() => log.Save(_linkFile));
+            _linkSaver = new(log, linkFile, ex => Diagnostics.Write("Multi-op, file condiviso", ex));
+            _linkSaver.Flush();
             link.Start();
             link.UpdateStatus(new YaContest.Core.MultiOp.StationStatus
             {
@@ -2239,21 +2245,8 @@ public sealed partial class AppServices : IDisposable
         StopQtcShare();
         Ui(() => { UpdateTxBan(); UpdateNetBar(); });
         var l = _link; _link = null;
-        if (l == null) return;
-        if (_linkFile != null) Safe(() => l.Log.Save(_linkFile));
-        Safe(() => l.Dispose());
-    }
-
-    /// <summary>QSO arrivato da un'altra postazione: nel log locale, senza rimandarlo in rete.</summary>
-    void ApplyRemote(YaContest.Core.MultiOp.PeerLink l, ContestSession s, YaContest.Core.MultiOp.QsoShare share, YaContest.Core.MultiOp.PeerQsoChange c)
-    {
-        try
-        {
-            if (!share.Remote(c.Gid)) return;   // nel frattempo si è aperto un altro log
-            if (c.Kind == YaContest.Core.MultiOp.PeerChangeKind.Deleted && s.Log.Count == 0) { l.ResetSerials(); _w.DropSpareSerials(); }
-            if (_linkFile != null) Safe(() => l.Log.Save(_linkFile));
-        }
-        catch (Exception ex) { Diagnostics.Write("Multi-op QSO", ex); }
+        if (l != null) Safe(() => l.Dispose());
+        Safe(() => _linkSaver?.Dispose()); _linkSaver = null;   // dopo: scrive anche gli ultimi arrivati
     }
 
     public void OnQsoUpdated(Qso q)

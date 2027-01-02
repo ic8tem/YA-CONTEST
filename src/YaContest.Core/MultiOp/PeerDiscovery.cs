@@ -16,6 +16,13 @@ public sealed record DiscoveredMaster(string Station, string ContestId, string H
     public DateTime? SinceUtc { get; init; }
     /// <summary>Il programma acceso che annuncia (<see cref="PeerLinkOptions.Instance"/>).</summary>
     public string Instance { get; init; } = "";
+    /// <summary>La rete di cui è principale (<see cref="PeerWord.Group"/>); null = versione vecchia, che dice solo se la parola c'è.</summary>
+    public string? Group { get; init; }
+    /// <summary>Nominativo del log.</summary>
+    public string Call { get; init; } = "";
+
+    /// <summary>Ha la stessa parola?</summary>
+    public bool SameNetwork(string word) => Group != null ? Group == PeerWord.Group(word) : Signed == word.Length > 0;
 
     /// <summary>Due principali insieme: vero se questa ha la precedenza, e l'altra deve chiedere all'operatore che fare.</summary>
     public bool Beats(long term, string instance) => Term != term ? Term > term : string.CompareOrdinal(Instance, instance) > 0;
@@ -40,6 +47,8 @@ public sealed class PeerDiscovery : IDisposable
         public long Term { get; set; }
         public DateTime? Since { get; set; }
         public string Instance { get; set; } = "";
+        public string? Group { get; set; }
+        public string Call { get; set; } = "";
     }
 
     readonly UdpClient _udp;
@@ -77,12 +86,12 @@ public sealed class PeerDiscovery : IDisposable
 
     /// <summary>Annunciatore per il master. <paramref name="targets"/> predefinito: il broadcast di ogni scheda di rete sulla porta di scoperta.</summary>
     public static PeerDiscovery CreateAnnouncer(string station, string contestId, int tcpPort, string version = "", bool signed = false,
-        int udpPort = PeerProtocol.DefaultPort, IEnumerable<IPEndPoint>? targets = null)
+        int udpPort = PeerProtocol.DefaultPort, IEnumerable<IPEndPoint>? targets = null, string? group = null, string call = "")
     {
         var udp = new UdpClient(new IPEndPoint(IPAddress.Any, 0)) { EnableBroadcast = true };
         var t = targets?.ToArray() ?? Broadcasts(udpPort).ToArray();
         var d = new PeerDiscovery(udp, true, t);
-        d._ann.Station = station; d._ann.Contest = contestId; d._ann.Port = tcpPort; d._ann.Version = version; d._ann.Signed = signed;
+        d._ann.Station = station; d._ann.Contest = contestId; d._ann.Port = tcpPort; d._ann.Version = version; d._ann.Signed = signed; d._ann.Group = group; d._ann.Call = call;
         return d;
     }
 
@@ -108,7 +117,7 @@ public sealed class PeerDiscovery : IDisposable
             if (!s.StartsWith(Magic, StringComparison.Ordinal)) return null;
             var a = JsonSerializer.Deserialize<Announce>(s.Substring(Magic.Length), PeerJson.Options);
             if (a == null || a.Port <= 0 || a.Port > 65535 || a.Station.Length == 0) return null;
-            return new DiscoveredMaster(a.Station, a.Contest, from.ToString(), a.Port, a.Version, a.Signed, DateTime.UtcNow) { Term = a.Term, SinceUtc = a.Since, Instance = a.Instance };
+            return new DiscoveredMaster(a.Station, a.Contest, from.ToString(), a.Port, a.Version, a.Signed, DateTime.UtcNow) { Term = a.Term, SinceUtc = a.Since, Instance = a.Instance, Group = a.Group, Call = a.Call ?? "" };
         }
         catch (Exception) { return null; }
     }

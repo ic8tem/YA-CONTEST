@@ -19,8 +19,9 @@ public class PeerLogCheckTests
         var net = L("net", "IC8TEM", 100, T0);
         Assert.Null(LogCheck.Compare(L("x", "IC8TEM", 50, T0.AddHours(2)), net));
         Assert.Null(LogCheck.Compare(L("x", "IC8TEM", 50, T0.AddHours(7)), net));                     // due ore di pausa: stessa gara
-        Assert.Null(LogCheck.Compare(L("x", "K1ABC", 0), net));
-        Assert.Null(LogCheck.Compare(L("x", "K1ABC", 9, T0.AddYears(-1)), L("net", "IC8TEM", 0)));
+        Assert.Contains("nominativo", LogCheck.Compare(L("x", "K1ABC", 0), net)!.Reason);              // nominativo diverso: si chiede sempre, anche coi log vuoti
+        Assert.Contains("nominativo", LogCheck.Compare(L("x", "K1ABC", 9, T0.AddYears(-1)), L("net", "IC8TEM", 0))!.Reason);
+        Assert.Null(LogCheck.Compare(L("x", "IC8TEM", 0), net)); Assert.Null(LogCheck.Compare(L("x", "", 0), net));
         Assert.Null(LogCheck.Compare(L("net", "IC8TEM", 50, T0.AddYears(-1)), net));                  // già uniti una volta
         Assert.Contains("nominativo", LogCheck.Compare(L("x", "IQ8XX", 50, T0), net)!.Reason);
         Assert.Contains("ore", LogCheck.Compare(L("x", "ic8tem", 50, T0.AddYears(-1)), net)!.Reason);  // l'anno scorso
@@ -63,14 +64,19 @@ public class PeerLogCheckTests
         Assert.Single(asked);
     }
 
+    /// <summary>Log vuoto: con lo stesso nominativo entra subito, con un altro si chiede (D5: nominativo diverso = si chiede sempre).</summary>
     [Fact]
-    public async Task EmptyLogJoinsAtOnce_EvenWithAnotherCall()
+    public async Task EmptyLog_JoinsAtOnce_UnlessTheCallIsAnother()
     {
-        PeerLog la = new("A"), lb = new("B");
+        PeerLog la = new("A"), lb = new("B"), lc = new("C");
         using var a = Link(la); a.Start(); a.PublishAdd(Q(1, "K1NEW", T0));
-        using var b = Link(lb, a.Port, "IQ8XX"); int asked = 0; b.JoinAsked += _ => asked++; b.Start();
+        using var b = Link(lb, a.Port); int asked = 0; b.JoinAsked += _ => asked++; b.Start();
         await Until(() => b.IsConnected && lb.Count == 1, "collegata");
         Assert.Equal(0, asked); Assert.Equal(la.LogId, lb.LogId);
+        using var c = Link(lc, a.Port, "IQ8XX"); c.Start();
+        await Until(() => c.JoinPending != null, "chiede"); Assert.Equal(0, lc.Count); Assert.Null(c.DownSinceUtc);
+        c.Join();
+        await Until(() => c.IsConnected && lc.Count == 1, "unita"); Assert.Equal(la.LogId, lc.LogId);
     }
 
     /// <summary>Un messaggio senza il riassunto del log (versione vecchia) si legge come prima.</summary>

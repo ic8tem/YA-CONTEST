@@ -215,7 +215,7 @@ public class PeerShareTests
         await Send(PeerProtocol.Sync, new PeerProtocol.SyncBody { Final = true });
         await Send(PeerProtocol.TxReq, new { Id = 7, Band = "20", Tx = 1 });
         var seen = new List<string>();
-        while (!seen.Contains(PeerProtocol.TxRes))
+        while (!seen.Contains(PeerProtocol.TxRes) || !seen.Contains(PeerProtocol.Sync))   // in un ordine qualunque
         {
             var read = rd.ReadLineAsync();
             Assert.Same(read, await Task.WhenAny(read, Task.Delay(8000)));

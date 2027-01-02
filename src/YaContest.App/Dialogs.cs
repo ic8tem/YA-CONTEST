@@ -840,6 +840,7 @@ public sealed class NetworkDialog : FormDialog
     readonly TextBox _cluster2;
     readonly TextBox _cluster, _udp, _servers, _backup, _cosbUser, _cosbPass, _runUser, _runPass, _custUser, _custPass, _clEmail, _clCall, _clKey, _wmc;
     readonly TextBox _clPass, _qUser, _qPass, _qKey, _moStation, _moHost, _moSecret;
+    readonly MultiOpTrustRows _moTrust;
     readonly List<QsoRoute> _routes = new();
     readonly StackPanel _routePanel;
     void FillRoutes()
@@ -894,7 +895,7 @@ public sealed class NetworkDialog : FormDialog
     readonly TextBox _bmColor;
     readonly NumericUpDown _bmNarrow, _bmWide, _bmVhfMin, _bmVhfMax, _bmFar, _ssbSec, _bmPeople, _bmAuto;
     readonly CheckBox _updOn, _updAuto;
-    readonly CheckBox _auto, _n1mm, _vhfLink, _wsjt, _upload, _upThis, _upCosb, _upRun, _upScope, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn, _moBan, _moYield, _moDown;
+    readonly CheckBox _auto, _n1mm, _vhfLink, _wsjt, _wsjtOther, _upload, _upThis, _upCosb, _upRun, _upScope, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn, _moBan, _moYield, _moDown;
     readonly ComboBox _moRole, _moRules, _moTx;
     readonly NumericUpDown _moPort;
     readonly NumericUpDown _wport, _mins, _riThr;
@@ -934,6 +935,7 @@ public sealed class NetworkDialog : FormDialog
         _riThr = Row("RadioInfo subito oltre (Hz)", Num(s.N1mmRadioInfoThresholdHz, 10, 100000), "RadioInfo parte subito a ogni cambio di banda, modo, trasmissione e split, e quando la frequenza si sposta di più di questo valore (al massimo 5 pacchetti al secondo, e comunque ogni 10 s). <Freq> è in decine di Hz, come in N1MM (in StationLink «Hz per unit» = 10).");
         _vhfLink = Row("Collegamento modulo VHF", new CheckBox { IsChecked = s.VhfLink, Content = "YA-CONTEST-VHF (chat ON4KST, aircraft scatter)" }, "Solo su questo computer (127.0.0.1:12071). Il modulo VHF parte solo se questa casella è attiva.");
         _wsjt = Row("WSJT-X / JTDX / MSHV / NBMODES", new CheckBox { IsChecked = s.WsjtxUdp, Content = "Ricevi decodifiche e QSO" });
+        _wsjtOther = Row("Da un altro PC", new CheckBox { IsChecked = s.WsjtxOtherPcs, Content = "Accetta anche WSJT-X che gira su un altro computer" }, "Spento: contano solo i programmi di questo PC, e i QSO di un'altra postazione non entrano due volte. Accendilo se il tuo WSJT-X è su un PC diverso da questo.");
         _wport = Row("Porta UDP", Num(s.WsjtxPort, 1024, 65535));
         _wmc = Row("Indirizzo multicast", Tb(s.WsjtxMulticast), "Facoltativo, es. 224.0.0.1: lo stesso va messo in WSJT-X (Impostazioni › Reporting › UDP Server). Serve se anche JTAlert o GridTracker ricevono da WSJT-X.");
         Section("Vie d'invio dei QSO (UDP)");
@@ -1066,7 +1068,9 @@ public sealed class NetworkDialog : FormDialog
         _moStation = Row("Nome della postazione", Tb(s.MultiOpStation, true), "Es. RUN1, MULT; vuoto = nome del PC. Deve essere diverso su ogni postazione.");
         _moHost = Row("Indirizzo della principale", Tb(s.MultiOpHost), "Solo per le secondarie: IP o nome del PC principale (es. 192.168.1.10).");
         _moPort = Row("Porta TCP", Num(s.MultiOpPort, 1024, 65535));
-        _moSecret = Row("Parola segreta", new TextBox { Text = s.MultiOpSecret, PasswordChar = '•' }, "Uguale su tutte le postazioni: chi non la conosce non può mandare QSO.");
+        _moSecret = new TextBox { Text = s.MultiOpSecret, PasswordChar = '•', MinWidth = 220 }; _moTrust = new MultiOpTrustRows(s, _moSecret);
+        Row("Parola segreta", _moTrust.Word, "La crea da sola la postazione principale e la passa ai PC che accetti: non c'è da scriverla. Va scritta a mano solo sui PC con una versione più vecchia. Chi non la conosce non può mandare QSO.");
+        Row("PC di fiducia", _moTrust.List, "I PC già entrati in rete: si riconoscono dalla loro chiave. «Togli» sulla principale cambia anche la parola: gli altri PC di fiducia ricevono quella nuova da soli.");
         var ruleNames = new List<string> { AppServices.AutoRules };
         ruleNames.AddRange(YaContest.Core.MultiOp.InterlockPresets.All.Select(r => r.Name));
         string auto = "";
@@ -1091,7 +1095,7 @@ public sealed class NetworkDialog : FormDialog
         var pick = _clusterCb.SelectedItem as string;
         _s.ClusterHost = pick == Custom1 ? _s.ClusterCustom1 : pick == Custom2 ? _s.ClusterCustom2
                        : _clusters.FirstOrDefault(c => c.Label == pick)?.Address ?? _s.ClusterHost; _s.ClusterAutoConnect = _auto.IsChecked == true; _s.BandmapDescending = _bmDesc.IsChecked == true; _s.BandmapShowGaps = _bmGaps.IsChecked == true; _s.SsbPresenceOn = _ssbOn.IsChecked == true; _s.SsbPresenceSeconds = (int)(_ssbSec.Value ?? 20); _s.BandmapGapColor = (_bmColor.Text ?? "").Trim(); _s.BandmapGapNarrowHz = (int)(_bmNarrow.Value ?? 500); _s.BandmapGapWideHz = (int)(_bmWide.Value ?? 3500); _s.CqGapVhfMinHz = (int)(_bmVhfMin.Value ?? 3000); _s.CqGapVhfMaxHz = (int)(_bmVhfMax.Value ?? 10000); _s.CqCallingWarn = _cqCall.IsChecked == true; _s.BandmapFarKm = (int)(_bmFar.Value ?? 800); _s.SpotMinutesPeople = (int)(_bmPeople.Value ?? 30); _s.SpotMinutesAuto = (int)(_bmAuto.Value ?? 30); _s.N1mmUdp = _n1mm.IsChecked == true; _s.VhfLink = _vhfLink.IsChecked == true; _s.QsoRoutes = _routes.Where(r => r.Target.Trim().Length > 0).ToList(); _s.N1mmUdpTarget = _udp.Text ?? ""; _s.N1mmRadioInfoThresholdHz = (int)(_riThr.Value ?? 1000);
-        _s.WsjtxUdp = _wsjt.IsChecked == true; _s.WsjtxPort = (int)(_wport.Value ?? 2237); _s.WsjtxMulticast = (_wmc.Text ?? "").Trim(); 
+        _s.WsjtxUdp = _wsjt.IsChecked == true; _s.WsjtxOtherPcs = _wsjtOther.IsChecked == true; _s.WsjtxPort = (int)(_wport.Value ?? 2237); _s.WsjtxMulticast = (_wmc.Text ?? "").Trim(); 
         var os = _s.OnlineScore ??= new OnlineScoreSettings();
         os.AllContests = _upload.IsChecked == true; os.Minutes = (int)(_mins.Value ?? 5);
         if (_contestId != null) os.SetEnabledFor(_contestId, _upThis.IsChecked == true);
@@ -1108,7 +1112,7 @@ public sealed class NetworkDialog : FormDialog
         _s.QrzLogbookUpload = _qLog.IsChecked == true; _s.QrzAllContests = _qAll.IsChecked == true; _s.QrzLogbookKey = (_qKey.Text ?? "").Trim(); ReadQLog(_s.QLog ??= new YaContest.Core.Export.QLogSettings());
         _s.MultiOpEnabled = _moOn.IsChecked == true; _s.MultiOpMaster = (_moRole.SelectedItem as string) != "secondaria";
         _s.MultiOpStation = (_moStation.Text ?? "").Trim().ToUpperInvariant(); _s.MultiOpHost = (_moHost.Text ?? "").Trim();
-        _s.MultiOpPort = (int)(_moPort.Value ?? 12070); _s.MultiOpSecret = _moSecret.Text ?? "";
+        _s.MultiOpPort = (int)(_moPort.Value ?? 12070); _moTrust.Save();
         _s.MultiOpRules = _moRules.SelectedItem as string ?? _s.MultiOpRules; _s.MultiOpTx = (_moTx.SelectedItem as string ?? "1").StartsWith("2") ? 2 : 1;
         _s.TxBanBanner = _moBan.IsChecked == true; _s.CqYields = _moYield.IsChecked == true; _s.NetDownBar = _moDown.IsChecked == true;
         _s.Save();

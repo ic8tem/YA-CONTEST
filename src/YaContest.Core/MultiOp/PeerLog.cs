@@ -40,7 +40,12 @@ public sealed class SharedQso
     internal bool IsNewerThan(SharedQso other) =>
         Rev != other.Rev ? Rev > other.Rev : string.CompareOrdinal(Editor, other.Editor) > 0;
 
-    internal SharedQso Clone() { var c = PeerJson.Clone(this); if (c.Qso != null && c.Mults != null) c.Qso.NewMults.AddRange(c.Mults); return c; }
+    /// <summary>Copia diretta, senza passare dal JSON: a ogni sincronizzazione si copia tutto il log.</summary>
+    internal SharedQso Clone() => new()
+    {
+        Gid = Gid, Origin = Origin, Editor = Editor, Rev = Rev, Deleted = Deleted, Mults = Mults?.ToList(), Found = Found, Was = Was,
+        Qso = Qso == null ? null : PeerJson.CopyQso(Qso, Mults ?? Enumerable.Empty<string>()),
+    };
 }
 
 /// <summary>Che cosa è cambiato nel log locale per effetto di un messaggio remoto.</summary>
@@ -75,7 +80,8 @@ public sealed class PeerLog
 
     public LogSummary Summary(string call)
     {
-        var t = Qsos().Select(q => q.TimeUtc).ToList();
+        List<DateTime> t;
+        lock (_lock) t = _byGid.Values.Where(r => !r.Deleted && r.Qso != null).Select(r => r.Qso!.TimeUtc).ToList();
         return new LogSummary(LogId, call, t.Count, t.Count == 0 ? null : t.Min(), t.Count == 0 ? null : t.Max());
     }
 
@@ -137,6 +143,16 @@ public sealed class PeerLog
 
     /// <summary>QSO vivi (copie).</summary>
     public List<Qso> Qsos() { lock (_lock) return _byGid.Values.Where(r => !r.Deleted && r.Qso != null).Select(r => PeerJson.CloneQso(r.Qso!)).ToList(); }
+
+    /// <summary>L'ultimo progressivo mandato, o il numero dei QSO se è più alto; <paramref name="band"/> null = su tutte le bande.</summary>
+    public int LastSerial(string? band)
+    {
+        int nr = 0, n = 0;
+        lock (_lock)
+            foreach (var r in _byGid.Values)
+                if (!r.Deleted && r.Qso is { } q && (band == null || string.Equals(q.Band, band, StringComparison.OrdinalIgnoreCase))) { n++; nr = Math.Max(nr, q.SentNr); }
+        return Math.Max(nr, n);
+    }
 
     /// <summary>Vista per l'interlock: ora, banda, trasmettitore, nuovo molt.</summary>
     public IReadOnlyCollection<TxLogEntry> TxEntries()
@@ -257,8 +273,12 @@ public sealed class PeerLog
         public List<string>? Pending { get; set; }
     }
 
-    /// <summary>Salva log condiviso e corrispondenze su file JSON (scrittura atomica).</summary>
-    public void Save(string path)
+    readonly object _saving = new();
+
+    /// <summary>Salva log condiviso e corrispondenze su file JSON (scrittura atomica). Con migliaia di QSO non è istantaneo: mentre si lavora lo fa <see cref="PeerLogSaver"/>.</summary>
+    public void Save(string path) { lock (_saving) SaveNow(path); }
+
+    void SaveNow(string path)
     {
         FileImage img;
         lock (_lock) img = new FileImage { Station = Station, Term = Term, LogId = LogId, Records = _byGid.Values.Select(r => r.Clone()).ToList(), Local = new(_localOfGid), Pending = _pending.Count > 0 ? _pending.ToList() : null };
@@ -308,5 +328,19 @@ internal static class PeerJson
     }
 
     /// <summary>Copia di un QSO, compresi i moltiplicatori nuovi.</summary>
-    public static Qso CloneQso(Qso q) { var c = Clone(q); c.NewMults.Clear(); c.NewMults.AddRange(q.NewMults); return c; }
+    public static Qso CloneQso(Qso q) => CopyQso(q, q.NewMults);
+
+    /// <summary>Un campo nuovo di <see cref="Qso"/> va aggiunto anche qui: lo controlla una prova (PeerLoadTests). Extra resta fuori, come in <see cref="Clone{T}"/>.</summary>
+    internal static Qso CopyQso(Qso q, IEnumerable<string> newMults)
+    {
+        var c = new Qso
+        {
+            Id = q.Id, TimeUtc = q.TimeUtc, FreqKHz = q.FreqKHz, Band = q.Band, Mode = q.Mode, Call = q.Call, SentRst = q.SentRst, SentExch = q.SentExch, RcvdRst = q.RcvdRst,
+            RcvdExch = q.RcvdExch?.ToArray() ?? Array.Empty<string>(), SentNr = q.SentNr, Operator = q.Operator, Radio = q.Radio, IsRun = q.IsRun, Comment = q.Comment, Station = q.Station,
+            XQso = q.XQso, NoCat = q.NoCat, TxForbidden = q.TxForbidden, DigitalMode = q.DigitalMode, PropMode = q.PropMode, LocUnconfirmed = q.LocUnconfirmed,
+            Points = q.Points, IsDupe = q.IsDupe, Country = q.Country, Continent = q.Continent, CqZone = q.CqZone, ItuZone = q.ItuZone, DistanceKm = q.DistanceKm,
+        };
+        c.NewMults.AddRange(newMults);
+        return c;
+    }
 }

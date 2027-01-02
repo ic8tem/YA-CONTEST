@@ -67,6 +67,11 @@ public sealed class ClusterClient : IDisposable
     public string Password { get; set; } = "";
     public List<string> InitCommands { get; } = new();
     public TimeSpan ReconnectDelay { get; set; } = TimeSpan.FromSeconds(10);
+    public TimeSpan ConnectTimeout { get; set; } = TimeSpan.FromSeconds(20);
+    /// <summary>Dopo tanto silenzio si manda una riga vuota: se dall'altra parte non c'è più nessuno, il sistema se ne accorge.</summary>
+    public TimeSpan ProbeAfter { get; set; } = TimeSpan.FromMinutes(2);
+    /// <summary>Dopo tanto silenzio, nonostante le righe vuote, ci si ricollega: un cluster vivo qualcosa dice sempre.</summary>
+    public TimeSpan SilenceLimit { get; set; } = TimeSpan.FromMinutes(15);
     public bool IsConnected => _tcp?.Connected == true;
     public string LastStatus { get; private set; } = "Non connesso";
 
@@ -102,11 +107,17 @@ public sealed class ClusterClient : IDisposable
             {
                 SetStatus($"Connessione a {Host}:{Port}...");
                 _tcp = new TcpClient();
-                await _tcp.ConnectAsync(Host, Port).ConfigureAwait(false);
+                using (var limit = CancellationTokenSource.CreateLinkedTokenSource(ct))
+                {
+                    limit.CancelAfter(ConnectTimeout);
+                    try { await _tcp.ConnectAsync(Host, Port, limit.Token).ConfigureAwait(false); }
+                    catch (OperationCanceledException) when (!ct.IsCancellationRequested) { throw new TimeoutException($"{Host} non risponde"); }
+                }
+                TcpKeepAlive.Set(_tcp.Client);
                 _stream = _tcp.GetStream();
                 SetStatus($"Connesso a {Host}:{Port}");
-                await ReadLoopAsync(_stream, ct).ConfigureAwait(false);
-                SetStatus("Connessione chiusa dal server");
+                SetStatus(await ReadLoopAsync(_stream, ct).ConfigureAwait(false) ? "Connessione chiusa dal server"
+                    : $"{Host} non manda più niente da {SilenceLimit.TotalMinutes:0} minuti: mi ricollego");
             }
             catch (OperationCanceledException) { break; }
             catch (Exception ex) { SetStatus($"Errore: {ex.Message}"); }
@@ -116,7 +127,8 @@ public sealed class ClusterClient : IDisposable
         SetStatus("Non connesso");
     }
 
-    async Task ReadLoopAsync(NetworkStream s, CancellationToken ct)
+    /// <summary>Vero = ha chiuso il server; falso = troppo silenzio.</summary>
+    async Task<bool> ReadLoopAsync(NetworkStream s, CancellationToken ct)
     {
         var buf = new byte[4096];
         var line = new StringBuilder();
@@ -124,8 +136,15 @@ public sealed class ClusterClient : IDisposable
         using var reg = ct.Register(() => { try { _tcp?.Dispose(); } catch { } });
         while (!ct.IsCancellationRequested)
         {
-            int n = await s.ReadAsync(buf, 0, buf.Length).ConfigureAwait(false);
-            if (n <= 0) return;
+            var read = s.ReadAsync(buf, 0, buf.Length); var quiet = System.Diagnostics.Stopwatch.StartNew();
+            while (await Task.WhenAny(read, Task.Delay(ProbeAfter, ct)).ConfigureAwait(false) != read)
+            {
+                if (ct.IsCancellationRequested) return true;
+                if (quiet.Elapsed >= SilenceLimit) { _ = read.ContinueWith(t => t.Exception, TaskScheduler.Default); return false; }
+                if (loggedIn) _ = SendAsync("");   // prima del nominativo no: sarebbe una risposta sbagliata
+            }
+            int n = await read.ConfigureAwait(false);
+            if (n <= 0) return true;
             foreach (var ch in Encoding.Latin1.GetString(buf, 0, n))
             {
                 if (ch == '\n')
@@ -152,6 +171,7 @@ public sealed class ClusterClient : IDisposable
                 passwordSent = true; line.Clear();
             }
         }
+        return true;
     }
 
     /// <summary>Invia un comando al cluster (es. "DX 14025 IK0ABC 599"). Falso se non connesso.</summary>

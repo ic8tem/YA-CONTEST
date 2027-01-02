@@ -36,6 +36,7 @@ using System.Net.Sockets;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Threading.Channels;
 
 namespace YaContest.Core.Net;
 
@@ -86,7 +87,12 @@ public sealed class VhfLinkServer : IDisposable
     readonly Func<VhfLinkHello> _hello;
     readonly int _port;
     TcpListener? _listener;
-    readonly List<(TcpClient C, StreamWriter W)> _clients = new();
+    /// <summary>Un modulo collegato. Le righe si mettono in fila e le manda un altro thread: un modulo fermo non deve fermare il log.</summary>
+    sealed record Client(TcpClient C, Channel<string> Out);
+    readonly List<Client> _clients = new();
+    const int MaxWaiting = 5000;
+    /// <summary>Se una riga non passa in tanto tempo il modulo è bloccato: si scollega, e quando si riprende si ricollega da solo.</summary>
+    public TimeSpan WriteTimeout { get; set; } = TimeSpan.FromSeconds(10);
     readonly object _lock = new();
     CancellationTokenSource? _cts;
 
@@ -112,9 +118,10 @@ public sealed class VhfLinkServer : IDisposable
         {
             TcpClient c;
             try { c = await _listener!.AcceptTcpClientAsync(ct); } catch { return; }
-            var w = new StreamWriter(c.GetStream(), new UTF8Encoding(false)) { AutoFlush = true, NewLine = "\n" };
-            lock (_lock) _clients.Add((c, w));
-            try { Write(w, _hello()); } catch { Drop(c); continue; }
+            var m = new Client(c, Channel.CreateBounded<string>(MaxWaiting));
+            try { m.Out.Writer.TryWrite(Line(_hello())); } catch { c.Dispose(); continue; }   // prima di entrare nell'elenco: l'hello è la prima riga
+            lock (_lock) _clients.Add(m);
+            _ = WriteLoop(m, ct);
             _ = ReadLoop(c, ct);
         }
     }
@@ -141,21 +148,38 @@ public sealed class VhfLinkServer : IDisposable
         Drop(c);
     }
 
+    async Task WriteLoop(Client m, CancellationToken ct)
+    {
+        try
+        {
+            var s = m.C.GetStream();
+            await foreach (var line in m.Out.Reader.ReadAllAsync(ct).ConfigureAwait(false))
+            {
+                using var limit = CancellationTokenSource.CreateLinkedTokenSource(ct); limit.CancelAfter(WriteTimeout);
+                await s.WriteAsync(Encoding.UTF8.GetBytes(line), limit.Token).ConfigureAwait(false);
+            }
+        }
+        catch { }
+        Drop(m.C);
+    }
+
     void Drop(TcpClient c)
     {
         int n;
-        lock (_lock) n = _clients.RemoveAll(x => x.C == c);
+        lock (_lock) { foreach (var x in _clients) if (x.C == c) x.Out.Writer.TryComplete(); n = _clients.RemoveAll(x => x.C == c); }
         try { c.Dispose(); } catch { }
         if (n > 0) ClientDropped?.Invoke();
     }
 
-    static void Write(StreamWriter w, object msg) => w.WriteLine(JsonSerializer.Serialize(msg, msg.GetType()));
+    static string Line(object msg) => JsonSerializer.Serialize(msg, msg.GetType()) + "\n";
 
     void Broadcast(object msg)
     {
-        List<(TcpClient C, StreamWriter W)> l;
+        List<Client> l;
         lock (_lock) l = _clients.ToList();
-        foreach (var (c, w) in l) { try { lock (w) Write(w, msg); } catch { Drop(c); } }
+        if (l.Count == 0) return;
+        var line = Line(msg);
+        foreach (var m in l) if (!m.Out.Writer.TryWrite(line)) Drop(m.C);   // migliaia di righe in attesa: non legge più
     }
 
     public void SendQso(string call, string loc, string band) => Broadcast(new { t = "qso", call, loc, band });
@@ -178,6 +202,6 @@ public sealed class VhfLinkServer : IDisposable
     {
         _cts?.Cancel();
         try { _listener?.Stop(); } catch { }
-        lock (_lock) { foreach (var (c, _) in _clients) try { c.Dispose(); } catch { } _clients.Clear(); }
+        lock (_lock) { foreach (var m in _clients) try { m.C.Dispose(); } catch { } _clients.Clear(); }
     }
 }

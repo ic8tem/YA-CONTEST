@@ -52,6 +52,7 @@ public sealed record PassedCall(string Call, double FreqKHz, Mode Mode)
 /// Con un segreto condiviso, "mac" = Base64(HMAC-SHA256(segreto, t \n from \n seq \n ts \n b)); i messaggi senza mac valido,
 /// con seq non crescente o con ora fuori di ±10 minuti vengono scartati.
 /// Tipi: hello, welcome, qso, sync, serialreq, serial, chat, status, peers, txreq, txres, txrel, txstate, ping, pong, error, qtc, qtcsync, calls.
+/// Con le chiavi dei PC (<see cref="PeerTrust"/>): chal e proof fra hello e welcome; join1, join2, join3, joinwait, joinok per chi non ha la parola.
 /// Un tipo sconosciuto e i campi in più si ignorano: così una versione vecchia resta in rete con una nuova.
 /// </summary>
 public static class PeerProtocol
@@ -64,7 +65,11 @@ public static class PeerProtocol
     public const string StopCq = "stopcq";
     public const string Hello = "hello", Welcome = "welcome", QsoMsg = "qso", Sync = "sync", SerialReq = "serialreq", Serial = "serial",
         Chat = "chat", Status = "status", Peers = "peers", TxReq = "txreq", TxRes = "txres", TxRel = "txrel", TxState = "txstate",
-        Ping = "ping", Pong = "pong", Error = "error", QtcMsg = "qtc", QtcSync = "qtcsync", Calls = "calls";
+        Ping = "ping", Pong = "pong", Error = "error", QtcMsg = "qtc", QtcSync = "qtcsync", Calls = "calls",
+        Chal = "chal", Proof = "proof", Join1 = "join1", Join2 = "join2", Join3 = "join3", JoinWait = "joinwait", JoinOk = "joinok";
+
+    /// <summary>Perché un messaggio è stato scartato.</summary>
+    public enum Drop { None, Bad, Word, Replay, Clock }
 
     public sealed class Envelope
     {
@@ -90,14 +95,20 @@ public static class PeerProtocol
         public long Term { get; set; }
         public string Master { get; set; } = "";
         /// <summary>Il log di chi si collega (null = versione vecchia: manda i QSO senza aspettare risposta).</summary>
-        public LogSummary? Log { get; set; } }
+        public LogSummary? Log { get; set; }
+        /// <summary>Chiave pubblica di questo PC e numero a caso da firmare (null = versione vecchia).</summary>
+        public byte[]? Key { get; set; } public byte[]? Nonce { get; set; } }
     public sealed class WelcomeBody { public string Station { get; set; } = ""; public string Contest { get; set; } = ""; public string Rules { get; set; } = ""; public List<StationStatus> Peers { get; set; } = new(); public bool Qtc { get; set; }
         /// <summary>Le regole che applica il master: le secondarie ci calcolano «TX vietato» (null = versione vecchia).</summary>
         public InterlockRules? RuleSet { get; set; }
         /// <summary>Vedi <see cref="PeerLog.Term"/>; null = versione vecchia.</summary>
         public long? Term { get; set; }
         /// <summary>Il log della principale: la secondaria controlla che sia della stessa gara prima di scambiare QSO (null = versione vecchia).</summary>
-        public LogSummary? Log { get; set; } }
+        public LogSummary? Log { get; set; }
+        /// <summary>La firma della principale (<see cref="PeerPairing.Proof"/>); null = versione vecchia.</summary>
+        public byte[]? Sig { get; set; } }
+    /// <summary>I dati delle chiavi: ogni messaggio usa quelli che gli servono.</summary>
+    public sealed class KeyBody { public byte[]? Commit { get; set; } public byte[]? Eph { get; set; } public byte[]? Nonce { get; set; } public byte[]? Key { get; set; } public byte[]? Sig { get; set; } public byte[]? Word { get; set; } }
     public sealed class QsoBody { public SharedQso Rec { get; set; } = new(); }
     public sealed class SyncBody { public List<SharedQso> Records { get; set; } = new(); public bool Final { get; set; } }
     public sealed class QtcBody { public List<SharedQtc> Records { get; set; } = new(); }
@@ -112,7 +123,12 @@ public static class PeerProtocol
     /// <summary>Master → stazione che chiama CQ: smetti, <see cref="For"/> deve mandare un messaggio di QSO.</summary>
     public sealed class StopCqBody { public string For { get; set; } = ""; }
     public sealed class TxStateBody { public List<TxLease> Holders { get; set; } = new(); }
-    public sealed class ErrorBody { public string Text { get; set; } = ""; }
+    public sealed class ErrorBody { public string Text { get; set; } = "";
+        /// <summary>«word» = parola diversa, «clock» = orologio, «no» = ha detto di no l'operatore; vuoto = il resto.</summary>
+        public string Code { get; set; } = "";
+        /// <summary>Si può chiedere di entrare (join1).</summary>
+        public bool Join { get; set; }
+        public string Station { get; set; } = ""; }
     public sealed class Empty { }
     /// <summary>Ping e pong con le ore per confrontare gli orologi: T1 partenza del ping, T2 suo arrivo, T3 partenza del pong. Un ping senza T1 viene da una versione vecchia.</summary>
     public sealed class ClockBody { public DateTime? T1 { get; set; } public DateTime? T2 { get; set; } public DateTime? T3 { get; set; } }
@@ -136,25 +152,38 @@ public static class PeerProtocol
     }
 
     /// <summary>Decodifica e verifica una riga. Null (con il motivo in <paramref name="error"/>) se non valida.</summary>
-    public static Envelope? Decode(string line, string secret, long lastSeq, out string error, DateTime? nowUtc = null)
+    public static Envelope? Decode(string line, string secret, long lastSeq, out string error, DateTime? nowUtc = null) => Decode(line, secret, lastSeq, out error, out _, out _, nowUtc);
+
+    /// <param name="raw">Il messaggio com'è arrivato, anche se scartato: serve solo a dire all'operatore che cosa non va.</param>
+    public static Envelope? Decode(string line, string secret, long lastSeq, out string error, out Drop why, out Envelope? raw, DateTime? nowUtc = null)
     {
-        error = "";
+        error = ""; why = Drop.Bad; raw = null;
         Envelope? e;
         try { e = JsonSerializer.Deserialize<Envelope>(line, PeerJson.Options); }
         catch (JsonException) { error = "JSON non valido"; return null; }
         if (e == null || e.T.Length == 0) { error = "messaggio vuoto"; return null; }
+        raw = e;
         if (!string.IsNullOrEmpty(secret))
         {
+            why = Drop.Word;
             if (string.IsNullOrEmpty(e.Mac)) { error = "messaggio senza firma"; return null; }
             var want = Convert.FromBase64String(MacOf(secret, e));
             byte[] got;
             try { got = Convert.FromBase64String(e.Mac); } catch (FormatException) { error = "firma non valida"; return null; }
             if (!CryptographicOperations.FixedTimeEquals(want, got)) { error = "firma non valida (segreto diverso?)"; return null; }
+            why = Drop.Replay;
             if (e.Seq <= lastSeq) { error = "messaggio ripetuto"; return null; }
-            var ts = DateTimeOffset.FromUnixTimeMilliseconds(e.Ts).UtcDateTime;
-            if ((ts - (nowUtc ?? DateTime.UtcNow)).Duration() > MaxClockSkew) { error = "ora del messaggio fuori tolleranza (orologi sincronizzati?)"; return null; }
+            why = Drop.Clock;
+            if ((TimeOf(e) - (nowUtc ?? DateTime.UtcNow)).Duration() > MaxClockSkew) { error = "ora del messaggio fuori tolleranza (orologi sincronizzati?)"; return null; }
         }
+        why = Drop.None;
         return e;
+    }
+
+    /// <summary>L'ora del PC che ha mandato il messaggio.</summary>
+    public static DateTime TimeOf(Envelope e)
+    {
+        try { return DateTimeOffset.FromUnixTimeMilliseconds(e.Ts).UtcDateTime; } catch (ArgumentOutOfRangeException) { return DateTime.MinValue; }
     }
 }
 
@@ -164,25 +193,34 @@ internal sealed class PeerConnection : IDisposable
     readonly TcpClient _tcp;
     readonly NetworkStream _s;
     readonly SemaphoreSlim _wl = new(1, 1);
-    readonly string _self, _secret, _address;
+    readonly string _self, _address;
+    /// <summary>La parola con cui si firma e si controlla; vuota mentre un PC chiede di entrare.</summary>
+    public string Secret { get; set; }
     readonly byte[] _buf = new byte[65536];
     int _bufLen, _bufPos;
     long _seqOut, _lastSeqIn;
     volatile bool _closed;
 
     public string Remote { get; set; } = "";
-    public DateTime LastRxUtc { get; private set; } = DateTime.UtcNow;
+    long _lastRx = DateTime.UtcNow.Ticks;
+    /// <summary>Ultimi byte arrivati: anche a metà messaggio. Un pezzo di log su una linea lenta ci mette parecchio, ma l'altro è vivo.</summary>
+    public DateTime LastRxUtc => new(Interlocked.Read(ref _lastRx), DateTimeKind.Utc);
     public bool Synced { get; set; }
     /// <summary>Avvio del programma dall'altra parte (hello) e suo indirizzo.</summary>
     public string? Instance { get; set; }
     public string Address => _address;
     public bool IsOpen => !_closed;
     public string LastDropReason { get; private set; } = "";
+    public PeerProtocol.Drop LastDrop { get; private set; }
+    /// <summary>L'ultimo messaggio scartato, com'è arrivato.</summary>
+    public PeerProtocol.Envelope? LastInvalid { get; private set; }
+    /// <summary>È arrivato almeno un messaggio, buono o no.</summary>
+    public bool Heard { get; private set; }
     public int Dropped { get; private set; }
 
     public PeerConnection(TcpClient tcp, string self, string secret)
     {
-        _tcp = tcp; _tcp.NoDelay = true; _s = tcp.GetStream(); _self = self; _secret = secret ?? "";
+        _tcp = tcp; _tcp.NoDelay = true; _s = tcp.GetStream(); _self = self; Secret = secret ?? "";
         try { _address = (tcp.Client.RemoteEndPoint as System.Net.IPEndPoint)?.Address.ToString() ?? ""; } catch (Exception) { _address = ""; }
     }
 
@@ -192,13 +230,23 @@ internal sealed class PeerConnection : IDisposable
         await _wl.WaitAsync().ConfigureAwait(false);
         try
         {
-            var line = PeerProtocol.Encode(type, _self, ++_seqOut, body, _secret) + "\n";
+            var line = PeerProtocol.Encode(type, _self, ++_seqOut, body, Secret) + "\n";
             var data = Encoding.UTF8.GetBytes(line);
             await _s.WriteAsync(data, 0, data.Length).ConfigureAwait(false);
             return true;
         }
         catch (Exception) { Dispose(); return false; }
         finally { try { _wl.Release(); } catch (ObjectDisposedException) { } }
+    }
+
+    int _clockOut;
+    /// <summary>Ping o pong, senza aspettare che parta: su una linea lenta sta in fila dietro un pezzo di log, e chi legge non deve fermarsi. Se ce n'è già uno in fila basta quello.</summary>
+    public void SendClock(string type, PeerProtocol.ClockBody body)
+    {
+        int bit = type == PeerProtocol.Ping ? 1 : 2;
+        if ((Interlocked.Or(ref _clockOut, bit) & bit) != 0) return;
+        _ = Go();
+        async Task Go() { try { await SendAsync(type, body).ConfigureAwait(false); } finally { Interlocked.And(ref _clockOut, ~bit); } }
     }
 
     /// <summary>Prossimo messaggio valido; null a connessione chiusa. I messaggi non validi vengono saltati.</summary>
@@ -216,6 +264,7 @@ internal sealed class PeerConnection : IDisposable
                 catch (IOException) { return null; }
                 if (n <= 0) return null;
                 _bufLen = n; _bufPos = 0;
+                Interlocked.Exchange(ref _lastRx, DateTime.UtcNow.Ticks);
             }
             int nl = Array.IndexOf(_buf, (byte)'\n', _bufPos, _bufLen - _bufPos);
             if (nl < 0) { acc.Write(_buf, _bufPos, _bufLen - _bufPos); _bufPos = _bufLen; }
@@ -226,12 +275,25 @@ internal sealed class PeerConnection : IDisposable
             var line = Encoding.UTF8.GetString(acc.GetBuffer(), 0, (int)acc.Length).Trim();
             acc.SetLength(0);
             if (line.Length == 0) continue;
-            var e = PeerProtocol.Decode(line, _secret, _lastSeqIn, out var err);
-            if (e == null) { LastDropReason = err; Dropped++; if (stopOnInvalid) return null; continue; }
+            var e = PeerProtocol.Decode(line, Secret, _lastSeqIn, out var err, out var why, out var raw);
+            Heard = true;
+            if (e == null) { LastDropReason = err; LastDrop = why; LastInvalid = raw; Dropped++; if (stopOnInvalid) return null; continue; }
             _lastSeqIn = e.Seq;
-            LastRxUtc = DateTime.UtcNow;
             return e;
         }
+    }
+
+    /// <summary>Aspetta un messaggio di questo tipo, o un errore; null = connessione chiusa o tempo scaduto (e allora si chiude).</summary>
+    public async Task<PeerProtocol.Envelope?> WaitForAsync(string type, TimeSpan timeout, CancellationToken ct, Action<PeerProtocol.Envelope>? others = null)
+    {
+        using var t = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        t.CancelAfter(timeout);
+        while (await ReadAsync(t.Token).ConfigureAwait(false) is { } e)
+        {
+            if (e.T == type || e.T == PeerProtocol.Error) return e;
+            others?.Invoke(e);
+        }
+        return null;
     }
 
     public void Dispose()

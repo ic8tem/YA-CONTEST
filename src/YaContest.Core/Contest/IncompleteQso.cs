@@ -11,8 +11,31 @@ public static class IncompleteQso
     {
         if (engine.Def.IsStationLog) return new();
         return engine.FieldsFor(q.Call, q.RcvdExch).Select((f, i) => (f, i))
-            .Where(t => !t.f.Optional && q.Exch(t.i).Trim().Length == 0 && !(t.f.Kind == "rst" && q.RcvdRst.Length > 0))
-            .Select(t => t.f.Label.Length > 0 ? t.f.Label : t.f.Id).ToList();
+            .Where(t => !t.f.Optional && (q.Exch(t.i).Trim().Length == 0 && !(t.f.Kind == "rst" && q.RcvdRst.Length > 0) || IsShort(engine, t.f, q.Exch(t.i), q.Band, q.Call)))
+            .Select(t => (t.f.Label.Length > 0 ? t.f.Label : t.f.Id) + (q.Exch(t.i).Trim().Length > 0 ? " completo (6 caratteri)" : "")).ToList();
+    }
+
+    /// <summary>Del locatore c'è solo il quadrato («JN61»), in un contest a chilometri che lo vuole di 6 caratteri.</summary>
+    public static bool IsShort(ScoringEngine engine, ExchangeField f, string? v, string band, string call) =>
+        engine.Def.Distance != null && f.Kind == "locator" && (v ?? "").Trim() is { Length: 4 } s && Geo.Locator.IsValid(s) && !engine.LocatorComplete(f, s, band, call);
+
+    /// <summary>
+    /// Che cosa manca a uno scambio cominciato, per chiederlo da solo: "loc", "nr", o "" se mancano tutt'e due, qualcos'altro o niente.
+    /// Sempre "" nei contest senza locatore.
+    /// </summary>
+    public static string Piece(ScoringEngine engine, string call, IReadOnlyList<string> values, string band)
+    {
+        var fields = engine.FieldsFor(call, values.ToArray());
+        if (engine.Def.IsStationLog || !fields.Any(f => f.Kind is "locator" or "locator4")) return "";
+        var res = new HashSet<string>();
+        for (int i = 0; i < fields.Count && i < values.Count; i++)
+        {
+            var f = fields[i];
+            if (f.Optional || f.Kind == "rst") continue;
+            bool loc = f.Kind is "locator" or "locator4", empty = string.IsNullOrWhiteSpace(values[i]);
+            if (empty || loc && values[i].Trim().Length < (f.Kind == "locator" && !engine.AllowsLocator4(band, call) ? 6 : 4)) res.Add(loc ? "loc" : f.Kind == "serial" ? "nr" : "");
+        }
+        return res.Count == 1 ? res.First() : "";
     }
 
     public static string Title(IReadOnlyList<string> missing) => "QSO non valido: manca " + string.Join(", ", missing);

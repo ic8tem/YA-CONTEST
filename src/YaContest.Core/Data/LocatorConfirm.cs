@@ -54,6 +54,18 @@ public static class LocatorConfirm
     /// <summary>Testo della domanda: «JN61FW atteso (call history): registro JN61FX?».</summary>
     public static string Question(ExpectedLocator e, string written) => $"{e.Locator} atteso ({e.Source}): registro {written.Trim().ToUpperInvariant()}?";
 
+    /// <summary>
+    /// Locatore proposto dal programma e registrato senza scriverlo né confermarlo: il QSO va segnato «locatore non confermato», a meno
+    /// che la stazione l'abbia già dato in un altro QSO di questo log.
+    /// </summary>
+    public static bool Unconfirmed(bool proposed, string call, string? locator, IEnumerable<Model.Qso> log) =>
+        proposed && Usable(locator) && !log.Any(q => !q.LocUnconfirmed && !q.XQso && q.Call.Equals(call.Trim(), StringComparison.OrdinalIgnoreCase)
+            && q.RcvdExch.Any(v => v is { Length: >= 6 } && Locator.IsValid(v) && Same(v, locator!)));
+
+    /// <summary>Solo il quadrato dalla call history («JN54») e il locatore intero dalle banche dati («JN54AA»): vale quello intero.</summary>
+    public static string Fuller(string locator, string? other) =>
+        locator.Trim().Length == 4 && other is { Length: >= 6 } && other.StartsWith(locator.Trim(), StringComparison.OrdinalIgnoreCase) ? other.ToUpperInvariant() : locator;
+
     static bool Usable(string? l) => l != null && l.Trim().Length >= 4 && Locator.IsValid(l.Trim());
     static string Norm(string l) { l = l.Trim().ToUpperInvariant(); return l.Length > 6 ? l[..6] : l; }
 }

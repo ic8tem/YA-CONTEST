@@ -134,6 +134,8 @@ public sealed class ContestSession
         public string? V { get; set; } public List<string>? K { get; set; }
         /// <summary>«head»: contest e dati di base del log; vale l'ultimo.</summary>
         public string? C { get; set; } public ContestHeader? H { get; set; }
+        /// <summary>«todo»: tutto l'elenco dei QSO da finire; vale l'ultimo.</summary>
+        public List<UnfinishedQso>? U { get; set; }
     }
     static readonly JsonSerializerOptions J = new() { IncludeFields = false };
 
@@ -162,6 +164,7 @@ public sealed class ContestSession
                 case "head" when r.H != null: Header = r.H; break;
                 case "sent" when r.V != null && r.K != null: Sent(r.V).UnionWith(r.K); break;
                 case "submitted": SubmittedUtc = r.S; break;
+                case "todo" when r.U != null: Unfinished = r.U; break;
             }
         }
     }
@@ -255,6 +258,28 @@ public sealed class ContestSession
         if (Refuse()) return;
         Append(new Rec { Op = "submitted", S = whenUtc });
         SubmittedUtc = whenUtc;
+    }
+
+    /// <summary>QSO lasciati a metà (da 50 MHz in su), il più recente davanti. Le versioni di prima saltano questa riga.</summary>
+    public List<UnfinishedQso> Unfinished { get; private set; } = new();
+    public void SaveUnfinished(List<UnfinishedQso> list)
+    {
+        if (Refuse()) return;
+        Unfinished = list;
+        Append(new Rec { Op = "todo", U = list });
+    }
+
+    /// <summary>I QSO fatti dopo la fine della gara valgono 0 (dove la fine è certa). Spento: punti come prima.</summary>
+    public static bool LateCountsZero { get; set; } = true;
+    /// <summary>Fine della gara di questo log; null se non è certa.</summary>
+    public ContestEnd? End { get; private set; }
+    (string Cat, DateTime? Start)? _endKey;
+
+    void SetEnd()
+    {
+        var key = (Header?.Category ?? "", StartOverrideUtc);
+        if (_endKey != key) { _endKey = key; End = ContestEnd.For(Def, key.Item1, StartOverrideUtc); }
+        Engine.End = LateCountsZero ? End : null;
     }
 
     /// <summary>Opzioni ADIF di questo log: nel log di stazione niente nome di contest né scambio.</summary>
@@ -475,6 +500,7 @@ public sealed class ContestSession
         if (Refuse()) return;
         StartOverrideUtc = startUtc;
         Append(new Rec { Op = "start", S = startUtc });
+        Rescore();   // con l'inizio cambia la fine: i QSO dopo valgono 0
     }
 
     /// <summary>
@@ -535,6 +561,7 @@ public sealed class ContestSession
     /// (a 5000+ QSO il ricalcolo completo a ogni QSO pesa sui PC vecchi); se non si può, ricalcola tutto.</summary>
     void RescoreAppended()
     {
+        SetEnd();
         Engine.BestClockHours = RulesChecker.BestClockHours(Def, Header?.Category);
         Score = Engine.ScoreAppended(Log, Qtcs) ?? Engine.Score(Log, Qtcs);
         Changed?.Invoke();
@@ -542,6 +569,7 @@ public sealed class ContestSession
 
     public void Rescore()
     {
+        SetEnd();
         Engine.BestClockHours = RulesChecker.BestClockHours(Def, Header?.Category);
         Score = Engine.Score(Log, Qtcs);
         Changed?.Invoke();

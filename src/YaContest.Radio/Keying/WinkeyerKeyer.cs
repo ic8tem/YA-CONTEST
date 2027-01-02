@@ -224,7 +224,9 @@ public sealed class WinkeyerKeyer : ICwKeyer
                 if (!j.Written) break;
                 if (!all && echoed < j.EchoTarget) break;
                 _inFlight.RemoveAt(0);
-                j.Done.TrySetResult(true);
+                // l'ultimo carattere è uscito ma il PTT del WinKeyer resta chiuso per la sua coda: finito solo dopo
+                if (!all && _inFlight.Count == 0 && PttTailMs > 0) _ = Task.Delay(PttTailMs).ContinueWith(_ => j.Done.TrySetResult(true), TaskScheduler.Default);
+                else j.Done.TrySetResult(true);
             }
         }
     }
@@ -273,7 +275,7 @@ public sealed class WinkeyerKeyer : ICwKeyer
             catch (Exception)
             {
                 _lost = true;
-                if (_needInit) Retry.Request();   // questo messaggio aveva tolto il ritento: si continua a riaprire
+                if (_needInit || !_port.IsOpen) Retry.Request();   // questo messaggio aveva tolto il ritento: si continua a riaprire
                 lock (_lock)
                 {
                     // via dalla fila, e i caratteri mai partiti non torneranno come eco: i messaggi seguenti non li aspettano

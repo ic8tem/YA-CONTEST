@@ -89,7 +89,7 @@ public sealed class PttController : IDisposable
             wait = !_on;
             if (!_on)
             {
-                bool stuck = Retry.Pending, live = Method != PttMethod.Cat || _rig!.Status == DeviceStatus.Connected;
+                bool stuck = Retry.Pending, live = Method == PttMethod.Cat && _rig!.Status == DeviceStatus.Connected;
                 // un rilascio ancora in viaggio non deve arrivare dopo questo comando (via CAT ci pensa la fila)
                 if (Retry.Started() is { } f && Method != PttMethod.Cat) try { f.Wait(Retry.WaitMs); } catch { }
                 try { if (!Send(true).Wait(Retry.WaitMs)) throw new IOException("la radio non ha risposto al comando"); _on = true; }
@@ -97,7 +97,8 @@ public sealed class PttController : IDisposable
                 {
                     // non resta un "utente" fantasma; e se il comando può essere arrivato lo stesso, si rilascia
                     _users--; err = ex.GetBaseException(); no = err.Message;
-                    if (stuck || live && !SaidNo(err)) Retry.Request();
+                    // (su una linea solo se la porta c'è: se manca, la linea non si è alzata)
+                    if (stuck || (live || Method != PttMethod.Cat && _port!.IsOpen) && !SaidNo(err)) Retry.Request();
                 }
             }
         }
@@ -132,16 +133,34 @@ public sealed class PttController : IDisposable
     public void ForceOff()
     {
         bool was;
-        lock (_lock)
-        {
-            _users = 0; _generation++; was = _on; _on = false;
-            if (was) Retry.Request();
-            else if (Retry.Pending) Retry.Now();
-            else try { _ = Send(false); } catch { }   // non trasmetteva: per sicurezza, senza allarmi
-        }
-        if (was) Retry.Wait();
-        if (was) try { Changed?.Invoke(false); } catch { }
+        lock (_lock) was = Drop();
+        if (was) Confirm();
     }
+
+    /// <summary>Come <see cref="ForceOff"/> ma senza far aspettare chi chiama (Esc dal thread dell'interfaccia): con la radio che tace la conferma può richiedere secondi.</summary>
+    public Task ForceOffAsync()
+    {
+        long gen = Interlocked.Read(ref _generation);
+        if (Monitor.TryEnter(_lock))
+        {
+            bool was;
+            try { was = Drop(); } finally { Monitor.Exit(_lock); }
+            return was ? Task.Run(Confirm) : Task.CompletedTask;
+        }
+        // occupato: il PTT si sta chiudendo proprio adesso. Una trasmissione chiesta dopo Esc non si tocca
+        return Task.Run(() => { bool was; lock (_lock) { if (gen != _generation) return; was = Drop(); } if (was) Confirm(); });
+    }
+
+    bool Drop()
+    {
+        bool was = _on;
+        _users = 0; _generation++; _on = false;
+        if (was) Retry.Request();
+        else if (Retry.Pending) Retry.Now();
+        else try { _ = Send(false); } catch { }   // non trasmetteva: per sicurezza, senza allarmi
+        return was;
+    }
+    void Confirm() { Retry.Wait(); try { Changed?.Invoke(false); } catch { } }
 
     public void Dispose() { ForceOff(); Retry.Dispose(); _claim?.Dispose(); }
 }

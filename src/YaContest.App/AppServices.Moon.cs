@@ -23,7 +23,8 @@ public sealed partial class AppServices
         {
             if (!CanTurn()) return;
             if (!Locator.IsValid(_s.Station.Locator)) { _w.Toast("Luna: serve il locatore della stazione"); return; }
-            _moon.Reset(); _moonTick = 0; _moonSaid.Clear(); RotorHand(); _moonSession = _w.Session; MoonOn = true;
+            if (RotorsNow.FirstOrDefault(u => u.NeedsHand) is { } bad) { _w.Toast($"Rotore {bad.Name}: fermato per sicurezza. Prova prima a girarlo a mano"); return; }
+            _moon.Reset(); _moonTick = 0; _moonSaid.Clear(); HandOnRotor(); _moonSession = _w.Session; MoonOn = true;
             bool elevation = RotorsNow.Any(u => u.Config.Elevation);
             _w.Toast(elevation ? "Inseguo la Luna: STOP per smettere" : "Inseguo la Luna solo in azimut: STOP per smettere");
             MoonTick();
@@ -55,6 +56,7 @@ public sealed partial class AppServices
         if (!ReferenceEquals(_moonSession, _w.Session) || !HasRotor) { SetMoon(false); return; }
         var l = RotorsNow;
         if (!_moonUnits.SequenceEqual(l)) { _moonUnits = l.ToList(); _moon.Reset(); _moonTick = 0; _moonSaid.Clear(); }   // altra banda o altri rotori: si ricomincia
+        if (l.Any(u => u.NeedsHand)) { SetMoon(false); return; }   // cambiata banda su un rotore fermato per sicurezza
         if (_moonTick++ % 10 != 0) return;
         var (lon, lat) = Locator.Center(_s.Station.Locator);
         bool all = _moon.Next(DateTime.UtcNow, lat, lon, _s.MoonMinEl, _s.MoonStep) != null;

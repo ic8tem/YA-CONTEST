@@ -200,7 +200,8 @@ public sealed class MainLink : IDisposable
 
     internal void Send(object o) { try { lock (_lock) _w?.WriteLine(JsonSerializer.Serialize(o, o.GetType())); } catch { } }
     public void PutCall(string call, string loc) => Send(new { t = "call", call, loc });
-    public void Rotor(double az) => Send(new { t = "rotor", az });
+    /// <param name="tour">Tappa del giro d'ascolto, non un clic: YA-CONTEST la lascia cadere se intanto l'antenna è stata fermata.</param>
+    public void Rotor(double az, bool tour = false) => Send(new { t = "rotor", az, tour });
     /// <summary>Passo di pochi gradi: + orario, − antiorario.</summary>
     public void RotorStep(int deg) => Send(new { t = "rotorstep", deg });
     public void Moon(bool on) => Send(new { t = "moon", on });

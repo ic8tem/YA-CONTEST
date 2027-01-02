@@ -11,13 +11,15 @@ public sealed class QsoTrack
     public static readonly TimeSpan Idle = TimeSpan.FromSeconds(45);
 
     bool _on; double _kHz; DateTime _last;
+    /// <summary>Un messaggio di QSO aspetta il permesso: conta come se fosse in aria, così il CQ dell'altro non riparte prima.</summary>
+    public bool Waiting { get; set; }
 
     /// <param name="sending">In trasmissione, e non è un CQ né il TUNE.</param>
     /// <returns>Nominativo della stazione in QSO; vuoto = nessun QSO in corso.</returns>
     public string Update(DateTime now, string call, double kHz, bool sending)
     {
         if (call.Length < 3 || Math.Abs(kHz - _kHz) > 1) _on = false;   // registrato, cancellato, o radio andata altrove
-        if (sending && call.Length >= 3) { _on = true; _kHz = kHz; _last = now; }
+        if ((sending || Waiting) && call.Length >= 3) { _on = true; _kHz = kHz; _last = now; }
         if (_on && now - _last > Idle) _on = false;
         return _on ? call : "";
     }
@@ -25,6 +27,23 @@ public sealed class QsoTrack
 
 public static class CqTurn
 {
+    /// <summary>
+    /// Messaggio negato perché un'altra postazione è in aria: aspetta che smetta quella, non chiunque trasmetta altrove, e richiede.
+    /// </summary>
+    /// <param name="onAir">La postazione indicata ha ancora il permesso.</param>
+    /// <param name="giveUp">Perché smettere di aspettare; null = si aspetta ancora.</param>
+    public static async Task<TxDecision> WaitAsync(TxDecision d, Func<Task<TxDecision>> ask, Func<string, bool> onAir, Func<string, string?> giveUp)
+    {
+        while (d.Wait)
+        {
+            do await Task.Delay(30).ConfigureAwait(false);
+            while (onAir(d.By) && giveUp(d.By) == null);
+            if (giveUp(d.By) is { } why) return TxDecision.Deny(why);
+            d = await ask().ConfigureAwait(false);
+        }
+        return d;
+    }
+
     /// <summary>
     /// Chi deve finire prima che parta il CQ automatico: la postazione in QSO sulla stessa banda, o quella che sta mandando un messaggio
     /// (non un CQ) dove le regole ammettono un segnale solo. Call vuoto = non si sa con chi. Il singolo operatore con due PC si regola da sé.

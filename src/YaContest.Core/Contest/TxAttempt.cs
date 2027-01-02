@@ -17,7 +17,9 @@ public sealed class TxAttempt
     public bool Stopped { get; private set; }
 
     /// <summary>Il programma non trasmette niente (tasto a mano, microfono): il QSO segue la sua strada di sempre.</summary>
-    public static TxAttempt ByHand() { var t = new TxAttempt(); t.OnAir(); t.End(); return t; }
+    public static TxAttempt ByHand() { var t = new TxAttempt { Manual = true }; t.OnAir(); t.End(); return t; }
+    /// <summary>Lo trasmette l'operatore: il programma non ne vede la fine.</summary>
+    public bool Manual { get; private init; }
     public static TxAttempt Failed(string why) { var t = new TxAttempt(); t.Fail(why); t.End(); return t; }
 
     public void OnAir() => _started.TrySetResult(true);
@@ -52,6 +54,18 @@ public sealed class TxAttempt
     {
         if (await Task.WhenAny(send, Task.Delay(ms)).ConfigureAwait(false) != send || send.Status == TaskStatus.RanToCompletion && send.Result) OnAir();
         return await send.ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Vero se dopo questo messaggio (null = niente da mandare) non succede più niente: non è partito, o lo fa l'operatore, e nessuno
+    /// lo riprova. <paramref name="again"/> = un altro tentativo è in programma; <paramref name="busy"/> = si trasmette ancora.
+    /// </summary>
+    public static async Task<bool> Lost(TxAttempt? tx, Func<bool> again, Func<bool> busy, int ms = 1000)
+    {
+        if (tx is { Manual: false } && await tx.Started) return false;
+        bool was;
+        do { was = busy(); await Task.Delay(ms); } while (was || busy());   // la fine di una trasmissione programma il seguente: le si dà tempo
+        return !again();
     }
 
     /// <summary>Avviso quando il QSO resta nei campi perché il messaggio non è partito.</summary>

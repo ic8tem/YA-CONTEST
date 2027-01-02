@@ -23,6 +23,23 @@ public class RotorStepMoonTests
     }
     static readonly DateTime T0 = new(2027, 1, 3, 9, 0, 0, DateTimeKind.Utc);
 
+    /// <summary>Rotore bloccato: lo STOP e il tempo non lo liberano, il primo comando accettato sì.</summary>
+    [Fact]
+    public void Fermato_per_sicurezza_si_muove_solo_a_mano()
+    {
+        var r = new Fake { AzimuthDeg = 100 }; var u = new RotorUnit(new RotorConfig { Type = "gs232", MaxAz = 350 }, r);
+        Assert.False(u.NeedsHand); u.Goto(200, T0); Assert.False(u.NeedsHand);
+        Assert.Equal(RotorAlarm.Stalled, u.Tick(T0.AddSeconds(20), 10, 0)); Assert.True(u.NeedsHand);
+        u.Stop(); u.Tick(T0.AddSeconds(99), 10, 0); Assert.True(u.NeedsHand);
+        Assert.NotEqual(RotorRefusal.None, u.Goto(355, T0)); Assert.True(u.NeedsHand);   // rifiutato: niente è cambiato
+        Assert.Equal(RotorRefusal.None, u.Nudge(5, T0.AddSeconds(100))); Assert.False(u.NeedsHand);
+        // un OK nelle impostazioni riapre i rotori: il fermo resta, su quel rotore soltanto
+        var set = new RotorSet(); RotorUnit Open(string port) => set.Add(new RotorConfig { Type = "gs232", Port = port }, new Fake { AzimuthDeg = 100 });
+        var a = Open("COM3"); Open("COM4"); a.Goto(200, T0); a.Tick(T0.AddSeconds(20), 10, 0);
+        set.Dispose(); a = Open("COM3"); Assert.True(a.NeedsHand); Assert.False(Open("COM4").NeedsHand);
+        a.Goto(150, T0); set.Dispose(); Assert.False(Open("COM3").NeedsHand);
+    }
+
     [Fact]
     public void I_passi_in_fila_si_sommano()
     {

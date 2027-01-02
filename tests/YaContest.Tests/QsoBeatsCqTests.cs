@@ -147,6 +147,35 @@ public class QsoBeatsCqTests
         Assert.True((await m.RequestTransmitAsync("2", mode: Mode.SSB, cq: false)).Allowed);
     }
 
+    /// <summary>Tre postazioni: il messaggio di B parte appena A smette di chiamare, anche se C trasmette su un'altra banda.</summary>
+    [Fact]
+    public async Task MultiOperator_WaitsOnlyForTheOneInTheWay()
+    {
+        PeerLink NewLink(string st, int port) => new(new PeerLinkOptions
+        { Station = st, IsMaster = port == 0, Port = port, MasterHost = "127.0.0.1", BindAddress = IPAddress.Loopback, Rules = InterlockPresets.Unlimited });
+        async Task<bool> Until(Func<bool> f) { for (int n = 0; n < 500 && !f(); n++) await Task.Delay(10); return f(); }
+        using var a = NewLink("A", 0); a.Start();
+        using var b = NewLink("B", a.Port); b.Start(); using var c = NewLink("C", a.Port); c.Start();
+        Assert.True(await Until(() => b.IsConnected && c.IsConnected));
+        Assert.True((await a.RequestTransmitAsync("20", mode: Mode.CW, cq: true)).Allowed);
+        Assert.True((await c.RequestTransmitAsync("40", mode: Mode.CW, cq: false)).Allowed);
+        Task<TxDecision> Ask() => b.RequestTransmitAsync("20", mode: Mode.CW, cq: false);
+        var end = DateTime.UtcNow.AddSeconds(5);
+        var go = CqTurn.WaitAsync(await Ask(), Ask, b.OnAir, _ => DateTime.UtcNow > end ? "tardi" : null);
+        await Task.Delay(200); Assert.False(go.IsCompleted);
+        a.ReleaseTransmit();
+        var d = await go; Assert.True(d.Allowed, d.Reason); Assert.True(b.OthersOnAir);
+        Assert.Equal("tolto", (await CqTurn.WaitAsync(new TxDecision(false) { Wait = true, By = "C" }, Ask, b.OnAir, _ => "tolto")).Reason);
+    }
+
+    [Fact]
+    public void QsoTrack_TheWaitCounts()
+    {
+        var q = new QsoTrack { Waiting = true };
+        Assert.Equal("DL1ABC", q.Update(T0, "DL1ABC", 14025, false)); Assert.Equal("DL1ABC", q.Update(T0.AddSeconds(60), "DL1ABC", 14025, false));
+        q.Waiting = false; Assert.Equal("", q.Update(T0.AddSeconds(106), "DL1ABC", 14025, false));
+    }
+
     /// <summary>Via rete, nei due versi: il CQ riceve l'ordine una volta, e non lo riceve se intanto è diventato un messaggio di QSO.</summary>
     [Fact]
     public async Task OverTheNetwork_BothWays()

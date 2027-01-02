@@ -37,3 +37,52 @@ public static class RotorAutoRule
         return (bidirectional ? Math.Min(d, 180 - d) : d) <= 6;   // molti controllori si fermano qualche grado prima
     }
 }
+
+/// <summary>
+/// Memoria della rotazione automatica. Dopo uno STOP, un comando a mano o un fermo di sicurezza l'antenna non riparte da sola per
+/// la stazione di prima: serve un altro nominativo. Vale anche per il comando che stava aspettando la fine della scrittura.
+/// </summary>
+public sealed class RotorAutoMemory
+{
+    readonly HashSet<string> _held = new(StringComparer.OrdinalIgnoreCase);
+    string _typed = "", _call = "", _band = ""; bool _chain, _went; double? _az;
+
+    /// <summary>Nominativo nel campo, a ogni tasto, anche vuoto. Chi dopo lo STOP corregge o completa un tasto alla volta scrive ancora la stessa stazione.</summary>
+    public void Typed(string call)
+    {
+        if (call == _typed) return;
+        _chain = _chain && call.Length > 0 && OneKey(_typed, call);
+        _typed = call;
+    }
+
+    /// <summary>STOP, comando a mano, fermo di sicurezza.</summary>
+    public void Hand(string call)
+    {
+        Typed(call); _az = null;
+        if (call.Length > 0) { _held.Clear(); _held.Add(call); _chain = true; }
+        if (_call.Length > 0) _held.Add(_call);   // l'antenna poteva andare ancora verso l'ultima chiesta da sola
+    }
+
+    /// <summary>La stazione è quella di prima dello STOP (o il suo inizio, mentre la si riscrive).</summary>
+    public bool Held(string call) => _chain && call == _typed || call.Length > 0 && _held.Any(h => h.StartsWith(call, StringComparison.OrdinalIgnoreCase));
+
+    /// <summary>Non girare: stazione fermata a mano, o stessa direzione di prima. <paramref name="settled"/> = l'antenna è già lì o ci sta andando.</summary>
+    public bool Skip(string call, string band, double az, bool settled) => Held(call)
+        || _az is double l && Math.Abs(RotorPlanner.AngDiff(az, l)) < 3
+           && (!_went || settled || band == _band && call.StartsWith(_call, StringComparison.OrdinalIgnoreCase));   // un rifiuto, o la stessa stazione, non si ripete
+
+    /// <summary>Comando automatico dato; <paramref name="went"/> falso = rifiutato.</summary>
+    public void Sent(string call, string band, double az, bool went)
+    {
+        (_call, _band, _az, _went) = (call, band, az, went);
+        if (went) { _held.Clear(); _chain = false; }
+    }
+
+    static bool OneKey(string a, string b)
+    {
+        if (a.Length > b.Length) (a, b) = (b, a);
+        if (b.Length != a.Length + 1) return false;
+        int i = 0; while (i < a.Length && a[i] == b[i]) i++;
+        return a[i..] == b[(i + 1)..];
+    }
+}

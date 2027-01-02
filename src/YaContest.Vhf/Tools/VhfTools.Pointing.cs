@@ -272,7 +272,7 @@ public sealed partial class VhfTools
         if (_tour.Running)
         {
             var next = _tour.Tick(_link.RotorAz, TourBusy);
-            if (next is int a) _link.Rotor(a);
+            if (next is int a) _link.Rotor(a, tour: true);
             RenderTour();
         }
         // il consiglio arriva anche nella finestra principale: si rifà ogni 10 s anche a linguetta chiusa

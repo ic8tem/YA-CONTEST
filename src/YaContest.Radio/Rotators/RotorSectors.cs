@@ -20,7 +20,10 @@ public static class RotorSectors
     // la virgola separa solo se dopo comincia un altro settore: nei nomi si può scrivere
     static readonly Regex Cut = new(@"[;\r\n]+|,(?=\s*\d{1,3}\s*°?\s*[-–]\s*\d)", RegexOptions.CultureInvariant);
 
-    /// <summary>Uno per riga, «120-150 tetto del vicino»; si legge anche «300-20; 90-110». <paramref name="ok"/> falso se un pezzo non si legge.</summary>
+    static readonly Regex Another = new(@"(?<!\d)\d{1,3}\s*°?\s*[-–—]\s*\d{1,3}(?!\d)", RegexOptions.CultureInvariant);
+
+    /// <summary>Uno per riga, «120-150 tetto del vicino»; si legge anche «300-20; 90-110». <paramref name="ok"/> falso se un pezzo non si legge,
+    /// o se su una riga c'è un secondo settore («120-150 200-210»): non deve diventare il nome del primo.</summary>
     public static List<RotorSector> Parse(string? text, out bool ok)
     {
         ok = true;
@@ -33,7 +36,9 @@ public static class RotorSectors
             double a = m.Success ? double.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture) : 999, b = m.Success ? double.Parse(m.Groups[2].Value, CultureInfo.InvariantCulture) : 999;
             double w = Bearing.Norm360(b - a);
             if (a > 360 || b > 360 || w <= 0) { ok = false; continue; }
-            l.Add(new RotorSector(Bearing.Norm360(a), w, m.Groups[3].Value.Trim()));
+            var name = m.Groups[3].Value.Trim();
+            if (Another.IsMatch(name)) ok = false;
+            l.Add(new RotorSector(Bearing.Norm360(a), w, name));
         }
         return l;
     }

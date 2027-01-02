@@ -34,6 +34,22 @@ public class VhfRotorLinkTests
         c.Tick(T0.AddSeconds(80), true, false, true, fieldEmpty: false); c.Tick(T0.AddSeconds(85), true, false, false, false); Assert.Equal(1, c.Count);   // parlo con qualcuno
     }
 
+    /// <summary>Finito il messaggio la radio può dirsi ancora in aria (CAT in ritardo, semi break-in): non è un CQ al microfono.</summary>
+    [Fact]
+    public void La_coda_della_trasmissione_non_conta_come_un_altro_CQ()
+    {
+        var c = new CqTracker(); c.Tick(T0, true, true, false, true);
+        for (int i = 0; i < 3; i++)
+        {
+            var t = T0.AddSeconds(i * 10); c.Started(t);
+            if (i == 2) c.Tick(t.AddSeconds(5), true, true, byRadio: true, true);   // il controllo cade prima della fine dichiarata
+            c.Finished(t.AddSeconds(5)); c.Tick(t.AddSeconds(5.2), true, true, byRadio: true, true); c.Tick(t.AddSeconds(6.2), true, true, false, true);
+            Assert.Equal(i + 1, c.Count);
+        }
+        c.Finished(T0.AddSeconds(40)); c.Tick(T0.AddSeconds(41), true, false, true, true); c.Tick(T0.AddSeconds(44), true, false, true, true); c.Tick(T0.AddSeconds(45), true, false, false, true);
+        Assert.Equal(4, c.Count);   // dopo 3 secondi è davvero il microfono
+    }
+
     [Fact]
     public void Il_CQ_aspetta_l_antenna_ma_non_per_sempre()
     {

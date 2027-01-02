@@ -29,7 +29,7 @@ public class RotorTravelTests
         Assert.True(ok);
         Assert.Equal(new[] { new RotorSector(120, 30, "tetto, camino e antenna del vicino"), new RotorSector(300, 80), new RotorSector(90, 20, "palo") }, l);
         Assert.Equal(new[] { (300.0, 80.0), (90.0, 20.0), (10.0, 10.0) }, RotorConfig.ParseSectors("300-20; 90-110, 10-20", out ok).ToArray()); Assert.True(ok);
-        foreach (var bad in new[] { "nord", "120", "120-150tetto", "400-20", "90-90", "90-110-120" }) { RotorSectors.Parse(bad, out ok); Assert.False(ok, bad); }
+        foreach (var bad in new[] { "nord", "120", "120-150tetto", "400-20", "90-90", "90-110-120", "120-150 200-210", "300-20 e 90-110", "120-150 tetto 200 – 210°" }) { RotorSectors.Parse(bad, out ok); Assert.False(ok, bad); }
     }
 
     [Fact]

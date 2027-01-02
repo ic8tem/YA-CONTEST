@@ -92,7 +92,7 @@ public sealed partial class AppServices
     {
         if (Transmitting || RadioOnAir) return ("In trasmissione: la prova si fa in ricezione", false);
         if (u.Moving) return ($"Rotore {u.Name}: sta già girando, aspetta o premi STOP", false);
-        MoonByHand(); RotorHand();
+        MoonByHand(); HandOnRotor();
         var (dir, why) = u.TestTurn();
         RotorsChanged?.Invoke();
         return (dir != 0 ? $"Rotore {u.Name}: gira di 10° in senso {(dir > 0 ? "orario" : "antiorario")}, verso {u.Target ?? u.Azimuth:0}°. STOP lo ferma"

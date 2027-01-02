@@ -55,7 +55,7 @@ public sealed partial class VhfTools : IDisposable
         _link.Other += _rotor.Handle;
         _link.Lost += () => Dispatcher.UIThread.Post(() => { _rotor.Reset(); RenderTour(); });
         _rotor.Changed += () => Dispatcher.UIThread.Post(() => { CqToTour(); RenderTour(); if (_aimTab.IsSelected) PaintRose(); });
-        _rotor.Refused += az => Dispatcher.UIThread.Post(() => { if (_tour.Refused(az) is int a) _link.Rotor(a); RenderTour(); });
+        _rotor.Refused += az => Dispatcher.UIThread.Post(() => { if (_tour.Refused(az) is int a) _link.Rotor(a, tour: true); RenderTour(); });
         _rotor.ResumeAsked += () => Dispatcher.UIThread.Post(() => { if (PointingOn) Command(_tour.Resume()); });
         RenderPointing(); RenderTour();
     }

@@ -1685,7 +1685,7 @@ public sealed partial class MainWindow : Window
         _lineSeen = raw; ShowLine();
         var call = CallText.Trim().ToUpperInvariant();
         _place.Typed(call, _freqKHz, CurrentBand, _mode, _run, DateTime.UtcNow);
-        ShowDecodedHint(); CallTyped(call);
+        ShowDecodedHint(); CallTyped(call); Services?.AutoTyped(call);
         if (_session == null) return;
         BuildExchangeFields(call);
         _check.Update(call);
@@ -2358,9 +2358,24 @@ public sealed partial class MainWindow : Window
 
     TxAttempt? SendFKey(int k, bool fromLoop)
     {
+        var tx = SendFKeyNow(k, fromLoop);
+        if (k == 1 && CqLoopOn) WatchCq(tx);
+        return tx;
+    }
+
+    int _cqNo;
+    /// <summary>CQ automatico il cui messaggio non parte (manca la voce o il keyer, trasmissione negata) e che nessuno riprova: si spegne.</summary>
+    async void WatchCq(TxAttempt? tx)
+    {
+        int n = ++_cqNo;
+        if (await TxAttempt.Lost(tx, () => n != _cqNo || !CqLoopOn || _rptTimer?.IsEnabled == true, () => Services?.Transmitting == true)) StopCqLoop();
+    }
+
+    TxAttempt? SendFKeyNow(int k, bool fromLoop)
+    {
         if (!fromLoop && k == 1 && _rpt && _run && Services?.CqWaitsQso() is { } why)
         {   // F1 accende il CQ automatico, che parte quando l'altra postazione ha finito
-            _cqLoop = true; _cqKHz = TxKHz; ShowCqWait(why); CqAgainIn(0.25); return null;
+            _cqLoop = true; _cqKHz = TxKHz; NoteCq(); ShowCqWait(why); WarnCalling(); CqAgainIn(0.25); return null;   // l'avviso dopo: la riga è la stessa
         }
         bool isCq = k == 1 && (fromLoop || MacroSeries.F1CallsCq(_run, SpText(1)));
         if (!fromLoop && isCq) NoteCq();

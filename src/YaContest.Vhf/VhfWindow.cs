@@ -138,7 +138,7 @@ public sealed class VhfWindow : Window
         _kst.Frame += f => Dispatcher.UIThread.Post(() => OnKst(f));
         _kst.Status += m => VhfLog.Write(YaContest.Core.Diag.LogTopic.Net, "ON4KST", m, true);
         _kst.Status += m => Dispatcher.UIThread.Post(() => { _kstState = m; UpdateStatus(); connect.Content = _kst.Connected ? "Scollega ON4KST" : "Collega ON4KST"; });
-        _link.Changed += () => Dispatcher.UIThread.Post(() => { if (_link.DxCall.Length > 0 && _users.ContainsKey(_link.DxCall)) Select(_link.DxCall); RenderUsers(); UpdateStatus(); LoadSkeds(); _tools.OnLinkChanged(); });
+        _link.Changed += () => Dispatcher.UIThread.Post(() => { FollowMain(); RenderUsers(); UpdateStatus(); LoadSkeds(); _tools.OnLinkChanged(); });
         _link.QsoLogged += (call, band) => Dispatcher.UIThread.Post(() => { _sked.OnQso(call, band); _tools.OnQso(call, band); });
         _link.Lost += () => Dispatcher.UIThread.Post(MainGone);
         RestartAirScout();
@@ -334,6 +334,17 @@ public sealed class VhfWindow : Window
         _tools?.OnUsersChanged();
     }
 
+    string _dxSeen = "";
+
+    /// <summary>La stazione del campo di YA-CONTEST si sceglie una volta sola, e mai mentre si scrive in chat: il messaggio diretto resta a chi si stava rispondendo.</summary>
+    void FollowMain()
+    {
+        var dx = _link.DxCall;
+        if (dx.Length == 0) { _dxSeen = ""; return; }
+        if (dx == _dxSeen || !_users.ContainsKey(dx) || !string.IsNullOrEmpty(_input.Text)) return;
+        _dxSeen = dx; Select(dx);
+    }
+
     void Select(string call)
     {
         if (call == _sel) return;
@@ -375,7 +386,7 @@ public sealed class VhfWindow : Window
 
     void RestartAirScout()
     {
-        _as?.Dispose(); _as = null;
+        _as?.Dispose(); _as = null; _asLast = null;
         if (!_s.AirScout) return;
         try { _as = new AirScoutClient(_s.AirScoutHost, _s.AirScoutPort, _s.AirScoutClient); _as.Nearest += n => Dispatcher.UIThread.Post(() => { if (TryDx(out var u) && n.DxCall.Equals(u.Call, StringComparison.OrdinalIgnoreCase)) { _asLast = n; RenderWindows(); } }); }
         catch (Exception ex) { _airState = "AirScout: " + ex.Message; }
@@ -460,7 +471,7 @@ public sealed class VhfWindow : Window
         _windows.Children.Clear();
         if (!TryDx(out var u)) { _windows.Children.Add(new TextBlock { Text = "Scegli una stazione nell'elenco utenti (o scrivi il nominativo in YA-CONTEST).", Foreground = Muted }); return; }
         var now = DateTime.UtcNow;
-        if (_asLast != null && (now - _as!.LastAnswerUtc).TotalSeconds < 30)
+        if (_asLast != null && _as != null && (now - _as.LastAnswerUtc).TotalSeconds < 30)
         {
             _windows.Children.Add(new TextBlock { Text = "AirScout — aerei più vicini al percorso (potenziale 100 = adesso, 50 = può arrivarci)", Foreground = Muted });
             foreach (var p in _asLast.Planes.OrderByDescending(p => p.Potential).ThenBy(p => p.Minutes))

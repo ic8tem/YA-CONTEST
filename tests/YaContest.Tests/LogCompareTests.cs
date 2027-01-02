@@ -37,6 +37,21 @@ public class LogCompareTests
         Assert.Contains(r[1].Missing, m => m.Mult.EndsWith(" JA"));
     }
 
+    /// <summary>Dove i moltiplicatori valgono per banda e modo i digitali contano insieme, come nel punteggio: fatto in PSK non è mancato in RTTY.</summary>
+    [Fact]
+    public void Confronto_i_digitali_sono_un_modo_solo()
+    {
+        static string R(string mode, string me, string he) => $"QSO: 14080 {mode} 2026-11-28 0001 {me} 599 001 {he} 599 002\n";
+        StationLog L(string call, string q) => LogFolder.FromCabrillo(Cab(call, q).Replace("CQ-WW-CW", "RUS-WW-MM"));
+        var def = Defs.Single(d => d.Cabrillo == "RUS-WW-MM");
+        var r = LogCompare.Run(def, Cty, new[] { L("IC8TEM", R("PK", "IC8TEM", "DL1ABC")), L("IK8XYZ", R("RY", "IK8XYZ", "DL2ABC") + R("RY", "IK8XYZ", "F5ABC") + R("CW", "IK8XYZ", "DL3ABC")) }, out _);
+        Assert.NotEqual(r[0].Qsos[0].Mode, r[1].Qsos[0].Mode);
+        Assert.DoesNotContain(r[0].Missing, m => m.Mult.EndsWith(" DL") && m.Band != "20 CW");
+        Assert.Contains(r[0].Missing, m => m.Mult.EndsWith(" DL") && m.Band == "20 CW");
+        Assert.Contains(r[0].Missing, m => m.Mult.EndsWith(" F") && m.Band == "20 DIGI");
+        Assert.DoesNotContain(r[1].Missing, m => m.Mult.EndsWith(" DL"));
+    }
+
     [Fact]
     public void Confronto_dello_stesso_nominativo_in_due_anni()
     {

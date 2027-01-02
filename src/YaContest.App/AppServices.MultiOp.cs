@@ -177,6 +177,8 @@ public sealed partial class AppServices
                 ("Diventa principale", () => _w.AskBecomeMaster(l.MasterStation, since, BecomeMaster)), AloneButton(l));
         else if (l == null && _notJoined.Length > 0)
             _w.ShowNetBar($"Non collegato a {_notJoined}: il log di qui non è quello della rete", ("Collega", StartLink));
+        else if (QtcSenderNotice(l) is { Length: > 0 } qn)
+            _w.ShowNetBar(qn, ("Scegli", () => ChooseQtcSender()), ("Più tardi", () => { _qtcLater = qn; UpdateNetBar(); }));
         else if (l != null && CountryBar()) { }
         else if (_clashes.Count > 0)
             _w.ShowNetBar(_clashes.Count == 1 ? "Un progressivo ripetuto fra postazioni mentre la rete era caduta" : $"{_clashes.Count} progressivi ripetuti fra postazioni mentre la rete era caduta",
@@ -312,7 +314,7 @@ public sealed partial class AppServices
     }
 
     // ------------------------------------------------------------------ postazioni in rete: stato, messaggi, nominativi passati
-    (string, YaContest.Core.Model.Mode, double, bool, bool, int, (string, string)) _statusSent;
+    (string, YaContest.Core.Model.Mode, double, bool, bool, int, (string, string, string)) _statusSent;
     DateTime _statusUtc;
 
     /// <summary>Banda, frequenza, RUN o S&amp;P, TX e QSO in corso di questa postazione: quando cambiano, e comunque ogni 15 secondi.</summary>
@@ -321,12 +323,12 @@ public sealed partial class AppServices
         if (_link is not { } l) return;
         var bands = _w.ChosenBands;
         var qso = _qsoTrack.Update(DateTime.UtcNow, _w.EntryCall, _w.FreqKHz, Transmitting && !l.CallingCq && !Tuning);
-        var now = (_w.CurrentBand, _w.CurrentMode, Math.Round(_w.FreqKHz, 1), _w.IsRunMode, Transmitting, _s.MultiOpTx, (string.Join(",", bands ?? new()), qso));
+        var now = (_w.CurrentBand, _w.CurrentMode, Math.Round(_w.FreqKHz, 1), _w.IsRunMode, Transmitting, _s.MultiOpTx, (string.Join(",", bands ?? new()), qso, QtcOnAir));
         if (now == _statusSent && (DateTime.UtcNow - _statusUtc).TotalSeconds < 15) return;
         _statusSent = now; _statusUtc = DateTime.UtcNow;
         l.UpdateStatus(new StationStatus
         {
-            Operator = _s.OperatorNow, Band = now.CurrentBand, Mode = now.CurrentMode, FreqKHz = now.Item3, Run = now.IsRunMode, Transmitting = now.Transmitting, QsoCall = qso,
+            Operator = _s.OperatorNow, Band = now.CurrentBand, Mode = now.CurrentMode, FreqKHz = now.Item3, Run = now.IsRunMode, Transmitting = now.Transmitting, QsoCall = qso, QtcTo = QtcOnAir,
             Tx = _s.MultiOpTx, Role = _s.MultiOpTx == 2 ? TxRole.Mult : TxRole.Run, Bands = bands,
         });
     }
@@ -380,6 +382,45 @@ public sealed partial class AppServices
     {
         Diagnostics.Write("Multi-op", ex);
         _w.Toast("Multi-op: QSO delle altre postazioni non scritti su disco (" + ex.Message + "). Si riprova riaprendo il log");
+    }
+
+    // ------------------------------------------------------------------ QTC: li manda una postazione sola
+    string _qtcLater = "";   // avviso rimandato
+
+    /// <summary>Stazione a cui questa postazione sta mandando una serie non ancora salvata.</summary>
+    string QtcOnAir => _w.Qtc.SentTo is { Length: > 0 } c ? c : QtcWindow.Current?.SentTo ?? "";
+
+    /// <summary>Questa postazione può cominciare a mandare una serie? Senza multi-operatore sempre.</summary>
+    public QtcTurn QtcTurnNow() => _link?.MayStartQtc() ?? QtcTurn.Alone;
+    public string QtcSenderLine => _link?.QtcLine ?? "";
+    public bool CanChooseQtcSender => _link is { IsMaster: true, QtcTurnRule: QtcTurnRule.One };
+
+    /// <summary>È cominciata una serie: le altre lo sanno subito, non al secondo dopo.</summary>
+    public void QtcStarted() => SendStatus();
+
+    /// <summary>Sulla principale chiede chi manda i QTC; <paramref name="then"/> solo se si è scelto.</summary>
+    public void ChooseQtcSender(Action? then = null)
+    {
+        if (!CanChooseQtcSender || _link is not { } l) return;
+        var dlg = new QtcSenderDialog(l);
+        dlg.Closed += (_, _) => { if (dlg.Done && _link == l) then?.Invoke(); };
+        _ = dlg.ShowDialog(_w);
+    }
+
+    void QtcSenderIs(PeerLink l, string who)
+    {
+        if (_link != l) return;
+        _linkSaver?.Touch();
+        if (who.Length > 0) _w.Toast(string.Equals(who, l.Station, StringComparison.OrdinalIgnoreCase) ? "I QTC li manda questa postazione" : $"I QTC li manda {who}: da qui si possono soltanto ricevere");
+        _w.Qtc.Refresh(); QtcWindow.Current?.Refresh();
+        UpdateNetBar();
+    }
+
+    string QtcSenderNotice(PeerLink? l)
+    {
+        var t = l?.QtcNotice ?? "";
+        if (t.Length == 0) _qtcLater = "";
+        return t == _qtcLater ? "" : t;
     }
 
     /// <summary>QTC del log aperto in comune con le altre postazioni. Prima di link.Start().</summary>

@@ -25,6 +25,8 @@ public sealed class StationStatus
     public List<string>? Bands { get; set; }
     /// <summary>Stazione con cui è in QSO adesso (<see cref="QsoTrack"/>): il CQ automatico degli altri sulla stessa banda aspetta. Vuoto = nessuna.</summary>
     public string QsoCall { get; set; } = "";
+    /// <summary>Stazione a cui sta mandando una serie di QTC non ancora salvata (<see cref="QtcTurn"/>); vuoto = nessuna, null = versione vecchia, che non lo dice.</summary>
+    public string? QtcTo { get; set; }
     public string Version { get; set; } = "";
     public DateTime TimeUtc { get; set; }
 
@@ -51,7 +53,7 @@ public sealed record PassedCall(string Call, double FreqKHz, Mode Mode)
 /// Busta: { "t": tipo, "from": stazione mittente, "seq": progressivo per connessione, "ts": ms unix, "b": corpo JSON (stringa), "mac": HMAC }.
 /// Con un segreto condiviso, "mac" = Base64(HMAC-SHA256(segreto, t \n from \n seq \n ts \n b)); i messaggi senza mac valido,
 /// con seq non crescente o con ora fuori di ±10 minuti vengono scartati.
-/// Tipi: hello, welcome, qso, sync, serialreq, serial, chat, status, peers, txreq, txres, txrel, txstate, ping, pong, error, qtc, qtcsync, calls, spots, ctry, ctrysync.
+/// Tipi: hello, welcome, qso, sync, serialreq, serial, chat, status, peers, txreq, txres, txrel, txstate, ping, pong, error, qtc, qtcsync, qtcturn, calls, spots, ctry, ctrysync.
 /// Con le chiavi dei PC (<see cref="PeerTrust"/>): chal e proof fra hello e welcome; join1, join2, join3, joinwait, joinok per chi non ha la parola.
 /// Un tipo sconosciuto e i campi in più si ignorano: così una versione vecchia resta in rete con una nuova.
 /// </summary>
@@ -71,7 +73,7 @@ public static class PeerProtocol
     public const string Spots = "spots", Countries = "ctry", CountrySync = "ctrysync";
     public const string Hello = "hello", Welcome = "welcome", QsoMsg = "qso", Sync = "sync", SerialReq = "serialreq", Serial = "serial",
         Chat = "chat", Status = "status", Peers = "peers", TxReq = "txreq", TxRes = "txres", TxRel = "txrel", TxState = "txstate",
-        Ping = "ping", Pong = "pong", Error = "error", QtcMsg = "qtc", QtcSync = "qtcsync", Calls = "calls",
+        Ping = "ping", Pong = "pong", Error = "error", QtcMsg = "qtc", QtcSync = "qtcsync", QtcTurn = "qtcturn", Calls = "calls",
         Chal = "chal", Proof = "proof", Join1 = "join1", Join2 = "join2", Join3 = "join3", JoinWait = "joinwait", JoinOk = "joinok";
 
     /// <summary>Perché un messaggio è stato scartato.</summary>
@@ -97,6 +99,8 @@ public static class PeerProtocol
         public string? Instance { get; set; }
         /// <summary>Sa scambiare i QTC (versioni vecchie: no).</summary>
         public bool Qtc { get; set; }
+        /// <summary>Sa che i QTC li manda una postazione sola (versioni vecchie: no).</summary>
+        public bool QtcTurn { get; set; }
         /// <summary>L'ultima postazione principale conosciuta (<see cref="PeerLog.Term"/>) e il suo nome.</summary>
         public long Term { get; set; }
         public string Master { get; set; } = "";
@@ -124,12 +128,16 @@ public static class PeerProtocol
         /// <summary>Per quanti ms dall'ultimo segno di vita la principale tiene alla secondaria il permesso di trasmettere; 0 = rete locale, a linea caduta lo libera subito.</summary>
         public long LeaseMs { get; set; }
         /// <summary>Vedi <see cref="HelloBody.Share"/>.</summary>
-        public bool Share { get; set; } }
+        public bool Share { get; set; }
+        /// <summary>Chi manda i QTC; null = versione vecchia.</summary>
+        public QtcTurnBody? QtcTurn { get; set; } }
     /// <summary>I dati delle chiavi: ogni messaggio usa quelli che gli servono.</summary>
     public sealed class KeyBody { public byte[]? Commit { get; set; } public byte[]? Eph { get; set; } public byte[]? Nonce { get; set; } public byte[]? Key { get; set; } public byte[]? Sig { get; set; } public byte[]? Word { get; set; } }
     public sealed class QsoBody { public SharedQso Rec { get; set; } = new(); }
     public sealed class SyncBody { public List<SharedQso> Records { get; set; } = new(); public bool Final { get; set; } }
     public sealed class QtcBody { public List<SharedQtc> Records { get; set; } = new(); }
+    /// <summary>La postazione che manda i QTC (vuoto = non ancora scelta); <see cref="One"/> falso = la regola è spenta. Una versione vecchia lo ignora.</summary>
+    public sealed class QtcTurnBody { public bool One { get; set; } public string Station { get; set; } = ""; }
     /// <summary>Nominativi di operatori corretti (vecchio → nuovo), dove ognuno usa il suo. Va prima dei QSO cambiati. Una versione vecchia lo ignora.</summary>
     public sealed class CallsBody { public Dictionary<string, string> To { get; set; } = new(); }
     public sealed class SerialReqBody { public long Id { get; set; } public string Band { get; set; } = ""; }

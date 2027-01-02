@@ -537,6 +537,7 @@ public sealed partial class Settings : YaContest.Panadapter.IPanadapterSettings
     public double NetWinH { get; set; } = 320;
     public bool NetDownBar { get; set; } = true;           // striscia «Rete caduta dalle…» col pulsante «Diventa principale»
     public bool CqYields { get; set; } = true;             // il CQ automatico aspetta il QSO di un'altra postazione sulla stessa banda e poi riprende
+    public bool QtcOneStation { get; set; } = true;        // WAE: i QTC li manda una postazione sola, scelta sulla principale
     public bool TxBanBanner { get; set; } = true;          // riquadro «TX VIETATO» sopra il log (il blocco di CW e digitali resta)
 
     // Macro: chiave "CW.F1" → testo

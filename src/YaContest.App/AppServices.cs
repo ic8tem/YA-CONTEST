@@ -2205,6 +2205,7 @@ public sealed partial class AppServices : IDisposable
                 Station = station, Operator = _s.Station.Call, ContestId = session.Def.Id, Version = Version, Secret = _s.MultiOpSecret,
                 IsMaster = _s.MultiOpMaster, MasterHost = _s.MultiOpHost, Port = _s.MultiOpPort, Rules = rules,
                 SerialPerBand = session.SerialPerBand, UsesQtc = session.Def.Qtc?.Enabled == true,
+                QtcOneStation = _s.QtcOneStation && YaContest.Core.Contest.QtcRules.Possible(session.Engine).Send,   // un europeo nel WAE CW e SSB riceve soltanto
                 Discovery = true, DiscoveryPort = _s.MultiOpPort, LogCall = session.Header?.Call ?? _s.Station.Call,
                 Identity = identity, Trust = trust,
                 CipherOnly = _s.MultiOpCipherOnly, InternetListen = _s.MultiOpInternet, InternetPort = _s.MultiOpInternetPort, AloneWhenFar = _s.MultiOpFarAlone,
@@ -2223,6 +2224,7 @@ public sealed partial class AppServices : IDisposable
             link.StateChanged += st => Ui(() => { _w.Toast("Multi-op: " + st); _w.DropSpareSerials(); _w.RefreshAll(); });   // una principale nuova o riaccesa può ridare gli stessi numeri
             link.ChatReceived += m => Ui(() => NetMessage(link, m));
             link.ClockSample += PeerClockSample;
+            link.QtcSenderChanged += who => Ui(() => QtcSenderIs(link, who));
             WatchNetwork(link);
             StartQtcShare(link, session);
             StartHome(link, session);
@@ -2233,7 +2235,7 @@ public sealed partial class AppServices : IDisposable
             link.UpdateStatus(new YaContest.Core.MultiOp.StationStatus
             {
                 Station = station, Operator = _s.Station.Call, Bands = _w.ChosenBands, Band = _w.CurrentBand, Mode = _w.CurrentMode, FreqKHz = _w.FreqKHz,
-                Tx = _s.MultiOpTx, Role = _s.MultiOpTx == 2 ? YaContest.Core.MultiOp.TxRole.Mult : YaContest.Core.MultiOp.TxRole.Run,
+                Tx = _s.MultiOpTx, Role = _s.MultiOpTx == 2 ? YaContest.Core.MultiOp.TxRole.Mult : YaContest.Core.MultiOp.TxRole.Run, QtcTo = QtcOnAir,
             });
         }
         catch (Exception ex) { Diagnostics.Write("Multi-op", ex); _w.Toast("Multi-op non avviato: " + ex.Message); StopLink(); }

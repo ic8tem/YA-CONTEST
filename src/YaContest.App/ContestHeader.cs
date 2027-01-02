@@ -195,7 +195,7 @@ public static class LogNames
     public static void Move(string log, string to, Action<Exception>? failed = null)
     {
         File.Move(log, to);
-        foreach (var x in new[] { ".multiop.json", ".qtc.json", ".qtc2.json" })
+        foreach (var x in new[] { ".multiop.json", ".qtc.json", ".qtc2.json", ".qtctx.json", ".qtctx2.json" })
             try { if (File.Exists(log + x)) File.Move(log + x, to + x); }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { failed?.Invoke(ex); }
     }

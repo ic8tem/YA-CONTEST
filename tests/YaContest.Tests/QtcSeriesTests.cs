@@ -87,6 +87,41 @@ public class QtcSeriesTests
         Assert.Null(jp.Error); Assert.NotNull(jp.Warning);
     }
 
+    static readonly DateTime Air = new(2027, 8, 14, 10, 30, 0, DateTimeKind.Utc);
+    /// <summary>Serie di <paramref name="n"/> righe, di cui le prime <paramref name="gone"/> partite.</summary>
+    static List<QtcRowData> SentRows(int n, int gone) => Rows(n).Select((r, i) => i < gone ? r with { AtUtc = Air } : r).ToList();
+
+    /// <summary>Mandata a W1AW e non salvata: la domanda nomina sempre W1AW, ed entrano solo le righe partite.</summary>
+    [Fact] public void SerieMandata_siChiedeSempre()
+    {
+        var all = QtcSeries.CheckSent("DL1ABC", "12/10", SentRows(10, 10), false);
+        Assert.True(all.CanSave); Assert.Equal(10, all.Good.Count); Assert.Empty(all.Reasons);
+        Assert.Equal("La serie QTC 12/10 mandata a DL1ABC non è ancora nel log: salvarla o cancellarla?\nCancellandola, i suoi QSO tornano fra quelli da mandare.", all.Question);
+        var part = QtcSeries.CheckSent("DL1ABC", "12/10", SentRows(10, 4), false);
+        Assert.Equal(new[] { 0, 1, 2, 3 }, part.Good); Assert.Equal(10, part.Filled);
+        Assert.Contains("• mandate 4 righe su 10: salvando entrano solo quelle", part.Question);
+        Assert.Contains("• mandata 1 riga su 10: salvando entra solo quella", QtcSeries.CheckSent("DL1ABC", "12/10", SentRows(10, 1), false).Question);
+        Assert.False(QtcSeries.CheckSent("", "12/10", SentRows(10, 10), false).CanSave);
+    }
+
+    [Fact] public void SerieMandata_inFoniaSenzaSegnareLeRighe()
+    {
+        var c = QtcSeries.CheckSent("DL1ABC", "2/5", SentRows(5, 0), true);
+        Assert.Equal(5, c.Good.Count); Assert.Contains("nessuna riga è segnata come mandata: salvando entrano tutte", c.Reasons);
+        Assert.Empty(QtcSeries.CheckSent("DL1ABC", "2/5", SentRows(5, 0), false).Good);   // CW e RTTY: partita solo l'intestazione
+        Assert.Equal(2, QtcSeries.CheckSent("DL1ABC", "2/5", SentRows(5, 2), true).Good.Count);
+    }
+
+    [Fact] public void SeriePresaIntantoDaUnAltraPostazione()
+    {
+        Qtc T(string group, string time, string call, bool sent = true) => new() { Sent = sent, ReceiverCall = "DL9ZZ", SenderCall = "W1AW", Group = group, QsoTime = time, QsoCall = call, QsoNr = "1" };
+        Assert.Null(QtcSeries.TakenMeanwhile(Array.Empty<Qtc>(), "3/5", Rows(5)));
+        Assert.Null(QtcSeries.TakenMeanwhile(new[] { T("2/1", "0900", "K1ABC") }, "3/5", Rows(5)));
+        Assert.Equal("la serie 3 è già stata mandata a DL9ZZ", QtcSeries.TakenMeanwhile(new[] { T("3/1", "0900", "K1ABC") }, "3/5", Rows(5)));
+        Assert.Equal("il QSO 1002 DL2AA è già stato mandato", QtcSeries.TakenMeanwhile(new[] { T("2/1", "1002", "DL2AA") }, "3/5", Rows(5)));
+        Assert.Null(QtcSeries.TakenMeanwhile(new[] { T("3/1", "1002", "DL2AA", sent: false) }, "3/5", Rows(5)));   // ricevuta: è la numerazione di un altro
+    }
+
     [Theory]
     [InlineData("W1AW", "W1AW/4", true, true)]
     [InlineData("W1AW", "W2AW", true, false)]      // lavorata W1AW: W2AW è un'altra

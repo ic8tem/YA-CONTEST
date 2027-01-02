@@ -67,10 +67,6 @@ Filtro {0}: {1} Hz
 largo
 stretto
 Filtro {0} Hz
-rigctld
-icom-lan
-kenwood-lan
-linea
 Trasmissione fermata: il programma non rispondeva da 5 secondi
 rigctld {0}
 Radio remota (IP-TRX-CTRL)
@@ -641,7 +637,6 @@ inserimento del QTC {0}
 serie QTC {0} ({1} QTC)
 modifica del QTC {0}
 cancellazione del QTC {0}
-prima-importazione
 il log non è su disco
 nella copia ci sono {0} QSO su {1}
 nella copia ci sono {0} QTC su {1}
@@ -2810,7 +2805,6 @@ Alta
 Luce del display
 Accesa
 Spenta
-Auto,*,Auto,*
 Potenza d'uscita
 ROS d'antenna
 ROS prima dell'ATU
@@ -2959,8 +2953,6 @@ Sposta la radio finché il segnale RTTY agganciato cade sui toni impostati (elli
 Rotella qui sopra = ±10 Hz, con Maiusc ±100 Hz. La rotella funziona anche sulle cifre della frequenza in alto: si muove la cifra sotto il mouse
 TX VIETATO: {0}
 Manuale: capitolo su questo riquadro
-chiave-aggiornamenti.pub
-chiave-aggiornamenti-riserva.pub
 nella release non c'è il pacchetto per questo sistema
 nome del file non valido
 la release non dichiara lo SHA-256 del pacchetto
@@ -2977,11 +2969,6 @@ nome non ammesso nel pacchetto: {0}
 il percorso della cartella del programma è troppo lungo
 nella cartella è preparata un'altra versione
 interrotto
-echo Rimetto la versione precedente di YA-CONTEST...\nset "YA_APP=%~dp0."\nif not defined YA_DASOLO set "YA_MODO=a-mano" & set "YA_PID=" & set "YA_RIAPRI=1"\nif "%~1"=="eseguo" set "YA_RIAPRI=0"\n
-if "%~1"=="eseguo" goto lavora\n2>nul >"%~dp0_aggiornamento\prova" echo prova\nif exist "%~dp0_aggiornamento\prova" goto scrivibile\nif not exist "%~dp0_aggiornamento\elenco.txt" goto lavora\nrem installato per tutti: il permesso di amministratore lo chiede Windows\nset "YA_IO=%~f0"\nset "YA_RIAPERTO=1"\nset "YA_RIPRISTINO=1"\n(\n  "%S%\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "$q=[char]34; Start-Process -FilePath $env:ComSpec -ArgumentList ('/d /s /c '+$q+$q+$env:YA_IO+$q+' eseguo'+$q) -Verb RunAs -WindowStyle Hidden -Wait"\n  if "%YA_RIAPRI%"=="1" start "" /D "%YA_APP%" "%YA_APP%\YA-CONTEST.exe"\n  exit /b 0\n)\n:scrivibile\ndel /f /q "%~dp0_aggiornamento\prova"\n:lavora\n
-#!/bin/sh\n# tutto in una funzione: la shell lo legge intero prima di cominciare\nmain() {\n@TESTA@trap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nL=_aggiornamento\ncd "$YA_APP" || exit 1\nsync\nif [ -f $L/elenco.txt ]; then\n  if [ -n "$YA_MODO" ]; then torna\n  elif ! intera; then echo annullato > $L/stato\n  elif echo in-corso > $L/stato; then\n    if avanti && presenti; then echo fatto > $L/stato; else YA_MODO=annullato; torna; fi\n  fi\nfi\nYA_RIAPERTO=1; export YA_RIAPERTO\n[ "$YA_RIAPRI" != 1 ] || nohup "$YA_APP/YA-CONTEST" >/dev/null 2>&1 </dev/null &\nexit 0\n}\n# se manca un file nuovo non si tocca niente\nintera() { while IFS= read -r f; do [ -f "$L/nuova/$f" ] || return 1; done < $L/elenco.txt; }\npresenti() { while IFS= read -r f; do [ -f "$f" ] || return 1; done < $L/elenco.txt; }\n# si spostano i file, non si riscrivono: su macOS un programma firmato riscritto sul posto non parte più\navanti() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/nuova/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/vecchia/$f" ]; then mv -f "$f" "$L/vecchia/$f" 2>/dev/null; fi\n      [ -e "$f" ] || mv -f "$L/nuova/$f" "$f" 2>/dev/null\n      [ ! -e "$L/nuova/$f" ] || e=1\n    done < $L/elenco.txt\n    [ $e = 1 ] || return 0\n    n=$((n + 1)); [ $n -lt 5 ] || return 1\n    sleep 2\n  done\n}\ntorna() {\n  n=0\n  while :; do\n    e=0\n    while IFS= read -r f; do\n      [ -e "$L/vecchia/$f" ] || continue\n      if [ -e "$f" ] && [ ! -e "$L/nuova/$f" ]; then mv -f "$f" "$L/nuova/$f" 2>/dev/null; fi\n      mv -f "$L/vecchia/$f" "$f" 2>/dev/null || e=1\n    done < $L/elenco.txt\n    while IFS= read -r f; do rm -f "$f"; done < $L/aggiunti.txt\n    [ $e = 1 ] || { echo "$YA_MODO" > $L/stato; return; }\n    n=$((n + 1)); [ $n -lt 5 ] || { echo guasto > $L/stato; return; }\n    sleep 2\n  done\n}\nmain\n
-{0}.via
-#!/bin/sh\nmain() {\ntrap '' HUP\nwhile [ -n "$YA_PID" ] && kill -0 "$YA_PID" 2>/dev/null; do sleep 1; done\nn="$YA_APP.nuovo"; v="$YA_APP.vecchio"\nif sostituisci; then rm -rf "$YA_NUOVO"; [ "$YA_CONFERMA" != 0 ] || rm -rf "$v"\nelse rm -rf "$n"; echo "$YA_VERSIONE 20" > "$YA_ESITO"; e=20; fi\nif [ "$YA_RIAPRI" = 1 ]; then\n  apri\n  if [ -z "${e:-}" ] && ! partita && torna; then echo "$YA_VERSIONE 24" > "$YA_ESITO"; e=24; apri; fi\nfi\nexit ${e:-0}\n}\napri() { p=; if [ "$YA_MAC" = 1 ]; then open "$YA_APP"; else nohup "$YA_APP" >/dev/null 2>&1 </dev/null & p=$!; fi; }\n# aperta: su macOS l'avvia il sistema, e il processo si cerca dal percorso\nviva() { if [ -n "$p" ]; then kill -0 "$p" 2>/dev/null; else ps -axo comm= | grep -qF "$YA_APP/Contents/"; fi; }\n# vero quando la versione nuova ha tolto la vecchia; falso se si chiude, o su macOS non si apre in un minuto, e la vecchia è ancora lì\npartita() {\n  i=0; [ -z "$p" ] || i=60\n  while [ -e "$v" ]; do\n    if viva; then i=60; elif [ $i -ge 60 ]; then [ ! -e "$v" ]; return; fi\n    i=$((i + 1)); sleep 1\n  done\n}\ntorna() { rm -rf "$n"; mv "$YA_APP" "$n" && mv "$v" "$YA_APP" && rm -rf "$n"; }\nsostituisci() {\n  rm -rf "$n" "$v"\n  cp -R "$YA_NUOVO" "$n" || return 1\n  if [ "$YA_MAC" != 1 ]; then\n    chmod +x "$n" && sync || return 1\n    ln "$YA_APP" "$v" 2>/dev/null || cp -p "$YA_APP" "$v" || { rm -f "$v"; return 1; }\n    mv -f "$n" "$YA_APP" || { rm -f "$v"; return 1; }\n    return 0\n  fi\n  sync\n  mv "$YA_APP" "$v" || return 1\n  mv "$n" "$YA_APP" || { mv "$v" "$YA_APP"; return 1; }\n}\nmain\n
   NO  rete: {0}
 ESITO: aggiornamento riuscito
 ESITO: aggiornamento non riuscito (codice {0})
@@ -3921,11 +3908,6 @@ messaggio ripetuto
 ora del messaggio fuori tolleranza (orologi sincronizzati?)
 riga troppo lunga
 YA-CONTEST rete\n{0}
-prova principale
-prova
-ingresso
-codice
-YA-CONTEST parola
  sui {0}
 trasmette {0} su {1}
 {0}: è la banda della run
@@ -3996,7 +3978,6 @@ QRZ Logbook non raggiungibile: {0}
 Il nominativo del QSO non corrisponde al logbook della chiave: {0}
 chiave API del logbook QRZ non impostata
 errore HTTP {0}
-not authorized
 risposta non riconosciuta: {0}
 Log di stazione (WSJT-X ADIF)
 errore
@@ -4569,7 +4550,6 @@ sulla radio dev'essere visibile lo spettro
 sulla radio lo spettro dev'essere acceso ed EXPAND spento
 sulla radio lo spettro dev'essere acceso
 ; servono 115200 baud)
-YaContest CW audio
 scegli DTR o RTS per il CW
 {0} non è aperta
 questa radio o questa versione di Hamlib non inviano CW via CAT
@@ -4585,8 +4565,6 @@ per il PTT via CAT serve la radio
 PTT su {0} di {1}
 radio non collegata
 la radio non ha risposto al comando
-YaContest battito
-Guardiano: ascolto
 il programma non risponde e stava trasmettendo
 il programma è caduto o è stato chiuso a forza mentre trasmetteva
 il programma risponde di nuovo
@@ -4761,7 +4739,6 @@ compressione non gestita: {0}
 DEM: scarico {0}
 DEM pronto
 DEM: {0} zone non scaricate, riprovo fra qualche minuto
-x-amz-request-id
 scaricamento interrotto
 la linea non risponde
 Sicuro? Cancella {0}
@@ -5068,7 +5045,6 @@ Open-Meteo: limite al minuto, attendo 60 s
 Open-Meteo ha rifiutato la richiesta
 Open-Meteo continua a rifiutare per il limite al minuto
 Previsione propria: scarico il GFS da Open-Meteo, {0} punti di {1}
-YA-GFS-3
 Previsione propria: nessun dato
 Previsione propria: zona della stazione non valida
 Previsione propria: scarico i profili GFS…
@@ -5081,7 +5057,6 @@ griglia salvata rovinata
 Indice tropo: nessun dato
 taratura assente
 {0} {1}: nessuna mappa in elenco
-tropo_{0}_{1}_{2}.png
 {0}  {1} {2}: {3} mappe lette
 Indice tropo: {0} mappe scaricate alle {1} UTC{2}
 , {0} tenute da prima (scaricamento incompleto)

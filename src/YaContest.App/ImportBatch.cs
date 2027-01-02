@@ -2,6 +2,7 @@
 // I file di un'importazione da un altro programma, tutti o nessuno: prima si scrivono con un nome provvisorio che il programma non guarda,
 // poi prendono insieme il nome vero. Annullando, o se qualcosa va storto, non ne resta traccia. Senza Avalonia: lo usano anche i test.
 using YaContest.Core.Data;
+using YaContest.Core.Geo;
 using YaContest.Core.Model;
 
 namespace YaContest.App;

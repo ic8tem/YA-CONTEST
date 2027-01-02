@@ -4,7 +4,7 @@
 ;   ISCC /DAppVersion=0.1.0 /DArch=x64 /DRid=win-x64 /DSrc=<cartella del pacchetto> YA-CONTEST.iss
 ;   ISCC /DAppVersion=0.1.0 /DArch=x86 /DRid=win7-x86 /DSrc=<cartella del pacchetto> YA-CONTEST.iss
 ; Arch: x64, x86 o arm64. Rid: win-x64, win-x86, win-arm64 (Windows 10/11), win7-x64, win7-x86 (Windows 7 SP1, 8, 8.1).
-; Le impostazioni e i log dell'utente restano nei Documenti/AppData: la disinstallazione non li tocca.
+; La disinstallazione dice dove sono i log, che restano sempre, e chiede se togliere le impostazioni con le password; in silenzio non chiede e non toglie niente.
 
 #ifndef AppVersion
   #define AppVersion "0.1.0"
@@ -231,4 +231,113 @@ begin
   end;
   for I := 0 to Aggiunti.Count - 1 do DeleteFile(ExpandConstant('{app}\') + Aggiunti[I]);
   if Male then Log('Versione di prima non rimessa del tutto') else Pulisci;
+end;
+
+{ Disinstallazione. Log, registrazioni, copie di riserva, messaggi vocali e tutto il resto della cartella del profilo non si toccano mai: con un
+  si' se ne vanno solo i file scritti qui sotto, uno per uno (tests/YaContest.Tests/UninstallTests.cs li confronta col programma). }
+function Profilo: String;
+begin
+  if FileExists(ExpandConstant('{app}\portable.txt')) then Result := ExpandConstant('{app}\profilo')
+  else Result := ExpandConstant('{userappdata}\YA-CONTEST');
+end;
+
+{ il nome e' Inizio, poi AAAAMMGG-HHMMSS, poi .json: un file rovinato che il programma ha messo da parte }
+function ConData(Nome, Inizio: String): Boolean;
+var
+  I: Integer;
+  C: String;
+begin
+  Result := (Length(Nome) = Length(Inizio) + 20) and (Copy(Nome, 1, Length(Inizio)) = Inizio) and (Copy(Nome, Length(Inizio) + 16, 5) = '.json');
+  if not Result then exit;
+  for I := 1 to 15 do begin
+    C := Copy(Nome, Length(Inizio) + I, 1);
+    if I = 9 then begin
+      if C <> '-' then Result := False;
+    end else if Pos(C, '0123456789') = 0 then Result := False;
+  end;
+end;
+
+procedure Togli(Nome: String; var Restano: String);
+begin
+  if FileExists(Nome) and not DeleteFile(Nome) then Restano := Restano + #13#10 + Nome;
+end;
+
+procedure TogliMessiDaParte(Dove, Inizio: String; var Restano: String);
+var
+  F: TFindRec;
+  Nomi: TStringList;
+  I: Integer;
+begin
+  Nomi := TStringList.Create;
+  if FindFirst(Dove + '\' + Inizio + '*.json', F) then
+    try
+      repeat
+        if ConData(F.Name, Inizio) then Nomi.Add(F.Name);
+      until not FindNext(F);
+    finally
+      FindClose(F);
+    end;
+  for I := 0 to Nomi.Count - 1 do Togli(Dove + '\' + Nomi[I], Restano);
+  Nomi.Free;
+end;
+
+procedure TogliImpostazioni(Dove: String);
+var
+  Restano: String;
+begin
+  Restano := '';
+  Togli(Dove + '\impostazioni.json', Restano);
+  Togli(Dove + '\impostazioni.json.tmp', Restano);
+  Togli(Dove + '\impostazioni.buona.json', Restano);
+  Togli(Dove + '\impostazioni.buona.json.tmp', Restano);
+  TogliMessiDaParte(Dove, 'impostazioni.illeggibile-', Restano);
+  Togli(Dove + '\messaggi.json', Restano);
+  Togli(Dove + '\messaggi.json.tmp', Restano);
+  Togli(Dove + '\messaggi.buona.json', Restano);
+  Togli(Dove + '\messaggi.buona.json.tmp', Restano);
+  TogliMessiDaParte(Dove, 'messaggi.illeggibile-', Restano);
+  Togli(Dove + '\modulo-vhf.json', Restano);
+  Togli(Dove + '\modulo-vhf.json.tmp', Restano);
+  Togli(Dove + '\chiave-password.key', Restano);
+  if Restano <> '' then MsgBox('Questi file non si sono potuti togliere, e possono contenere password:' + #13#10 + Restano, mbError, MB_OK);
+end;
+
+{ profili di altri giorni, messi da parte passando da un PC all'altro: non si toccano, ma dentro ci sono altre password }
+function AltriProfili(Dove: String): String;
+var
+  F: TFindRec;
+begin
+  Result := '';
+  if DirExists(Dove + '.arrivo') then Result := Result + #13#10 + Dove + '.arrivo';
+  if FindFirst(Dove + '-prima-*', F) then
+    try
+      repeat
+        if (F.Attributes and FILE_ATTRIBUTE_DIRECTORY) <> 0 then Result := Result + #13#10 + ExtractFilePath(Dove) + F.Name;
+      until not FindNext(F);
+    finally
+      FindClose(F);
+    end;
+end;
+
+procedure CurUninstallStepChanged(Passo: TUninstallStep);
+var
+  Dove, Dice, Altri: String;
+begin
+  if (Passo <> usPostUninstall) or UninstallSilent then exit;
+  Dove := Profilo;
+  if not DirExists(Dove) then begin
+    MsgBox('YA-CONTEST non tocca i log. Ogni utente del PC li trova nella sua cartella:' + #13#10 + '%APPDATA%\YA-CONTEST\log', mbInformation, MB_OK);
+    exit;
+  end;
+  Dice := 'I tuoi log restano sul PC, in questa cartella e dove li hai salvati tu:' + #13#10 + Dove + '\log' + #13#10#13#10;
+  { ancora aperto: chiudendosi riscriverebbe le impostazioni }
+  if FileExists(ExpandConstant('{app}\YA-CONTEST.exe')) or FileExists(ExpandConstant('{app}\YA-CONTEST-VHF.exe')) then begin
+    MsgBox(Dice + 'YA-CONTEST era ancora aperto: le impostazioni e le password salvate restano.', mbInformation, MB_OK);
+    exit;
+  end;
+  Dice := Dice + 'Vuoi togliere anche le impostazioni, i messaggi dei tasti F1-F12 e le password salvate? Non si recuperano.' + #13#10#13#10 +
+    'Log, registrazioni, copie di riserva e messaggi vocali restano in ogni caso.';
+  Altri := AltriProfili(Dove);
+  if Altri <> '' then Dice := Dice + #13#10#13#10 + 'Restano anche questi profili messi da parte, con le loro password:' + Altri;
+  if MsgBox(Dice, mbConfirmation, MB_YESNO or MB_DEFBUTTON2) = IDYES then TogliImpostazioni(Dove);
 end;

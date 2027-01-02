@@ -7,6 +7,7 @@ import hashlib, http.server, json, os, re, ssl, sys, urllib.parse
 cart, porta = sys.argv[1], int(sys.argv[2])
 REPO = "/api/v3/repos/ic8tem/YA-CONTEST"
 rel, prossimo = {}, [1]
+segn = {}   # segnalazioni (Issue); chi ha il token «altro-scrive» non è il lavoro di GitHub
 base = f"https://localhost:{porta}"
 
 
@@ -55,6 +56,21 @@ class H(http.server.BaseHTTPRequestHandler):
             v = json.loads(corpo)["variables"]
             d = next((r for r in rel.values() if r["tag_name"] == v["tagName"] and self.vede(r)), None)
             return self.manda({"data": {"repository": {"release": d and {"databaseId": d["id"], "isDraft": d["draft"]}}}})
+        if p == REPO + "/issues" and m == "GET":
+            return self.manda([r for r in sorted(segn.values(), key=lambda r: -r["number"]) if r["state"] == "open" or "state=all" in u.query])
+        if p == REPO + "/issues" and m == "POST":
+            d, i = json.loads(corpo), nuovo()
+            chi = "un-altro" if "altro" in self.headers.get("Authorization", "") else "github-actions[bot]"
+            segn[i] = {"number": i, "title": d["title"], "body": d.get("body"), "state": "open", "user": {"login": chi}, "commenti": []}
+            return self.manda(segn[i], 201)
+        if x := re.fullmatch(REPO + r"/issues/(\d+)(/comments)?", p):
+            r = segn[int(x[1])]
+            if x[2] and m == "POST":
+                r["commenti"].append(json.loads(corpo)["body"])
+                return self.manda({"id": nuovo()}, 201)
+            if m == "PATCH":
+                r.update({k: v for k, v in json.loads(corpo).items() if k in ("title", "body", "state")})
+            return self.manda(r)
         if p == REPO:
             return self.manda({"full_name": "ic8tem/YA-CONTEST", "default_branch": "main"})
         if p == REPO + "/releases" and m == "GET":

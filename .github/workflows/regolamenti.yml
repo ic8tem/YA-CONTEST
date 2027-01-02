@@ -1,7 +1,9 @@
 # Regolamenti dei contest cambiati: una volta al mese legge la pagina ufficiale di ogni contest (rulesUrl in data/contests) e la confronta con
 # quella di prima. Lo fa GitHub per tutti: i PC degli utenti non leggono più i siti dei contest. Rispetta robots.txt, non legge www.ari.it,
 # lascia un paio di secondi fra una pagina e l'altra. Il risultato è per chi cura le definizioni (docs/PUBBLICARE.md): il riepilogo del lavoro e
-# la release in bozza «regolamenti», che tiene anche lo stato per la volta dopo e non va pubblicata.
+# la release in bozza «regolamenti», che tiene anche lo stato per la volta dopo e non va pubblicata. Se c'è qualcosa da riguardare si apre o si
+# aggiorna una segnalazione (Issue) sola, in un lavoro a parte che può scrivere solo le segnalazioni: dentro ci sono solo i nomi dei contest e gli
+# indirizzi pubblici scritti nelle definizioni (YaContest.Core/Net/RulesIssue.cs), mai il testo di una pagina.
 name: regolamenti
 
 on:
@@ -44,8 +46,28 @@ jobs:
           VISTI: ${{ inputs.visti }}
         run: |
           read -ra visti <<< "$VISTI"
-          dotnet "$RUNNER_TEMP/regole/regole.dll" regolamenti "$RUNNER_TEMP/regolamenti.json" "$RUNNER_TEMP/rapporto.md" "${visti[@]}"
+          SEGNALAZIONE="$RUNNER_TEMP/segnalazione" dotnet "$RUNNER_TEMP/regole/regole.dll" regolamenti "$RUNNER_TEMP/regolamenti.json" "$RUNNER_TEMP/rapporto.md" "${visti[@]}"
       - name: Stato e rapporto
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash tools/rilascio.sh regolamenti-scrivi "$RUNNER_TEMP/regolamenti.json" "$RUNNER_TEMP/rapporto.md"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: { name: segnalazione, path: "${{ runner.temp }}/segnalazione/", if-no-files-found: error, retention-days: 5 }
+
+  segnalazione:
+    needs: controllo
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    concurrency: { group: regolamenti-segnalazione, cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with: { name: segnalazione, path: "${{ runner.temp }}/segnalazione" }
+      - name: Una segnalazione sola
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/rilascio.sh regolamenti-segnala "$RUNNER_TEMP/segnalazione"

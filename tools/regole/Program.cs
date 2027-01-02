@@ -69,6 +69,13 @@ async Task<int> Regulations(string statePath, string reportPath, List<string> se
     var res = await w.CheckAsync(list, store);
     store.Update(defs.ToDictionary(d => d.Key, d => d.Value.Fingerprint), store.LastCheckUtc);
     store.Save(statePath);
+    // testo della segnalazione: solo nomi e indirizzi delle definizioni
+    if (Environment.GetEnvironmentVariable("SEGNALAZIONE") is { Length: > 0 } dir)
+    {
+        var (body, comment) = RulesIssue.Compose(store.Review, list.ToDictionary(d => d.Id, d => (d.Name, d.RulesUrl)), store.LastChanged.Select(c => c.ContestId).ToList(), store.LastCheckUtc);
+        Directory.CreateDirectory(dir);
+        File.WriteAllText(Path.Combine(dir, "corpo.md"), body); File.WriteAllText(Path.Combine(dir, "commento.md"), comment);
+    }
 
     var t = new StringBuilder($"## Regolamenti dei contest, {store.LastCheckUtc:dd/MM/yyyy}\n\n");
     if (first) t.Append("Primo controllo: registrata la situazione di partenza. I cambiati si vedono dal prossimo.\n");

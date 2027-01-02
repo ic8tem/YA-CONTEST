@@ -12,6 +12,8 @@ Non ci sono pacchetti per Linux a 32 bit (i686), FreeBSD e OpenBSD: Microsoft no
 
 ## Windows
 
+- **Windows 7, 8 e 8.1** (pacchetti `win7-`, .NET 6): stesse novità degli altri fino a dicembre 2027, da gennaio 2028 solo correzioni dei guasti gravi. Il programma lo dice dal 1° luglio 2027, una volta al mese al massimo e mai in gara (`YaContest.Core/Update/OldWindows.cs`).
+- **Disinstallazione**: i log e tutta la cartella del profilo restano. Alla fine dice dove sono e chiede, di serie «no», se togliere i file con impostazioni, messaggi e password. In silenzio (`/SILENT`, `/VERYSILENT`) non chiede e non toglie niente.
 - **Col setup** (`YA-CONTEST-<ver>-win-x64-setup.exe` o `-win7-x86-setup.exe`): il programma scarica il setup nuovo in sottofondo e controlla la firma e lo SHA-256 che GitHub dichiara per ogni file della release. Alla chiusura lo avvia in silenzio con `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS`.
   - Inno Setup rifà l'installazione come la volta prima (`UsePreviousPrivileges`), per tutti gli utenti o solo per l'utente. Se era per tutti, Windows chiede il permesso di amministratore una volta.
   - Con `/RIAVVIA=1` (voce «Installa ora e riapri») il setup riapre YA-CONTEST come utente normale (`runasoriginaluser`).

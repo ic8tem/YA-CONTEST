@@ -7,7 +7,7 @@ using YaContest.Core.Geo;
 
 namespace YaContest.Core.Model;
 
-public enum GuideStep { Language, Station, Bands, Radio, Transmit, Audio, Macros, Alerts, Vhf, Network, RotorAmp, Databases, Backup, Updates, Options, Summary }
+public enum GuideStep { Language, Station, Bands, Radio, Transmit, Audio, Macros, Alerts, Vhf, Network, Internet, RotorAmp, Databases, Backup, Updates, Options, Summary }
 
 /// <summary>A posto / da controllare / non usato.</summary>
 public enum GuideState { Ok, Check, Unused }
@@ -114,6 +114,8 @@ public sealed record SetupFacts
     public bool VoiceMarks { get; init; }                   // segni delle voci SSB sullo spettro
     /// <summary>La voce con questo nome in Settings è accesa?</summary>
     public Func<string, bool> On { get; init; } = _ => false;
+    /// <summary>Collegamenti a internet; si legge solo quando serve (c'è anche il file del modulo VHF).</summary>
+    public Func<Net.InternetFacts>? Internet { get; init; }
     // aggiornamenti
     public bool UpdateCheck { get; init; } = true;
     public bool UpdateAuto { get; init; } = true;
@@ -138,6 +140,7 @@ public static class SetupGuide
         GuideStep.Alerts => "Avvisi in gara",
         GuideStep.Vhf => "Contest VHF",
         GuideStep.Network => "Cluster e rete",
+        GuideStep.Internet => "Collegamenti a internet",
         GuideStep.RotorAmp => "Rotore e amplificatore",
         GuideStep.Databases => "Banche dati e ora",
         GuideStep.Backup => "Copia di sicurezza",
@@ -197,6 +200,7 @@ public static class SetupGuide
             GuideStep.Audio => Audio(f, p),
             GuideStep.Macros => f.EmptyMacros.Count == 0 ? Ok("I messaggi da F1 a F6 ci sono tutti.") : Check("Messaggi vuoti: " + string.Join(", ", f.EmptyMacros) + "."),
             GuideStep.Network => Network(f),
+            GuideStep.Internet => Internet(f),
             GuideStep.RotorAmp => RotorAmp(f),
             GuideStep.Databases => Databases(f),
             GuideStep.Backup => Backup(f),
@@ -308,11 +312,17 @@ public static class SetupGuide
 
     static GuideResult Network(SetupFacts f)
     {
-        var fuori = f.Outgoing.Count > 0 ? $" Accesi da te: {string.Join(", ", f.Outgoing)}." : " Non si manda niente a nessuno.";
+        var fuori = f.Outgoing.Count > 0 ? $" Accesi da te: {string.Join(", ", f.Outgoing)}." : " Nessun servizio riceve i tuoi QSO o il tuo punteggio. Che cosa esce dal PC: pagina «Collegamenti a internet».";
         if (!f.ClusterOn) return Unused("Cluster spento." + fuori);
         if (f.ClusterHost.Trim().Length == 0) return Check("Il cluster è acceso ma manca l'indirizzo.");
         if (f.Call.Trim().Length == 0) return Check("Il cluster chiede il nominativo: scrivilo nel passo Stazione.");
         return Ok($"Cluster {f.ClusterHost}" + (f.ClusterStatus.Length > 0 ? $" ({f.ClusterStatus})." : ".") + fuori);
+    }
+
+    static GuideResult Internet(SetupFacts f)
+    {
+        var (ok, text) = Net.InternetLinks.Summary(f.Internet?.Invoke() ?? new());
+        return ok ? Ok(text) : Check(text);
     }
 
     static GuideResult RotorAmp(SetupFacts f)

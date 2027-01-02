@@ -154,7 +154,7 @@ public sealed partial class SetupGuideWindow : Window
             BackupFolder = folder, BackupFolderExists = _backup is { } b && b.Folder == folder ? b.Exists : null, LogFolder = Path.GetDirectoryName(_w.Session?.FilePath ?? "") ?? Settings.LogDir,
             Bands = _w.SavedBands, BandsHidden = _s.StationBandsOn, VhfContest = _w.VhfContest, Rotors = (_s.Rotors ?? new()).Count(r => r.Enabled && r.Type is not ("none" or "")),
             VoiceMarks = _s.SsbPresenceOn, On = IsOn,
-            UpdateCheck = _s.AutoCheckAppUpdates, UpdateAuto = _s.AppUpdateAuto,
+            UpdateCheck = _s.AutoCheckAppUpdates, UpdateAuto = _s.AppUpdateAuto, Internet = () => InternetPage.Facts(_s),
         };
     }
 
@@ -241,11 +241,14 @@ public sealed partial class SetupGuideWindow : Window
             case GuideStep.Audio: AudioPage(); break;
             case GuideStep.Macros: MacrosPage(); break;
             case GuideStep.Network:
-                Say("Il cluster manda l'elenco delle stazioni in aria. È spento finché non lo accendi tu: scegli un nodo e spunta «Connetti all'avvio». Il nodo riceve solo il tuo nominativo.");
+                Say("Il cluster manda l'elenco delle stazioni in aria. È spento finché non lo accendi tu: scegli un nodo e spunta «Connetti all'avvio». Il nodo riceve il tuo nominativo, e gli spot se ne mandi.");
                 Say("Nei contest, in molte categorie «non assistito», il cluster è vietato: controlla il regolamento.");
                 Say("Punteggio online, Club Log e QRZ.com sono nella stessa finestra. Di serie sono spenti: se non li usi lascia tutto com'è.");
                 Actions(Btn("Apri «Rete»…", () => OpenNetwork("Cluster")));
                 break;
+            case GuideStep.Internet:
+                var net = new InternetPage(_s, _w, this); net.Changed += Refresh;
+                _body.Children.Add(net); break;
             case GuideStep.RotorAmp: RotorPage(); break;
             case GuideStep.Databases: DatabasesPage(); break;
             case GuideStep.Backup:

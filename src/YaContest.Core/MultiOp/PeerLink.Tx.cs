@@ -3,6 +3,8 @@
 // Rete locale: se la principale non c'è si trasmette lo stesso, con un avviso, e a chi cade il permesso si toglie subito (come sempre).
 // Da un'altra casa: la principale tiene il permesso a chi non sente più finché non scade, e chi trasmette si ferma prima di quella scadenza.
 // Chi non sente la principale non comincia a trasmettere, se l'operatore non lo decide.
+using YaContest.Core.Model;
+
 namespace YaContest.Core.MultiOp;
 
 public sealed partial class PeerLink

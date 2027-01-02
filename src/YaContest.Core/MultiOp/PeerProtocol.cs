@@ -171,7 +171,9 @@ internal sealed class PeerConnection : IDisposable
     volatile bool _closed;
 
     public string Remote { get; set; } = "";
-    public DateTime LastRxUtc { get; private set; } = DateTime.UtcNow;
+    long _lastRx = DateTime.UtcNow.Ticks;
+    /// <summary>Ultimi byte arrivati: anche a metà messaggio. Un pezzo di log su una linea lenta ci mette parecchio, ma l'altro è vivo.</summary>
+    public DateTime LastRxUtc => new(Interlocked.Read(ref _lastRx), DateTimeKind.Utc);
     public bool Synced { get; set; }
     /// <summary>Avvio del programma dall'altra parte (hello) e suo indirizzo.</summary>
     public string? Instance { get; set; }
@@ -201,6 +203,16 @@ internal sealed class PeerConnection : IDisposable
         finally { try { _wl.Release(); } catch (ObjectDisposedException) { } }
     }
 
+    int _clockOut;
+    /// <summary>Ping o pong, senza aspettare che parta: su una linea lenta sta in fila dietro un pezzo di log, e chi legge non deve fermarsi. Se ce n'è già uno in fila basta quello.</summary>
+    public void SendClock(string type, PeerProtocol.ClockBody body)
+    {
+        int bit = type == PeerProtocol.Ping ? 1 : 2;
+        if ((Interlocked.Or(ref _clockOut, bit) & bit) != 0) return;
+        _ = Go();
+        async Task Go() { try { await SendAsync(type, body).ConfigureAwait(false); } finally { Interlocked.And(ref _clockOut, ~bit); } }
+    }
+
     /// <summary>Prossimo messaggio valido; null a connessione chiusa. I messaggi non validi vengono saltati.</summary>
     public async Task<PeerProtocol.Envelope?> ReadAsync(CancellationToken ct, bool stopOnInvalid = false)
     {
@@ -216,6 +228,7 @@ internal sealed class PeerConnection : IDisposable
                 catch (IOException) { return null; }
                 if (n <= 0) return null;
                 _bufLen = n; _bufPos = 0;
+                Interlocked.Exchange(ref _lastRx, DateTime.UtcNow.Ticks);
             }
             int nl = Array.IndexOf(_buf, (byte)'\n', _bufPos, _bufLen - _bufPos);
             if (nl < 0) { acc.Write(_buf, _bufPos, _bufLen - _bufPos); _bufPos = _bufLen; }
@@ -229,7 +242,6 @@ internal sealed class PeerConnection : IDisposable
             var e = PeerProtocol.Decode(line, _secret, _lastSeqIn, out var err);
             if (e == null) { LastDropReason = err; Dropped++; if (stopOnInvalid) return null; continue; }
             _lastSeqIn = e.Seq;
-            LastRxUtc = DateTime.UtcNow;
             return e;
         }
     }

@@ -114,7 +114,36 @@ public sealed partial class AppServices
         else _w.ShowNetBar("");
     }
 
-    void SaveLinkLog() { if (_linkFile != null && _link is { } l) Safe(() => l.Log.Save(_linkFile)); }
+    void SaveLinkLog() => _linkSaver?.Flush();
+
+    /// <summary>
+    /// QSO arrivati dalle altre postazioni: nel log locale, senza rimandarli in rete. In un log intero che si sincronizza sono migliaia:
+    /// entrano a gruppi, e fra un gruppo e l'altro passano i tasti. Il file condiviso lo scrive <see cref="PeerLogSaver"/>.
+    /// </summary>
+    void QsosFromNetwork(PeerLink l, ContestSession s, QsoShare share)
+    {
+        var queue = new System.Collections.Concurrent.ConcurrentQueue<string>();
+        int posted = 0;
+        void Post(Avalonia.Threading.DispatcherPriority p)
+        {
+            if (Interlocked.Exchange(ref posted, 1) == 0) Avalonia.Threading.Dispatcher.UIThread.Post(Take, p);
+        }
+        void Take()
+        {
+            Volatile.Write(ref posted, 0);
+            try
+            {
+                if (_link != l) return;   // nel frattempo si è aperto un altro log: questi entrano riaprendo quello
+                bool had = s.Log.Count > 0;
+                if (share.Remote(queue, TimeSpan.FromMilliseconds(40)) is { } ex) Diagnostics.Write("Multi-op QSO", ex);
+                if (had && s.Log.Count == 0) { l.ResetSerials(); _w.DropSpareSerials(); }
+                _linkSaver?.Touch();
+            }
+            catch (Exception ex) { Diagnostics.Write("Multi-op QSO", ex); }
+            if (!queue.IsEmpty) Post(Avalonia.Threading.DispatcherPriority.Background);
+        }
+        l.QsoChanged += c => { queue.Enqueue(c.Gid); Post(Avalonia.Threading.DispatcherPriority.Normal); };
+    }
 
     /// <summary>Questa postazione prende il posto della principale che non risponde; le altre la trovano dall'annuncio in rete.</summary>
     void BecomeMaster()
@@ -316,7 +345,7 @@ public sealed partial class AppServices
                 var other = QtcRules.OtherOf(q); var (rx, tx) = QtcRules.CountWith(s.Qtcs, other);
                 if (rx + tx > r.MaxPerStation) _w.Toast($"QTC con {other}: {rx + tx} su tutte le postazioni, il massimo è {r.MaxPerStation}");
             }
-            if (_linkFile != null && _link is { } l) Safe(() => l.Log.Save(_linkFile));
+            _linkSaver?.Touch();
         }
         catch (Exception ex) { Diagnostics.Write("Multi-op QTC", ex); }
     }

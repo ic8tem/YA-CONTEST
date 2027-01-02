@@ -52,7 +52,9 @@ public sealed class PeerLinkOptions
     public TimeSpan RequestTimeout { get; set; } = TimeSpan.FromSeconds(3);
     /// <summary>Durata del permesso di trasmettere senza segni di vita della stazione.</summary>
     public TimeSpan TxLeaseTimeout { get; set; } = TimeSpan.FromSeconds(15);
-    public int SyncChunk { get; set; } = 500;
+    /// <summary>QSO per messaggio nella sincronizzazione. Pochi: una versione vecchia si crede scollegata se un messaggio solo ci mette più di <see cref="PeerTimeout"/>,
+    /// e fra un pezzo e l'altro passano i permessi di trasmettere e i progressivi.</summary>
+    public int SyncChunk { get; set; } = 50;
 }
 
 /// <summary>
@@ -144,13 +146,15 @@ public sealed class PeerLink : IDisposable
     {
         if (_joinAsk is not { } d) return;
         Log.LogId = d.Theirs.Id; _joinAsk = null;   // se intanto la rete è caduta, alla prossima connessione non si chiede più
-        if (_conn is { } c) _ = Task.Run(() => JoinAsync(c));
+        if (_conn is { } c) SendLog(c);
     }
+
+    /// <summary>Il log parte senza fermare la lettura: su una linea lenta ci vogliono minuti, e intanto i segni di vita dell'altro vanno letti.</summary>
+    void SendLog(PeerConnection conn) { _joined = true; _ = Task.Run(() => JoinAsync(conn)); }
 
     /// <summary>Il proprio log, a pezzi: il master fonde e risponde con il log completo.</summary>
     async Task JoinAsync(PeerConnection conn)
     {
-        _joined = true;
         await conn.SendAsync(PeerProtocol.QtcSync, new PeerProtocol.QtcBody { Records = Log.Qtcs.Snapshot() }).ConfigureAwait(false);   // un master vecchio lo ignora
         var mine = Log.Snapshot();
         int chunk = Math.Max(1, Options.SyncChunk);
@@ -484,8 +488,7 @@ public sealed class PeerLink : IDisposable
     {
         band ??= "";
         var key = Options.SerialPerBand ? band : "*";
-        var qsos = Log.Qsos().Where(q => !Options.SerialPerBand || Same(q.Band, band)).ToList();
-        int floor = Math.Max(qsos.Select(q => q.SentNr).DefaultIfEmpty(0).Max(), qsos.Count);
+        int floor = Log.LastSerial(Options.SerialPerBand ? band : null);
         try { if (SerialFloor != null) floor = Math.Max(floor, SerialFloor(band)); } catch { }
         lock (_serials)
         {
@@ -550,8 +553,10 @@ public sealed class PeerLink : IDisposable
             lock (_lock) all = _clients.Values.ToArray();
             foreach (var c in all)
             {
-                if (DateTime.UtcNow - c.LastRxUtc > Options.PeerTimeout) { c.Dispose(); continue; }   // il ciclo del client se ne accorge
-                _ = c.SendAsync(PeerProtocol.Ping, new PeerProtocol.ClockBody { T1 = Options.Clock() });
+                var quiet = DateTime.UtcNow - c.LastRxUtc;
+                if (quiet > Options.PeerTimeout) { c.Dispose(); continue; }   // il ciclo del client se ne accorge
+                if (quiet < Options.PingInterval * 2) Interlock!.Renew(c.Remote);   // sta mandando il log: i suoi «sono vivo» aspettano dietro
+                c.SendClock(PeerProtocol.Ping, new PeerProtocol.ClockBody { T1 = Options.Clock() });
             }
         }
     }
@@ -609,7 +614,7 @@ public sealed class PeerLink : IDisposable
                 var e = await conn.ReadAsync(ct).ConfigureAwait(false);
                 if (e == null) break;
                 Interlock.Renew(station);
-                if (await ClockAsync(conn, station, e).ConfigureAwait(false)) continue;
+                if (ClockMessage(conn, station, e)) continue;
                 await HandleFromClientAsync(conn, station, e).ConfigureAwait(false);
             }
         }
@@ -647,12 +652,12 @@ public sealed class PeerLink : IDisposable
     }
 
     /// <summary>Ping: si risponde subito con le ore. Pong: si segna il confronto. Falso = altro messaggio.</summary>
-    async Task<bool> ClockAsync(PeerConnection conn, string station, PeerProtocol.Envelope e)
+    bool ClockMessage(PeerConnection conn, string station, PeerProtocol.Envelope e)
     {
         if (e.T is not (PeerProtocol.Ping or PeerProtocol.Pong)) return false;
         var now = Options.Clock();
         if (e.Body<PeerProtocol.ClockBody>() is not { T1: { } t1 } b) return true;   // versione vecchia: solo «sono vivo»
-        if (e.T == PeerProtocol.Ping) await conn.SendAsync(PeerProtocol.Pong, new PeerProtocol.ClockBody { T1 = t1, T2 = now, T3 = Options.Clock() }).ConfigureAwait(false);
+        if (e.T == PeerProtocol.Ping) conn.SendClock(PeerProtocol.Pong, new PeerProtocol.ClockBody { T1 = t1, T2 = now, T3 = Options.Clock() });
         else if (b is { T2: { } t2, T3: { } t3 } && station.Length > 0)
             try { ClockSample?.Invoke(station, t1, t2, t3, now); } catch (Exception) { /* chi ascolta non deve far cadere il collegamento */ }
         return true;
@@ -673,11 +678,12 @@ public sealed class PeerLink : IDisposable
                 if (e.Body<PeerProtocol.SyncBody>() is not { } sb) break;
                 foreach (var r in sb.Records.SelectMany(ApplyRemote)) Broadcast(PeerProtocol.QsoMsg, new PeerProtocol.QsoBody { Rec = r }, conn);   // a chi si collega va tutto il log, qui sotto
                 if (sb.Final)
-                {
-                    await SendSnapshotAsync(conn).ConfigureAwait(false);
-                    conn.Synced = true;
-                    Raise(SyncCompleted, Log.Count);
-                }
+                    _ = Task.Run(async () =>   // senza fermare la lettura, vedi SendLog
+                    {
+                        await SendSnapshotAsync(conn).ConfigureAwait(false);
+                        conn.Synced = true;
+                        Raise(SyncCompleted, Log.Count);
+                    });
                 break;
             case PeerProtocol.Calls:
                 if (e.Body<PeerProtocol.CallsBody>()?.To is not { Count: > 0 } calls) break;
@@ -809,7 +815,7 @@ public sealed class PeerLink : IDisposable
             {
                 try { await Task.Delay(Options.PingInterval, pingCts.Token).ConfigureAwait(false); } catch (OperationCanceledException) { return; }
                 if (DateTime.UtcNow - conn.LastRxUtc > Options.PeerTimeout) { SetState("Master muto: riconnessione"); conn.Dispose(); return; }
-                await conn.SendAsync(PeerProtocol.Ping, new PeerProtocol.ClockBody { T1 = Options.Clock() }).ConfigureAwait(false);
+                conn.SendClock(PeerProtocol.Ping, new PeerProtocol.ClockBody { T1 = Options.Clock() });
             }
         });
         try
@@ -818,7 +824,7 @@ public sealed class PeerLink : IDisposable
             {
                 var e = await conn.ReadAsync(ct).ConfigureAwait(false);
                 if (e == null) break;
-                if (await ClockAsync(conn, _masterStation, e).ConfigureAwait(false)) continue;
+                if (ClockMessage(conn, _masterStation, e)) continue;
                 switch (e.T)
                 {
                     case PeerProtocol.Welcome:
@@ -838,8 +844,8 @@ public sealed class PeerLink : IDisposable
                                 break;
                             }
                             Log.LogId = w.Log?.Id ?? Log.LogId;
-                            await JoinAsync(conn).ConfigureAwait(false);
                             SetState($"Collegato al master {w.Station}" + (w.Rules.Length > 0 ? $" ({w.Rules})" : ""));
+                            SendLog(conn);
                         }
                         break;
                     case PeerProtocol.Error:

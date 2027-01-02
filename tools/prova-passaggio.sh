@@ -44,7 +44,11 @@ echo "la versione $v sa fare la prova da sola: $da_sola"
 # ---- attrezzi
 estrai() {   # estrai <archivio> <cartella nuova>: il contenuto, senza la cartella che porta il nome della versione
   mkdir -p "$2.tmp"
-  case "$1" in *.zip) unzip -q "$1" -d "$2.tmp" ;; *) tar xzf "$1" -C "$2.tmp" ;; esac
+  # sul Windows di GitHub «unzip» non c'è: lo zip lo apre il tar di Windows
+  case "$1" in
+    *.zip) if [ "$so" = windows ]; then "$(cygpath -u "${SYSTEMROOT:-C:/Windows}")/System32/tar.exe" -xf "$(win "$1")" -C "$(win "$2.tmp")"; else unzip -q "$1" -d "$2.tmp"; fi ;;
+    *) tar xzf "$1" -C "$2.tmp" ;;
+  esac
   mv "$2.tmp"/* "$2"; rmdir "$2.tmp"
 }
 estrai "$pack/$cart_nome.$arc" "$t/nuovo"

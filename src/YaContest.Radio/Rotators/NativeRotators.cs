@@ -60,7 +60,8 @@ public abstract class RotatorBase : DeviceWorker, IRotator, ISpeedRotator
 
     double? _elCmd;
     int _stops; Task _last = Task.CompletedTask;   // _last: STOP o velocità ancora da mandare
-    public void Stop() { Interlocked.Increment(ref _stops); _last = Enqueue(() => { _elCmd = null; DoStop(); }); }
+    public void Stop() => _ = StopAsync().ContinueWith(t => _ = t.Exception, TaskContinuationOptions.OnlyOnFaulted);
+    public Task StopAsync() { Interlocked.Increment(ref _stops); return _last = Enqueue(() => { _elCmd = null; DoStop(); }); }
 
     /// <summary>Lo STOP e il ritorno a velocità piena dati alla chiusura devono arrivare al controllore.</summary>
     public override void Dispose()
@@ -278,7 +279,11 @@ public sealed class EasyCommRotator : PortRotator
     }
 
     protected override void DoSet(double az, double? el) { L.Discard(); L.Write(EasyComm.Set(az, el ?? 0, _two)); }
-    protected override void DoStop() { if (_two) { L.Discard(); L.Write(EasyComm.Stop); } }
+    protected override void DoStop()
+    {
+        if (!_two) throw new NotSupportedException("EasyComm I non ha il comando di STOP");
+        L.Discard(); L.Write(EasyComm.Stop);
+    }
 }
 
 // ---------------------------------------------------------------------- Prosistel

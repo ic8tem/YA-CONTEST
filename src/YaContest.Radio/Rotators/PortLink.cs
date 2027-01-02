@@ -27,7 +27,8 @@ public sealed class PortLink : IDisposable
     public void Write(byte[] b)
     {
         Trace?.Invoke("TX " + Show(b));
-        _p.WriteAsync(b).Wait(2000);
+        try { if (!_p.WriteAsync(b).Wait(2000)) throw new IOException($"{_p.Name}: il comando non è uscito in 2 secondi"); }
+        catch (AggregateException ex) { throw new IOException(ex.InnerException?.Message ?? ex.Message, ex); }
     }
 
     public void Write(string s) => Write(Encoding.ASCII.GetBytes(s));

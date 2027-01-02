@@ -226,6 +226,7 @@ public sealed class UdpRotator : IRotator
         // più rotori PstRotator con la stessa porta di ritorno: vale la risposta del proprio indirizzo
         if (shared && Format == RotatorUdpFormat.PstRotator && IPAddress.TryParse(Host, out var ip) && !ip.Equals(from)) return;
         var az = ParseFeedback(text, RotorName);
+        if (az.HasValue) Volatile.Write(ref _heardAt, Environment.TickCount64);
         if (az.HasValue && az != AzimuthDeg) { AzimuthDeg = az; try { PositionChanged?.Invoke(this); } catch { } }
     }
 
@@ -244,7 +245,15 @@ public sealed class UdpRotator : IRotator
         catch (Exception ex) { return Task.FromException(new IOException("invio UDP al programma dei rotori non riuscito: " + ex.Message, ex)); }
     }
 
-    public void Stop() { try { Send(Format == RotatorUdpFormat.PstRotator ? PstStop : N1mmStop(RotorName)); } catch { } }
+    public void Stop() => _ = StopAsync();
+    public Task StopAsync()
+    {
+        try { Send(Format == RotatorUdpFormat.PstRotator ? PstStop : N1mmStop(RotorName)); return Task.CompletedTask; }
+        catch (Exception ex) { return Task.FromException(new IOException("invio UDP al programma dei rotori non riuscito: " + ex.Message, ex)); }
+    }
+    /// <summary>In UDP nessuno dice se il programma dei rotori c'è ancora: vale se ha parlato da poco.</summary>
+    public bool PositionFresh => Environment.TickCount64 - Volatile.Read(ref _heardAt) < 5000;
+    long _heardAt = -60_000;
 
     void Close()
     {

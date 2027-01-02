@@ -20,6 +20,10 @@ public interface IRotator : IDisposable
     Task SetAzimuthAsync(double azimuthDeg, double? elevationDeg = null);
     /// <summary>Ferma il rotore (non bloccante).</summary>
     void Stop();
+    /// <summary>Ferma il rotore e dice com'è andata: finisce quando il comando è uscito, fallisce se non è arrivato.</summary>
+    Task StopAsync() { Stop(); return Task.CompletedTask; }
+    /// <summary>La posizione letta è di adesso, non quella di prima che il collegamento cadesse.</summary>
+    bool PositionFresh => Status == DeviceStatus.Connected;
 }
 
 public static class Bearing

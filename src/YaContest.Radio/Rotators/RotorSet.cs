@@ -200,7 +200,7 @@ public static class RotorPlanner
 public enum RotorAlarm { None, Stalled, TooLong, Repeated, WrongWay }
 
 /// <summary>Un rotore acceso: apparecchio, configurazione, movimento in corso.</summary>
-public sealed class RotorUnit : IDisposable
+public sealed partial class RotorUnit : IDisposable
 {
     readonly object _lock = new();
     double _command, _lastPos;
@@ -239,7 +239,7 @@ public sealed class RotorUnit : IDisposable
         RampStart(now ?? DateTime.UtcNow, Rotator.AzimuthDeg is double here ? RotorPlanner.AngDiff(c, here) : 0);
         lock (_lock)
         {
-            _free = _way = 0; _command = c; _started = _moved = now ?? DateTime.UtcNow; _lastPos = Rotator.AzimuthDeg ?? double.NaN; _nudge = null;
+            ForgetStop(); _free = _way = 0; _command = c; _started = _moved = now ?? DateTime.UtcNow; _lastPos = Rotator.AzimuthDeg ?? double.NaN; _nudge = null;
             Target = Bearing.Norm360(c + Config.AzOffset); Moving = true; NeedsHand = false; Alarm = RotorAlarm.None; CommandError = ""; _repeats = 0;
         }
         Send(c, Config.Elevation ? el : null);
@@ -257,7 +257,7 @@ public sealed class RotorUnit : IDisposable
         RampStart(now ?? DateTime.UtcNow, dir);
         lock (_lock)
         {
-            _coast = Moving ? 4 : 0; _free = dir; _way = Config.KnowsPath ? 0 : dir; _mark = p; _freeEnd = end; _nudge = null; _command = RotorPlanner.Command(Config, end);
+            ForgetStop(); _coast = Moving ? 4 : 0; _free = dir; _way = Config.KnowsPath ? 0 : dir; _mark = p; _freeEnd = end; _nudge = null; _command = RotorPlanner.Command(Config, end);
             _started = _moved = now ?? DateTime.UtcNow; _lastPos = p;
             Target = Bearing.Norm360(end + Config.AzOffset); Moving = true; NeedsHand = false; Alarm = RotorAlarm.None; CommandError = ""; _repeats = 0;
         }
@@ -351,10 +351,11 @@ public sealed class RotorUnit : IDisposable
         lock (_lock) { CommandError = ex.Message; Moving = false; _free = 0; }
     }, CancellationToken.None, TaskContinuationOptions.OnlyOnFaulted, TaskScheduler.Default);
 
-    public void Stop()
+    /// <summary>Manda lo STOP. Se è arrivato e se l'antenna si è fermata lo dice <see cref="TickStop"/>.</summary>
+    public void Stop(DateTime? now = null)
     {
         lock (_lock) { Moving = false; Target = null; Alarm = RotorAlarm.None; _free = _way = 0; _nudge = null; }
-        Rotator.Stop(); RampEnd();
+        BeginStop(now ?? DateTime.UtcNow, auto: false); RampEnd();
     }
 
     /// <summary>
@@ -405,12 +406,12 @@ public sealed class RotorUnit : IDisposable
         }
         if (again is double c) { Send(c); return _free != 0 && !Config.KnowsPath ? RotorAlarm.None : RotorAlarm.Repeated; }
         if (Alarm == RotorAlarm.None) return Alarm;
-        Rotator.Stop(); RampEnd();
+        BeginStop(now, auto: true); RampEnd();
         return Alarm;
     }
 
     /// <summary>Il giro libero dura finché non si preme STOP: a programma chiuso lo STOP non c'è più, quindi si ferma qui.</summary>
-    public void Dispose() { if (_free != 0) Stop(); else RampEnd(); Rotator.Dispose(); }
+    public void Dispose() { if (_free != 0 || _stop is StopPhase.Sending or StopPhase.Failed) Stop(); else RampEnd(); Rotator.Dispose(); }
 }
 
 /// <summary>Nome e colore dati dal server (rotori della stazione remota).</summary>

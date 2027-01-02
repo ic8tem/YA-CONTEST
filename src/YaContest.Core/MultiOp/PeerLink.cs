@@ -115,6 +115,8 @@ public sealed class PeerLink : IDisposable
     public event Action<PeerQsoChange>? QsoChanged;
     /// <summary>QTC aggiunto, corretto o cancellato da un'altra istanza (il suo Gid): vedi <see cref="QtcShare"/>.</summary>
     public event Action<string>? QtcChanged;
+    /// <summary>Nominativi corretti su un'altra postazione (vecchio → nuovo). Chi li riceve li applica e non li rimanda: agli altri li gira la principale.</summary>
+    public event Action<Dictionary<string, string>>? CallsCorrected;
     public event Action<PeerChatMessage>? ChatReceived;
     /// <summary>Ora di un'altra postazione a confronto: nome, T1 (di qui), T2 e T3 (di là), T4 (di qui).</summary>
     public event Action<string, DateTime, DateTime, DateTime, DateTime>? ClockSample;
@@ -311,6 +313,13 @@ public sealed class PeerLink : IDisposable
         return rec;
     }
 
+    /// <summary>Dice alle altre postazioni collegate i nominativi corretti qui; finisce quando il messaggio è partito. Chi è scollegato non lo saprà.</summary>
+    public Task PublishCalls(Dictionary<string, string> to)
+    {
+        var body = new PeerProtocol.CallsBody { To = to };
+        return IsMaster ? BroadcastAsync(PeerProtocol.Calls, body, except: null) : LogConn?.SendAsync(PeerProtocol.Calls, body) ?? Task.CompletedTask;
+    }
+
     /// <summary>Manda alle altre postazioni un QTC già registrato in <see cref="PeerLog.Qtcs"/>; se è scollegato rimedia la risincronizzazione.</summary>
     public void PublishQtc(SharedQtc rec)
     {
@@ -493,11 +502,13 @@ public sealed class PeerLink : IDisposable
         Broadcast(PeerProtocol.TxState, new PeerProtocol.TxStateBody { Holders = holders.ToList() }, null);
     }
 
-    void Broadcast(string type, object body, PeerConnection? except)
+    void Broadcast(string type, object body, PeerConnection? except) => _ = BroadcastAsync(type, body, except);
+
+    Task BroadcastAsync(string type, object body, PeerConnection? except)
     {
         PeerConnection[] all;
         lock (_lock) all = _clients.Values.Where(c => c != except).ToArray();
-        foreach (var c in all) _ = c.SendAsync(type, body);
+        return Task.WhenAll(all.Select(c => c.SendAsync(type, body)).ToList());
     }
 
     void BroadcastPeers()
@@ -667,6 +678,11 @@ public sealed class PeerLink : IDisposable
                     conn.Synced = true;
                     Raise(SyncCompleted, Log.Count);
                 }
+                break;
+            case PeerProtocol.Calls:
+                if (e.Body<PeerProtocol.CallsBody>()?.To is not { Count: > 0 } calls) break;
+                Broadcast(PeerProtocol.Calls, new PeerProtocol.CallsBody { To = calls }, conn);
+                Raise(CallsCorrected, calls);
                 break;
             case PeerProtocol.QtcMsg:
                 ApplyQtcs(e.Body<PeerProtocol.QtcBody>(), conn);
@@ -851,6 +867,9 @@ public sealed class PeerLink : IDisposable
                             SetState($"Collegato al master {_masterStation}, log sincronizzato ({Log.Count} QSO)" + _noQtc + _oldLog);
                             Raise(SyncCompleted, _changes - changes0);
                         }
+                        break;
+                    case PeerProtocol.Calls:
+                        if (_joined && e.Body<PeerProtocol.CallsBody>()?.To is { Count: > 0 } calls) Raise(CallsCorrected, calls);
                         break;
                     case PeerProtocol.QtcMsg:
                     case PeerProtocol.QtcSync:

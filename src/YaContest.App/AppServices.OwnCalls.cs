@@ -4,6 +4,7 @@
 using Avalonia.Threading;
 using YaContest.Core.Contest;
 using YaContest.Core.Model;
+using YaContest.Core.Net;
 
 namespace YaContest.App;
 
@@ -28,6 +29,22 @@ public sealed partial class AppServices
     /// <summary>La stazione di chi ha fatto il QSO.</summary>
     StationInfo StationFor(ContestSession s, Qso q) => s.Engine.Group == null ? _s.Station : StationOf(s, s.Engine.OperatorOf(q));
 
+    /// <summary>Nominativi corretti qui (vecchio → nuovo), da mandare alle altre postazioni prima dei QSO cambiati. Dopo il collegamento riparte: si aspetta che sia partito.</summary>
+    public void SendCorrection(ContestSession s, IReadOnlyDictionary<string, string> to)
+    {
+        var l = to.Where(x => x.Key != "?" && !x.Key.Equals(x.Value, StringComparison.OrdinalIgnoreCase)).ToDictionary(x => x.Key, x => x.Value);   // «?» è una persona diversa su ogni PC
+        if (l.Count > 0 && s.OwnCalls != null) Safe(() => _link?.PublishCalls(l).Wait(1000));
+    }
+
+    /// <summary>Corretto qui seguendo un'altra postazione: lei manda i QSO che conosce, da qui partono solo quelli fatti qui, che può non avere ancora.</summary>
+    public void OnCorrectedElsewhere(Qso q)
+    {
+        if (_link?.Log is { } log && log.GidOf(q.Id) is { } g && log.Get(g)?.Origin == log.Station) OnQsoUpdated(q);
+    }
+
+    /// <summary>Il titolare ha cambiato nominativo a log aperto: lo si dice a chi si collega.</summary>
+    public void OwnerChanged(string call) { if (_link is { } l) l.Options.LogCall = call; }
+
     readonly HashSet<string> _leftOut = new();
     readonly List<(string Service, string Op, string Of)> _leftNow = new();
     /// <summary>I QSO di questo operatore non partono per quel servizio: detto una volta per log e per operatore.</summary>
@@ -42,7 +59,7 @@ public sealed partial class AppServices
 
     /// <summary>Mette il QSO in coda per un servizio con un nominativo solo, se l'ha fatto lui. La stazione si fissa adesso: all'invio
     /// può già operare un altro, o essere aperto un altro log. Log = il nominativo del log sul servizio, null = quello del collegamento.</summary>
-    void EnqueueFor(System.Collections.Concurrent.ConcurrentQueue<(Qso Q, StationInfo Me, string? Log)> queue, ContestSession s, Qso q, string service, string of)
+    void EnqueueFor(SendQueue<(Qso Q, StationInfo Me, string? Log)> queue, ContestSession s, Qso q, string service, string of)
     {
         if (s.Engine.Group == null) { queue.Enqueue((q, _s.Station.Copy(), null)); return; }
         var op = s.Engine.OperatorOf(q);

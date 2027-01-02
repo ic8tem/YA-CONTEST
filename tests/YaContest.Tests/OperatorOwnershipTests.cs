@@ -175,6 +175,72 @@ public class OperatorOwnershipTests
         s.Reassign(new Dictionary<string, string> { ["IK8EEE"] = "IK8EEE" }); Assert.Equal("IK8EEE", s.Log.Single(q => q.Call == "I7ZZZ").Operator);
     });
 
+    // ------------------------------------------------------------------ nominativo corretto su un altro PC
+    static Dictionary<string, string> Map(params string[] l) => l.Select(x => x.Split('>')).ToDictionary(x => x[0], x => x[1]);
+
+    [Fact]
+    public void CorrettoAltrove_TitolareGruppoEDiTurno_ChiNonCEntraResta()
+    {
+        // il titolare di qui è quello corretto: cambia, e lo sconosciuto arrivato coi QSO già corretti era lui
+        var h = Head("IC8TEN", "IK8BBB IC8TEM"); h.Group[1].Unknown = true; h.OnAir = "IK8BBB";
+        Assert.Equal(new[] { "IC8TEN" }, h.Correct(Map("IC8TEN>IC8TEM"), "IC8TEN").Keys); Assert.Equal(("IC8TEM", "IK8BBB", "IK8BBB"), (h.Call, h.OnAir, Assert.Single(h.Group).Call));
+        Assert.Empty(h.Correct(Map("IC8TEN>IC8TEM"), "IC8TEM"));                                     // arrivata due volte: niente
+        // un altro titolare, col nominativo sbagliato fra gli altri e di turno: cambia solo quella voce, coi suoi dati
+        h = Head("IK8BBB", "IK8A IZ8CCC"); h.OnAir = "IK8A";
+        Assert.Equal("IK8AB", Assert.Single(h.Correct(Map("IK8A>IK8AB"), "IK8BBB")).Value);
+        Assert.Equal(("IK8BBB", "IK8AB", "IK8AB IZ8CCC", "Nome IK8A"), (h.Call, h.OnAir, string.Join(" ", h.Group.Select(g => g.Call)), h.Group[0].Name));
+        // chi non ha quel nominativo non cambia, nemmeno se segue quello generale
+        h = Head("IK8BBB", "IZ8CCC"); h.Call = ""; Assert.Empty(h.Correct(Map("IC8TEN>IC8TEM"), "IK8BBB")); Assert.Equal(("", 1), (h.Call, h.Group.Count));
+        h = Head("IC8TEN"); h.Call = ""; h.Correct(Map("IC8TEN>IC8TEM"), "IC8TEN"); Assert.Equal("IC8TEM", h.Call);
+        // il nuovo qui è già di un altro, dichiarato: il titolare non si mescola con lui
+        h = Head("IC8TEN", "IC8TEM"); Assert.Empty(h.Correct(Map("IC8TEN>IC8TEM"), "IC8TEN")); Assert.Equal(("IC8TEN", "IC8TEM"), (h.Call, Assert.Single(h.Group).Call));
+        // due voci per la stessa persona: una sola, quella dichiarata
+        h = Head("IK8BBB", "IK8A IK8AB"); h.Group[0].Unknown = true; h.Correct(Map("IK8A>IK8AB"), "IK8BBB"); Assert.Equal(("IK8AB", false), (Assert.Single(h.Group).Call, h.Group[0].Unknown));
+        h = Head("IK8BBB", "IK8A IK8AB"); h.Group[1].Unknown = true; h.Correct(Map("IK8A>IK8AB"), "IK8BBB"); Assert.Equal("Nome IK8A", Assert.Single(h.Group).Name);
+        // scambio fra due
+        h = Head("IK8BBB", "IK8C IK8D"); h.OnAir = "IK8C"; h.Correct(Map("IK8C>IK8D", "IK8D>IK8C"), "IK8BBB"); Assert.Equal(("IK8D IK8C", "IK8D", "Nome IK8C"), (string.Join(" ", h.Group.Select(g => g.Call)), h.OnAir, h.Group[0].Name));
+    }
+
+    /// <summary>Tre PC veri in rete: la correzione arriva prima dei QSO cambiati, una volta sola, e non torna indietro.</summary>
+    [Fact]
+    public async Task CorrettoAltrove_InRete_PrimaDeiQso_ENonRimbalza()
+    {
+        static PeerLinkOptions O(string n, bool master, int port = 0) => new() { Station = n, IsMaster = master, MasterHost = "127.0.0.1", Port = port, ContestId = "IAC", BindAddress = System.Net.IPAddress.Loopback };
+        var got = new Dictionary<string, List<string>>(); PeerLink Link(PeerLinkOptions o)
+        {
+            var l = new PeerLink(o); var g = got[o.Station] = new();
+            l.CallsCorrected += m => { lock (g) g.Add(string.Join(",", m.Select(x => x.Key + ">" + x.Value))); };
+            l.QsoChanged += c => { lock (g) g.Add("QSO " + c.Qso?.Operator); };
+            return l;
+        }
+        async Task Until(Func<bool> ok) { for (int i = 0; i < 400 && !ok(); i++) await Task.Delay(20); Assert.True(ok()); }
+        using var m = Link(O("PC1", true)); m.Start(); using var a = Link(O("PC2", false, m.Port)); using var b = Link(O("PC3", false, m.Port)); a.Start(); b.Start();
+        await Until(() => a.IsConnected && b.IsConnected);
+        var q = Q("IC8TEN", "I4XYZ", 1); q.Id = 1; a.PublishAdd(q); await Until(() => m.Log.Count == 1 && b.Log.Count == 1); foreach (var g in got.Values) lock (g) g.Clear();
+        await a.PublishCalls(Map("IC8TEN>IC8TEM")); q.Operator = "IC8TEM"; a.PublishUpdate(q);
+        await Until(() => got["PC1"].Count >= 2 && got["PC3"].Count >= 2); await Task.Delay(300);
+        Assert.Equal(new[] { "IC8TEN>IC8TEM", "QSO IC8TEM" }, got["PC1"]); Assert.Equal(got["PC1"], got["PC3"]); Assert.Empty(got["PC2"]);
+        await m.PublishCalls(Map("IK8A>IK8AB")); await Until(() => got["PC2"].Count == 1 && got["PC3"].Count == 3); Assert.Equal(2, got["PC1"].Count);
+    }
+
+    [Fact]
+    public void CorrettoAltrove_ADueLogUguali_NessunoSconosciuto() => Logs(open =>
+    {
+        var b = open("b", "IC8TEN", ""); b.Add(Q("IC8TEN", "I4XYZ", 1)); b.Add(Q("IC8TEN", "I2ABC", 2));
+        var h = b.Header!.Clone(); var done = h.Correct(Map("IC8TEN>IC8TEM"), "IC8TEN");
+        Assert.Equal(2, b.Reassign(done).Count); b.Me.Call = "IC8TEM"; b.SaveHeader(h); b.Rescore();
+        // poi arrivano i QSO corretti di là
+        var fix = Q("IC8TEM", "I4XYZ", 1); fix.Id = b.Log[0].Id; b.FromNetwork(() => b.Update(fix));
+        Assert.Null(b.Engine.Group); Assert.Equal((2, "I4XYZ I2ABC"), (b.Score.Qsos, Of(b, "IC8TEM"))); Assert.True(b.Engine.Evaluate(Q("IC8TEM", "I4XYZ", 9), b.Log).IsDupe);
+    });
+
+    [Fact]
+    public void Correzione_SenzaQso_LeVociDaFinireLaSeguono() => Logs(open =>
+    {
+        var s = open("a", "IC8AAA", "IK8A"); s.SaveUnfinished(new() { new UnfinishedQso { Call = "I5UHF", Band = "2", Operator = "IK8A" } });
+        Assert.Empty(s.Reassign(Map("IK8A>IK8AB"))); Assert.Equal("IK8AB", Assert.Single(open("a", "IC8AAA", "-").Unfinished).Operator);
+    });
+
     // ------------------------------------------------------------------ 6, 7, 9, 10: quello che si vede mentre si opera
     [Fact]
     public void DaFinire_OgnunoLeSue()

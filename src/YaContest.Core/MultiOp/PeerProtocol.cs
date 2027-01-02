@@ -51,7 +51,7 @@ public sealed record PassedCall(string Call, double FreqKHz, Mode Mode)
 /// Busta: { "t": tipo, "from": stazione mittente, "seq": progressivo per connessione, "ts": ms unix, "b": corpo JSON (stringa), "mac": HMAC }.
 /// Con un segreto condiviso, "mac" = Base64(HMAC-SHA256(segreto, t \n from \n seq \n ts \n b)); i messaggi senza mac valido,
 /// con seq non crescente o con ora fuori di ±10 minuti vengono scartati.
-/// Tipi: hello, welcome, qso, sync, serialreq, serial, chat, status, peers, txreq, txres, txrel, txstate, ping, pong, error, qtc, qtcsync.
+/// Tipi: hello, welcome, qso, sync, serialreq, serial, chat, status, peers, txreq, txres, txrel, txstate, ping, pong, error, qtc, qtcsync, calls.
 /// Un tipo sconosciuto e i campi in più si ignorano: così una versione vecchia resta in rete con una nuova.
 /// </summary>
 public static class PeerProtocol
@@ -64,7 +64,7 @@ public static class PeerProtocol
     public const string StopCq = "stopcq";
     public const string Hello = "hello", Welcome = "welcome", QsoMsg = "qso", Sync = "sync", SerialReq = "serialreq", Serial = "serial",
         Chat = "chat", Status = "status", Peers = "peers", TxReq = "txreq", TxRes = "txres", TxRel = "txrel", TxState = "txstate",
-        Ping = "ping", Pong = "pong", Error = "error", QtcMsg = "qtc", QtcSync = "qtcsync";
+        Ping = "ping", Pong = "pong", Error = "error", QtcMsg = "qtc", QtcSync = "qtcsync", Calls = "calls";
 
     public sealed class Envelope
     {
@@ -101,6 +101,8 @@ public static class PeerProtocol
     public sealed class QsoBody { public SharedQso Rec { get; set; } = new(); }
     public sealed class SyncBody { public List<SharedQso> Records { get; set; } = new(); public bool Final { get; set; } }
     public sealed class QtcBody { public List<SharedQtc> Records { get; set; } = new(); }
+    /// <summary>Nominativi di operatori corretti (vecchio → nuovo), dove ognuno usa il suo. Va prima dei QSO cambiati. Una versione vecchia lo ignora.</summary>
+    public sealed class CallsBody { public Dictionary<string, string> To { get; set; } = new(); }
     public sealed class SerialReqBody { public long Id { get; set; } public string Band { get; set; } = ""; }
     public sealed class SerialBody { public long Id { get; set; } public string Band { get; set; } = ""; public int Nr { get; set; } }
     public sealed class ChatBody { public string From { get; set; } = ""; public string To { get; set; } = ""; public string Text { get; set; } = ""; public DateTime TimeUtc { get; set; } public PassedCall? Pass { get; set; } }

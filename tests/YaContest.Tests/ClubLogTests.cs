@@ -26,6 +26,25 @@ public class ClubLogTests
     static ClubLogClient Client(Fake f) => new(f) { Email = "op@example.org", Password = "pw", Callsign = "IC8TEM/P", ApiKey = "KEY" };
     static Qso Q => new() { Call = "JA1ABC", Band = "20", Mode = Mode.CW, FreqKHz = 14025, TimeUtc = new DateTime(2026, 12, 20, 10, 0, 0, DateTimeKind.Utc), SentRst = "599", RcvdRst = "599" };
 
+    [Fact]
+    public void Coda_EsceSoloQuelloCheEPartito()
+    {
+        Qso a = Q, b = Q, c = Q; var q = new SendQueue<(Qso Q, string? Log)>(); foreach (var x in new[] { a, b, c }) q.Enqueue((x, null));
+        Assert.True(q.TryPeek(out var first)); Assert.Same(a, first.Q);
+        // mentre parte il primo, l'invio di tutto il log ha mandato lui e il terzo: il secondo è di un altro log e resta
+        var sent = new HashSet<Qso>(new[] { a, c }, ReferenceEqualityComparer.Instance); q.RemoveWhere(x => sent.Contains(x.Q));
+        q.Remove(first); Assert.True(q.TryPeek(out var left)); Assert.Same(b, left.Q);
+        q.Remove(left); Assert.False(q.TryPeek(out _));
+    }
+
+    [Fact]
+    public async Task LogIntero_NelLogDelContestAperto_SenzaCambiareLaStazioneNeiQso()
+    {
+        var f = new Fake { Reply = _ => (HttpStatusCode.OK, "OK") }; var me = new StationInfo { Call = "IC8TEM" };
+        Assert.Equal(ClubLogStatus.Ok, (await Client(f).UploadLogAsync(new[] { Q }, me, default, "IC8AAA", sign: false)).Status);
+        var body = f.Calls.Single().Item2; Assert.Contains("IC8AAA.adi", body); Assert.DoesNotContain("IC8TEM/P", body); Assert.Contains("<STATION_CALLSIGN:6>IC8TEM", body);
+    }
+
     [Theory]
     [InlineData("OK")]
     [InlineData("Dupe")]

@@ -170,15 +170,16 @@ public sealed partial class MainWindow : Window
             RemindLogs();
             OpenKeptPanadapter();
         };
-        Closing += (_, e) => { if (!MayClose(e)) return; Services?.RunPendingUpdate(false, UpdateHold(e)); Services?.Dispose(); if (_session?.Log.Count > 0) _s.LastLogSeen = true; _s.SaveNow(); ReleaseLog(); };   // l'aggiornamento scaricato parte dopo la chiusura
+        Closing += (_, e) => { if (!MayClose(e)) return; FlushUpdates(); Services?.RunPendingUpdate(false, UpdateHold(e)); Services?.Dispose(); if (_session?.Log.Count > 0) _s.LastLogSeen = true; _s.SaveNow(); ReleaseLog(); };   // l'aggiornamento scaricato parte dopo la chiusura
     }
 
     public AppServices? Services { get; private set; }
     public Settings Settings => _s;
     public ContestSession? Session => _session;
     public CtyDat? Cty => _cty;
-    public double FreqKHz => _freqKHz;
-    public Mode CurrentMode => _mode;
+    /// <summary>Frequenza e modo della radio; la riga ha i suoi col modo carta acceso.</summary>
+    public double FreqKHz => PaperOn ? _rigNow.KHz : _freqKHz;
+    public Mode CurrentMode => PaperOn ? _rigNow.Mode : _mode;
     /// <summary>Vero in Run, falso in S&amp;P (RadioInfo UDP: IsRunning).</summary>
     public bool IsRunMode => _run;
     /// <summary>Ultimo tasto funzione usato, es. "F1" (RadioInfo UDP: FunctionKeyCaption).</summary>
@@ -247,6 +248,7 @@ public sealed partial class MainWindow : Window
         root.Children.Add(VhfAlertBar());
         root.Children.Add(LogVersionBar());
         root.Children.Add(StationBandBar());
+        root.Children.Add(PaperBar());
 
         // striscia radio
         var strip = new DockPanel { Height = 48, Margin = new Thickness(12, 0) };
@@ -285,7 +287,7 @@ public sealed partial class MainWindow : Window
         ToolTip.SetTip(_freq, "Rotella sopra una cifra = sintonizza la radio di quella cifra");
         _freq.PointerWheelChanged += (_, e) =>
         {
-            double d = e.Delta.Y != 0 ? e.Delta.Y : e.Delta.X; if (d == 0) return;
+            double d = e.Delta.Y != 0 ? e.Delta.Y : e.Delta.X; if (d == 0 || PaperOn) return;
             Services?.TuneBy((d > 0 ? 1 : -1) * DigitStepHz(_freq.Text ?? "", e.GetPosition(_freq).X / Math.Max(1, _freq.Bounds.Width))); e.Handled = true;
         };
         _modeBtn.Click += (_, _) => CycleMode(1, true);
@@ -332,7 +334,7 @@ public sealed partial class MainWindow : Window
         DockPanel.SetDock(entry, Dock.Bottom); root.Children.Add(entry);
 
         // log
-        _grid.ItemsSource = _rows; _grid.Classes.Add("log");
+        _grid.ItemsSource = _rows; _grid.Classes.Add("log"); ApplyMultiSelect();
         // larghezze pensate per 1366×768 con la mappa VHF: Pt e Molt. restano visibili, UTC mostra hh:mm:ss intero
         BuildLogColumns(null);
         // le righe QTC hanno un colore loro (le righe del DataGrid si riusano: va rimesso anche quello normale)
@@ -345,6 +347,7 @@ public sealed partial class MainWindow : Window
             // tasto destro su una riga = modifica del QSO (OK / Annulla); sul resto del log = menu delle righe a vista
             if ((e.Source as Control)?.DataContext is LogRow r)
             {
+                if (ManyChosen && _grid.SelectedItems.Contains(r)) { LogMenu(); e.Handled = true; return; }   // su una delle righe scelte: il menu che le corregge tutte
                 _grid.SelectedItem = r;
                 if (e.KeyModifiers.HasFlag(KeyModifiers.Control)) LogMenu(); else EditSelected();   // con Ctrl il menu: a log pieno non c'è spazio vuoto
             }
@@ -352,7 +355,7 @@ public sealed partial class MainWindow : Window
             e.Handled = true;
         }, Avalonia.Interactivity.RoutingStrategies.Bubble, handledEventsToo: true);
         _grid.KeyDown += (_, e) => { if (e.Key == Key.Delete) DeleteSelected(); };
-        _logBox = new Border { Child = TxBanBanner.Over(_grid, _txBan), BorderThickness = new Thickness(0, 0, 1, 1) }.Res(Border.BorderBrushProperty, "YaBorder");
+        _logBox = new Border { Child = TxBanBanner.Over(WithSearch(_grid), _txBan), BorderThickness = new Thickness(0, 0, 1, 1) }.Res(Border.BorderBrushProperty, "YaBorder");
         // caratteri per sezione (Impostazioni › Caratteri e dimensione)
         PanelFontScope.SetKey(_logBox, "log"); PanelFontScope.SetKey(_check, "check"); PanelFontScope.SetKey(_score, "score");
         PanelFontScope.SetKey(_spots, "spots"); PanelFontScope.SetKey(_digital, "digital"); PanelFontScope.SetKey(_qtc, "qtc"); PanelFontScope.SetKey(_map, "map");
@@ -412,11 +415,15 @@ public sealed partial class MainWindow : Window
             Item("Cancella QSO selezionato", DeleteSelected, G(Key.Delete)),
             Item("Non contare / conta di nuovo il QSO selezionato (X-QSO)", ToggleXQso),
             (askDel = Item(AskDelLabel(), () => { _s.AskBeforeDelete = !_s.AskBeforeDelete; _s.Save(); askDel!.Header = AskDelLabel(); })),
+            new Separator(),
+        }.Concat(LogToolItems()).Concat(new object[]
+        {
+            new Separator(),
             Item("Nota per il QSO in corso…", AskNote, G(Key.N, KeyModifiers.Alt)),
             Item("Metti in attesa il nominativo scritto", StackEntry, G(Key.A, KeyModifiers.Alt)),
             Item("Cambia il rapporto ricevuto", () => EditRst(false), G(Key.V, KeyModifiers.Alt)),
             Item("Cambia il rapporto inviato", () => EditRst(true), G(Key.V, KeyModifiers.Alt | KeyModifiers.Shift)),
-        };
+        }).ToArray();
         MenuItem? rowsItem = null, mapItem = null;
         string MapLabel() => $"Mappa nei contest VHF: {(_s.ShowVhfMap ? "sì" : "no")} — cambia";
         string RowsLabel() => RowsLabelFor(_s.LogVisibleRows);
@@ -514,6 +521,7 @@ public sealed partial class MainWindow : Window
         var box = new Grid { Margin = new Thickness(12, 8), ColumnDefinitions = new ColumnDefinitions("*,Auto") };
         var left = new StackPanel { Spacing = 6, VerticalAlignment = VerticalAlignment.Center };
         var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10 };
+        row.Children.Add(PaperBox());
         row.Children.Add(Labeled("Nominativo", _call));
         row.Children.Add(_exchPanel);
         // pulsanti QTC (solo WAE): accanto ai campi, o sotto se la finestra è stretta
@@ -897,6 +905,10 @@ public sealed partial class MainWindow : Window
             file = practice ? PracticeFile : def.IsStationLog ? StationLogFile : Path.Combine(Settings.LogDir, $"{def.Id}_{DateTime.UtcNow:yyyy}.yalog");
         var rules = practice ? null : RulesOfLog(def.Id, file);   // quelle con cui il log è nato; il log di prova non ne ha
         if (rules != null) def = rules.Def;
+        FlushUpdates();   // correzioni del log di adesso ancora da mandare alle altre postazioni
+        bool other = _session is { } open && !string.Equals(open.FilePath, file, StringComparison.OrdinalIgnoreCase);
+        if (other) _addWin?.Close();
+        if (PaperOn && !string.Equals(_paperFile, file, StringComparison.OrdinalIgnoreCase)) PaperOff(newLog: true);
         var before = _s.ContestHeaders.GetValueOrDefault(def.Id);
         LogLock? logLock;
         if (practice) { if (!PracticeLog.Active) RememberLog(); PracticeLog.Active = true; }   // il blocco viene prima del log
@@ -1187,35 +1199,39 @@ public sealed partial class MainWindow : Window
         _s.LogVisibleRows > 0 ? $"{LogRowsHeight(_s.LogVisibleRows)},*" : normal;
 
     /// <summary>Altezza del log con N righe a vista, secondo il carattere scelto per il log.</summary>
-    static string LogRowsHeight(int rows)
+    string LogRowsHeight(int rows)
     {
         double k = PanelFontScope.FactorFor("log");
-        return Math.Round(34 * Math.Max(1, k) + rows * 21 * k).ToString(CultureInfo.InvariantCulture);
+        return Math.Round(34 * Math.Max(1, k) + rows * 21 * k + (_s.LogSearchBox ? FindHeight : 0)).ToString(CultureInfo.InvariantCulture);
     }
 
     void RefreshRows(ContestSession s, ScoreResult r)
     {
-        if (!ReferenceEquals(s, _rowsSession)) BuildLogColumns(s.Def);
+        if (!ReferenceEquals(s, _rowsSession)) { CloseSearch(); BuildLogColumns(s.Def); }
         if (ReferenceEquals(s, _rowsSession) && ReferenceEquals(r, _rowsScore)) return;
         if (ReferenceEquals(s, _rowsSession) && _rowsScore != null && r.Generation == _rowsScore.Generation && s.Log.Count >= _rowsLogCount && s.Qtcs.Count >= _rowsQtcCount)
         {
             // stesso calcolo completo, solo QSO aggiunti in coda (e non anteriori): in fondo alla tabella, in ordine di orario
+            int from = _rows.Count;
             for (int i = _rowsLogCount; i < s.Log.Count; i++) _rows.Add(new LogRow(s.Log[i], s.Engine));
             for (int i = _rowsQtcCount; i < s.Qtcs.Count; i++) _rows.Add(new LogRow(s.Qtcs[i]));
             while (_rows.Count > MaxRows) _rows.RemoveAt(0);
+            FoundAppended(from);
         }
         else
         {
+            var chosen = ManyChosen ? Chosen().Select(x => x.Q.Id).ToList() : new List<long>();
             _rows.Clear();
             // QSO e QTC insieme, in ordine di tempo (a parità di minuto prima il QSO)
             foreach (var row in s.Log.Select(q => new LogRow(q, s.Engine)).Concat(s.Qtcs.Select(t => new LogRow(t))).OrderBy(x => x.Q.TimeUtc).TakeLast(MaxRows)) _rows.Add(row);
+            RowsRebuilt(chosen);
         }
         bool added = s.Log.Count != _rowsLogCount || s.Qtcs.Count != _rowsQtcCount || !ReferenceEquals(s, _rowsSession);
         _rowsSession = s; _rowsScore = r; _rowsLogCount = s.Log.Count; _rowsQtcCount = s.Qtcs.Count;
-        if (_rows.Count == 0 || !added) return;
+        if (_rows.Count == 0 || !added || _found != null) return;   // con la ricerca aperta si resta dov'è
         _grid.ScrollIntoView(_rows[^1], null);
         // dopo molte righe insieme (importazione, apertura) la tabella non è ancora impaginata: si ripete a impaginazione finita
-        Dispatcher.UIThread.Post(() => { if (_rows.Count > 0) _grid.ScrollIntoView(_rows[^1], null); }, DispatcherPriority.Background);
+        Dispatcher.UIThread.Post(() => { if (_rows.Count > 0 && _found == null) _grid.ScrollIntoView(_rows[^1], null); }, DispatcherPriority.Background);
     }
 
     int Rate(int n)
@@ -1283,6 +1299,12 @@ public sealed partial class MainWindow : Window
 
     public void SetRadio(double khz, Mode? mode)
     {
+        if (PaperOn)
+        {   // la radio si segue da parte: la riga resta su banda e modo scelti dall'operatore
+            _rigNow = (khz, mode ?? _rigNow.Mode);
+            Services?.RadioMoved(); Services?.PanFollowRig(); _panWin?.RigMoved(); Services?.SendVhfRig();
+            return;
+        }
         var oldBand = CurrentBand;
         _freqKHz = khz;
         if (mode != null && mode != _mode) { _mode = mode.Value; ApplyLayout(Bounds.Width); PrefillRst(); }
@@ -1305,10 +1327,10 @@ public sealed partial class MainWindow : Window
         var sk = CurrentBand + "|" + _mode + "|" + (_session?.Log.Count ?? 0);
         if (sk != _sentInfoKey) { _sentInfoKey = sk; UpdateSentInfo(); }
         // chi aspettava sentiva questa frequenza, in questo modo: altrove la coda non vale più
-        if (Stack.Check(_freqKHz, _mode, _run) is { } gone) { ShowStack(); Toast(gone + ": tolti i nominativi in attesa"); }
+        if (!PaperOn && Stack.Check(_freqKHz, _mode, _run) is { } gone) { ShowStack(); Toast(gone + ": tolti i nominativi in attesa"); }
         CheckCqMove(); CheckStationMove();
         Services?.RadioMoved();
-        _freq.Text = _freqKHz.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
+        _freq.Text = PaperOn ? PaperFreqText : _freqKHz.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
         ShowCat();
         _modeBtn.Content = _mode.ToString();
         _runBtn.Content = _run ? "RUN" : "S&P";
@@ -1477,7 +1499,7 @@ public sealed partial class MainWindow : Window
     }
 
     /// <summary>Bande del contest, ristrette a quelle scelte per questo contest (se scelte) e a quelle di questa postazione.</summary>
-    List<string> ContestBands() => StationBands.Visible(PickedBands(), ChosenBands, CurrentBand);
+    List<string> ContestBands() => PaperOn ? PickedBands() : StationBands.Visible(PickedBands(), ChosenBands, CurrentBand);
 
     /// <summary>Come <see cref="ContestBands"/>, anche quelle che questa postazione non usa.</summary>
     internal List<string> PickedBands()
@@ -1516,13 +1538,13 @@ public sealed partial class MainWindow : Window
         var bands = ContestBands();
         var i = bands.IndexOf(CurrentBand);
         var nb = bands[i < 0 ? 0 : ((i + dir) % bands.Count + bands.Count) % bands.Count];
-        Services?.QsyBand(nb);
+        GoBand(nb);
     }
 
     void ChangeMode(Mode m)
     {
         _mode = m;
-        Services?.SetMode(_mode);
+        if (!PaperOn) Services?.SetMode(_mode);
         _layout = ""; ApplyLayout(Bounds.Width);
         RefreshRadio(); BuildExchangeFields(CallText); PrefillRst();
     }
@@ -1538,7 +1560,7 @@ public sealed partial class MainWindow : Window
         _s.LogVisibleRows = n; _s.Save();
         if (_rowsItem != null) _rowsItem.Header = RowsLabelFor(n);
         ApplyLayout(Bounds.Width);
-        if (_rows.Count > 0) _grid.ScrollIntoView(_rows[^1], null);
+        if (Shown.Count > 0) _grid.ScrollIntoView(Shown[^1], null);
     }
 
     /// <summary>Tasto destro sul log: quante righe vedere, modifica e cancellazione del QSO selezionato.</summary>
@@ -1555,6 +1577,12 @@ public sealed partial class MainWindow : Window
             menu.Items.Add(it);
         }
         menu.Items.Add(new Separator());
+        if (ManyChosen)
+        {
+            int n = Chosen().Count(r => r.T == null);
+            var fix = new MenuItem { Header = $"Correggi insieme i {n} QSO scelti…", IsEnabled = n > 0 }; fix.Click += (_, _) => CorrectChosen(); menu.Items.Add(fix);
+            menu.Open(_grid); return;   // le altre voci lavorano su una riga sola
+        }
         bool isQtc = (_grid.SelectedItem as LogRow)?.T != null;
         var ed = new MenuItem { Header = isQtc ? "Modifica QTC selezionato" : "Modifica QSO selezionato", IsEnabled = _grid.SelectedItem != null }; ed.Click += (_, _) => EditSelected(); menu.Items.Add(ed);
         var del = new MenuItem { Header = isQtc ? "Cancella QTC selezionato" : "Cancella QSO selezionato", IsEnabled = _grid.SelectedItem != null }; del.Click += (_, _) => DeleteSelected(); menu.Items.Add(del);
@@ -1878,7 +1906,7 @@ public sealed partial class MainWindow : Window
                 _ => Ui.Chip(b, "YaMuted", "YaPanel"),
             };
             var bb = b;
-            chip.PointerPressed += (_, _) => Services?.QsyBand(bb);
+            chip.PointerPressed += (_, _) => GoBand(bb);
             _bandPanel.Children.Add(chip);
         }
     }
@@ -1887,11 +1915,12 @@ public sealed partial class MainWindow : Window
     {
         var q = new Qso
         {
-            TimeUtc = DateTime.UtcNow, FreqKHz = _freqKHz, Band = CurrentBand, Mode = _mode,
+            TimeUtc = PaperOn && _paper.At(_paperTime.Text, DateTime.UtcNow) is { } wrote ? wrote : DateTime.UtcNow,
+            FreqKHz = PaperOn ? _paperKHz : _freqKHz, Band = CurrentBand, Mode = _mode,
             Call = CallText.Trim().ToUpperInvariant(),
             RcvdExch = ExchNow().Select(t => t.Trim().ToUpperInvariant()).ToArray(),
             IsRun = _run, Operator = _s.OperatorNow, Comment = _pendingNote,
-            NoCat = Services?.CatDoubtful == true, TxForbidden = Services?.Ban?.BreaksRule == true,
+            NoCat = !PaperOn && Services?.CatDoubtful == true, TxForbidden = !PaperOn && Services?.Ban?.BreaksRule == true,
         };
         q.Radio = _s.MultiOpEnabled ? _s.MultiOpTx : _session?.Tx ?? 1;   // TX1 run, TX2 mult (colonna trasmettitore e interlock)
         if (_session != null)
@@ -1932,6 +1961,7 @@ public sealed partial class MainWindow : Window
         if (ready == null && !LineReady()) return;
         if (ready == null) taken = _taken;
         if (_session == null || ready == null && CallText.Trim().Length < 3 || Refused()) return;
+        if (PaperOn) { PaperLog(taken); return; }
         var q = _session.Add(ready ?? Candidate());
         _lastLogged = (_session, q.Id);
         if (!AskCatBand(q)) Services?.OnQsoLogged(q);   // CAT perso: prima la banda giusta, poi il QSO va in rete
@@ -2036,8 +2066,8 @@ public sealed partial class MainWindow : Window
     /// <summary>Modifica del QSO selezionato, o dell'ultimo se nessuno è selezionato (Alt+F, Ctrl+Maiusc+S).</summary>
     void EditSelectedOrLast()
     {
-        if (_grid.SelectedItem == null && _rows.Count > 0) _grid.SelectedItem = _rows[^1];
-        EditSelected();
+        if (_grid.SelectedItem == null && Shown.Count > 0) _grid.SelectedItem = Shown[^1];
+        if (ManyChosen) CorrectChosen(); else EditSelected();
     }
 
     public void Wipe()
@@ -2049,7 +2079,7 @@ public sealed partial class MainWindow : Window
         foreach (var t in _exch) t.Text = "";
         _sentRstBox.Text = SentRstDefault;
         _autoZone.Clear(); _exchFor.Clear(); _esmCall = ""; _lineCall = _lineSeen = ""; _taken = null;
-        _resNr = 0;   // il numero prenotato è nel log, o resta un buco se il QSO è saltato
+        if (!PaperOn) _resNr = 0;   // il numero prenotato è nel log, o resta un buco se il QSO è saltato; col modo carta aspetta il QSO vero
         PrefillRst();
         _map.SetCurrent(0, 0);
         _call.Focus();
@@ -2179,7 +2209,8 @@ public sealed partial class MainWindow : Window
     {
         if (e.KeyModifiers.HasFlag(KeyModifiers.Alt) && e.Key is not (Key.LeftAlt or Key.RightAlt)) _altCombo = true;
         if (e.Key >= Key.F1 && e.Key <= Key.F12 && e.KeyModifiers == KeyModifiers.None) { SendFKey(e.Key - Key.F1 + 1); e.Handled = true; return; }
-        // ESC ferma la trasmissione ovunque sia il fuoco (log, spot, testo ricevuto…)
+        if (e.Key == Key.Escape && e.KeyModifiers == KeyModifiers.None && SearchEsc()) { e.Handled = true; return; }
+        // ESC ferma la trasmissione ovunque sia il fuoco (log, spot, testo ricevuto…); solo dalla casella «Cerca nel log» il primo Esc chiude la ricerca
         if (e.Key == Key.Escape && e.KeyModifiers == KeyModifiers.None) { _pauseGuard.Stay(); StopCqLoop(); Services?.AbortTx(); e.Handled = true; if (FocusManager?.GetFocusedElement() is not TextBox) _call.Focus(); return; }
         if (GlobalKey(e)) { e.Handled = true; return; }
         if (FocusManager?.GetFocusedElement() is not TextBox tb || (tb != _call && tb != _sentRstBox && !_exch.Contains(tb))) return;
@@ -2313,19 +2344,19 @@ public sealed partial class MainWindow : Window
         {
             // frequenza scritta nel campo del nominativo: QSY
             if (double.TryParse(call.Replace(',', '.'), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var f))
-            { if (f < 1000) f = Math.Floor(_freqKHz / 1000) * 1000 + f; Services?.QsyTyped(f); _call.Text = ""; }
+            { if (f < 1000) f = Math.Floor(_freqKHz / 1000) * 1000 + f; if (PaperOn) PaperFreq(f); else Services?.QsyTyped(f); _call.Text = ""; }
             return;
         }
         if (CallFieldCommand(call.ToUpperInvariant())) { Wipe(); return; }   // anche i campi riempiti mentre si scriveva il comando
         if (call.ToUpperInvariant() is "CW" or "SSB" or "USB" or "LSB" or "RTTY" or "FT8" or "FT4" or "PSK")
-        { _mode = ParseMode(call == "USB" || call == "LSB" ? "SSB" : call); Services?.SetMode(_mode); _call.Text = ""; RefreshRadio(); _layout = ""; ApplyLayout(Bounds.Width); PrefillRst(); return; }
+        { _mode = ParseMode(call == "USB" || call == "LSB" ? "SSB" : call); if (!PaperOn) Services?.SetMode(_mode); _call.Text = ""; RefreshRadio(); _layout = ""; ApplyLayout(Bounds.Width); PrefillRst(); return; }
         if (LineFirst(() => OnEnter(force))) return;   // scrittura libera: ogni pezzo nel suo campo, poi come sempre
         call = CallText.Trim();
         // sessione QTC: Invio sul nominativo passa alla serie, non chiama la stazione
         if (_qtc.Active && !ExchangeComplete()) { _qtc.FocusStart(); return; }
         if (force && IncompleteHandled()) return;
         if (!force && (EsmOn ? _run || call.Length > 0 : ExchangeComplete()) && PauseHold()) return;
-        if (_s.EnterMode == "ct" || _session?.Def.IsStationLog == true) { if (CompleteOrWarn() && ExchangeValidOrWarn(force, () => OnEnter(force))) LogIt(); return; }
+        if (PaperOn || _s.EnterMode == "ct" || _session?.Def.IsStationLog == true) { if (CompleteOrWarn() && ExchangeValidOrWarn(force, () => OnEnter(force))) LogIt(); return; }
         EsmEnter(force);
     }
 
@@ -2389,6 +2420,7 @@ public sealed partial class MainWindow : Window
     /// <summary>Tasto F premuto dall'operatore: con {LOG} nella macro registra anche il QSO.</summary>
     void SendFKey(int k)
     {
+        if (PaperOn && !KeyText(k).Contains("{WIPE}")) { Toast(PaperMode.NoTx); return; }
         if (KeyText(k) is var t && !t.Contains("{WIPE}") && !t.Contains("{SPOT}") && PauseHold()) return;
         if (MacroActions.HasLog(t)) SendAndLog(k);
         else
@@ -2500,7 +2532,7 @@ public sealed partial class MainWindow : Window
     /// <summary>«Non contare»: il QSO selezionato diventa X-QSO (0 punti, resta nel log e nel Cabrillo) o torna a contare.</summary>
     void ToggleXQso()
     {
-        if (_session == null || Refused()) return;
+        if (_session == null || Refused() || OneOnly("si segnano come «non contare»")) return;
         if (_grid.SelectedItem is not LogRow row) { Toast("Seleziona prima un QSO nel log"); return; }
         if (row.T != null) { Toast("È un QTC: si può modificare o cancellare, non segnare come X-QSO"); return; }
         ToggleXQso(row.Q);
@@ -2530,7 +2562,7 @@ public sealed partial class MainWindow : Window
 
     async void DeleteSelected()
     {
-        if (_grid.SelectedItem is not LogRow row || _session is not { } s || Refused()) return;
+        if (_grid.SelectedItem is not LogRow row || _session is not { } s || Refused() || OneOnly("si cancellano")) return;
         try
         {
             var choice = DeleteChoice.Delete;
@@ -2684,6 +2716,7 @@ public sealed partial class MainWindow : Window
     {
         var r = _rows.FirstOrDefault(x => x.Q.Id == id);
         if (r == null) return false;
+        if (_found?.Contains(r) == false) CloseSearch();
         _grid.SelectedItem = r; _grid.ScrollIntoView(r, null);
         return true;
     }

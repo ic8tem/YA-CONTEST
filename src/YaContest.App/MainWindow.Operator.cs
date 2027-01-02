@@ -29,9 +29,9 @@ public sealed partial class MainWindow
         if (e.Key is Key.F1 or Key.F2 && e.KeyModifiers == KeyModifiers.Alt) { StepBand(e.Key == Key.F1 ? 1 : -1); return true; }      // banda avanti/indietro
         if (e.Key is Key.F9 or Key.F10 && e.KeyModifiers == KeyModifiers.Alt) { Services?.ChangeCwSpeed(e.Key == Key.F10 ? 2 : -2); return true; }   // velocità CW ±2 WPM
         if (e.Key == Key.T && e.KeyModifiers == KeyModifiers.Control && _mode == Mode.CW) { Services?.ToggleTune(); return true; }    // tune (solo CW)
-        if (e.Key is Key.Home or Key.End && e.KeyModifiers == KeyModifiers.Control && _rows.Count > 0)
+        if (e.Key is Key.Home or Key.End && e.KeyModifiers == KeyModifiers.Control && Shown.Count > 0)
         {   // primo / ultimo QSO del log
-            var r = e.Key == Key.Home ? _rows[0] : _rows[^1];
+            var r = e.Key == Key.Home ? Shown[0] : Shown[^1];
             _grid.SelectedItem = r; _grid.ScrollIntoView(r, null); return true;
         }
         if (e.Key == Key.E && e.KeyModifiers == KeyModifiers.Alt) { Close(); return true; }   // esce dal programma
@@ -67,6 +67,7 @@ public sealed partial class MainWindow
         if (e.Key == Key.Q && e.KeyModifiers == KeyModifiers.Control) { GoToCq(); return true; }   // torna a chiamare CQ
         if (e.Key == Key.Q && e.KeyModifiers == KeyModifiers.Alt && _session?.Def.Qtc?.Enabled == true)
         {   // finestra dei QTC per il nominativo nel campo, altrimenti per l'ultimo QSO
+            if (PaperBlocks()) return true;
             var c = CallText.Trim();
             if (c.Length < 3 && _rows.Count > 0) c = _rows[^1].Q.Call;
             QtcWindow.Open(this, c); return true;
@@ -75,7 +76,8 @@ public sealed partial class MainWindow
         if (e.Key == Key.Z && e.KeyModifiers == KeyModifiers.Control && _session?.Def.Qtc?.Enabled == true)
         {
             // anche dal riquadro QTC; il TextBox non deve fare il suo "annulla testo"
-            _qtc.Cycle(); return true;
+            if (!PaperBlocks()) _qtc.Cycle();
+            return true;
         }
         if (_qtc.Active && _qtc.IsKeyboardFocusWithin) return false;   // pulsanti del riquadro QTC: Invio li preme
         var focused = FocusManager?.GetFocusedElement();
@@ -131,7 +133,7 @@ public sealed partial class MainWindow
         Button B(string text, string tip, bool send)
         {
             var b = new Button { Content = text, FontSize = 12, Width = 112, Height = 24, Padding = new Avalonia.Thickness(0), Focusable = false, HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Center };
-            ToolTip.SetTip(b, tip); b.Click += (_, _) => _qtc.Press(send); return b;
+            ToolTip.SetTip(b, tip); b.Click += (_, _) => { if (!PaperBlocks()) _qtc.Press(send); }; return b;
         }
         _qtcRx = B("Ricevi QTC", "QTC dalla stazione nel campo «Nominativo» (Ctrl+Z). Di nuovo: chiude", false);
         _qtcTx = B("Trasmetti QTC", "QTC alla stazione nel campo «Nominativo» (Ctrl+Z due volte). Di nuovo: chiude", true);
@@ -198,6 +200,7 @@ public sealed partial class MainWindow
             // alle altre postazioni e ai programmi collegati va come una cancellazione o una modifica qualsiasi (i QTC vanno da soli)
             if (_session.Undone is { } u) { if (u.Removed) { Services?.OnQsoDeleted(u.Q); TodoBack(u.Q.Id); } else Services?.OnQsoUpdated(u.Q); }
             foreach (var q in _session.UndoneMany) Services?.OnQsoDeleted(q);
+            PublishUpdates(_session, _session.UndoneUpdated);
             Toast("Annullato: " + _session.LastUndo);
         }
         else Toast("Niente da annullare");
@@ -512,7 +515,7 @@ public sealed partial class MainWindow
     bool HasReservation(string band) => _resNr > 0 && _resSession == _session && _session != null && (!_session.SerialPerBand || _resBand == band);
 
     /// <summary>Il progressivo del QSO in corso: quello prenotato, altrimenti il prossimo del log.</summary>
-    int NextNr(string band) => HasReservation(band) ? _resNr : _session!.NextSerial(band);
+    int NextNr(string band) => PaperOn ? PaperSentNr(band) : HasReservation(band) ? _resNr : _session!.NextSerial(band);
 
     public void ClearSerialReservation() { _resNr = 0; _serialWait?.Forget(); UpdateSentInfo(); }
 
@@ -525,6 +528,7 @@ public sealed partial class MainWindow
     /// <param name="logs">L'azione registra il QSO.</param>
     void WithSerial(Action? then, bool logs = false)
     {
+        if (PaperOn) { then?.Invoke(); return; }   // il numero è quello scritto sulla carta
         if (Services is { MainDoubt: true } sv) { _ = MainFirst(sv, then, logs); return; }
         // si aspetta già il numero: l'Invio resta da parte. Un messaggio di un QSO che il suo numero ce l'ha (si aspetta quello del prossimo) parte subito
         if ((logs || !HasReservation(CurrentBand)) && Serials.Keep(then, logs)) return;
@@ -617,7 +621,7 @@ public sealed partial class MainWindow
     }
 
     /// <summary>Cambia modo da fuori (sked del modulo VHF), come Ctrl+F1/Ctrl+F2.</summary>
-    public void ApplyMode(Mode m) { if (m != _mode) ChangeMode(m); }
+    public void ApplyMode(Mode m) { if (!PaperOn && m != _mode) ChangeMode(m); }
 
     DispatcherTimer? _toastTimer;
 

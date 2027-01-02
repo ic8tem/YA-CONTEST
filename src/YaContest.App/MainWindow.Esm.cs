@@ -110,7 +110,7 @@ public partial class MainWindow
         if (missing.Count == 0) return false;
         if (Refused()) return true;
         var call = EntryCall;
-        void Save() => WithSerial(() => { LogNow(); Toast($"{call} nel log, da completare: manca {string.Join(", ", missing)}"); }, logs: true);
+        void Save() => WithSerial(() => { if (PaperHold()) return; LogNow(); Toast($"{call} nel log, da completare: manca {string.Join(", ", missing)}"); }, logs: true);
         if (_s.IncompleteQso == "save") { Save(); return true; }
         bool serial = s.Engine.SentExchangeParts(1, _mode).Any(p => p.Kind == "serial");
         var d = new IncompleteQsoDialog(call, missing, serial, Services?.SharedSerials == true && !HasReservation(CurrentBand) ? null : NextNr(CurrentBand));
@@ -129,6 +129,7 @@ public partial class MainWindow
     /// <summary>Stile CT, tasto +: TU e registra.</summary>
     void PlusKey()
     {
+        if (PaperOn) { OnEnter(); return; }   // niente «TU»
         if (LineFirst(PlusKey)) return;
         if (CompleteOrWarn() && ExchangeValidOrWarn(false, PlusKey)) FinishRunQso(false);
     }
@@ -153,7 +154,7 @@ public partial class MainWindow
     void ShowEsm()
     {
         _esmBtn.Classes.Set("lit", EsmOn);
-        bool active = EsmOn && _session is { Def.IsStationLog: false };
+        bool active = EsmOn && !PaperOn && _session is { Def.IsStationLog: false };
         if (CallText.Trim().Length == 0) _esmCall = "";
         var step = active ? EsmFlow.Next(EsmNow(_lastEv?.IsDupe == true)) : EsmStep.Nothing;
         for (int i = 0; i < _fk.Length; i++) _fk[i]?.Classes.Set("next", step.Keys.Contains(i + 1));

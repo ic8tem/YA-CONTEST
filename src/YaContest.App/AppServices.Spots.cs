@@ -469,7 +469,7 @@ public sealed partial class AppServices
     /// <summary>Clic su uno spot (o Ctrl+Su/Giù): QSY, modo dello spot se è chiaro, nominativo nel campo e S&amp;P, come N1MM.</summary>
     public void GoToSpot(SpotItem s)
     {
-        if (QsyBlockedByTx()) return;   // durante la trasmissione niente selezione di spot né QSY
+        if (_w.PaperBlocks() || QsyBlockedByTx()) return;   // durante la trasmissione niente selezione di spot né QSY
         if (s.IsBeacon)
         {
             // beacon: si va solo ad ascoltare (il nominativo non va nel campo, la trasmissione lì resta bloccata)

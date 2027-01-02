@@ -51,6 +51,7 @@ public partial class MainWindow
     /// <summary>La radio si è spostata: fuori dalla frequenza di CQ il CQ automatico si ferma e si passa in S&amp;P. Mai in trasmissione.</summary>
     void CheckCqMove()
     {
+        if (PaperOn) return;
         bool loop = CqMoved();
         if (loop) StopCqLoop();
         // appena tornati al CQ può arrivare ancora una lettura della frequenza di prima
@@ -75,7 +76,7 @@ public partial class MainWindow
     /// </summary>
     void CheckStationMove()
     {
-        if (!_s.ClearOnQsy || _run || _txWait || _freqKHz >= 30000 || _qtc.Active || _session is null or { Def.IsStationLog: true }) return;
+        if (PaperOn || !_s.ClearOnQsy || _run || _txWait || _freqKHz >= 30000 || _qtc.Active || _session is null or { Def.IsStationLog: true }) return;
         if (Services?.SplitTxKHz != null || Services?.Transmitting == true) return;
         if (!_place.Left(_freqKHz, CurrentBand, _mode, Services?.If12Active == true) || ExchangeTyped()) return;
         if (_place.Wait(DateTime.UtcNow) is var wait && wait > TimeSpan.Zero)
@@ -102,7 +103,7 @@ public partial class MainWindow
     /// <summary>Ctrl+Q o clic sul segno «CQ»: frequenza e modo del CQ di questa banda (o dell'ultimo), in RUN.</summary>
     public void GoToCq()
     {
-        if (Services?.QsyBlockedByTx() == true) return;
+        if (PaperBlocks() || Services?.QsyBlockedByTx() == true) return;
         if (Cq.Return(CurrentBand) is not { } p) { Toast("Nessuna frequenza di CQ: la memorizza F1"); return; }
         if (Services?.FreqPossible(p.TxKHz) == false || !MayLeaveQso("CQ")) return;
         ClearForNewStation(); _call.Text = "";

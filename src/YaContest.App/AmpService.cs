@@ -169,6 +169,8 @@ sealed class GenericAdapter : AmpAdapter
     readonly Func<double, bool>? _onBand;
     readonly bool _follow;
     volatile bool _tx;
+    /// <summary>L'Expert, per il suo pannello; null con gli altri modelli.</summary>
+    public SpeExpertAmplifier? Spe { get; }
 
     public GenericAdapter(Settings s)
     {
@@ -184,7 +186,7 @@ sealed class GenericAdapter : AmpAdapter
                 a.StatusChanged += st => Raise(new AmpView(true, st.Operate, st.Transmitting, st.Band, st.ForwardW, st.ReflectedW, st.Swr, st.TemperatureC, st.Fault, ""));
                 a.ConnectionChanged += (d, m) => { if (d != DeviceStatus.Connected) Raise(AmpView.Off(m)); };
                 a.Fault += f => Warn("Ampli SPE: " + f);
-                _amp = a; _open = () => a.OpenAsync(); _operate = a.Operate; _standby = a.Standby; _reset = a.ResetFault; _band = a.SetBandKhz;
+                _amp = Spe = a; _open = () => a.OpenAsync(); _operate = a.Operate; _standby = a.Standby; _reset = a.ResetFault; _band = a.SetBandKhz;
                 break;
             }
             case "kpa500":

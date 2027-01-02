@@ -649,6 +649,7 @@ public sealed partial class RadioDialog : FormDialog
             "STBY: l'ampli va in standby e si trasmette senza (prima del PTT il programma aspetta la conferma). Mai comandi mentre si trasmette.");
         _ampAuto = Row("", new CheckBox { IsChecked = s.AmpAutoOperate, Content = "Rimetti OPER al ritorno su una banda ammessa (solo se lo STBY l'aveva messo il programma e senza allarmi)" });
         _ampContestWarn = Row("", new CheckBox { IsChecked = s.AmpContestBandWarn, Content = "Avvisa quando la banda non è del contest aperto (solo avviso)" });
+        _ampPanel = Row("Pannello SPE Expert", new CheckBox { IsChecked = s.AmpPanel, Content = "Pannello con comandi e strumenti dell'Expert" }, "Dal menu Impostazioni › Pannello SPE Expert, o col tasto destro sullo stato dell'ampli in basso. Solo per gli SPE Expert.");
         Section("Rotore");
         var rotBtn = new Button { Content = "Rotori d'antenna…", HorizontalAlignment = HorizontalAlignment.Left };
         rotBtn.Click += (_, _) => w.OpenRotorSettings(this);
@@ -736,7 +737,7 @@ public sealed partial class RadioDialog : FormDialog
     readonly TextBox _lanHost, _lanUser, _lanPass, _ampHost;
     readonly ComboBox _ampType, _ampPort;
     readonly NumericUpDown _ampBaud, _ampTcp;
-    readonly CheckBox _ampFollow, _ampAuto, _ampContestWarn;
+    readonly CheckBox _ampFollow, _ampAuto, _ampContestWarn, _ampPanel;
     readonly ComboBox _ampAction;
     readonly WrapPanel _ampBandsPanel;
     HashSet<string> _ampExcluded;
@@ -788,7 +789,7 @@ public sealed partial class RadioDialog : FormDialog
         _s.RigLanHost = (_lanHost.Text ?? "").Trim(); _s.RigLanPort = (int)(_lanPort.Value ?? 0); _s.RigLanUser = (_lanUser.Text ?? "").Trim(); _s.RigLanPassword = _lanPass.Text ?? ""; _s.RigLanAdmin = _lanAdmin.IsChecked == true; _s.RigLanAudio = _lanAudio.IsChecked == true;
         _s.AmpType = AmpAdapter.Types.FirstOrDefault(kv => kv.Value == _ampType.SelectedItem as string).Key ?? "none"; _s.AmpPort = _ampPort.SelectedItem as string ?? "";
         _s.AmpBaud = (int)(_ampBaud.Value ?? 0); _s.AmpHost = (_ampHost.Text ?? "").Trim(); _s.AmpTcpPort = (int)(_ampTcp.Value ?? 0); _s.AmpFollowBand = _ampFollow.IsChecked == true;
-        _s.AmpExcludedBands = _ampExcluded.OrderBy(b => b).ToList(); _s.AmpAutoOperate = _ampAuto.IsChecked == true; _s.AmpContestBandWarn = _ampContestWarn.IsChecked == true;
+        _s.AmpExcludedBands = _ampExcluded.OrderBy(b => b).ToList(); _s.AmpAutoOperate = _ampAuto.IsChecked == true; _s.AmpContestBandWarn = _ampContestWarn.IsChecked == true; _s.AmpPanel = _ampPanel.IsChecked == true;
         _s.AmpOutOfBand = AmpActions.FirstOrDefault(a => a.Label == _ampAction.SelectedItem as string).Key ?? "stby";
         ApplySo2r();
         _s.RigBaud = (int)(_baud.Value ?? 19200); _s.RigShareThroughBridge = _bridge.IsChecked == true; _s.RigctldHost = _rigctld.Text ?? ""; _s.HamlibPath = _hamlibPath.Text ?? "";

@@ -358,6 +358,11 @@ public sealed class WsjtxServer : IDisposable
     public event Action<WsjtxQsoLogged>? QsoLogged;
     public event Action<WsjtxLoggedAdif>? LoggedAdif;
     public event Action<WsjtxClose>? ClientClosed;
+    /// <summary>Si ascoltano solo i programmi di questo PC: su una rete con più postazioni, o col multicast, arriverebbero anche i QSO degli altri.</summary>
+    public bool ThisPcOnly { get; set; } = true;
+    /// <summary>Un QSO da un altro PC è stato ignorato (una volta per indirizzo).</summary>
+    public event Action<IPAddress>? OtherPcIgnored;
+    readonly HashSet<IPAddress> _told = new();
     /// <summary>Errori di ricezione (il server non si ferma).</summary>
     public event Action<Exception>? Error;
 
@@ -400,6 +405,11 @@ public sealed class WsjtxServer : IDisposable
     {
         var m = WsjtxCodec.Decode(data);
         if (m == null) return;
+        if (ThisPcOnly && !LocalAddresses.IsThisPc(from.Address))
+        {
+            if (m is WsjtxQsoLogged or WsjtxLoggedAdif && _told.Add(from.Address)) OtherPcIgnored?.Invoke(from.Address);
+            return;
+        }
         lock (_lock)
         {
             if (!_clients.TryGetValue(m.Id, out var c)) _clients[m.Id] = c = new Client();

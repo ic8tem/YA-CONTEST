@@ -1992,7 +1992,8 @@ public sealed partial class AppServices : IDisposable
             try
             {
                 var mc = System.Net.IPAddress.TryParse(_s.WsjtxMulticast.Trim(), out var g) ? g : null;
-                _wsjtx = new WsjtxServer(_s.WsjtxPort, null, mc);
+                _wsjtx = new WsjtxServer(_s.WsjtxPort, null, mc) { ThisPcOnly = !_s.WsjtxOtherPcs };
+                _wsjtx.OtherPcIgnored += ip => Ui(() => _w.Toast($"WSJT-X: QSO arrivato da un altro PC ({ip}) e non registrato. Se il tuo WSJT-X gira lì, accendi «Da un altro PC» in Impostazioni › Rete"));
                 _wsjtx.QsoLogged += m => { if (m.Id != QsoRouter.ClientId) Ui(() => LogFromWsjtx(m)); };   // mai i propri QSO rimandati indietro
                 // con un client WSJT-X attivo le decodifiche si mostrano sempre (anche se la radio dice USB/DATA)
                 _wsjtx.Decoded += _ => Interlocked.Increment(ref _wsjtxPackets);
@@ -2133,17 +2134,18 @@ public sealed partial class AppServices : IDisposable
     /// <summary>Invia a Club Log i QSO in coda, uno per volta (realtime.php); se la rete manca riprova ogni minuto.</summary>
     async Task ClubLogLoop(ClubLogClient cl, CancellationToken ct)
     {
+        var sender = new ClubLogSender<(Qso Q, StationInfo Me, string? Log)>(cl, _clQueue, (x, c) =>
+        {
+            var to = x.Log ?? (_s.ClubLogCallsign.Length > 0 ? _s.ClubLogCallsign : x.Me.Call).ToUpperInvariant();   // il nominativo può cambiare da un contest all'altro
+            return cl.UploadQsoAsync(x.Q, x.Me, c, to, sign: x.Log != null);
+        }, x => $"{x.Q.Call} delle {x.Q.TimeUtc:HH:mm}");
+        sender.Say += t => { Diagnostics.Write("Club Log", new Exception(t)); Ui(() => _w.Toast(t)); };
+        sender.Failed += t => Diagnostics.Write("Club Log", new Exception(t));
         while (!ct.IsCancellationRequested)
         {
             try
             {
-                if (cl.Blocked || !cl.Configured || !_clQueue.TryPeek(out var x)) { await Task.Delay(2000, ct); continue; }
-                var to = x.Log ?? (_s.ClubLogCallsign.Length > 0 ? _s.ClubLogCallsign : x.Me.Call).ToUpperInvariant();   // il nominativo può cambiare da un contest all'altro
-                var r = await cl.UploadQsoAsync(x.Q, x.Me, ct, to, sign: x.Log != null);
-                if (r.Status == ClubLogStatus.Ok) { _clQueue.Remove(x); await Task.Delay(500, ct); continue; }
-                if (r.Status == ClubLogStatus.Rejected) { Dispatcher.UIThread.Post(() => _w.Toast(r.Message)); continue; }
-                Diagnostics.Write("Club Log", new Exception(r.Message));
-                await Task.Delay(TimeSpan.FromMinutes(1), ct);
+                await Task.Delay(await sender.StepAsync(ct), ct);
             }
             catch (OperationCanceledException) { return; }
             catch (Exception ex) { Diagnostics.Write("Club Log", ex); try { await Task.Delay(TimeSpan.FromMinutes(1), ct); } catch { return; } }

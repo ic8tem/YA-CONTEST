@@ -894,7 +894,7 @@ public sealed class NetworkDialog : FormDialog
     readonly TextBox _bmColor;
     readonly NumericUpDown _bmNarrow, _bmWide, _bmVhfMin, _bmVhfMax, _bmFar, _ssbSec, _bmPeople, _bmAuto;
     readonly CheckBox _updOn, _updAuto;
-    readonly CheckBox _auto, _n1mm, _vhfLink, _wsjt, _upload, _upThis, _upCosb, _upRun, _upScope, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn, _moBan, _moYield, _moDown;
+    readonly CheckBox _auto, _n1mm, _vhfLink, _wsjt, _wsjtOther, _upload, _upThis, _upCosb, _upRun, _upScope, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn, _moBan, _moYield, _moDown;
     readonly ComboBox _moRole, _moRules, _moTx;
     readonly NumericUpDown _moPort;
     readonly NumericUpDown _wport, _mins, _riThr;
@@ -934,6 +934,7 @@ public sealed class NetworkDialog : FormDialog
         _riThr = Row("RadioInfo subito oltre (Hz)", Num(s.N1mmRadioInfoThresholdHz, 10, 100000), "RadioInfo parte subito a ogni cambio di banda, modo, trasmissione e split, e quando la frequenza si sposta di più di questo valore (al massimo 5 pacchetti al secondo, e comunque ogni 10 s). <Freq> è in decine di Hz, come in N1MM (in StationLink «Hz per unit» = 10).");
         _vhfLink = Row("Collegamento modulo VHF", new CheckBox { IsChecked = s.VhfLink, Content = "YA-CONTEST-VHF (chat ON4KST, aircraft scatter)" }, "Solo su questo computer (127.0.0.1:12071). Il modulo VHF parte solo se questa casella è attiva.");
         _wsjt = Row("WSJT-X / JTDX / MSHV / NBMODES", new CheckBox { IsChecked = s.WsjtxUdp, Content = "Ricevi decodifiche e QSO" });
+        _wsjtOther = Row("Da un altro PC", new CheckBox { IsChecked = s.WsjtxOtherPcs, Content = "Accetta anche WSJT-X che gira su un altro computer" }, "Spento: contano solo i programmi di questo PC, e i QSO di un'altra postazione non entrano due volte. Accendilo se il tuo WSJT-X è su un PC diverso da questo.");
         _wport = Row("Porta UDP", Num(s.WsjtxPort, 1024, 65535));
         _wmc = Row("Indirizzo multicast", Tb(s.WsjtxMulticast), "Facoltativo, es. 224.0.0.1: lo stesso va messo in WSJT-X (Impostazioni › Reporting › UDP Server). Serve se anche JTAlert o GridTracker ricevono da WSJT-X.");
         Section("Vie d'invio dei QSO (UDP)");
@@ -1076,7 +1077,7 @@ public sealed class NetworkDialog : FormDialog
         var pick = _clusterCb.SelectedItem as string;
         _s.ClusterHost = pick == Custom1 ? _s.ClusterCustom1 : pick == Custom2 ? _s.ClusterCustom2
                        : _clusters.FirstOrDefault(c => c.Label == pick)?.Address ?? _s.ClusterHost; _s.ClusterAutoConnect = _auto.IsChecked == true; _s.BandmapDescending = _bmDesc.IsChecked == true; _s.BandmapShowGaps = _bmGaps.IsChecked == true; _s.SsbPresenceOn = _ssbOn.IsChecked == true; _s.SsbPresenceSeconds = (int)(_ssbSec.Value ?? 20); _s.BandmapGapColor = (_bmColor.Text ?? "").Trim(); _s.BandmapGapNarrowHz = (int)(_bmNarrow.Value ?? 500); _s.BandmapGapWideHz = (int)(_bmWide.Value ?? 3500); _s.CqGapVhfMinHz = (int)(_bmVhfMin.Value ?? 3000); _s.CqGapVhfMaxHz = (int)(_bmVhfMax.Value ?? 10000); _s.CqCallingWarn = _cqCall.IsChecked == true; _s.BandmapFarKm = (int)(_bmFar.Value ?? 800); _s.SpotMinutesPeople = (int)(_bmPeople.Value ?? 30); _s.SpotMinutesAuto = (int)(_bmAuto.Value ?? 30); _s.N1mmUdp = _n1mm.IsChecked == true; _s.VhfLink = _vhfLink.IsChecked == true; _s.QsoRoutes = _routes.Where(r => r.Target.Trim().Length > 0).ToList(); _s.N1mmUdpTarget = _udp.Text ?? ""; _s.N1mmRadioInfoThresholdHz = (int)(_riThr.Value ?? 1000);
-        _s.WsjtxUdp = _wsjt.IsChecked == true; _s.WsjtxPort = (int)(_wport.Value ?? 2237); _s.WsjtxMulticast = (_wmc.Text ?? "").Trim(); 
+        _s.WsjtxUdp = _wsjt.IsChecked == true; _s.WsjtxOtherPcs = _wsjtOther.IsChecked == true; _s.WsjtxPort = (int)(_wport.Value ?? 2237); _s.WsjtxMulticast = (_wmc.Text ?? "").Trim(); 
         var os = _s.OnlineScore ??= new OnlineScoreSettings();
         os.AllContests = _upload.IsChecked == true; os.Minutes = (int)(_mins.Value ?? 5);
         if (_contestId != null) os.SetEnabledFor(_contestId, _upThis.IsChecked == true);

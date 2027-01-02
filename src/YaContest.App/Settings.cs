@@ -464,6 +464,7 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     /// <summary>RadioInfo UDP: spostamento di frequenza (Hz) che fa partire subito un pacchetto (band decoder di rete).</summary>
     public int N1mmRadioInfoThresholdHz { get; set; } = 1000;
     public bool WsjtxUdp { get; set; }                // ricezione da WSJT-X/JTDX (porta UDP): facoltativa, spenta di default
+    public bool WsjtxOtherPcs { get; set; }           // anche da un WSJT-X che gira su un altro PC
     public int WsjtxPort { get; set; } = 2237;
     public string WsjtxMulticast { get; set; } = "";   // es. 224.0.0.1 (lo stesso impostato in WSJT-X): più programmi ricevono insieme
     /// <summary>Punteggio online (Impostazioni › Rete): spento di serie, si accende per contest o per tutti.</summary>

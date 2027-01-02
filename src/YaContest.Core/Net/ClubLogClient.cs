@@ -23,6 +23,8 @@ public enum ClubLogStatus
     Rejected,
     /// <summary>Errore momentaneo (rete, server): si riprova più tardi.</summary>
     Error,
+    /// <summary>È questo QSO a non andare bene (HTTP 400): rimandarlo uguale non serve, gli altri sì.</summary>
+    Refused,
 }
 
 public sealed record ClubLogResult(ClubLogStatus Status, string Message);
@@ -116,7 +118,7 @@ public sealed class ClubLogClient
         if (code == HttpStatusCode.OK && (Has(text, "OK") || Has(text, "Dupe") || text.Contains("Updated QSO", StringComparison.OrdinalIgnoreCase)
                                           || Has(text, "accepted") || text.Length == 0))
         { LastMessage = first; return new(ClubLogStatus.Ok, first); }
-        if (code == HttpStatusCode.Forbidden || text.StartsWith("Login rejected", StringComparison.OrdinalIgnoreCase)
+        if (code is HttpStatusCode.Forbidden or HttpStatusCode.Unauthorized || text.StartsWith("Login rejected", StringComparison.OrdinalIgnoreCase)
             || text.Contains("Invalid API", StringComparison.OrdinalIgnoreCase))
         {
             Blocked = true;
@@ -124,7 +126,7 @@ public sealed class ClubLogClient
             return new(ClubLogStatus.Rejected, LastMessage);
         }
         LastMessage = $"Club Log: HTTP {(int)code} {first}";
-        return new(ClubLogStatus.Error, LastMessage);
+        return new(code == HttpStatusCode.BadRequest ? ClubLogStatus.Refused : ClubLogStatus.Error, LastMessage);
     }
 
     static bool Has(string text, string word) =>

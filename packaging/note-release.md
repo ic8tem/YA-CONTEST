@@ -2,7 +2,20 @@ YA-CONTEST, logger per contest HF e VHF. Novità nel manuale e nel programma, Ai
 
 ## Novità di questa versione
 
-La 0.9.10 è una versione di prova, non pubblicata: gli aggiornamenti automatici e apt non la propongono, si installa a mano.
+### VHF e superiori
+
+- **Bande di questa postazione**: all'avvio scegli le bande che usi da quel PC, e se c'è una banda VHF il modulo YA-CONTEST-VHF si apre da solo. Anche il modulo ha la sua procedura guidata.
+- **Scrittura libera**: tutto il QSO nel campo del nominativo, in qualsiasi ordine, per esempio `IC8FAX JN70CN 59R 014`. Tab e Spazio passano da un campo all'altro.
+- **Antenna**: rotore diverso per ogni banda, settori vietati, rotori oltre il giro completo, giro d'ascolto fra un CQ e l'altro. L'antenna non si muove mai da sola se non l'hai chiesto tu, e dopo uno STOP resta ferma.
+- **QSO da finire**: una stazione a metà resta in elenco finché non hai i dati che mancano. I locatori mai sentiti o incompleti si vedono.
+- **Sked e aerei**: avvisi con «Vai», proposta dell'orario col riflesso migliore, chat ON4KST con chi è presente.
+- **Stazione**: tabella per banda con transverter, potenza e antenna; amplificatore in STBY prima di un cambio di banda; IC-9700 sempre sul ricevitore MAIN.
+- **Riascolto** facoltativo degli ultimi 30 secondi.
+- **File EDI**: uno per banda e per tappa, nomi e categorie secondo il regolamento, QSO «Non contare» come ERROR, controllo prima dell'invio e importazione.
+- **IAC con più operatori**: un log solo, con doppi, punti e file EDI separati per ognuno, anche con più PC in rete. Le stazioni da rifare si copiano dall'operatore di prima.
+- **Messaggi**: a ogni contest nuovo il programma ti fa verificare le macro.
+
+### HF e programma
 
 - **Verifica guidata**: in una nuova installazione il programma ti accompagna un passo alla volta fra nominativo, radio, trasmissione, audio e copie. Si riapre da Aiuto.
 - **Aggiornamento automatico su tutti i sistemi**, anche .deb, .rpm, Arch e Slackware: scarica, controlla e installa quando chiudi. Le scelte sono in Impostazioni › Rete. Mai durante un contest. Se l'installazione di una cartella si interrompe torna da sola la versione di prima, e da Aiuto › Aggiornamenti puoi tornare tu alla versione precedente.
@@ -19,11 +32,11 @@ La 0.9.10 è una versione di prova, non pubblicata: gli aggiornamenti automatici
 - **Multi-operatore**: le regole di trasmissione vengono dalla definizione di ogni contest, e quando vietano di trasmettere sopra il log lampeggia «TX VIETATO». Nuova finestra «Postazioni in rete» (Alt+J) con messaggi (Alt+G) e nominativi da passare. Se la postazione principale si ferma un'altra prende il suo posto con «Diventa principale». Un log di un'altra gara non si unisce più da solo, CLEARLOG si dà solo dalla principale e prima fa una copia, e un avviso dice se gli orologi dei PC non vanno d'accordo. Anche i QTC sono condivisi. Aggiorna tutte le postazioni alla stessa versione.
 - **Un operatore con due PC**: il messaggio di un QSO ferma il CQ dell'altra radio.
 
-Non è stato ancora provato con radio vere, con due PC veri in rete né su Linux e Mac: fai una prova prima di un contest. I testi nuovi del manuale e delle finestre per ora sono solo in italiano.
+Non è stato ancora provato con radio vere, con due PC veri in rete né su Linux e Mac: fai una prova prima di un contest. Lo stesso vale per IC-9700, rotori, transverter e amplificatori.
 
 **Chi usa .rpm, Arch o Slackware**: l'aggiornamento automatico vale dalla versione successiva a questa.
 
-**Windows, cartella con un accento nel percorso** (per esempio l'utente «Nicolò»): fino alla 0.9.9 l'aggiornamento automatico non si installava. Scarica questa versione a mano; le successive arrivano da sole.
+**Windows, cartella con un accento nel percorso** (per esempio l'utente «Nicolò»): fino alla 0.9.5 l'aggiornamento automatico non si installava. Scarica questa versione a mano; le successive arrivano da sole.
 
 ## Scarica la versione per il tuo sistema
 

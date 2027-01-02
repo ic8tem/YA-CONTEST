@@ -63,6 +63,9 @@ public sealed class RotorAutoMemory
         if (_call.Length > 0) _held.Add(_call);   // l'antenna poteva andare ancora verso l'ultima chiesta da sola
     }
 
+    /// <summary>Girata dal giro d'ascolto: l'antenna non è più dove l'aveva lasciata la rotazione automatica, ma nessuno ha fermato niente.</summary>
+    public void Moved() => _az = null;
+
     /// <summary>La stazione è quella di prima dello STOP (o il suo inizio, mentre la si riscrive).</summary>
     public bool Held(string call) => _chain && call == _typed || call.Length > 0 && _held.Any(h => h.StartsWith(call, StringComparison.OrdinalIgnoreCase));
 

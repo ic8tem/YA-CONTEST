@@ -203,9 +203,9 @@ public sealed partial class AppServices
             var end = DateTime.UtcNow.AddSeconds(WaitTurnSec);
             d = await YaContest.Core.MultiOp.CqTurn.WaitAsync(d, () => Left() ? Task.FromResult(TxDecision.Deny(YaContest.Core.Contest.TxPlace.MovedText)) : Ask(), l.OnAir,
                 by => gen != Volatile.Read(ref _txGen) ? "Messaggio tolto dall'attesa" : DateTime.UtcNow >= end ? $"L'altra radio ({by}) trasmette ancora: messaggio non mandato" : null).ConfigureAwait(false);
-            if (!d.Allowed || !Left()) return d;
-            if (_txHold.Count == 0) l.ReleaseTransmit();   // permesso appena avuto e non usato
-            return TxDecision.Deny(YaContest.Core.Contest.TxPlace.MovedText);
+            // in attesa anche il MAIN della IC-9700 può aver cambiato banda: finché è in dubbio la banda a schermo resta quella di prima
+            return await YaContest.Core.MultiOp.CqTurn.RecheckAsync(d, async () => Left() ? YaContest.Core.Contest.TxPlace.MovedText : await MainProblemAsync().ConfigureAwait(false),
+                () => { if (_txHold.Count == 0) l.ReleaseTransmit(); }).ConfigureAwait(false);   // permesso appena avuto e non usato
         }
         finally { _txHold.Enter(() => SetAmpTx(true)); Ui(() => _qsoTrack.Waiting = false); _txTurn.Release(); }
     }

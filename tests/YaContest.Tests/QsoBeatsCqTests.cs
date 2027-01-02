@@ -168,6 +168,17 @@ public class QsoBeatsCqTests
         Assert.Equal("tolto", (await CqTurn.WaitAsync(new TxDecision(false) { Wait = true, By = "C" }, Ask, b.OnAir, _ => "tolto")).Reason);
     }
 
+    /// <summary>Mentre si aspettava la radio è andata altrove: il permesso si restituisce. Senza motivo, o se il permesso non c'è, non si tocca niente.</summary>
+    [Fact]
+    public async Task Dopo_lattesa_si_ricontrolla_prima_di_trasmettere()
+    {
+        int resi = 0, visti = 0; Func<Task<string?>> Why(string? w) => () => { visti++; return Task.FromResult(w); };
+        var d = await CqTurn.RecheckAsync(new TxDecision(true), Why("il MAIN è altrove"), () => resi++);
+        Assert.Equal((false, "il MAIN è altrove", 1), (d.Allowed, d.Reason, resi));
+        Assert.True((await CqTurn.RecheckAsync(new TxDecision(true), Why(null), () => resi++)).Allowed); Assert.Equal(1, resi);
+        visti = 0; Assert.Equal("tolto", (await CqTurn.RecheckAsync(TxDecision.Deny("tolto"), Why("altro"), () => resi++)).Reason); Assert.Equal((0, 1), (visti, resi));
+    }
+
     [Fact]
     public void QsoTrack_TheWaitCounts()
     {

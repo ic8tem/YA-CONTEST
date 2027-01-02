@@ -2527,7 +2527,12 @@ public sealed partial class AppServices : IDisposable
             else if (t == "rotorstep") { if (HasRotor && e.TryGetProperty("deg", out var sd) && sd.TryGetDouble(out var d2) && Math.Abs(d2) <= 45) RotateStep(d2); }
             else if (t == "moon") { if (e.TryGetProperty("on", out var mo)) SetMoon(mo.ValueKind == System.Text.Json.JsonValueKind.True); }
             else if (t == "aim") SetAim(e);
-            else if (t == "rotor" && e.TryGetProperty("az", out var a) && a.TryGetDouble(out var az) && HasRotor) { if (!(e.TryGetProperty("tour", out var ts) && ts.ValueKind == System.Text.Json.JsonValueKind.True && TourStepTooLate) && TurnRotor(az)) _w.Toast($"Rotore → {Bearing.Norm360(az):0}° (modulo VHF)"); else Safe(() => _vhf?.Send(new { t = "rotorno", az })); }
+            else if (t == "rotor" && e.TryGetProperty("az", out var a) && a.TryGetDouble(out var az) && HasRotor)
+            {
+                bool Flag(string n) => e.TryGetProperty(n, out var v) && v.ValueKind == System.Text.Json.JsonValueKind.True;
+                bool tour = Flag("tour"), step = tour || Flag("step") && _w.EntryCall.Length < 3;   // «Riprendi» con un nominativo nel campo: l'antenna non deve tornarci da sola
+                if (!(tour && TourStepTooLate) && TurnRotor(az, step: step)) _w.Toast($"Rotore → {Bearing.Norm360(az):0}° (modulo VHF)"); else Safe(() => _vhf?.Send(new { t = "rotorno", az }));
+            }
         }
         catch (Exception ex) { Diagnostics.Write("Collegamento VHF", ex); }
     }

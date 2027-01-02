@@ -120,7 +120,7 @@ public partial class MainWindow
     {
         if (string.IsNullOrWhiteSpace(_call.Text)) return true;
         // solo con un nominativo: per «014» scritto per primo il numero andrebbe perso quando arriva il nominativo
-        if (_mode is Mode.SSB or Mode.FM or Mode.AM && Core.Data.LocatorDatabase.LooksLikeCall(EntryCall)) WithSerial(() => { });   // in fonia il numero si prenota qui, come passando allo scambio
+        if (_mode is Mode.SSB or Mode.FM or Mode.AM && Core.Data.LocatorDatabase.LooksLikeCall(EntryCall)) WithSerial(null);   // in fonia il numero si prenota qui, come passando allo scambio
         return false;
     }
 

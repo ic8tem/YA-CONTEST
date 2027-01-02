@@ -102,11 +102,22 @@ public class Ic9700Tests
         Thread.Sleep(1200); Assert.Equal((432200, 0, false), (Math.Round(rig.FreqKHz), rig.ListenKHz, rig.MainDoubt));
     });
 
+    /// <summary>Un messaggio non aspetta la radio se un giro di letture ha appena visto la banda; col dubbio, o dopo un cambio di banda, sì.</summary>
+    [Fact]
+    public void Banda_appena_letta_si_risponde_senza_aspettare_la_radio() => WithRadio((rig, sim) =>
+    {
+        sim.Baud = 19200; rig.CheckMainAsync().Wait(5000); Thread.Sleep(600);
+        int subito = 0; for (int i = 0; i < 20; i++) { Thread.Sleep(37); var t = rig.CheckMainAsync(); if (t.IsCompleted) subito++; Assert.Equal(MainCheck.Same, t.Result); }
+        Assert.InRange(subito, 15, 20);
+        sim.SubSelected = true; Assert.True(Wait(() => rig.MainDoubt));
+        var q = rig.CheckMainAsync(); Assert.False(q.IsCompleted); Assert.Equal(MainCheck.Same, q.Result); Assert.EndsWith("07 D0,07 D1", sim.Selections());
+    });
+
     [Fact]
     public void Anche_un_cambio_dopo_lultima_lettura_si_scopre() => WithRadio((rig, sim) =>
     {
         Assert.Equal(MainCheck.Same, rig.CheckMainAsync().Result);
-        rig.PollIntervalMs = 60_000; Thread.Sleep(400);   // nessun altro giro di letture
+        rig.PollIntervalMs = 60_000; Thread.Sleep(800);   // nessun altro giro di letture, e l'ultimo è vecchio
         sim.Sub.Hz = 1_296_200_000; sim.Main.Hz = 432_200_000;
         Assert.False(rig.MainDoubt);
         Assert.Equal(MainCheck.Moved, rig.CheckMainAsync().Result); Assert.Equal(432200, rig.FreqKHz, 3);
@@ -377,8 +388,11 @@ sealed class Ic9700Simulator
     }
     /// <summary>Comandi 07 (scelta o scambio dei ricevitori) ricevuti finora.</summary>
     public string Selections() { lock (Log) return string.Join(",", Log.Where(x => x.StartsWith("07"))); }
+    /// <summary>Velocità del CI-V (0 = risposte immediate): domanda, risposta e qualche ms della radio, per misurare le attese.</summary>
+    public int Baud;
     void Handle(List<byte> c)
     {
+        if (Baud > 0) { var w = System.Diagnostics.Stopwatch.StartNew(); while (w.Elapsed.TotalMilliseconds < 3 + (c.Count + 5 + 12) * 10_000.0 / Baud) Thread.SpinWait(200); }
         lock (Log) Log.Add(BitConverter.ToString(c.ToArray()).Replace('-', ' '));
         switch (c[0])
         {

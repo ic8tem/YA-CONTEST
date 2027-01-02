@@ -183,7 +183,7 @@ public sealed partial class VhfTools
     /// <summary>Il rotore è stato girato o fermato in altro modo.</summary>
     public void PauseTour() { if (!_tour.Running) return; _tour.Pause(moved: true); RenderTour(); }
 
-    void Command(int? az) { if (az is int a) _link.Rotor(a); RenderTour(); }
+    void Command(int? az) { if (az is int a) _link.Rotor(a, step: true); RenderTour(); }
 
     /// <summary>Gira l'antenna a mano: un giro d'ascolto in corso si mette in pausa.</summary>
     void Aim(int az) { _tour.Pause(moved: true); _link.Rotor(az); RenderTour(); }

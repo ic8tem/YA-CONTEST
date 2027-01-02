@@ -2193,7 +2193,7 @@ public sealed partial class MainWindow : Window
     void FocusNext(TextBox from, bool back = false, bool every = false)
     {
         // in fonia il numero lo dice l'operatore: si prenota quando passa allo scambio, così quello che legge è il suo
-        if (from == _call && !back && _mode is Mode.SSB or Mode.FM or Mode.AM && CallText.Trim().Length >= 3) WithSerial(() => { });
+        if (from == _call && !back && _mode is Mode.SSB or Mode.FM or Mode.AM && CallText.Trim().Length >= 3) WithSerial(null);
         if (from == _call && !every && _s.FreeEntry) { StayInLine(); return; }   // scrittura libera: dopo Invio si continua nella riga
         var f = _session?.Engine.FieldsFor(CallText);
         bool Rst(int i) => f != null && i < f.Count && f[i].Kind == "rst";

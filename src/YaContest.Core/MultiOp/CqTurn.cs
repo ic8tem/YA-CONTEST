@@ -44,6 +44,14 @@ public static class CqTurn
         return d;
     }
 
+    /// <summary>Permesso avuto dopo un'attesa: intanto la radio può essere andata altrove. Se <paramref name="why"/> dà un motivo il permesso si restituisce e non si trasmette.</summary>
+    public static async Task<TxDecision> RecheckAsync(TxDecision d, Func<Task<string?>> why, Action release)
+    {
+        if (!d.Allowed || await why().ConfigureAwait(false) is not { } no) return d;
+        release();
+        return TxDecision.Deny(no);
+    }
+
     /// <summary>
     /// Chi deve finire prima che parta il CQ automatico: la postazione in QSO sulla stessa banda, o quella che sta mandando un messaggio
     /// (non un CQ) dove le regole ammettono un segnale solo. Call vuoto = non si sa con chi. Il singolo operatore con due PC si regola da sé.

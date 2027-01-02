@@ -31,7 +31,7 @@ public sealed partial class MainWindow
                 if (error) ShowBackupBar("⚠ " + text, false); else if (_bkBar != null) _bkBar.IsVisible = false;
             });
         }
-        _ = _backup.Request(s.FilePath, _s.BackupFolder, _s.MultiOpEnabled ? (_s.MultiOpStation.Length > 0 ? _s.MultiOpStation : Environment.MachineName) : "");
+        _ = _backup.Request(s.FilePath, Trial.Backup(_s.BackupFolder), _s.MultiOpEnabled ? (_s.MultiOpStation.Length > 0 ? _s.MultiOpStation : Environment.MachineName) : "");
     }
 
     void OfferBackup()

@@ -31,6 +31,7 @@ public sealed partial class MainWindow
         }
         if (_s.SecretsProblem() is { } keys) { _s.Save(); await new NoticeDialog("Password da riscrivere", keys).ShowDialog(this); }
         await TellProfileMove();
+        if (await TrialAtStart()) return;
         if (gone) { if (await AskMissingLog()) StageAtStart(); }
         else if (_s.MissingLog.Length > 0 && File.Exists(_s.MissingLog)) await LogIsBack();
     }

@@ -48,10 +48,11 @@ public sealed partial class MainWindow
         if (ProfileStart.Result is not { } r) return;
         Diagnostics.Write("Profilo da un altro PC: " + r.Text, null);
         var text = r.Text;
-        if (r.State == ArrivalState.Done)
+        if (r.Trial) text += r.Notes.Count > 0 ? "\n\n" + string.Join("\n\n", r.Notes) : "";
+        else if (r.State == ArrivalState.Done)
             text += "\n\nPorte COM, schede audio, programmi e cartelle su ogni PC sono diversi: scegli di nuovo quelli che usi." + (r.Notes.Count > 0 ? "\n\n" + string.Join("\n", r.Notes.Take(12).Select(n => "• " + n)) : "")
                 + $"\n\nL'elenco resta nel file {ProfileArrival.NotesFile} del profilo. " + (_s.GuideOn ? "Ti aiuta la verifica guidata, che si apre dopo questo avviso e resta nel menu Aiuto." : "Ti aiuta Aiuto › Verifica guidata delle impostazioni.");
-        await new NoticeDialog(r.State == ArrivalState.Done ? "Ripreso da un altro PC" : "Riprendi da un altro PC", text).ShowDialog(this);
+        await new NoticeDialog(r.Trial ? TrialProfile.Name : r.State == ArrivalState.Done ? "Ripreso da un altro PC" : "Riprendi da un altro PC", text).ShowDialog(this);
     }
 }
 

@@ -137,7 +137,7 @@ public sealed class PeerDiscovery : IDisposable
         {
             byte[] data;
             lock (_ann) data = Encode(_ann);
-            if (!PracticeLog.Active) foreach (var t in _targets)
+            if (!PracticeLog.Silent) foreach (var t in _targets)
                 try { await _udp.SendAsync(data, data.Length, t).ConfigureAwait(false); } catch (Exception) { /* rete assente: si riprova */ }
             try { await Task.Delay(Interval, ct).ConfigureAwait(false); } catch (OperationCanceledException) { break; }
         }

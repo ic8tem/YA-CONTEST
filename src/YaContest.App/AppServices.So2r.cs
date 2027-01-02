@@ -28,6 +28,7 @@ public sealed partial class AppServices
 
     void StartSo2r()
     {
+        if (YaContest.Core.Contest.PracticeLog.Held) return;
         if (_s.So2rDevice != "otrsp" || string.IsNullOrWhiteSpace(_s.So2rPort)) return;
         var d = new OtrspDevice(new OtrspSettings { PortName = _s.So2rPort.Trim(), Baud = _s.So2rBaud > 0 ? _s.So2rBaud : 9600 });
         d.Abort += () => Ui(() => { AbortTx(); _w.Toast("SO2R: il dispositivo ha chiesto di interrompere la trasmissione"); });

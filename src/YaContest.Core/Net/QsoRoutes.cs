@@ -99,7 +99,7 @@ public sealed class QsoRouter : IDisposable
 
     void SendTo(List<IPEndPoint> eps, byte[] b)
     {
-        if (PracticeLog.Active) return;
+        if (PracticeLog.Silent) return;
         foreach (var ep in eps) { try { _udp.Send(b, b.Length, ep); } catch { } }
     }
 

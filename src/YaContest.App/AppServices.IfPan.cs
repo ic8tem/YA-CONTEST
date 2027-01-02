@@ -32,6 +32,7 @@ public sealed partial class AppServices
     /// <summary>Apre il panadapter: se la sorgente scelta non parte si passa allo scopio della radio, poi al suo audio. Si chiama solo quando l'operatore sceglie di aprirlo.</summary>
     public bool OpenPanadapter()
     {
+        if (YaContest.Core.Contest.PracticeLog.Held) { _w.Toast("Panadapter: è aperto l'altro YA-CONTEST, la radio è sua"); return false; }
         if (_sdrLentToVhf) { _w.Toast("Panadapter: l'SDR è in uso dal modulo VHF"); return false; }
         _panFallback = null; _panWhy = ""; _panGaveUp = false;
         _panOpenSource = _s.PanSource; _if12Back = false;

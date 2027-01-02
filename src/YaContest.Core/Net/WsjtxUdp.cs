@@ -438,7 +438,7 @@ public sealed class WsjtxServer : IDisposable
     /// <summary>Invia un messaggio al client con l'id indicato nel messaggio. Falso se il client non è noto.</summary>
     public bool Send(WsjtxMessage m)
     {
-        if (PracticeLog.Active && m is not WsjtxHaltTx) return false;   // «Reply» fa chiamare WSJT-X; fermarlo si può sempre
+        if (PracticeLog.Silent && m is not WsjtxHaltTx) return false;   // «Reply» fa chiamare WSJT-X; fermarlo si può sempre
         IPEndPoint ep; uint schema;
         lock (_lock)
         {

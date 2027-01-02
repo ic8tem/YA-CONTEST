@@ -105,7 +105,7 @@ public sealed partial class AppServices
             else
             {
                 var psi = new ProcessStartInfo(exe) { UseShellExecute = false, WorkingDirectory = AppContext.BaseDirectory };
-                if (auto) psi.ArgumentList.Add(StationBands.ModuleAutoArg);
+                if (auto || Core.Data.TrialProfile.On) psi.ArgumentList.Add(StationBands.ModuleAutoArg);   // nella prova si chiude sempre con lei
                 var p = Process.Start(psi);
                 Diagnostics.Trace(LogTopic.Net, "Modulo VHF", auto ? "aperto dal programma: il contest usa una delle bande scelte da 50 MHz in su" : "aperto dal menu");
                 if (auto) { _vhfOwn = p; KeepKeyboard(); } else p?.Dispose();

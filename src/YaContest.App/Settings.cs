@@ -14,14 +14,17 @@ public sealed partial class Settings : YaContest.Panadapter.IPanadapterSettings
     {
         get
         {
-            var portable = Path.Combine(AppContext.BaseDirectory, "portable.txt");
-            if (File.Exists(portable)) return Path.Combine(AppContext.BaseDirectory, "profilo");
+            if (Portable) return Path.Combine(AppContext.BaseDirectory, "profilo");
             return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "YA-CONTEST");
         }
     }
     /// <summary>Versione portatile: niente va scritto fuori dalla cartella del programma.</summary>
-    public static bool Portable => File.Exists(Path.Combine(AppContext.BaseDirectory, "portable.txt"));
+    public static bool Portable => TrialProfile.On || File.Exists(Path.Combine(AppContext.BaseDirectory, "portable.txt"));   // la prova non usa mai il profilo vero
     public static string LogDir => Path.Combine(ConfigDir, "log");
+    /// <summary>Versione di prova (TrialProfile): invii già spenti una volta; quelli a mano che l'operatore ha riacceso; copia del profilo vero già proposta.</summary>
+    public bool TrialQuiet { get; set; }
+    public List<string> TrialSends { get; set; } = new();
+    public bool TrialAsked { get; set; }
     static string FilePath => Path.Combine(ConfigDir, "impostazioni.json");
 
     public StationInfo Station { get; set; } = new();
@@ -594,20 +597,22 @@ public sealed partial class Settings : YaContest.Panadapter.IPanadapterSettings
     static readonly SettingsSecrets Secrets = SettingsSecrets.For(ConfigDir);
     static readonly Lazy<string?> Read = new(() => Disk.Load(TimeSpan.FromSeconds(3), DateTime.UtcNow));
 
+    static string Quiet(string json) => TrialProfile.On ? TrialProfile.QuietOnce(json) : json;   // la prova parte con gli invii spenti
+
     public static Settings Load()
     {
         try
         {
             if (Read.Value is { } text)
             {
-                var s = JsonSerializer.Deserialize<Settings>(Secrets.Open(text), Opts)!;
+                var s = JsonSerializer.Deserialize<Settings>(Quiet(Secrets.Open(text)), Opts)!;
                 if (!s.VerboseSpotsAdded && s.VerboseTopics == 31) s.VerboseTopics = (int)LogTopic.All;
                 s.VerboseSpotsAdded = true;
                 s.FillDefaults(); return s;
             }
         }
         catch (Exception ex) { Diagnostics.Write("Lettura impostazioni", ex); }
-        var d = new Settings(); d.FillDefaults(); d.Guide = SetupGuide.OnLoad(d.Guide, Disk.State != SettingsRead.Missing); return d;
+        var d = TrialProfile.On ? JsonSerializer.Deserialize<Settings>(Quiet("{}"), Opts)! : new Settings(); d.FillDefaults(); d.Guide = SetupGuide.OnLoad(d.Guide, Disk.State != SettingsRead.Missing); return d;
     }
 
     /// <summary>Il file delle impostazioni era rotto o occupato: che cosa è successo, da dire all'avvio. Null se si è letto bene.</summary>

@@ -180,7 +180,7 @@ public static partial class Updater
     static bool IsUserFile(string rel)
     {
         var first = rel.Split('/', '\\')[0];
-        return first.Equals("profilo", StringComparison.OrdinalIgnoreCase) || rel.Equals("portable.txt", StringComparison.OrdinalIgnoreCase);
+        return first.Equals("profilo", StringComparison.OrdinalIgnoreCase) || rel.Equals("portable.txt", StringComparison.OrdinalIgnoreCase) || rel.Equals(YaContest.Core.Data.TrialProfile.MarkFile, StringComparison.OrdinalIgnoreCase);
     }
 
     /// <summary>

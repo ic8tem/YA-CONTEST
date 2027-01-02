@@ -4,11 +4,12 @@
  "cabrillo": "9A-VHF-QRP",
  "sponsor": "HRS (Hrvatski radioamaterski savez)",
  "rulesUrl": "https://www.hrvhf.net/index.php/pravila-ukv-natjecanja/9a-vhf-qrp-contest",
- "rulesVersion": "PROVVISORIA: regolamento non reperibile (pagina hrvhf.net in 404 al 2026-12-21); dati da calendario UKV HRS 2027, risultati 2013–2018 e regole generali HRS 2027 · da verificare",
+ "rulesVersion": "PROVVISORIA: regolamento 2014 (Istarski radioamaterski klub), l'ultimo pubblicato su hrvhf.net, letto in copia d'archivio perché la pagina ufficiale dà errore 404; data, orario e scadenza dal calendario UKV e dalle decisioni HRS 2027 · verificato sul regolamento ufficiale il 2027-01-02 · da verificare quando HRS ripubblica le regole: organizzatore, modi e categoria del 2027",
  "when": "sabato di metà giugno, 08:00–13:00 UTC (calendario HRS 2027: sabato 19 giugno 2027)",
  "modes": [
   "CW",
-  "SSB"
+  "SSB",
+  "FM"
  ],
  "bands": [
   "2"
@@ -52,9 +53,9 @@
  },
  "score": "sumPoints",
  "logFormat": "edi",
- "notes": "DEFINIZIONE PROVVISORIA, da verificare quando HRS ripubblica il regolamento (il link del calendario 2027 porta a una pagina 404). Gara HRS su 144 MHz per stazioni QRP: nei risultati 2013–2018 un'unica categoria «A – QRP do 10 W (145 MHz)». Ultima edizione con risultati: 2018; rimessa in calendario per il 2027 (sabato 19/06, 08–13 UTC, 5 ore). Scambio: RS(T), progressivo da 001, locatore a 6 caratteri. Punti: 1 km = 1 punto (metodo IARU, come le altre gare HRS). Modi supposti CW e SSB secondo il band plan IARU R1. Regole generali HRS 2027: self-spot ammesso alla prima chiamata CQ su una nuova frequenza e poi al massimo ogni 10 minuti; log EDI sul robot UKV (www.hrvhf.net → Contest → Upload EDI, in via eccezionale EDI per e-mail) entro il primo mercoledì dopo la gara alle 23:59 UTC.",
+ "notes": "DEFINIZIONE PROVVISORIA: la gara è nel calendario HRS 2027 (sabato 19/06, 08:00–13:00 UTC, 2 m), ma il collegamento al regolamento porta a una pagina 404. Le regole qui sono quelle dell'edizione 2014 (organizzatore l'Istarski radioamaterski klub), ancora sul sito nel 2016. L'ultima edizione con classifica è il 2018: nel 2019 mancava sul robot dei log, nel 2021 l'organizzatore ha rinunciato. Da 144 a 146 MHz secondo il band plan, CW, SSB e FM, al massimo 10 W PEP; non valgono ripetitori, satelliti, Echolink e altri intermediari. Possono partecipare tutti: classifica unica, più una delle sole stazioni croate. Scambio: RS(T), progressivo da 001, locatore a 6 caratteri. Punti: 1 km = 1 punto. Regole generali HRS 2027: self-spot ammesso alla prima chiamata CQ su una nuova frequenza e poi al massimo ogni 10 minuti; log EDI sul robot UKV (www.hrvhf.net → Contest → Upload EDI, in via eccezionale EDI per e-mail) entro il primo mercoledì dopo la gara alle 23:59 UTC (il regolamento 2014 dava 8 giorni).",
  "rules": {
-  "source": "Calendario UKV HRS 2027 (UKV_KALENDAR.pdf), risultati https://www.hrvhf.net/upload/9A_VHF_QRP2018.html, decisioni IO HRS 2027 https://www.hrvhf.net/forum/index.php?topic=4298.0, verificato il 2026-12-21 (regolamento originale non reperibile)",
+  "source": "Regolamento 2014: https://web.archive.org/web/20160325182011/http://hrvhf.net/index.php/pravila-ukv-natjecanja/9a-vhf-qrp-contest; calendario 2027: https://www.hamradio.hr/dacc/ukv_kalendar.php; decisioni HRS 2027: https://www.hrvhf.net/forum/index.php?topic=4298.0; ultima classifica: https://www.hrvhf.net/upload/9A_VHF_QRP2018.html; letti il 2027-01-02",
   "forbidden": [
    {
     "when": {
@@ -62,7 +63,15 @@
       "DIG"
      ]
     },
-    "reason": "9A VHF QRP: solo CW e SSB (da verificare)"
+    "reason": "9A VHF QRP: ammessi solo CW, SSB e FM"
+   },
+   {
+    "when": {
+     "mode": [
+      "AM"
+     ]
+    },
+    "reason": "9A VHF QRP: ammessi solo CW, SSB e FM"
    }
   ],
   "timing": {
@@ -71,7 +80,7 @@
   "categories": [
    {
     "id": "A",
-    "label": "A – QRP fino a 10 W (145 MHz)",
+    "label": "A – QRP fino a 10 W PEP (145 MHz)",
     "power": "QRP",
     "powerMaxW": 10,
     "band": "2M"

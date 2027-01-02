@@ -300,7 +300,7 @@ public sealed class MultRule
     /// <summary>cqzone | ituzone | dxcc | waeDxcc | waeCallArea | wpx | locator4 | continent | rcvd:&lt;campo&gt; | callArea | commonwealthArea | call
     /// | firstLetter:&lt;campo&gt; (prima lettera del campo ricevuto, cifre iniziali saltate: distretto DARC dal DOK nel WAG, "60CHILD" → C)</summary>
     public string Source { get; set; } = "dxcc";
-    /// <summary>band | bandmode | mode | contest</summary>
+    /// <summary>band | bandmode | mode | contest | bandperiod (banda e turno di <see cref="ContestDefinition.DupePeriodMinutes"/>)</summary>
     public string Per { get; set; } = "band";
     /// <summary>La finestra dei moltiplicatori mostra i modi fatti anche se il moltiplicatore vale una volta per banda (ARI DX).</summary>
     public bool ShowModes { get; set; }

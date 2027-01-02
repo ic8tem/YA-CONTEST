@@ -4,8 +4,8 @@
  "cabrillo": "9A-PODRAVINA",
  "sponsor": "Radio klub «Koprivnica» 9A1CUV",
  "rulesUrl": "https://www.hrvhf.net/index.php/9a-activity-contest/podravina",
- "rulesVersion": "PROVVISORIA – Pravila «Podravina 2019» (RK Koprivnica 9A1CUV, testo del 29-01-2018 aggiornato per il 2019) su hrvhf.net, ultima edizione pubblicata; la gara si è svolta anche il 19-04-2026 (4° periodo del 9A Activity, elenco gare del robot UKV HRS) ma un regolamento recente non è stato trovato · verificato il 2026-12-21",
- "when": "domenica del 4° periodo del 9A Activity (terza domenica di aprile), 07:00–12:00 UTC. 2026: 19/4; 2027 (presunta, non annunciata): 18/4",
+ "rulesVersion": "Pravila «Podravina 2019» (RK Koprivnica 9A1CUV) su hrvhf.net, ultima edizione pubblicata · verificato sul regolamento ufficiale il 2027-01-02 · gara svolta anche il 19-04-2026 (robot UKV HRS) · resta incerto: il regolamento 2027 non è pubblicato e il calendario HRS 2027 elenca il 18 aprile solo il 9A Activity",
+ "when": "domenica del 4° periodo del 9A Activity (terza domenica di aprile), 07:00–12:00 UTC. 2026: 19/4; 2027 (presunta, il calendario HRS nomina solo il 9A Activity): 18/4",
  "modes": [
   "CW",
   "SSB",
@@ -53,9 +53,9 @@
  },
  "score": "sumPoints",
  "logFormat": "edi",
- "notes": "DEFINIZIONE PROVVISORIA: l'ultimo regolamento pubblicato è quello del 2019 (con riferimenti ancora al 2018); la gara esiste ancora (robot UKV HRS: «Podravina 2026», 19-04-2026, con il 4° periodo del 9A Activity) ma le regole attuali non sono state trovate: verificare prima della gara. Organizza il Radio klub «Koprivnica» 9A1CUV. Possono partecipare tutte le stazioni licenziate croate e dei paesi membri IARU. Solo 144 MHz, da 144,000 a 145,575 MHz secondo il band plan IARU R1. Modi CW, SSB e FM; Non valgono EME, meteor scatter, satelliti, transponder, ripetitori e cross-band. Potenza: quella della propria licenza. Scambio: RST + progressivo da 001 + locatore WW. Punti: 1 km = 1 punto, un solo QSO con la stessa stazione qualunque sia il modo; i doppi restano nel log, segnati e a 0 punti. Categorie: a singolo operatore tutti i modi, b multi operatore tutti i modi (obbligatoria per le stazioni di club che usano tutti i modi), c-1 solo FM singolo operatore, c-2 solo FM multi operatore, d YL, e stazioni fuori 9A tutti i modi, f stazioni fuori 9A solo FM. Log EDI sul robot UKV www.hrvhf.net → Contest → Upload EDI oppure per e-mail a 9a2hm@hamradio.hr entro 8 giorni; i log in ritardo valgono come controllo. Risultati non ufficiali su hrvhf.net entro tre settimane. Premi (2019): targa o medaglia ai primi tre delle categorie a, b, c1, c2, d (solo al primo se ci sono meno di 5 partecipanti) e ai primi delle categorie e, f; diploma a richiesta a tutti. Se la gara coincide con un periodo del 9A Activity di norma lo stesso EDI a 144 MHz vale per entrambe (il robot UKV HRS le elenca insieme): per il 9A Activity nel 2027 il log va caricato entro 48 ore, quindi conviene caricarlo subito. Regole generali HRS 2027 (annuncio sul forum hrvhf.net del 19-12-2026): self-spot ammesso alla prima chiamata CQ su una nuova frequenza e poi al massimo uno ogni 10 minuti.",
+ "notes": "L'ultimo regolamento pubblicato è quello del 2019; la gara si fa ancora («Podravina 2026», 19-04-2026, insieme al 4° periodo del 9A Activity, con una sola classifica sul robot UKV HRS). Organizza il Radio klub «Koprivnica» 9A1CUV. Possono partecipare tutte le stazioni licenziate croate e dei paesi membri IARU. Solo 144 MHz, da 144,000 a 145,575 MHz secondo il band plan IARU R1. Modi CW, SSB e FM; Non valgono EME, meteor scatter, satelliti, transponder, ripetitori e cross-band. Potenza: quella della propria licenza. Scambio: RST + progressivo da 001 + locatore WW. Punti: 1 km = 1 punto, un solo QSO con la stessa stazione qualunque sia il modo; i doppi restano nel log, segnati e a 0 punti. Categorie: a singolo operatore tutti i modi, b multi operatore tutti i modi (obbligatoria per le stazioni di club che usano tutti i modi), c-1 solo FM singolo operatore, c-2 solo FM multi operatore, d YL, e stazioni fuori 9A tutti i modi, f stazioni fuori 9A solo FM. Log EDI sul robot UKV www.hrvhf.net → Contest → Upload EDI oppure per e-mail a 9a2hm@hamradio.hr. Il regolamento 2019 dava 8 giorni, ma dal 2027 HRS ha accorciato i termini di tutte le gare 9A: 48 ore per il 9A Activity, che usa lo stesso log, e il primo mercoledì alle 23:59 UTC per le altre; qui valgono le 48 ore. I log in ritardo valgono come controllo. Risultati non ufficiali su hrvhf.net entro tre settimane. Premi (2019): targa o medaglia ai primi tre delle categorie a, b, c1, c2, d (solo al primo se ci sono meno di 5 partecipanti) e ai primi delle categorie e, f; diploma a richiesta a tutti. Lo stesso EDI a 144 MHz vale per la Podravina e per il 9A Activity (il robot UKV HRS le elenca insieme). Regole generali HRS 2027 (annuncio sul forum hrvhf.net del 19-12-2026): self-spot ammesso alla prima chiamata CQ su una nuova frequenza e poi al massimo uno ogni 10 minuti.",
  "rules": {
-  "source": "https://www.hrvhf.net/index.php/9a-activity-contest/podravina (letto con Chromium, regolamento 2019), elenco gare del robot UKV HRS (2026), verificato il 2026-12-21",
+  "source": "https://www.hrvhf.net/index.php/9a-activity-contest/podravina (regolamento 2019), robot UKV HRS (classifica del 19-04-2026), decisioni HRS 2027 https://www.hrvhf.net/forum/index.php?topic=4298.0, calendario https://www.hamradio.hr/dacc/ukv_kalendar.php; letti il 2027-01-02",
   "forbidden": [
    {
     "when": {
@@ -141,9 +141,9 @@
   "submission": {
    "method": "robot",
    "address": "https://www.hamradio.hr/vhfrobot/upload_edi.php",
-   "deadlineDays": 8,
+   "deadlineDays": 2,
    "format": "edi",
-   "notes": "Robot UKV www.hrvhf.net → Contest → Upload EDI, oppure EDI per e-mail a 9a2hm@hamradio.hr (indirizzo del regolamento 2019: da verificare), entro 8 giorni dalla gara. I log in ritardo valgono come controllo."
+   "notes": "Robot UKV www.hrvhf.net → Contest → Upload EDI, oppure EDI per e-mail a 9a2hm@hamradio.hr. Entro 48 ore dalla fine, come il 9A Activity che usa lo stesso log (il regolamento 2019 dava 8 giorni). I log in ritardo valgono come controllo."
   },
   "checks": {
    "serialIncreasing": true

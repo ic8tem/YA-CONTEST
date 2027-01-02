@@ -81,6 +81,7 @@
    "method": "robot",
    "address": "https://www.hamradio.hr/vhfrobot/upload_edi.php",
    "deadlineDays": 4,
+   "deadlineTimeUtc": "23:59",
    "format": "edi",
    "notes": "Log EDI sul robot UKV HRS entro il primo mercoledì dopo la gara alle 23:59 UTC (regole generali HRS 2027)."
   },

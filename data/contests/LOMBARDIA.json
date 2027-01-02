@@ -122,6 +122,9 @@
   "submission": {
    "method": "web",
    "address": "https://www.aribrianza.it",
+   "robotDeadlines": {
+    "2027-02-21": "2027-03-03"
+   },
    "deadlineDays": 8,
    "format": "edi",
    "notes": "Upload sul sito della Sezione entro 8 giorni (secondo lunedì dopo il contest); EDI oppure .LOG del programma ContestLombardia. Log completi di data e ora di ogni QSO, controllati automaticamente."

@@ -100,7 +100,9 @@
     "band": "2M",
     "mode": "CW",
     "maxOperatingHours": 6,
-    "notes": "Sei ore consecutive dal primo QSO; si può continuare ma si dichiara solo il punteggio delle prime sei ore. Per la classifica IARU indicare se singolo o multi e il punteggio su tutte le ore."
+    "notes": "Sei ore consecutive dal primo QSO; si può continuare ma si dichiara solo il punteggio delle prime sei ore. Per la classifica IARU indicare se singolo o multi e il punteggio su tutte le ore.",
+    "consecutiveHours": true,
+    "countFirstHours": "band"
    },
    {
     "id": "MS",
@@ -126,7 +128,8 @@
    "address": "https://contest.ari.it",
    "deadlineDays": 3,
    "format": "edi",
-   "notes": "Log EDI sul sito ARI entro le 23:59 del primo mercoledì dopo il contest; reinvio possibile entro la scadenza."
+   "notes": "Log EDI sul sito ARI entro le 23:59 del primo mercoledì dopo il contest; reinvio possibile entro la scadenza.",
+   "deadlineTimeUtc": "22:59"
   },
   "checks": {
    "serialIncreasing": true

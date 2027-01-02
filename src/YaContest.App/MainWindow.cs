@@ -378,7 +378,7 @@ public sealed partial class MainWindow : Window
             Item("Prepara il Cabrillo per l'invio…", ShowCabrillo),
             Item("Quale categoria?…", ShowCategoryReport),
             Sub("Importa",
-                Item("Log Cabrillo o ADIF…", () => _ = Services!.ImportAsync()),
+                Item("Log Cabrillo, ADIF o EDI…", () => _ = Services!.ImportAsync()),
                 Item("Definizione di contest N1MM (.udc)…", () => _ = Services!.ImportUdcAsync()),
                 Item("Macro N1MM (.mc)…", () => _ = Services!.ImportMacrosAsync())),
             Item("Invia i QSO a LoTW e QRZ…", ShowSendLog),
@@ -2636,7 +2636,7 @@ public sealed class LogRow
     public string Time => Q.TimeUtc.ToString("HH:mm:ss");
     public string Band => Q.NoCat ? Q.Band + " ⚠" : Q.Band;   // registrato col CAT perso: banda da rivedere
     public string Mode => T != null ? T.Sent ? "SQTC" : "RQTC" : Q.Mode.ToString();
-    public string Call => Q.Call + (Q.XQso ? " (non conta)" : Q.IsDupe ? " (dupe)" : _engine != null && _engine.LateWarning(Q.TimeUtc) != null ? " (dopo la fine)" : _engine != null && IncompleteQso.Missing(_engine, Q).Count > 0 ? " (da completare)" : Q.LocUnconfirmed ? " (loc. non confermato)" : "");
+    public string Call => Q.Call + (Q.XQso ? " (non conta)" : Q.IsDupe ? " (dupe)" : _engine != null && _engine.LateWarning(Q) != null ? " (dopo la fine)" : _engine != null && IncompleteQso.Missing(_engine, Q).Count > 0 ? " (da completare)" : Q.LocUnconfirmed ? " (loc. non confermato)" : "");
     /// <summary>Scambio inviato; nei log importati senza la stringa inviata (EDI, ADIF senza STX_STRING) si ricompone da RST e progressivo.</summary>
     public string Sent => Q.SentExch.Length > 0 ? Q.SentExch
         : string.Join(" ", new[] { Q.SentRst, Q.SentNr > 0 ? Q.SentNr.ToString(Q.SentNr > 999 ? "0000" : "000") : "" }.Where(x => x.Length > 0));

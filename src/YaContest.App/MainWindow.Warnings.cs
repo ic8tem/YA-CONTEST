@@ -64,7 +64,7 @@ public partial class MainWindow
     void ShowEnd(DateTime now)
     {
         if (ContestSession.LateCountsZero != _s.LateZero) { ContestSession.LateCountsZero = _s.LateZero; _session?.Rescore(); }
-        var text = _s.LateZero ? _session?.End?.Text(now) ?? "" : "";
+        var text = _s.LateZero ? _session?.End?.Text(now, CurrentBand) ?? "" : "";
         Note(_endNote, text, text == ContestEnd.Over ? "mult1" : "orange",
             "Fine della gara secondo il regolamento e l'orologio del PC. I QSO fatti dopo restano nel log ma valgono 0; l'inizio si corregge in Ore di attività (Ctrl+O)");
     }

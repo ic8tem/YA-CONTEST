@@ -153,6 +153,7 @@
    "method": "robot",
    "address": "https://vhf-uhf.veron.nl/contesten/contestrobot/",
    "deadlineDays": 7,
+   "deadlineTimeUtc": "23:59",
    "format": "edi",
    "notes": "Un log EDI REG1TEST per banda sul robot VERON entro la prima domenica dopo la gara alle 23:59:59 UTC (SPowe, SAnte; MOpe1 per i multi; Pclub= per i gruppi della sezione B). Il contest manager inoltra i log all'IARU R1 (sezioni convertite); per la sola gara IARU il termine sul robot IARU è il mercoledì dopo la gara."
   },

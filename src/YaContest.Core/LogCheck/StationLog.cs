@@ -121,9 +121,11 @@ public static class LogFolder
         if (band.Length == 0) log.Errors.Add($"Banda «{f.H("PBand")}» non riconosciuta");
         foreach (var r in f.Records)
         {
-            if (r.IsError) continue;
             if (r.When is not DateTime t) { log.Errors.Add($"QSO {r.Index + 1}: data/ora non valida"); continue; }
-            var mode = r.ModeCode switch { "2" or "3" => Mode.CW, "5" => Mode.AM, "6" => Mode.FM, "7" => Mode.RTTY, _ => Mode.SSB };
+            // misto: 3 = trasmesso in fonia e ricevuto in CW, 4 = il contrario; vale il modo trasmesso
+            var mode = r.ModeCode switch { "2" or "4" => Mode.CW, "5" => Mode.AM, "6" => Mode.FM, "7" => Mode.RTTY, _ => Mode.SSB };
+            // riga ERROR: il QSO non conta, ma ora e numero inviato restano (la sequenza dei progressivi è intera)
+            if (r.IsError) { log.Qsos.Add(new Qso { Id = r.Index, TimeUtc = t, Band = band, Mode = mode, Call = "ERROR", XQso = true, SentNr = int.TryParse(r.SentNr, out var en) ? en : 0 }); continue; }
             log.Qsos.Add(new Qso
             {
                 Id = r.Index, TimeUtc = t, Band = band, Mode = mode, Call = r.Call, SentRst = r.SentRst, RcvdRst = r.RcvdRst, SentNr = int.TryParse(r.SentNr, out var n) ? n : 0,

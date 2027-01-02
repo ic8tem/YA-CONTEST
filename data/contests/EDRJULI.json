@@ -102,7 +102,8 @@
     "band": "6M",
     "maxOperatingHours": 6,
     "minOffTimeMinutes": 120,
-    "notes": "Al massimo 6 ore in non più di due periodi; la pausa tra i periodi deve superare le 2 ore (la prima differenza di 2 ore o più tra due QSO consecutivi segna la pausa). Si può operare più a lungo e mandare tutto il log: il robot estrae da solo la parte di 6 ore. PSect=C."
+    "notes": "Al massimo 6 ore in non più di due periodi; la pausa tra i periodi deve superare le 2 ore (la prima differenza di 2 ore o più tra due QSO consecutivi segna la pausa). Si può operare più a lungo e mandare tutto il log: il robot estrae da solo la parte di 6 ore. PSect=C.",
+    "countFirstHours": "band"
    },
    {
     "id": "A 4M",
@@ -125,7 +126,8 @@
     "band": "4M",
     "maxOperatingHours": 6,
     "minOffTimeMinutes": 120,
-    "notes": "Al massimo 6 ore in non più di due periodi; la pausa tra i periodi deve superare le 2 ore (la prima differenza di 2 ore o più tra due QSO consecutivi segna la pausa). Si può operare più a lungo e mandare tutto il log: il robot estrae da solo la parte di 6 ore. PSect=C."
+    "notes": "Al massimo 6 ore in non più di due periodi; la pausa tra i periodi deve superare le 2 ore (la prima differenza di 2 ore o più tra due QSO consecutivi segna la pausa). Si può operare più a lungo e mandare tutto il log: il robot estrae da solo la parte di 6 ore. PSect=C.",
+    "countFirstHours": "band"
    },
    {
     "id": "A 2M",
@@ -148,7 +150,8 @@
     "band": "2M",
     "maxOperatingHours": 6,
     "minOffTimeMinutes": 120,
-    "notes": "Al massimo 6 ore in non più di due periodi; la pausa tra i periodi deve superare le 2 ore (la prima differenza di 2 ore o più tra due QSO consecutivi segna la pausa). Si può operare più a lungo e mandare tutto il log: il robot estrae da solo la parte di 6 ore. PSect=C."
+    "notes": "Al massimo 6 ore in non più di due periodi; la pausa tra i periodi deve superare le 2 ore (la prima differenza di 2 ore o più tra due QSO consecutivi segna la pausa). Si può operare più a lungo e mandare tutto il log: il robot estrae da solo la parte di 6 ore. PSect=C.",
+    "countFirstHours": "band"
    },
    {
     "id": "A 432",
@@ -171,7 +174,8 @@
     "band": "432",
     "maxOperatingHours": 6,
     "minOffTimeMinutes": 120,
-    "notes": "Al massimo 6 ore in non più di due periodi; la pausa tra i periodi deve superare le 2 ore (la prima differenza di 2 ore o più tra due QSO consecutivi segna la pausa). Si può operare più a lungo e mandare tutto il log: il robot estrae da solo la parte di 6 ore. PSect=C."
+    "notes": "Al massimo 6 ore in non più di due periodi; la pausa tra i periodi deve superare le 2 ore (la prima differenza di 2 ore o più tra due QSO consecutivi segna la pausa). Si può operare più a lungo e mandare tutto il log: il robot estrae da solo la parte di 6 ore. PSect=C.",
+    "countFirstHours": "band"
    },
    {
     "id": "A 1.2G",
@@ -194,7 +198,8 @@
     "band": "1.2G",
     "maxOperatingHours": 6,
     "minOffTimeMinutes": 120,
-    "notes": "Al massimo 6 ore in non più di due periodi; la pausa tra i periodi deve superare le 2 ore (la prima differenza di 2 ore o più tra due QSO consecutivi segna la pausa). Si può operare più a lungo e mandare tutto il log: il robot estrae da solo la parte di 6 ore. PSect=C."
+    "notes": "Al massimo 6 ore in non più di due periodi; la pausa tra i periodi deve superare le 2 ore (la prima differenza di 2 ore o più tra due QSO consecutivi segna la pausa). Si può operare più a lungo e mandare tutto il log: il robot estrae da solo la parte di 6 ore. PSect=C.",
+    "countFirstHours": "band"
    },
    {
     "id": "A 2.3G",
@@ -217,7 +222,8 @@
     "band": "2.3G",
     "maxOperatingHours": 6,
     "minOffTimeMinutes": 120,
-    "notes": "Al massimo 6 ore in non più di due periodi; la pausa tra i periodi deve superare le 2 ore (la prima differenza di 2 ore o più tra due QSO consecutivi segna la pausa). Si può operare più a lungo e mandare tutto il log: il robot estrae da solo la parte di 6 ore. PSect=C."
+    "notes": "Al massimo 6 ore in non più di due periodi; la pausa tra i periodi deve superare le 2 ore (la prima differenza di 2 ore o più tra due QSO consecutivi segna la pausa). Si può operare più a lungo e mandare tutto il log: il robot estrae da solo la parte di 6 ore. PSect=C.",
+    "countFirstHours": "band"
    },
    {
     "id": "A 3.4G",
@@ -240,7 +246,8 @@
     "band": "3.4G",
     "maxOperatingHours": 6,
     "minOffTimeMinutes": 120,
-    "notes": "Al massimo 6 ore in non più di due periodi; la pausa tra i periodi deve superare le 2 ore (la prima differenza di 2 ore o più tra due QSO consecutivi segna la pausa). Si può operare più a lungo e mandare tutto il log: il robot estrae da solo la parte di 6 ore. PSect=C."
+    "notes": "Al massimo 6 ore in non più di due periodi; la pausa tra i periodi deve superare le 2 ore (la prima differenza di 2 ore o più tra due QSO consecutivi segna la pausa). Si può operare più a lungo e mandare tutto il log: il robot estrae da solo la parte di 6 ore. PSect=C.",
+    "countFirstHours": "band"
    },
    {
     "id": "A 5.7G",
@@ -263,7 +270,8 @@
     "band": "5.7G",
     "maxOperatingHours": 6,
     "minOffTimeMinutes": 120,
-    "notes": "Al massimo 6 ore in non più di due periodi; la pausa tra i periodi deve superare le 2 ore (la prima differenza di 2 ore o più tra due QSO consecutivi segna la pausa). Si può operare più a lungo e mandare tutto il log: il robot estrae da solo la parte di 6 ore. PSect=C."
+    "notes": "Al massimo 6 ore in non più di due periodi; la pausa tra i periodi deve superare le 2 ore (la prima differenza di 2 ore o più tra due QSO consecutivi segna la pausa). Si può operare più a lungo e mandare tutto il log: il robot estrae da solo la parte di 6 ore. PSect=C.",
+    "countFirstHours": "band"
    },
    {
     "id": "A 10G",
@@ -286,7 +294,8 @@
     "band": "10G",
     "maxOperatingHours": 6,
     "minOffTimeMinutes": 120,
-    "notes": "Al massimo 6 ore in non più di due periodi; la pausa tra i periodi deve superare le 2 ore (la prima differenza di 2 ore o più tra due QSO consecutivi segna la pausa). Si può operare più a lungo e mandare tutto il log: il robot estrae da solo la parte di 6 ore. PSect=C."
+    "notes": "Al massimo 6 ore in non più di due periodi; la pausa tra i periodi deve superare le 2 ore (la prima differenza di 2 ore o più tra due QSO consecutivi segna la pausa). Si può operare più a lungo e mandare tutto il log: il robot estrae da solo la parte di 6 ore. PSect=C.",
+    "countFirstHours": "band"
    },
    {
     "id": "A 24G",
@@ -309,7 +318,8 @@
     "band": "24G",
     "maxOperatingHours": 6,
     "minOffTimeMinutes": 120,
-    "notes": "Al massimo 6 ore in non più di due periodi; la pausa tra i periodi deve superare le 2 ore (la prima differenza di 2 ore o più tra due QSO consecutivi segna la pausa). Si può operare più a lungo e mandare tutto il log: il robot estrae da solo la parte di 6 ore. PSect=C."
+    "notes": "Al massimo 6 ore in non più di due periodi; la pausa tra i periodi deve superare le 2 ore (la prima differenza di 2 ore o più tra due QSO consecutivi segna la pausa). Si può operare più a lungo e mandare tutto il log: il robot estrae da solo la parte di 6 ore. PSect=C.",
+    "countFirstHours": "band"
    }
   ],
   "submission": {

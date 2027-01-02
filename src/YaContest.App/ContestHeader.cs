@@ -15,6 +15,10 @@ public sealed class ContestHeader
     public string Category { get; set; } = "SINGLE-OP ALL HIGH";
     /// <summary>Contest con log EDI: sezione del regolamento (id della categoria, es. "01", "1E", "S1", "SO"), scritta in PSect.</summary>
     public string EdiSection { get; set; } = "";
+    /// <summary>Sezione scelta a mano per una banda (banda → id della categoria); le bande assenti seguono <see cref="EdiSection"/>.</summary>
+    public Dictionary<string, string> EdiSections { get; set; } = new();
+    /// <summary>Operatori di una banda accettati dal confronto col log (banda → nominativi); le bande assenti seguono <see cref="Operators"/>.</summary>
+    public Dictionary<string, string> EdiOperators { get; set; } = new();
     /// <summary>Nominativo e locatore usati in questo contest; vuoti = quelli generali di Impostazioni › Stazione.</summary>
     public string Call { get; set; } = "";
     public string Locator { get; set; } = "";

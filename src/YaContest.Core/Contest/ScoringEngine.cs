@@ -114,18 +114,23 @@ public sealed class ScoringEngine
 
     /// <summary>Un motore uguale e indipendente (stessa definizione, copia della stazione, stesso cty.dat): per calcoli a parte,
     /// come il punteggio di un overlay, senza toccare lo stato del calcolo incrementale di questo.</summary>
-    public ScoringEngine Twin() => new(Def, Me.Copy(), _cty) { BestClockHours = BestClockHours, End = End };
+    public ScoringEngine Twin() => new(Def, Me.Copy(), _cty) { BestClockHours = BestClockHours, Hours = Hours, End = End };
 
     ContestEnd? _end;
     /// <summary>Fine della gara, se è certa (<see cref="ContestEnd.For"/>): i QSO dopo valgono 0 e non occupano niente. Null = nessun limite.</summary>
     public ContestEnd? End { get => _end; set { if (ReferenceEquals(value, _end)) return; _end = value; _state = null; } }
 
     /// <summary>«dopo la fine della gara (14:00): 0 punti», o null.</summary>
-    public string? LateWarning(DateTime utc) => _end?.EndedBefore(utc) is { } e ? $"dopo la fine della gara ({e:HH:mm} UTC): 0 punti" : null;
+    public string? LateWarning(Qso q) => _end?.EndedBefore(q.TimeUtc, q.Band) is { } e ? $"dopo la fine della gara ({e:HH:mm} UTC): 0 punti" : null;
+
+    bool Ended(Qso q) => _end?.EndedBefore(q.TimeUtc, q.Band) != null;
 
     /// <summary>Contano solo le ore d'orologio UTC con più punti, al massimo tante (null = tutte): dipende dalla categoria,
     /// vedi <see cref="RulesChecker.BestClockHours"/>. Vale per i contest a somma di punti.</summary>
     public int? BestClockHours { get; set; }
+
+    /// <summary>Categoria a ore: i QSO oltre quelle ammesse restano nel log e valgono 0 (null = contano tutti). Vedi <see cref="CountedHours.For"/>.</summary>
+    public CountedHours? Hours { get; set; }
 
     List<string> TypesOf(string call, string country, string continent, IList<ExchangeField>? fields, string[] rcvd)
     {
@@ -286,6 +291,12 @@ public sealed class ScoringEngine
         return Math.Max(dx, Math.Abs(ay - by)) + 1;
     }
 
+    /// <summary>Locatore come si scambia e come sta nell'EDI: al più 6 caratteri. Con 8 i km partirebbero da un altro punto.</summary>
+    static string Six(string loc) => loc.Length > 6 ? loc[..6] : loc;
+
+    /// <summary>Km dei contest ARI: raggio 6378,137 km, arrotondati, minimo 1, dai centri dei locatori di 6 caratteri.</summary>
+    public static int AriKm(string my, string his) => Math.Max(1, (int)Math.Round(Locator.Km(Six(my), Six(his)) / 111.2 * (6378.137 * Math.PI / 180), MidpointRounding.AwayFromZero));
+
     int BasePoints(Ctx x)
     {
         if (Def.Distance?.Method == "raem") return RaemPoints(x);
@@ -318,7 +329,7 @@ public sealed class ScoringEngine
                 case "ari":
                     // come QARTest nei contest ARI (IAC, Lazio...): raggio 6378,137 km, arrotondato, minimo 1.
                     // Verificato su 162 QSO di 4 log EDI: coincide su tutti.
-                    x.Q.DistanceKm = Math.Max(1, (int)Math.Round(Locator.Km(Me.Locator, loc) / 111.2 * (6378.137 * Math.PI / 180), MidpointRounding.AwayFromZero));
+                    x.Q.DistanceKm = AriKm(Me.Locator, loc);
                     pts = x.Q.DistanceKm; break;
                 case "squareRing":
                     // Contest Lombardia: anelli di quadrati (locatore a 4 caratteri) attorno al proprio: 1 punto nello stesso
@@ -327,7 +338,7 @@ public sealed class ScoringEngine
                 case "arrl":
                     // ARRL 222 MHz e Up / 10 GHz e Up: km tra i centri dei locatori arrotondati, stesso locatore = 1 km
                     // (verificato sull'esempio del regolamento 222 MHz: 147, 5, 346, 347, 1 km)
-                    x.Q.DistanceKm = Math.Max(1, (int)Math.Round(Locator.Km(Me.Locator, loc), MidpointRounding.AwayFromZero));
+                    x.Q.DistanceKm = Math.Max(1, (int)Math.Round(Locator.Km(Six(Me.Locator), Six(loc)), MidpointRounding.AwayFromZero));
                     pts = x.Q.DistanceKm; break;
                 case "arrlDigi":
                     // ARRL International Digital: 1 punto + 1 ogni 500 km (per eccesso, minimo 1) tra i centri dei quadrati a 4 car.
@@ -627,6 +638,7 @@ public sealed class ScoringEngine
         public object? Source;
         public StationPrint Me;
         public long Generation;
+        public CountedHours.Clock? Clock;
     }
 
     readonly record struct QsoPrint(Qso Q, string Call, string Band, Mode Mode, string[] Rcvd, DateTime Time, bool XQso)
@@ -646,7 +658,7 @@ public sealed class ScoringEngine
     /// <summary>Ricalcola punti, doppi e moltiplicatori di tutto il log e restituisce il punteggio.</summary>
     public ScoreResult Score(IEnumerable<Qso> log, IEnumerable<Qtc>? qtcs = null)
     {
-        var st = new ScoreState { Source = log, Me = StationPrint.Of(Me), Generation = ++_generation };
+        var st = new ScoreState { Source = log, Me = StationPrint.Of(Me), Generation = ++_generation, Clock = Hours?.NewClock() };
         var list = log as IReadOnlyList<Qso> ?? log.ToList();
         foreach (var q in list) st.Prints.Add(QsoPrint.Of(q));
         foreach (var q in list.OrderBy(q => q.TimeUtc)) Accumulate(st, q);
@@ -683,17 +695,19 @@ public sealed class ScoringEngine
         // X-QSO: non conta e non occupa il posto del QSO buono (la stazione si può rilavorare)
         if (q.XQso) { q.IsDupe = false; q.Points = 0; return; }
         // modo che il contest non prevede, o gara già finita: resta fra i QSO ma vale 0 e non occupa il posto del QSO buono
-        if (!_modeOk[(int)q.Mode] || _end?.EndedBefore(q.TimeUtc) != null) { q.IsDupe = false; q.Points = 0; st.Qsos++; Row(st, q.Band).Qsos++; return; }
+        if (!_modeOk[(int)q.Mode] || Ended(q)) { q.IsDupe = false; q.Points = 0; st.Qsos++; Row(st, q.Band).Qsos++; return; }
         // senza il locatore intero il QSO non vale finché non lo si completa: la stazione si può ricollegare, e quello buono conta
         if (Half(x))
         {
             q.Points = 0; q.DistanceKm = 0; q.IsDupe = st.Dupes.Contains(DupeKey(q));
             if (q.IsDupe) st.Dupes_++; else { st.Qsos++; Row(st, q.Band).Qsos++; }
+            st.Clock?.Add(q);   // il collegamento c'è stato: le ore corrono lo stesso
             return;
         }
         q.IsDupe = !st.Dupes.Add(DupeKey(q));
-        if (q.IsDupe) { q.Points = 0; st.Dupes_++; return; }
+        if (q.IsDupe) { q.Points = 0; st.Dupes_++; st.Clock?.Add(q); return; }
         st.Qsos++;
+        if (st.Clock?.Add(q) == true) { q.Points = 0; Row(st, q.Band).Qsos++; return; }
         double p = BasePoints(x);
         foreach (var f in Def.PointFactors) if (Match(f.When, x)) p *= f.Factor;
         foreach (var a in Def.PointAdds) if (Match(a.When, x)) p += a.Points;
@@ -745,7 +759,11 @@ public sealed class ScoringEngine
     static BandScore Row(ScoreState st, string band) => st.ByBand.TryGetValue(band, out var b) ? b : st.ByBand[band] = new BandScore { Band = band };
 
     /// <summary>Il QSO conta per doppi e moltiplicatori: non è un X-QSO, è in un modo del contest, non è dopo la fine e ha il locatore intero.</summary>
-    bool Scored(Qso q) => q.Counts && _modeOk[(int)q.Mode] && _end?.EndedBefore(q.TimeUtc) == null && !IsHalf(q);
+    bool Scored(Qso q) => q.Counts && _modeOk[(int)q.Mode] && !Ended(q) && !IsHalf(q);
+
+    /// <summary>QSO che resta nel log ma non occupa niente: fatto dopo la fine della gara, o senza il locatore intero. Nei file da mandare vale 0 e
+    /// non entra nei totali.</summary>
+    public bool IsVoid(Qso q) => Ended(q) || IsHalf(q);
 
     /// <summary>Contest a chilometri: il locatore ricevuto manca, o ha 4 caratteri dove ne servono 6. Il QSO vale 0 finché non lo si completa.</summary>
     public bool IsHalf(Qso q) => Def.Distance != null && Half(Prepare(q));
@@ -844,6 +862,19 @@ public sealed class ScoringEngine
         int i = 0;
         foreach (var q in log) if (!st.Prints[i++].Same(q)) return null;
         return st;
+    }
+
+    /// <summary>QSO oltre le ore della categoria.</summary>
+    public HashSet<Qso> Late(IEnumerable<Qso> log) => Hours?.Late(log.Where(Timed)) ?? new HashSet<Qso>();
+
+    /// <summary>QSO che fa correre le ore della categoria: anche i doppi e quelli da completare, non gli X-QSO né quelli fuori gara.</summary>
+    bool Timed(Qso q) => !q.XQso && _modeOk[(int)q.Mode] && !Ended(q);
+
+    CountedHours.Clock? ClockOf(IEnumerable<Qso> log)
+    {
+        var c = Hours?.NewClock();
+        if (c != null) foreach (var q in log.Where(Timed).OrderBy(q => q.TimeUtc)) c.Add(q);
+        return c;
     }
 
     double PowerFactor()
@@ -952,7 +983,7 @@ public sealed class ScoringEngine
     public Evaluation Evaluate(Qso candidate, IReadOnlyCollection<Qso> log)
     {
         var ev = new Evaluation();
-        var late = LateWarning(candidate.TimeUtc);
+        var late = LateWarning(candidate);
         bool ok = _modeOk[(int)candidate.Mode] && late == null;
         if (late != null) ev.RuleWarnings.Add(late);
         if ((ForbiddenReason(candidate) ?? ModeWarning(candidate.Mode)) is { } why) ev.RuleWarnings.Add(why);
@@ -996,7 +1027,9 @@ public sealed class ScoringEngine
                 if (v.Length > 0 && b.Values.TryGetValue(v, out var bonus) && !taken.Contains($"{b.Label}|{v}")) evPts += bonus;
             }
         }
-        ev.Points = ev.IsDupe || !ok || Half(x) ? 0 : evPts;
+        bool over = Hours != null && ok && (st?.Clock ?? ClockOf(log))?.IsLate(candidate) == true;
+        if (over) ev.RuleWarnings.Add($"oltre le {Hours!.HoursOn(candidate.Band):0.#} ore della categoria: resta nel log, 0 punti");
+        ev.Points = ev.IsDupe || !ok || over || Half(x) ? 0 : evPts;
         if (candidate.DistanceKm > 0) ev.DistanceKm = candidate.DistanceKm;
         var loc = Field(x, "locator"); if (loc.Length == 0) loc = Field(x, "locator4");
         loc = IaruLocator(loc, candidate.Band);
@@ -1118,7 +1151,7 @@ public sealed class ScoringEngine
     /// <summary>Moltiplicatori che un QSO porta (tipo, valore), anche se non nuovi: per la tabella per banda e per modo.</summary>
     public List<(string Id, string Label, string Value)> MultValuesOf(Qso q)
     {
-        if (!_modeOk[(int)q.Mode] || _end?.EndedBefore(q.TimeUtc) != null) return new();
+        if (!_modeOk[(int)q.Mode] || Ended(q)) return new();
         var x = Prepare(q);
         if (Half(x)) return new();
         return MultValues(x, logged: true).Where(t => t.Value.Length > 0)
@@ -1165,7 +1198,7 @@ public sealed class ScoringEngine
                 "serial" => serial.ToString("000"),
                 "cqzone" => Me.CqZone.ToString("00"),
                 "ituzone" => Me.ItuZone.ToString("00"),
-                "locator" => Me.Locator.ToUpperInvariant(),
+                "locator" => Six(Me.Locator).ToUpperInvariant(),
                 "locator4" => Me.Locator.Length >= 4 ? Me.Locator[..4].ToUpperInvariant() : "",
                 "province" => Me.Province.Length > 0 ? Me.Province : Me.Section == "DX" ? "" : Me.Section,
                 "asc" => Me.AriAsc.Length > 0 ? Me.AriAsc : Me.Section == "DX" ? "" : Me.Section,

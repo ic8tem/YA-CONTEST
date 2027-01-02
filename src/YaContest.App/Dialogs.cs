@@ -305,7 +305,7 @@ public sealed class ContestHeaderDialog : FormDialog
             var items = new List<string> { None }; items.AddRange(cats.Select(x => $"{x.Id} – {x.Label}"));
             var cur = cats.FirstOrDefault(x => string.Equals(x.Id, h.EdiSection, StringComparison.OrdinalIgnoreCase));
             _cEdi = Row("Sezione", Combo(items, cur != null ? $"{cur.Id} – {cur.Label}" : None),
-                "Va nel campo PSect del file EDI e nel controllo del regolamento. Le scelte qui sotto servono solo al punteggio online.");
+                "Va nel campo PSect del file EDI e nel controllo del regolamento. Se fai più bande, quella delle altre si propone da sola e si cambia in File › Prepara i log EDI. Le scelte qui sotto servono solo al punteggio online.");
         }
         Section(_cEdi != null ? "Categoria per il punteggio online" : "Categoria (intestazione Cabrillo, EDI e punteggio online)");
         var c = YaContest.Core.Export.ContestCategory.Parse(h.Category);
@@ -1395,7 +1395,7 @@ public sealed class QsoEditDialog : FormDialog
         _time0 = _time.Text; _freq0 = _freq.Text;
         _mode = Row("Modo", Combo(Enum.GetNames<Mode>(), q.Mode.ToString()));
         _call = Row("Nominativo", Tb(q.Call, true));
-        _xqso = Row("Non contare (X-QSO)", new CheckBox { IsChecked = q.XQso }, "Il QSO resta nel log e nel Cabrillo come X-QSO: 0 punti, ma il corrispondente lo trova.");
+        _xqso = Row("Non contare (X-QSO)", new CheckBox { IsChecked = q.XQso }, "Il QSO resta nel log e nel Cabrillo come X-QSO: 0 punti, ma il corrispondente lo trova. Nel file EDI esce come riga ERROR.");
         if (s.TxRules is { LogsTransmitter: true } tr)
         {
             var names = tr.MultStationAllowed ? new[] { "TX1 (run)", "TX2 (mult)" } : new[] { "TX1", "TX2" };
@@ -1569,7 +1569,7 @@ public sealed class HelpDialog : Window
         ("LZ / NOLZ", "progressivo CW con / senza zeri iniziali"),
         ("RUN / MULT", "multi-operatore: questo PC è RUN / MULT"),
         ("OPON", "cambia l'operatore"),
-        ("IMPORTCAB", "importa un log Cabrillo o ADIF"),
+        ("IMPORTCAB", "importa un log Cabrillo, ADIF o EDI"),
         ("SAVELOGX", "copia del log nell'unità X (Windows)"),
         ("CLEARLOG", "cancella tutto il log (conferma con CANCELLA)"),
         ("", "TESTO RICEVUTO (RTTY, CW, PSK)"),

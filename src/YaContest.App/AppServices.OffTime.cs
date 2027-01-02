@@ -15,8 +15,9 @@ public sealed partial class AppServices
     {
         var s = _w.Session;
         if (s == null) return null;
-        var lim = TimeLimits.For(s.Def, RulesCategory(s));
-        return OperatingTimeCalc.Compute(lim, s.Log, s.Qtcs.Select(q => q.TimeUtc), s.Pauses, nowUtc ?? DateTime.UtcNow, s.StartOverrideUtc);
+        // contest a tornate: conta quella di adesso (o l'ultima fatta), non tutto il log
+        var (lim, start, log) = ContestRounds.Split(s.Def, RulesCategory(s), s.Log.ToList(), s.StartOverrideUtc)[^1];
+        return OperatingTimeCalc.Compute(lim, log, s.Qtcs.Select(q => q.TimeUtc), s.Pauses, nowUtc ?? DateTime.UtcNow, start);
     }
 
     ((ContestSession?, long, int, int, long, string, int, string) Key, PauseNow? Pause, BandTimes? Band) _times;
@@ -108,7 +109,7 @@ public sealed partial class AppServices
         if (s == null || s.Log.Count == 0) return;
         try
         {
-            if (PreContestQsos.Find(TimeLimits.For(s.Def, RulesCategory(s)).StartTimeOfDay, s.Log, DateTime.UtcNow, s.StartOverrideUtc) is not { } f) return;
+            if (PreContestQsos.Find(ContestRounds.Any(s.Def) ? ContestRounds.Now(s.Def, DateTime.UtcNow)?.Start.TimeOfDay : TimeLimits.For(s.Def, RulesCategory(s)).StartTimeOfDay, s.Log, DateTime.UtcNow, s.StartOverrideUtc) is not { } f) return;
             var key = $"{s.FilePath}|{f.StartUtc:s}";
             if (key == _testQsosKey) return;
             _testQsosKey = key;

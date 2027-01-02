@@ -1,7 +1,9 @@
 {
  "id": "OEVSVMIKRO",
  "name": "ÖVSV Mikrowellencontest (UKW-Meisterschaft OE) 1,3 GHz e oltre",
- "eligibleCountries": ["OE"],
+ "eligibleCountries": [
+  "OE"
+ ],
  "eligibleLabel": "in classifica solo stazioni in Austria (soci ÖVSV)",
  "cabrillo": "OE-MIKROWELLEN",
  "sponsor": "ÖVSV (Österreichischer Versuchssenderverband), UKW-Contest-Referat (OE3FKS)",
@@ -186,7 +188,8 @@
   "submission": {
    "method": "robot",
    "address": "https://ukwauswertung.oevsv.at",
-   "deadlineDays": 8,
+   "deadlineDays": 7,
+   "deadlineTimeUtc": "23:59",
    "format": "edi",
    "notes": "Un log EDI per banda (PSect=Single, Single QRP o Multi; PBand=145 MHz…) sul robot ÖVSV ukwauswertung.oevsv.at entro la scadenza pubblicata (2026: secondo lunedì dopo la gara, 00:00 UTC); il regolamento 2022 indica l'e-mail ukw-contest@oevsv.at, che conferma la ricezione. Per la classifica internazionale IARU R1 caricare anche su https://iaru.oevsv.at (2026: entro il giovedì dopo la gara, 00:00 UTC). Doppi segnati e a 0 punti; niente EME, MS, satelliti, transponder."
   },

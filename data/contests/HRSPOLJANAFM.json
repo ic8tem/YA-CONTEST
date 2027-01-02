@@ -1,7 +1,9 @@
 {
  "id": "HRSPOLJANAFM",
  "name": "POLJANA FM CONTEST (RK Poljana, Lipik) 144 MHz FM",
- "eligibleCountries": ["9A"],
+ "eligibleCountries": [
+  "9A"
+ ],
  "eligibleLabel": "in classifica solo stazioni in Croazia",
  "cabrillo": "9A-POLJANAFM",
  "sponsor": "Radio klub «Poljana» 9A1CCS, Lipik",
@@ -110,6 +112,7 @@
    "method": "email",
    "address": "9a1ccs@9a1ccs.hr",
    "deadlineDays": 8,
+   "fileName": "{call}.EDI",
    "format": "edi",
    "notes": "Nel 2026: log NOMINATIVO.EDI per e-mail a 9a1ccs@9a1ccs.hr (anche chi ha lavorato in FM nel 9A Activity, per entrare in classifica). Il regolamento 2025 indicava il robot UKV www.hrvhf.net (Contest → Upload EDI) entro 8 giorni. I doppi restano nel log a 0 punti."
   },

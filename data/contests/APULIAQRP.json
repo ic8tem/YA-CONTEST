@@ -122,6 +122,7 @@
    "method": "robot",
    "address": "https://contest.ari.it/user_elenco_contest.php (Log Contest Robot ARI)",
    "deadlineDays": 8,
+   "fileName": "{section}_{call}.edi",
    "format": "edi",
    "notes": "Unico log SSB e CW in EDI, nome file categoria_nominativo.edi (es. 02_IK7HIN.edi), entro 8 giorni (secondo lunedì dopo la gara), tramite il Log Contest Robot sul sito ARI nazionale. Classifiche per categoria più 3 classifiche miglior DX per le categorie QRP."
   },

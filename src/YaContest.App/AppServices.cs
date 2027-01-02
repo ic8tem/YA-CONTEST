@@ -2516,18 +2516,6 @@ public sealed partial class AppServices : IDisposable
         catch (Exception ex) { Diagnostics.Write("Collegamento VHF", ex); }
     }
 
-    /// <summary>
-    /// Sezione per il campo PSect dell'EDI: quella scelta in «Dati e categoria», altrimenti la categoria del regolamento
-    /// che corrisponde alla categoria scelta, altrimenti SINGLE/MULTI.
-    /// </summary>
-    string EdiSection(ContestDefinition def)
-    {
-        var sec = _s.EdiSectionFor(def.Id);
-        if (sec.Length > 0) return sec;
-        if (RulesChecker.MatchCategory(def, _s.Category) is { } c) return c.Id;
-        return _s.Category.ToUpperInvariant().Contains("MULTI") ? "MULTI" : "SINGLE";
-    }
-
     public void OnQsoLogged(Qso q)
     {
         if (_w.Session?.ReadOnly == true) return;
@@ -2716,13 +2704,13 @@ public sealed partial class AppServices : IDisposable
                     break;
                 case "edi":
                 {
-                    var files = EdiWriter.WriteAll(_s.Station, EdiOptionsFor(s, log), log);
+                    var ec = EdiFor(s, log); var files = ec.Write();
                     if (files.Count == 0) { _w.Toast("Nessun QSO da esportare"); return; }
                     var folders = await _w.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title = Lang.T("Cartella per i file EDI (uno per banda)") });
                     var dir = folders.FirstOrDefault()?.TryGetLocalPath();
                     if (dir == null) return;
-                    foreach (var (band, text) in files)
-                        await File.WriteAllTextAsync(Path.Combine(dir, EdiWriter.FileName(LogNames.Export(_s.Station.Call, _s.Station.Locator, "", log[0].TimeUtc), band)), text, Encoding.Latin1);
+                    var names = EdiNames(ec, LogNames.Export(_s.Station.Call, _s.Station.Locator, "", log[0].TimeUtc));
+                    foreach (var (band, text) in files) await WriteEdiAsync(dir, names[band], text);
                     _w.Toast($"Scritti {files.Count} file EDI in {dir}");
                     break;
                 }
@@ -2863,11 +2851,10 @@ public sealed partial class AppServices : IDisposable
         if (s == null) return;
         var files = await _w.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
         {
-            Title = Lang.T("Importa log Cabrillo o ADIF nel contest aperto"),
-            FileTypeFilter = new[] { new FilePickerFileType("Cabrillo / ADIF") { Patterns = new[] { "*.log", "*.cbr", "*.txt", "*.adi", "*.adif" } } },
+            Title = Lang.T("Importa log Cabrillo, ADIF o EDI nel contest aperto"), AllowMultiple = true,   // gli EDI sono uno per banda
+            FileTypeFilter = new[] { new FilePickerFileType("Cabrillo / ADIF / EDI") { Patterns = new[] { "*.log", "*.cbr", "*.txt", "*.adi", "*.adif", "*.edi", "*.EDI" } } },
         });
-        var path = files.FirstOrDefault()?.TryGetLocalPath();
-        if (path != null) await ImportFileAsync(path);
+        foreach (var f in files) if (f.TryGetLocalPath() is { } path) await ImportFileAsync(path);
     }
 
     /// <summary>Importa un log Cabrillo (QSO e, nel WAE, QTC) o ADIF nel contest aperto; quello che c'è già non si ripete.</summary>
@@ -2878,6 +2865,7 @@ public sealed partial class AppServices : IDisposable
         try
         {
             var text = await File.ReadAllTextAsync(path);
+            if (YaContest.Core.Data.EdiImport.IsEdi(text)) { await ImportEdiAsync(s, await File.ReadAllTextAsync(path, Encoding.Latin1), Path.GetFileName(path)); return; }
             List<Qso> qsos; List<Qtc> qtcs = new();
             if (path.EndsWith(".adi", StringComparison.OrdinalIgnoreCase) || path.EndsWith(".adif", StringComparison.OrdinalIgnoreCase) || text.Contains("<EOR>", StringComparison.OrdinalIgnoreCase))
                 qsos = AdifReader.Parse(text, s.Def.IsStationLog);

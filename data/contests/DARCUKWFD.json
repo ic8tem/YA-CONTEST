@@ -1,7 +1,9 @@
 {
  "id": "DARCUKWFD",
  "name": "DARC UKW-Winter-Fieldday e UKW-Sommer-Fieldday",
- "eligibleCountries": ["DL"],
+ "eligibleCountries": [
+  "DL"
+ ],
  "eligibleLabel": "in classifica solo stazioni in Germania (portatili /p)",
  "cabrillo": "DARC-UKW-FD",
  "sponsor": "DARC (Referat Conteste)",
@@ -107,6 +109,7 @@
    "method": "web",
    "address": "https://dxhf2.darc.de/~ukwlog/upload.cgi?form=referat&lang=de",
    "deadlineDays": 7,
+   "deadlineTimeUtc": "23:59",
    "format": "edi",
    "notes": "Un file EDI (REG1TEST) per banda sul DARC-Contest-Hub (Log Upload). Campi essenziali (FAQ UKW DARC): PCall con /P, PWWLo, RCall, PBand («145 MHz», «1,3 GHz»…), PSect (Single o Checklog), PClub (DOK, NM per i non soci). 2027: Winter entro il 14 febbraio, Sommer entro il 15 agosto 23:59 UTC."
   },

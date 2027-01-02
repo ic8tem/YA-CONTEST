@@ -4,6 +4,7 @@
 // segnalazione seleziona il QSO nel log; la finestra resta aperta mentre si corregge e «Ricontrolla» riscrive tutto.
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
@@ -16,19 +17,22 @@ public sealed class EdiPackageWindow : Window
     readonly MainWindow _w;
     readonly AppServices _svc;
     string _dir;
-    readonly TextBox _dirBox = new() { IsReadOnly = true, MinWidth = 420 };
-    readonly TextBlock _status = Ui.Text("", 12);
+    readonly TextBox _dirBox = new() { IsReadOnly = true };
+    readonly TextBlock _status = Ui.Text("", 12), _errors = Ui.Text("", 12);
+    readonly SubmissionPanel _send;
     readonly StackPanel _sectionBar = new() { Orientation = Orientation.Horizontal, Spacing = 10, IsVisible = false };
     readonly TextBlock _sectionText = Ui.Text("", 12, true);
+    readonly StackPanel _ops = new() { Spacing = 4 };
     readonly Grid _summary = new() { Margin = new Thickness(0, 4) };
-    readonly ListBox _list = new() { MinHeight = 200 };
+    readonly ListBox _list = new() { MinHeight = 120 };
 
     static readonly IBrush ErrBrush = new SolidColorBrush(Color.Parse("#E5484D"));
 
     public EdiPackageWindow(MainWindow w, AppServices svc)
     {
-        _w = w; _svc = svc; _dir = svc.DefaultEdiFolder();
-        Title = "Log EDI per l'invio"; Width = 980; Height = 680; WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        _w = w; _svc = svc; _dir = svc.DefaultEdiFolder(); _send = new SubmissionPanel(this, t => _w.Toast(t));
+        _status.TextWrapping = _errors.TextWrapping = TextWrapping.Wrap;
+        Title = "Log EDI per l'invio"; Width = 1040; Height = 740; MinWidth = 800; MinHeight = 460; WindowStartupLocation = WindowStartupLocation.CenterOwner;
         this.Res(BackgroundProperty, "YaPanel");
 
         var change = new Button { Content = "Cambia cartella…" };
@@ -37,8 +41,9 @@ public sealed class EdiPackageWindow : Window
             var f = await StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title = Lang.T("Cartella per i log EDI (uno per banda)") });
             if (f.FirstOrDefault()?.TryGetLocalPath() is { } d) { _dir = d; Rebuild(); }
         };
-        var top = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
-        top.Children.Add(Ui.Text("Cartella:", 12, true)); top.Children.Add(_dirBox); top.Children.Add(change);
+        // la casella prende il posto che resta: con un percorso lungo il pulsante non deve uscire dalla finestra
+        var top = new DockPanel(); var lab = Ui.Text("Cartella:", 12, true); lab.VerticalAlignment = VerticalAlignment.Center; lab.Margin = new Thickness(0, 0, 8, 0); change.Margin = new Thickness(8, 0, 0, 0);
+        DockPanel.SetDock(lab, Dock.Left); DockPanel.SetDock(change, Dock.Right); top.Children.Add(lab); top.Children.Add(change); top.Children.Add(_dirBox);
 
         var header = new Button { Content = "Dati e categoria di questo contest…" };
         header.Click += (_, _) => _w.OpenContestHeader(Rebuild);
@@ -56,17 +61,23 @@ public sealed class EdiPackageWindow : Window
         open.Click += (_, _) => _w.OpenFolderPublic(_dir);
         var hdr2 = new Button { Content = "Dati e categoria…" };
         hdr2.Click += (_, _) => _w.OpenContestHeader(Rebuild);
+        var bands = new Button { Content = "Stazione per banda…" };
+        ToolTip.SetTip(bands, "Potenza, antenna, altezza e radio di ogni banda, per l'intestazione dei file");
+        bands.Click += async (_, _) => await _svc.EditBandStationsAsync(this, Rebuild);
         var close = new Button { Content = "Chiudi", IsCancel = true };
         close.Click += (_, _) => Close();
         var btns = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Right };
-        btns.Children.Add(hdr2); btns.Children.Add(again); btns.Children.Add(open); btns.Children.Add(_w.SubmittedButton()); btns.Children.Add(close);
+        btns.Children.Add(hdr2); btns.Children.Add(bands); btns.Children.Add(again); btns.Children.Add(open); btns.Children.Add(_w.SubmittedButton()); btns.Children.Add(close);
 
-        var head = new StackPanel { Spacing = 8 };
-        head.Children.Add(top); head.Children.Add(_status); head.Children.Add(_sectionBar); head.Children.Add(_summary);
-        head.Children.Add(Ui.Text("Segnalazioni (clic = seleziona il QSO nel log)", 12, true));
+        var head = new StackPanel { Spacing = 8, Margin = new Thickness(0, 0, 12, 0) };   // posto per la barra di scorrimento
+        head.Children.Add(top); head.Children.Add(_status); head.Children.Add(_sectionBar); head.Children.Add(new ScrollViewer { Content = _summary, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto, VerticalScrollBarVisibility = ScrollBarVisibility.Disabled }); head.Children.Add(_ops); head.Children.Add(_errors); head.Children.Add(_send);
         var dp = new DockPanel { Margin = new Thickness(16) };
-        DockPanel.SetDock(head, Dock.Top); dp.Children.Add(head);
         DockPanel.SetDock(btns, Dock.Bottom); btns.Margin = new Thickness(0, 8, 0, 0); dp.Children.Add(btns);
+        // finestra bassa: scorre la parte sopra, e alle segnalazioni resta sempre il loro posto
+        var up = new ScrollViewer { Content = head, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
+        SizeChanged += (_, e) => up.MaxHeight = Math.Max(120, e.NewSize.Height - 280);
+        DockPanel.SetDock(up, Dock.Top); dp.Children.Add(up);
+        var found = Ui.Text("Segnalazioni (clic = seleziona il QSO nel log)", 12, true); found.Margin = new Thickness(0, 8, 0, 4); DockPanel.SetDock(found, Dock.Top); dp.Children.Add(found);
         dp.Children.Add(_list);
         Content = dp;
         Opened += (_, _) => Rebuild();
@@ -93,10 +104,49 @@ public sealed class EdiPackageWindow : Window
         Fill(p);
     }
 
+    /// <summary>Scelta della sezione di una banda: nei Trofei ARI chi è in 01 a 144 è in 03 a 432. Null se il regolamento non ne ha.</summary>
+    Control? SectionBox(EdiPackage p, EdiBandSummary s)
+    {
+        if (_w.Session is not { } ses || EdiSections.For(ses.Def, s.Band) is not { Count: > 0 } cats || !p.BandSections.TryGetValue(s.Band, out var now)) return null;
+        var box = new ComboBox { FontSize = 12, MaxWidth = 250, MinHeight = 0, Padding = new Thickness(6, 1), Margin = new Thickness(0, 1, 16, 1) };
+        box.ItemsSource = new[] { now.Chosen ? Lang.T("come il contest") : s.Section }.Concat(cats.Select(c => $"{EdiSections.Code(c, s.Band)} – {c.Label}")).ToList();
+        box.SelectedIndex = now.Chosen ? 1 + cats.FindIndex(c => c.Id == now.Id) : 0;
+        if (p.SectionMissing) box.Foreground = ErrBrush;
+        ToolTip.SetTip(box, "Sezione scritta nel file di questa banda. La prima voce segue la sezione scelta per il contest.");
+        box.SelectionChanged += (_, _) => { if (box.SelectedIndex >= 0) _svc.SetEdiSection(s.Band, box.SelectedIndex == 0 ? "" : cats[box.SelectedIndex - 1].Id, Rebuild); };
+        return box;
+    }
+
+    /// <summary>Operatori del file diversi da chi ha fatto i QSO: una riga per banda, col pulsante che li sistema. Niente cambia da solo.</summary>
+    void FillOperators(EdiPackage p)
+    {
+        _ops.Children.Clear();
+        foreach (var (band, (who, chosen)) in p.Operators)
+        {
+            if (who.Same && !chosen) continue;
+            var line = new DockPanel();
+            void Btn(string t, string tip, string ops)
+            {
+                var b = new Button { Content = t, FontSize = 11, Padding = new Thickness(8, 1), Margin = new Thickness(6, 0, 0, 0) };
+                ToolTip.SetTip(b, tip); b.Click += (_, _) => _svc.SetEdiOperators(band, ops, Rebuild);
+                DockPanel.SetDock(b, Dock.Right); line.Children.Add(b);
+            }
+            if (chosen) Btn("Elenco della stazione", "Torna all'elenco scritto in «Dati e categoria»", "");
+            if (!who.Same) Btn("Usa chi ha fatto i QSO", "Scrive nel file di questa banda: " + who.Proposal, who.Proposal);
+            var t = Ui.Text($"Operatori {EdiWriter.PBandName(band)}: " + (who.Same ? string.Join(", ", who.Listed) + " (scelti per questa banda)" : who.Text()), 12); t.TextWrapping = TextWrapping.Wrap;
+            line.Children.Add(t); _ops.Children.Add(line);
+        }
+    }
+
     void Fill(EdiPackage p)
     {
+        FillOperators(p);
         _sectionBar.IsVisible = p.SectionMissing;
         _sectionText.Text = $"Sezione del regolamento non scelta: nei file c'è «{p.Section}» di ripiego. Sceglila prima di inviare.";
+
+        _errors.IsVisible = p.NotCounted > 0;
+        _errors.Text = p.NotCounted == 1 ? "1 QSO segnato «Non contare» esce come ERROR: 0 punti, restano ora e numero inviato." : $"{p.NotCounted} QSO segnati «Non contare» escono come ERROR: 0 punti, restano ora e numero inviato.";
+        _send.Show(p.Submission, p.DeadlineUtc, p.RulesUrl, p.RobotDeadline);
 
         // riepilogo per banda
         _summary.Children.Clear(); _summary.RowDefinitions.Clear(); _summary.ColumnDefinitions.Clear();
@@ -117,7 +167,9 @@ public sealed class EdiPackageWindow : Window
             Cell(row, 0, s.PBand); Cell(row, 1, p.FileNames.GetValueOrDefault(s.Band, "")); Cell(row, 2, s.Qsos.ToString()); Cell(row, 3, s.Dupes.ToString());
             Cell(row, 4, s.Points.ToString("N0")); Cell(row, 5, s.ClaimedScore.ToString("N0"));
             Cell(row, 6, s.OdxKm > 0 ? $"{s.OdxCall} {s.OdxWwl} {s.OdxKm} km" : "");
-            Cell(row, 7, s.Section, false, p.SectionMissing ? ErrBrush : null); Cell(row, 8, p.Category);
+            if (SectionBox(p, s) is { } box) { Grid.SetRow(box, row); Grid.SetColumn(box, 7); _summary.Children.Add(box); }
+            else Cell(row, 7, s.Section, false, p.SectionMissing ? ErrBrush : null);
+            Cell(row, 8, p.Category);
             Cell(row, 9, s.Errors.ToString(), s.Errors > 0, s.Errors > 0 ? ErrBrush : null); Cell(row, 10, s.Warnings.ToString());
             row++;
         }

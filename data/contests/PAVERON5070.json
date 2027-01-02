@@ -102,6 +102,7 @@
    "method": "robot",
    "address": "https://vhf-uhf.veron.nl/contesten/contestrobot/",
    "deadlineDays": 7,
+   "deadlineTimeUtc": "23:59",
    "format": "edi",
    "notes": "Log EDI REG1TEST sul robot VERON entro la prima domenica dopo la gara alle 23:59:59 UTC (SPowe, SAnte; MOpe1 per i multi); inoltrato dal contest manager al robot IARU R1."
   },

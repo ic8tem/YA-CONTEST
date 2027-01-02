@@ -542,6 +542,9 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     /// <summary>Intestazione del log e categoria di ogni contest (chiave = id del contest): cambiano da un contest all'altro.</summary>
     public Dictionary<string, ContestHeader> ContestHeaders { get; set; } = new();
 
+    /// <summary>Potenza, antenna, altezza e radio di ogni banda per i file EDI (banda → dati); vuoto = quelli unici della stazione.</summary>
+    public Dictionary<string, YaContest.Core.Model.BandStation> BandStations { get; set; } = new();
+
     /// <summary>Nominativo e locatore generali (Impostazioni › Stazione): valgono in ogni contest che non ne ha di suoi.</summary>
     public string GeneralCall { get; set; } = "";
     public string GeneralLocator { get; set; } = "";

@@ -63,6 +63,7 @@ public static class ContestNow
     public static bool Running(ContestDefinition def, string category, IReadOnlyCollection<Qso> log, DateTime nowUtc, DateTime? startOverrideUtc = null)
     {
         if (log.Count > 0) return Period(def, category, log, nowUtc, startOverrideUtc) != null;
+        if (startOverrideUtc == null && ContestRounds.Any(def)) return ContestRounds.Now(def, nowUtc) != null;
         var lim = TimeLimits.For(def, category);
         if (def.IsStationLog || lim.DurationHours <= 0) return false;
         bool In(DateTime start) => nowUtc >= start && nowUtc < start.AddHours(lim.DurationHours);
@@ -84,6 +85,9 @@ public static class ContestNow
     public static (DateTime Start, DateTime End)? Period(ContestDefinition def, string category, IReadOnlyCollection<Qso> log, DateTime nowUtc, DateTime? startOverrideUtc = null)
     {
         if (def.IsStationLog || log.Count == 0) return null;
+        // tornate: quella di adesso, per il calendario o per i QSO fatti, non quella che ne ha di più
+        if (startOverrideUtc == null && ContestRounds.Any(def))
+            return (ContestRounds.Played(def, log).Select(x => x.Period).LastOrDefault(x => x.Has(nowUtc)) ?? ContestRounds.Now(def, nowUtc)) is { } r ? (r.Start, r.End) : null;
         var lim = TimeLimits.For(def, category);
         if (startOverrideUtc == null && lim.StartTimeOfDay is TimeSpan tod)
         {

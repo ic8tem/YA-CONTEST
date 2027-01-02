@@ -93,7 +93,7 @@ public sealed class CrossCheck
         foreach (var l in _logs)
         {
             LogFolder.FillFromSent(l, _def, _cty);
-            _byCall[l.Call] = l; _eng[l] = new ScoringEngine(_def, l.Me, _cty) { BestClockHours = RulesChecker.BestClockHours(_def, l.Category) };
+            _byCall[l.Call] = l; _eng[l] = new ScoringEngine(_def, l.Me, _cty) { BestClockHours = RulesChecker.BestClockHours(_def, l.Category), Hours = CountedHours.For(_def, l.Category) };
             foreach (var q in l.Qsos) { q.Call = Up(q.Call); _owner[q] = l; }
             _worked[l] = l.Qsos.ToLookup(q => q.Call, StringComparer.OrdinalIgnoreCase);
         }
@@ -133,6 +133,7 @@ public sealed class CrossCheck
 
     CheckedQso Judge(StationLog l, Qso q, TimeSpan tol, bool dupe, List<(StationLog, string)> miscopied)
     {
+        if (q.XQso && q.Call is "ERROR" or "") return new(q, QsoVerdict.Unverified, Lang.T("segnato ERROR da chi l'ha mandato: non conta"));
         if (_o.StartUtc is DateTime s && q.TimeUtc < s.AddMinutes(-1) || _o.EndUtc is DateTime e && q.TimeUtc > e.AddMinutes(1)) return new(q, QsoVerdict.NotAllowed, Lang.T("fuori dall'orario del contest"));
         if (_def.Bands.Count > 0 && !_def.Bands.Contains(q.Band)) return new(q, QsoVerdict.NotAllowed, Lang.T("banda non prevista dal contest"));
         if (_eng[l].ForbiddenReason(q) is { Length: > 0 } why) return new(q, QsoVerdict.NotAllowed, Lang.T(why));

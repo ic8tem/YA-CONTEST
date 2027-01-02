@@ -208,18 +208,18 @@ public static class RulesChecker
             Add($"{g.Count()} QSO da controllare: {g.Key} (es. {string.Join(", ", g.Take(5).Select(t => t.q.Call))}).", true, g.Select(t => t.q), $"Da controllare: {g.Key}");
         foreach (var g in valid.Select(q => (q, why: engine.BandWarning(q.Band))).Where(t => t.why != null).GroupBy(t => t.why))
             Add($"{g.Count()} QSO: {g.Key} (es. {string.Join(", ", g.Take(5).Select(t => t.q.Call))}).", true, g.Select(t => t.q), g.Key!);
-        if (valid.Where(q => engine.LateWarning(q.TimeUtc) != null).ToList() is { Count: > 0 } late)
+        if (valid.Where(q => engine.LateWarning(q) != null).ToList() is { Count: > 0 } late)
             Add($"{late.Count} QSO dopo la fine della gara: 0 punti (es. {string.Join(", ", late.Take(5).Select(q => $"{q.TimeUtc:HHmm} {q.Call}"))}).", true, late, "QSO dopo la fine della gara: 0 punti");
         var segs = valid.Select(q => (q, why: engine.SegmentWarning(q))).Where(t => t.why != null).ToList();
         foreach (var g in segs.GroupBy(t => t.why)) Add($"{g.Count()} QSO fuori segmento: {g.Key}.", true, g.Select(t => t.q), $"Fuori segmento: {g.Key}");
 
         // tempi: ore di attività e pause col metodo a minuti dei log checker (OperatingTimeCalc)
-        var lim = TimeLimits.For(def, cabrilloCategory);
+        foreach (var (lim, roundStart, part) in ContestRounds.Split(def, cabrilloCategory, log, contestStartUtc))
         if ((lim.HasHourLimit || lim.MinOffFromRules || lim.MaxOperatingPeriods != null) && log.Count > 0)
         {
             var now = contestEndUtc ?? log.Max(q => q.TimeUtc).AddDays(30);
             lim.TenMinuteRule = false; lim.MaxBandChangesPerHour = null;   // regola dei 10 minuti e cambi di banda: più sotto
-            var rep = OperatingTimeCalc.Compute(lim, log, null, null, now, contestStartUtc);
+            var rep = OperatingTimeCalc.Compute(lim, part, null, null, now, roundStart);
             Add($"Attività: {TimeReport.Hm(rep.OnMinutes)} ore" + (lim.HasHourLimit ? $" su {lim.MaxOperatingHours:0.#} ammesse" : "")
                 + $", {rep.CountedOffPeriods} pause di almeno {lim.MinOffMinutes} minuti" + (rep.OnPeriods.Count > 1 ? $", {rep.OnPeriods.Count} periodi di attività" : "") + ".");
             foreach (var w in rep.Warnings) Add(w, true);

@@ -140,6 +140,7 @@
    "method": "robot",
    "address": "https://www.hamradio.hr/vhfrobot/index.php",
    "deadlineDays": 8,
+   "deadlineTimeUtc": "23:59",
    "format": "edi",
    "notes": "Un EDI per banda sul robot UKV HRS (https://www.hamradio.hr/vhfrobot/index.php → Upload EDI) entro il secondo lunedì dopo la gara alle 23:59 UTC (8 giorni; 2026: 25/5); per il 9A Activity 2027 entro 48 ore. Contatti dell'organizzatore: pokuplje@hamradio.hr. I doppi restano nel log senza punti."
   },

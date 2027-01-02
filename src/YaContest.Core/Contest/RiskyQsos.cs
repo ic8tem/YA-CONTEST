@@ -81,7 +81,7 @@ public static class RiskyQsos
             var reasons = new List<string>();
             if (q.NoCat) reasons.Add(NoCatReason);
             if (q.TxForbidden) reasons.Add("registrato mentre la regola vietava di trasmettere: controlla i cambi di banda");
-            if (engine.LateWarning(q.TimeUtc) is { } late) reasons.Add(late);
+            if (engine.LateWarning(q) is { } late) reasons.Add(late);
             if (engine.IsHalf(q)) reasons.Add("da completare, 0 punti: manca " + string.Join(", ", IncompleteQso.Missing(engine, q)));
             if (q.LocUnconfirmed) reasons.Add(LocReason);
             if (squares != null && Loc(engine, q) is { } loc && squares.Warning(call, loc) is { } foreign) reasons.Add(foreign);

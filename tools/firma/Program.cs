@@ -1,8 +1,11 @@
 // YA-CONTEST — GPL-3.0-or-later
 // Chiave e firma degli aggiornamenti (docs/PUBBLICARE.md):
-//   dotnet run --project tools/firma -- crea                       una volta sola: crea la coppia di chiavi
+//   dotnet run --project tools/firma -- crea                       una volta sola: crea la coppia di chiavi d'uso
+//   dotnet run --project tools/firma -- crea-riserva --chiave <file>   una volta sola: crea la coppia di riserva, su una chiavetta
 //   dotnet run --project tools/firma -- firma <SHA256SUMS.txt>     a ogni versione: scrive SHA256SUMS.txt.sig e lo ricontrolla
+//   dotnet run --project tools/firma -- controlla [--chiave <file>]    la chiave privata si apre ed è una delle due del programma; non firma niente
 //   opzioni: --chiave <file della chiave privata>   --pubblica <file della chiave pubblica>
+// La chiave pubblica di riserva sta accanto a quella d'uso, con «-riserva» nel nome: il programma accetta la firma di una delle due.
 // ECDSA P-256 con SHA-256; il .sig è il base64 della firma DER. La chiave privata è PKCS#8 cifrata con una password e sta fuori
 // dal repository, che è pubblico: il programma rifiuta le cartelle che ne fanno parte.
 using System.Security.Cryptography;
@@ -25,16 +28,21 @@ static int Run(string[] args)
             if (args[i] == "--chiave") priv = args[++i]; else pub = args[++i];
         }
         else resto.Add(args[i]);
+    if (resto is ["crea-riserva"] && priv == null) throw new Problema("di' dove mettere la chiave di riserva, lontano da quella d'uso: --chiave E:\\chiave-riserva.pem (E: è la chiavetta)");
     priv = Path.GetFullPath(priv ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "YA-CONTEST-chiave", "chiave-privata.pem"));
 
-    if (resto is ["crea"]) { Crea(priv, Path.GetFullPath(pub ?? Pubblica())); return 0; }
+    if (resto is ["crea"]) { Crea(priv, Path.GetFullPath(pub ?? Pubblica()), null); return 0; }
+    if (resto is ["crea-riserva"]) { var uso = Path.GetFullPath(pub ?? Pubblica()); Crea(priv, Riserva(uso), uso); return 0; }
     if (resto is ["firma", var somme]) { Firma(priv, Path.GetFullPath(pub ?? Pubblica()), Path.GetFullPath(somme)); return 0; }
-    Console.Error.WriteLine("Uso:  firma crea   |   firma firma <SHA256SUMS.txt>   [--chiave <file>] [--pubblica <file>]");
+    if (resto is ["controlla"]) { Controlla(priv, Path.GetFullPath(pub ?? Pubblica())); return 0; }
+    Console.Error.WriteLine("Uso:  firma crea | crea-riserva | firma <SHA256SUMS.txt> | controlla   [--chiave <file>] [--pubblica <file>]");
     return 2;
 }
 
-static void Crea(string priv, string pub)
+// uso: null per la chiave d'uso; per quella di riserva la chiave pubblica d'uso, che deve esserci già
+static void Crea(string priv, string pub, string? uso)
 {
+    if (uso != null && Leggi(uso) == null) throw new Problema($"{uso} non c'è: prima si crea la chiave d'uso (firma crea), poi quella di riserva");
     if (InGit(priv) is { } g) throw new Problema($"{priv} è dentro il repository {g}: la chiave privata finirebbe su GitHub. Scegli un'altra cartella.");
     if (File.Exists(priv)) throw new Problema($"{priv} c'è già: non la sostituisco. Chi ha il programma accetta solo gli aggiornamenti firmati con quella chiave.");
     if (File.Exists(pub) && File.ReadAllText(pub).Trim().Length > 0)
@@ -61,14 +69,19 @@ static void Crea(string priv, string pub)
     File.WriteAllText(pub, pubPem + "\n");
 
     Console.WriteLine($"Fatto. Chiave pubblica: {pub}");
-    Console.WriteLine("Adesso copia la chiave privata su una chiavetta e segna la password su carta: se le perdi non c'è modo di rifarle.");
+    if (uso != null)
+    {
+        Console.WriteLine("Questa è la chiave di riserva: non si usa mai, serve solo se perdi quella d'uso. Togli la chiavetta e conservala lontano dal PC,");
+        Console.WriteLine("con la password su carta in un altro posto. Sul PC non deve restarne una copia.");
+    }
+    else Console.WriteLine("Adesso copia la chiave privata su una chiavetta e segna la password su carta: se le perdi non c'è modo di rifarle.");
 }
 
 static void Firma(string priv, string pub, string somme)
 {
     if (!File.Exists(somme)) throw new Problema($"{somme} non c'è");
     if (!File.Exists(priv)) throw new Problema($"la chiave privata {priv} non c'è (se sta altrove: --chiave <file>)");
-    if (!File.Exists(pub) || File.ReadAllText(pub).Trim().Length == 0) throw new Problema($"la chiave pubblica {pub} non c'è");
+    if (Leggi(pub) == null) throw new Problema($"la chiave pubblica {pub} non c'è");
 
     // si firma solo un elenco di impronte, e si fa vedere di che versione è
     var dati = File.ReadAllBytes(somme);
@@ -92,19 +105,46 @@ static void Firma(string priv, string pub, string somme)
     var sig = somme + ".sig";
     File.WriteAllText(sig, Convert.ToBase64String(firma) + "\n");
 
-    // ricontrollo: dai file su disco, con la chiave pubblica che sta nel programma
-    bool buona;
-    try
-    {
-        using var p = ECDsa.Create();
-        p.ImportFromPem(File.ReadAllText(pub));
-        buona = p.VerifyData(File.ReadAllBytes(somme), Convert.FromBase64String(File.ReadAllText(sig)), HashAlgorithmName.SHA256, DSASignatureFormat.Rfc3279DerSequence);
-    }
-    catch (Exception e) when (e is ArgumentException or CryptographicException or FormatException) { File.Delete(sig); throw new Problema($"{pub} non è una chiave pubblica"); }
-    if (!buona) { File.Delete(sig); throw new Problema($"la chiave privata non è quella di {pub}: il programma rifiuterebbe questa firma. Non ho lasciato nessun file."); }
-    Console.WriteLine($"Firma buona: {sig}");
+    // ricontrollo: dai file su disco, con le chiavi pubbliche che stanno nel programma
+    string? quale;
+    try { quale = Quale(pub, File.ReadAllBytes(somme), Convert.FromBase64String(File.ReadAllText(sig))); }
+    catch { File.Delete(sig); throw; }
+    if (quale == null) { File.Delete(sig); throw new Problema($"la chiave privata non è quella di {pub}: il programma rifiuterebbe questa firma. Non ho lasciato nessun file."); }
+    Console.WriteLine($"Firma buona, con la chiave {quale}: {sig}");
     Console.WriteLine("Carica questo file nella bozza su GitHub, poi premi «Publish release».");
 }
+
+// prova con una firma finta: serve ogni tanto per la chiave di riserva, che non si usa mai
+static void Controlla(string priv, string pub)
+{
+    if (!File.Exists(priv)) throw new Problema($"la chiave privata {priv} non c'è (se sta altrove: --chiave <file>)");
+    var dati = Encoding.UTF8.GetBytes("prova della chiave");
+    byte[] firma;
+    using (var k = Apri(priv, Password("Password della chiave: "))) firma = k.SignData(dati, HashAlgorithmName.SHA256, DSASignatureFormat.Rfc3279DerSequence);
+    Console.WriteLine($"Chiave e password a posto: è la chiave {Quale(pub, dati, firma) ?? throw new Problema("la chiave si apre, ma non è nessuna delle due del programma")}.");
+}
+
+// la chiave pubblica che riconosce la firma: «d'uso», «di riserva» o null
+static string? Quale(string pub, byte[] dati, byte[] firma)
+{
+    foreach (var (file, nome) in new[] { (pub, "d'uso"), (Riserva(pub), "di riserva") })
+    {
+        if (Leggi(file) is not { } pem) continue;
+        try
+        {
+            using var p = ECDsa.Create();
+            p.ImportFromPem(pem);
+            if (p.VerifyData(dati, firma, HashAlgorithmName.SHA256, DSASignatureFormat.Rfc3279DerSequence)) return nome;
+        }
+        catch (Exception e) when (e is ArgumentException or CryptographicException) { throw new Problema($"{file} non è una chiave pubblica"); }
+    }
+    return null;
+}
+
+static string? Leggi(string pub) => File.Exists(pub) && File.ReadAllText(pub) is { } t && t.Trim().Length > 0 ? t : null;
+
+// chiave-aggiornamenti.pub -> chiave-aggiornamenti-riserva.pub, nella stessa cartella
+static string Riserva(string pub) => Path.Combine(Path.GetDirectoryName(pub)!, Path.GetFileNameWithoutExtension(pub) + "-riserva" + Path.GetExtension(pub));
 
 static ECDsa Apri(string priv, string pw)
 {

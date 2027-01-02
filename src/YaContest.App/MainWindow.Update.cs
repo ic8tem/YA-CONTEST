@@ -10,7 +10,7 @@ public partial class MainWindow
     /// Contest in corso per l'aggiornamento: come per la verifica guidata, e anche col log ancora vuoto, o con più serate nello stesso log,
     /// se secondo il calendario la gara è già cominciata.
     /// </summary>
-    bool ContestForUpdate()
+    internal bool ContestForUpdate()
     {
         if (ContestRunningNow()) return true;
         if (_session is not { } s || s.Def.IsStationLog) return false;

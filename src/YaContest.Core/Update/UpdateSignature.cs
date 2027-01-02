@@ -13,8 +13,9 @@ public sealed class UpdateRefusedException : Exception
 
 /// <summary>
 /// Firma degli aggiornamenti: ECDSA P-256 con SHA-256 su SHA256SUMS.txt; SHA256SUMS.txt.sig è il base64 della firma DER.
-/// La chiave pubblica (PEM) è packaging/chiave-aggiornamenti.pub, dentro il programma; quella privata l'ha solo l'autore.
-/// Senza la chiave pubblica la firma non si controlla; con la chiave è obbligatoria.
+/// Le chiavi pubbliche (PEM) sono dentro il programma: packaging/chiave-aggiornamenti.pub, d'uso, e chiave-aggiornamenti-riserva.pub, di
+/// riserva; vale la firma di una delle due. Quelle private le ha solo l'autore.
+/// Senza la chiave d'uso la firma non si controlla; con la chiave è obbligatoria.
 /// </summary>
 public static class UpdateSignature
 {
@@ -63,14 +64,21 @@ public static class UpdateSignature
         return der;
     }
 
+    /// <summary>Le due chiavi in un testo solo, per <see cref="Verify"/>. Null se manca quella d'uso: la riserva da sola non accende il controllo.</summary>
+    public static string? Join(string? use, string? spare) =>
+        string.IsNullOrWhiteSpace(use) ? null : string.IsNullOrWhiteSpace(spare) ? use : use.TrimEnd() + "\n" + spare;
+
+    /// <summary>La firma è di una delle chiavi pubbliche in <paramref name="publicPem"/> (una o più, una sotto l'altra). Una chiave illeggibile non conta.</summary>
     public static bool Verify(byte[] sums, string signature, string publicPem)
     {
-        try
-        {
-            using var k = ImportPublic(publicPem);
-            return k.VerifyData(sums, Convert.FromBase64String(signature), HashAlgorithmName.SHA256, DSASignatureFormat.Rfc3279DerSequence);
-        }
-        catch (Exception ex) when (ex is CryptographicException or FormatException) { return false; }
+        foreach (Match pem in Regex.Matches(publicPem, "-----BEGIN .+?-----END [^-\r\n]*-----", RegexOptions.Singleline))
+            try
+            {
+                using var k = ImportPublic(pem.Value);
+                if (k.VerifyData(sums, Convert.FromBase64String(signature), HashAlgorithmName.SHA256, DSASignatureFormat.Rfc3279DerSequence)) return true;
+            }
+            catch (Exception ex) when (ex is CryptographicException or FormatException) { }
+        return false;
     }
 
     /// <summary>Impronta del file nell'elenco (formato di sha256sum), col nome esatto; null se non c'è o se compare due volte con valori diversi.</summary>

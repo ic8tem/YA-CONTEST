@@ -3,6 +3,7 @@
 // clic; qualunque altro comando al rotore, o lo STOP, lo spegne.
 using Avalonia.Threading;
 using YaContest.Core.Geo;
+using YaContest.Core.Net;
 using YaContest.Radio.Rotators;
 
 namespace YaContest.App;
@@ -98,7 +99,7 @@ public sealed partial class AppServices
             WindReading? r = null;
             try
             {
-                using var h = new HttpClient { Timeout = TimeSpan.FromSeconds(20) };
+                using var h = Https.Client(TimeSpan.FromSeconds(20));
                 h.DefaultRequestHeaders.UserAgent.ParseAdd("YA-CONTEST (+https://github.com/ic8tem/YA-CONTEST)");
                 r = WindWatch.Parse(await h.GetStringAsync(url).ConfigureAwait(false));
             }

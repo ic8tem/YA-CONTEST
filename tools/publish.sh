@@ -31,6 +31,10 @@ pub() {   # pub <rid> <nome> [proprietà msbuild…]
   cp docs/CONTEST.md "$dir/CONTEST.md" 2>/dev/null || true
   cp docs/LEGGIMI-PRIMA.txt "$dir/" 2>/dev/null || true
   cp native/rnnoise/vendor/COPYING "$dir/RNNOISE-BSD.txt" 2>/dev/null || true   # riduzione del rumore in SSB (BSD-3-Clause)
+  # licenze delle parti di altri: senza, il pacchetto non si fa
+  rm -rf "$dir/licenze"; cp -r packaging/licenze "$dir/"
+  cp models/LICENSE-DeepCW.txt "$dir/licenze/DeepCW.txt"
+  for f in Inter RobotoMono; do cp "src/YaContest.App/Assets/Fonts/OFL-$f.txt" "$dir/licenze/$f-OFL.txt"; done
   touch "$dir/portable.txt.esempio"
   # ospiti delle DLL ExtIO (native/extio/build.sh): quasi tutte le DLL sono a 32 bit, servono tutti e due
   # (su ARM girano con l'emulazione di Windows 11)

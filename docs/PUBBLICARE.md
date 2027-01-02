@@ -4,13 +4,20 @@ Questa guida è per chi pubblica, un passo alla volta. Come si aggiorna il progr
 
 In breve: GitHub compila, prova e prepara la versione **in bozza**, che vedi solo tu. Esce quando la firmi e premi **Publish release**. Prima di quel momento nessuno riceve niente.
 
-## 1. Una volta sola: crea la tua chiave
+## 1. Una volta sola: crea le tue due chiavi
 
 Con la chiave firmi ogni versione. Il programma degli utenti accetterà solo gli aggiornamenti firmati da te, anche se qualcuno entrasse nel tuo GitHub.
 
+Le chiavi sono due:
+
+- quella **d'uso**, con cui firmi ogni versione;
+- quella di **riserva**, che non usi mai e tieni lontano dal PC. Il programma accetta anche la sua firma: se perdi quella d'uso, gli aggiornamenti continuano ad arrivare a tutti.
+
 Fallo **prima della 1.0.0**, che è la prima versione firmata. Se la crei più tardi va cambiata anche `FirstSigned` in `UpdateSignature.cs`, altrimenti gli utenti non possono tornare alle versioni uscite senza firma.
 
-Serve il .NET SDK 8 o più nuovo (sul PC dove compili c'è già).
+Serve il .NET SDK 8 o più nuovo (sul PC dove compili c'è già). Ti servono anche due chiavette USB: una per la copia della chiave d'uso, una per la riserva.
+
+### La chiave d'uso
 
 1. Apri PowerShell.
 2. Vai nella cartella del progetto: `cd C:\YA-CONTEST`
@@ -29,7 +36,25 @@ Fai subito la copia di scorta:
 1. Copia `chiave-privata.pem` su una chiavetta, e mettila via.
 2. Scrivi la password su carta, in un posto diverso dalla chiavetta.
 
-Poi fai il commit di `packaging/chiave-aggiornamenti.pub`. La chiave vale **dalla versione che la contiene**: quella versione va già firmata, e i programmi che la contengono rifiutano gli aggiornamenti senza firma.
+### La chiave di riserva
+
+1. Infila la **seconda** chiavetta e guarda in Esplora file che lettera ha. Qui sotto è `E:`; se la tua è un'altra, cambiala.
+2. Scrivi: `dotnet run --project tools/firma -- crea-riserva --chiave E:\chiave-riserva.pem`
+3. Scegli una password **diversa** dalla prima, di almeno 12 caratteri, e ripetila.
+4. Controlla che si riapra: `dotnet run --project tools/firma -- controlla --chiave E:\chiave-riserva.pem`. Deve rispondere «è la chiave di riserva».
+5. Togli la chiavetta e mettila **in un altro posto**: a casa di un parente, in una cassetta. Se sta accanto al PC, un furto o un incendio te le porta via tutte e due.
+6. Scrivi la password su carta e tienila in un posto diverso dalla chiavetta.
+
+| File | Cos'è | Dove va |
+|---|---|---|
+| `E:\chiave-riserva.pem` | la chiave **privata** di riserva | solo sulla chiavetta. Mai sul PC, mai su GitHub |
+| `C:\YA-CONTEST\packaging\chiave-aggiornamenti-riserva.pub` | la chiave **pubblica** di riserva | va nel progetto, con un commit |
+
+Una volta all'anno ripeti il punto 4: le chiavette si guastano. Se si è rotta, rifai la riserva finché hai ancora quella d'uso: cancella `packaging/chiave-aggiornamenti-riserva.pub` e ripeti questi passi. Vale dalla versione dopo.
+
+### Il commit
+
+Fai il commit dei due file `.pub`, insieme. Le chiavi valgono **dalla versione che le contiene**: quella versione va già firmata, e i programmi che la contengono rifiutano gli aggiornamenti senza firma. Chi ha una versione senza la chiave di riserva non accetta la sua firma: per questo servono tutte e due prima della 1.0.0.
 
 ## 2. Prepara la bozza
 
@@ -54,7 +79,15 @@ Nel riepilogo del lavoro trovi:
 2. Scarica il file del tuo sistema e installalo.
 3. Provalo: il programma parte, il log si apre, la radio risponde.
 
+**Il Mac.** Il lavoro «prova-mac» apre il programma su un Mac di GitHub e scrive nel riepilogo com'è andata. Non ferma la bozza. Guardalo prima di pubblicare:
+
+- verde: il .dmg si apre, il programma parte e resta aperto;
+- rosso: leggi il motivo nel riepilogo e decidi tu se pubblicare lo stesso o correggere;
+- ancora in attesa («Queued»): GitHub non ha trovato un Mac libero. Puoi aspettare, riprovare con **Re-run jobs** o pubblicare senza questa prova.
+
 Se qualcosa non va non pubblicare: correggi e prepara di nuovo la bozza. I file si sostituiscono tutti, e anche le note: se le hai cambiate a mano sul sito, riportale in `packaging/note-release.md`.
+
+**Le prove su Windows.** Un difetto del programma ferma la bozza: il lavoro è rosso e il riepilogo dice quale prova. Quello che non dipende dal programma lascia solo un avviso, sotto «da guardare prima di pubblicare»: librerie che non sono arrivate, tempo scaduto, una prova fallita una volta e passata la seconda.
 
 ## 4. Firma
 
@@ -103,13 +136,22 @@ Le frasi nuove restano in italiano in tutte le lingue, e una nota nella pagina d
 
 **Il PC si è rotto.** Copia `chiave-privata.pem` dalla chiavetta in `C:\Users\<tu>\YA-CONTEST-chiave` del PC nuovo.
 
-**Ho perso la chiave o la password.** Non si recuperano.
+**Ho perso la chiave d'uso o la sua password.** Si passa a quella di riserva, e gli utenti non se ne accorgono:
 
-1. Chi ha già il programma con la chiave vecchia non accetterà più aggiornamenti automatici: dovrà scaricare a mano la prima versione con la chiave nuova. Scrivilo nelle note e dove ti leggono.
-2. Cancella `packaging/chiave-aggiornamenti.pub` e sposta via la vecchia `chiave-privata.pem`.
+1. Prendi la chiavetta della riserva e controllala: `dotnet run --project tools/firma -- controlla --chiave E:\chiave-riserva.pem`
+2. In `packaging` cancella `chiave-aggiornamenti.pub` e dai il suo nome a `chiave-aggiornamenti-riserva.pub`. Da adesso la vecchia riserva è la chiave d'uso.
+3. Crea una riserva nuova, su un'altra chiavetta, come nel passo 1.
+4. Fai il commit dei due file e prepara una versione. Firmala con la vecchia riserva: `dotnet run --project tools/firma -- firma $HOME\Downloads\SHA256SUMS.txt --chiave E:\chiave-riserva.pem`. Chi ha il programma la accetta.
+
+**Ho perso la chiave di riserva.** Non succede niente a chi ha il programma. Creane un'altra, come nel passo 1, dopo aver cancellato `packaging/chiave-aggiornamenti-riserva.pub`.
+
+**Le ho perse tutte e due.** Non si recuperano.
+
+1. Chi ha già il programma con le chiavi vecchie non accetterà più aggiornamenti automatici: dovrà scaricare a mano la prima versione con le chiavi nuove. Scrivilo nelle note e dove ti leggono.
+2. Cancella i due file `.pub` in `packaging` e sposta via la vecchia `chiave-privata.pem`.
 3. Rifai il passo 1.
 
-**Qualcuno può avere la mia chiave.** È lo stesso caso, ma con fretta: cambia la password di GitHub, fai una chiave nuova e avvisa gli utenti.
+**Qualcuno può avere la mia chiave d'uso.** È come averla persa, ma con fretta: cambia la password di GitHub, passa alla riserva e pubblica subito una versione. Chi l'ha installata non accetta più la chiave rubata; chi non l'ha ancora installata sì, quindi avvisa gli utenti.
 
 ## Da impostare su GitHub
 

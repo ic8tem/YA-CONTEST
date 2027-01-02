@@ -21,6 +21,8 @@
     <PackageReference Include="Avalonia" Version="11.2.3" />
     <PackageReference Include="Avalonia.Desktop" Version="11.2.3" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="11.2.3" />
+    <!-- lo usa Avalonia su Linux: la versione che chiede da solo ha una falla (CVE-2026-39959), corretta dalla 0.21.3 -->
+    <PackageReference Include="Tmds.DBus.Protocol" Version="0.21.3" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\YaContest.Core\YaContest.Core.csproj" />

@@ -38,9 +38,9 @@ Non serve installare .NET: ogni pacchetto contiene già tutto.
 | `YA-CONTEST-x.y.z-win-x64-setup.exe` | Windows 10/11 64 bit | installer dello stesso pacchetto |
 | `YA-CONTEST-x.y.z-win-x86.zip` / `win-x86-setup.exe` | Windows 10/11 32 bit | Hamlib incluso, con DeepCW |
 | `YA-CONTEST-x.y.z-win-arm64.zip` / `win-arm64-setup.exe` | Windows 11 ARM64 (Snapdragon) | Hamlib incluso, con DeepCW |
-| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 e successivi, 32 bit | .NET 6, Hamlib incluso, **senza DeepCW** |
-| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 e successivi | installer dello stesso pacchetto |
-| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 e successivi, 64 bit | .NET 6, Hamlib incluso, **senza DeepCW** |
+| `YA-CONTEST-x.y.z-win7-x86.zip` | Windows 7 SP1 e successivi, 32 bit | .NET 6, Hamlib incluso, **senza DeepCW**. I collegamenti a internet usano TLS 1.2: non provato su Windows 7 |
+| `YA-CONTEST-x.y.z-win7-x86-setup.exe` | Windows 7 SP1 e successivi | installer dello stesso pacchetto. I collegamenti a internet usano TLS 1.2: non provato su Windows 7 |
+| `YA-CONTEST-x.y.z-win7-x64.zip` / `win7-x64-setup.exe` | Windows 7 SP1 e successivi, 64 bit | .NET 6, Hamlib incluso, **senza DeepCW**. I collegamenti a internet usano TLS 1.2: non provato su Windows 7 |
 | `YA-CONTEST-x.y.z-linux-x64.tar.gz` | Linux 64 bit | Hamlib dal pacchetto `libhamlib4` |
 | `YA-CONTEST-x.y.z-linux-arm64.tar.gz` | Raspberry Pi OS 64 bit, Linux ARM64 | Hamlib dal pacchetto `libhamlib4` |
 | `YA-CONTEST-x.y.z-linux-armv7l.tar.gz` | Raspberry Pi OS 32 bit, Linux ARMv7 | Hamlib dal pacchetto `libhamlib4`, **senza DeepCW** |
@@ -105,16 +105,18 @@ Dentro la cartella del profilo:
 
 **Impostazioni › Banche dati › Scarica cty.dat e MASTER.SCP aggiornati** scarica `cty.dat` da country-files.com (AD1C) e `MASTER.SCP` da supercheckpartial.com. I file vanno nel profilo; il programma li rilegge subito, anche in gara: paesi e punti si ricalcolano e il log aperto resta com'è, con il suo Annulla. Un messaggio nella barra in basso dice cosa è stato aggiornato. I paesi che hai corretto tu («… è di…») restano.
 
-**Aggiornamenti del programma.** A ogni avvio (dopo 15 secondi) e poi ogni 6 ore, YA-CONTEST guarda su GitHub se c'è una versione più nuova. Di serie fa tutto da solo e **mai durante il contest**: scarica la versione nuova in sottofondo, controlla che il file sia identico a quello pubblicato (SHA-256 dichiarato da GitHub), avvisa con una scritta in basso e la installa **quando chiudi il programma**; la volta dopo si apre già aggiornato. Se il contest del log aperto è in corso, o l'ultimo QSO è di meno di un'ora fa, non installa niente e aspetta la chiusura successiva. Lo stesso se stai spegnendo il PC. Se dalla stessa cartella è aperta un'altra copia di YA-CONTEST, o il modulo VHF aperto da te, l'aggiornamento aspetta la chiusura successiva: in quel caso chiudi il modulo prima del programma. Quello aperto dal programma si chiude da solo. Il log, le impostazioni e il profilo portatile restano. Le stesse scelte sono in **Impostazioni › Rete… › Aggiornamento automatico**, con il tipo di installazione e la data dell'ultimo controllo. Come si aggiorna dipende da come l'hai installato:
+**Aggiornamenti del programma.** A ogni avvio (dopo 15 secondi) e poi ogni 6 ore, YA-CONTEST guarda su GitHub se c'è una versione più nuova. Di serie fa tutto da solo e **mai durante il contest**: in gara non cerca e non scarica niente, aspetta la fine (**Controlla adesso** funziona sempre). Poi scarica la versione nuova in sottofondo, controlla che il file sia identico a quello pubblicato (SHA-256 dichiarato da GitHub), avvisa con una scritta in basso e la installa **quando chiudi il programma**; la volta dopo si apre già aggiornato. Se il contest del log aperto è in corso, o l'ultimo QSO è di meno di un'ora fa, non installa niente e aspetta la chiusura successiva. Lo stesso se stai spegnendo il PC. Se dalla stessa cartella è aperta un'altra copia di YA-CONTEST, o il modulo VHF aperto da te, l'aggiornamento aspetta la chiusura successiva: in quel caso chiudi il modulo prima del programma. Quello aperto dal programma si chiude da solo. Il log, le impostazioni e il profilo portatile restano. Le stesse scelte sono in **Impostazioni › Rete… › Aggiornamento automatico**, con il tipo di installazione e la data dell'ultimo controllo. Come si aggiorna dipende da come l'hai installato:
 
 | Installazione | Come si aggiorna |
 |---|---|
 | Windows col setup | Alla chiusura parte il setup nuovo in silenzio (se avevi installato per tutti gli utenti, Windows chiede il permesso di amministratore). |
-| Linux col pacchetto .deb | Con apt, come il resto del sistema: il pacchetto aggiunge da solo l'archivio firmato di YA-CONTEST, quindi arriva con **Aggiornamenti software** o con `sudo apt update && sudo apt upgrade`; se il sistema ha gli aggiornamenti automatici (unattended-upgrades) si installa anche da solo. In più lo fa il programma: scarica il pacchetto nuovo e alla chiusura lo installa; il sistema ti chiede la password. Se apt l'ha già aggiornato non chiede niente. |
+| Linux col pacchetto .deb | Con apt, come il resto del sistema: il pacchetto aggiunge da solo l'archivio firmato di YA-CONTEST, quindi arriva con **Aggiornamenti software** o con `sudo apt update && sudo apt upgrade`. Gli aggiornamenti automatici del sistema (unattended-upgrades) non lo toccano, così non cambia in piena gara. In più lo fa il programma: scarica il pacchetto nuovo e alla chiusura lo installa; il sistema ti chiede la password. Se apt l'ha già aggiornato non chiede niente. |
 | Linux: `.rpm`, Arch, Slackware | Il programma scarica il pacchetto nuovo e alla chiusura lo installa; il sistema ti chiede la password. |
-| Cartella portatile (zip di Windows, tar.gz di Linux, zip di macOS), `.AppImage`, `YA-CONTEST.app` | Alla chiusura la versione nuova prende il posto della vecchia: i file tuoi (profilo, portable.txt, log) non si toccano. Se qualcosa va storto torna da sola la versione di prima. Serve che la cartella sia scrivibile; se non lo è si apre la pagina della release. |
+| Cartella portatile (zip di Windows, tar.gz di Linux, zip di macOS), `.AppImage`, `YA-CONTEST.app` | Alla chiusura la versione nuova prende il posto della vecchia: i file tuoi (profilo, portable.txt, log) non si toccano. Se qualcosa va storto torna da sola la versione di prima. Con `.AppImage` e `YA-CONTEST.app` la vecchia resta accanto, col nome che finisce per `.vecchio`, finché la nuova non si è aperta: se la nuova non parte, cancellala e togli `.vecchio` dal nome. Serve che la cartella sia scrivibile; se non lo è si apre la pagina della release. |
 
-**Se l'aggiornamento della cartella si interrompe** (corrente, antivirus), al primo avvio YA-CONTEST rimette la versione di prima, si riapre e te lo dice. Se invece non si apre, nella sua cartella trovi `RIPRISTINA-YA-CONTEST.cmd` (`ripristina-ya-contest.sh` su Linux e Mac): fai doppio clic e torna la versione di prima. Il file c'è solo finché la versione nuova non si è aperta bene.
+**Quanto dura.** Lo scambio dei file di solito è questione di secondi; su un PC lento o carico può durare un paio di minuti. Se intanto fai doppio clic su YA-CONTEST non si apre subito: aspetta la fine e si apre da solo, una volta sola.
+
+**Se l'aggiornamento si interrompe** (corrente, antivirus), con la cartella o col setup di Windows, al primo avvio YA-CONTEST rimette la versione di prima, si riapre e te lo dice. Se invece non si apre, nella sua cartella trovi `RIPRISTINA-YA-CONTEST.cmd` (`ripristina-ya-contest.sh` su Linux e Mac): fai doppio clic e torna la versione di prima. Il file c'è solo finché la versione nuova non si è aperta bene. Col setup, Windows rimette la versione di prima anche da solo, la prima volta che rientri; se avevi installato per tutti gli utenti può chiederti il permesso di amministratore.
 
 > NOTA: se il percorso di Windows ha un accento (per esempio l'utente «Nicolò»), fino alla 0.9.9 l'aggiornamento automatico non si installava: questa versione scaricala a mano, le successive arrivano da sole.
 
@@ -135,9 +137,9 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ya-co
 sudo apt update && sudo apt install ya-contest
 ```
 
-Oppure scarica `ya-contest_<versione>_amd64.deb` dalla pagina della release e installalo con `sudo apt install ./ya-contest_<versione>_amd64.deb`: l'archivio si aggiunge da solo. I comandi sono `ya-contest` e `ya-contest-vhf`, e le due voci sono nel menu delle applicazioni (Radioamatori). Per togliere tutto: `sudo apt purge ya-contest`.
+Oppure scarica `ya-contest_<versione>_amd64.deb` dalla pagina della release e installalo con `sudo apt install ./ya-contest_<versione>_amd64.deb`: l'archivio si aggiunge da solo, la prima volta; se poi lo togli non torna. I comandi sono `ya-contest` e `ya-contest-vhf`, e le due voci sono nel menu delle applicazioni (Radioamatori). Per togliere tutto: `sudo apt purge ya-contest`.
 
-**Banche dati incluse.** Il pacchetto contiene già `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (locatori VHF) e `vhfdb_eme_ghz.txt` (EME e GHz), nella cartella `data/db` del programma: il check partial, l'N+1 e i locatori funzionano subito. Un file con lo stesso nome nella cartella `dati` del profilo prende il posto di quello incluso. Al primo avvio, e poi ogni 7 giorni, il programma scarica da solo `cty.dat` e `MASTER.SCP` aggiornati (in silenzio; solo se c'è qualcosa di nuovo compare un messaggio). I locatori VHF del robot IARU non si scaricano da soli, perché il sito non lo permette ai programmi: resta la copia inclusa finché non ne metti una nuova nella cartella `dati`. Se il check partial non trova nessuna banca dati, nel riquadro compare un avviso con il rimedio.
+**Banche dati incluse.** Il pacchetto contiene già `Master.dta`, `MasterVHF.dta`, `MASTER.SCP`, `vhf.csv` (locatori VHF) e `vhfdb_eme_ghz.txt` (EME e GHz), nella cartella `data/db` del programma: il check partial, l'N+1 e i locatori funzionano subito. `vhf.csv` e `MasterVHF.dta` provengono dal database dei contest europei VHF della IARU Regione 1. Un file con lo stesso nome nella cartella `dati` del profilo prende il posto di quello incluso. Al primo avvio, e poi ogni 7 giorni, il programma scarica da solo `cty.dat` e `MASTER.SCP` aggiornati (in silenzio; solo se c'è qualcosa di nuovo compare un messaggio). I locatori VHF del robot IARU non si scaricano da soli, perché il sito non lo permette ai programmi: resta la copia inclusa finché non ne metti una nuova nella cartella `dati`. Se il check partial non trova nessuna banca dati, nel riquadro compare un avviso con il rimedio.
 
 **Impostazioni › Banche dati › Apri cartella banche dati…** apre la cartella `dati`. Puoi copiarci a mano:
 
@@ -1454,7 +1456,7 @@ Cosa fa il programma:
 
 ## 11. Cluster e spot
 
-In **Impostazioni › Rete…**, sezione **Cluster / RBN / skimmer**, scegli un nodo dall'elenco: 58 nodi pubblici con skimmer CW/RTTY (file `data/clusters.csv`), prima i server RBN, poi i nodi italiani, quelli europei e il resto del mondo. Accanto al nome c'è il tipo di skimmer. Oppure scegli uno dei due **indirizzi tuoi** (host:porta). Con **Connetti all'avvio** il programma si collega col tuo nominativo; di serie è spento.
+In **Impostazioni › Rete…**, sezione **Cluster / RBN / skimmer**, scegli un nodo dall'elenco: 58 nodi pubblici con skimmer CW/RTTY (file `data/clusters.csv`), prima i server RBN, poi i nodi italiani, quelli europei e il resto del mondo. Accanto al nome c'è il tipo di skimmer. Oppure scegli uno dei due **indirizzi tuoi** (host:porta). Con **Connetti all'avvio** il programma si collega col tuo nominativo; di serie è spento. Se il cluster non manda più niente per 15 minuti il programma si ricollega da solo e lo dice nella barra in basso.
 
 | Attività | Nodo consigliato |
 |---|---|
@@ -1530,12 +1532,18 @@ Più copie di YA-CONTEST in rete condividono il log, con l'interlock di trasmiss
 2. Su una postazione: **Collega più postazioni** acceso, **Questa postazione** = principale.
 3. Sulle altre: secondaria, con l'**Indirizzo della principale** (es. 192.168.1.10).
 4. **Nome della postazione** diverso su ognuna (es. RUN1, MULT; vuoto = nome del PC). Se due PC hanno lo stesso nome, il secondo viene rifiutato con un messaggio che dice di cambiarlo.
-5. Stessa **Porta TCP** (di serie 12070) e stessa **Parola segreta** su tutte.
+5. Stessa **Porta TCP** (di serie 12070). La **Parola segreta** la crea da sola la principale: sulle altre non va scritta.
 6. **Trasmettitore**: 1 (run) o 2 (mult / TX2).
+
+**Far entrare un PC.** La prima volta una secondaria chiede di entrare: in alto, sui due PC, compare lo stesso codice di 6 cifre. Se coincide, sulla principale premi **Accetta**. Il PC riceve la parola e resta fra i **PC di fiducia** (**Impostazioni › Rete…**): le volte dopo entra da solo. Dopo un **Rifiuta** quel PC non insiste: **Chiedi di nuovo** riprova.
+
+Se un PC di fiducia si presenta con una chiave diversa, la rete si ferma e chiede: **È lo stesso PC** solo se l'hai reinstallato o ci hai messo una versione più vecchia. **Togli**, sulla principale, fa uscire un PC e cambia la parola; gli altri ricevono da soli quella nuova.
+
+Un PC con una versione più vecchia non sa chiedere: aggiornalo, oppure copiaci la parola a mano (**Mostra** o **Copia** sulla principale). Aggiorna tutti i PC insieme, mai a gara in corso.
 
 I QSO e i QTC di ogni postazione arrivano nel log delle altre; modifiche e cancellazioni pure. Un log già pieno parte con la prima sincronizzazione. Lo stato del collegamento compare nella barra in basso. Accanto al log c'è il file `.multiop.json` con lo stato della condivisione. Nei contest con il progressivo il numero si **prenota dalla postazione principale** quando trasmetti lo scambio (in fonia quando passi dal nominativo allo scambio): è quello che va nel log e, finché la rete funziona, due operatori non mandano mai lo stesso. Se il QSO salta, il numero resta un buco nella serie. Se la principale non risponde, un avviso dice che si usa il contatore di quel PC.
 
-**Log diverso.** Se il log di una secondaria ha un altro nominativo, o QSO lontani più di 3 ore da quelli della rete, non si scambia nessun QSO finché non scegli: **Log nuovo vuoto** (si riempie coi QSO della rete; quello di adesso resta in archivio), **Unisci** (i due log diventano uno, per tutti) o **Annulla** (la postazione resta scollegata; **Collega**, nella striscia in alto, riprova). Un log di prova fatto poco prima della gara può sembrare uguale: controlla tu.
+**Log diverso.** Se il log di una secondaria ha un altro nominativo (anche se è vuoto), o QSO lontani più di 3 ore da quelli della rete, non si scambia nessun QSO finché non scegli: **Log nuovo vuoto** (si riempie coi QSO della rete; quello di adesso resta in archivio), **Unisci** (i due log diventano uno, per tutti) o **Annulla** (la postazione resta scollegata; **Collega**, nella striscia in alto, riprova). Un log di prova fatto poco prima della gara può sembrare uguale: controlla tu.
 
 **Ora dei PC.** Se l'orologio di una postazione e quello della principale differiscono di più di 2 secondi, compare un avviso. Gli orologi non vengono cambiati: sincronizzali nel sistema operativo.
 
@@ -1552,6 +1560,8 @@ I QSO e i QTC di ogni postazione arrivano nel log delle altre; modifiche e cance
 I messaggi restano finché il programma è aperto.
 
 ### Se la principale si ferma
+
+Se la principale risponde ma non fa entrare il PC, la striscia dice «Non collegato» e il motivo: parola segreta, orologio, nome già usato, contest diverso. In quel caso **Diventa principale** non compare: ce ne sarebbero due.
 
 Dopo 5 secondi senza risposta, sulle secondarie compare in alto la striscia «Rete caduta dalle …». Ognuno continua a registrare sul suo PC.
 
@@ -1652,7 +1662,7 @@ Il **nominativo di stazione** di una via sostituisce il tuo in quella via: serve
 
 > ATTENZIONE: Non mandare una via alla stessa porta su cui YA-CONTEST riceve da WSJT-X: due programmi sulla stessa macchina non possono ascoltare la stessa porta (salvo multicast). I QSO di YA-CONTEST che tornano indietro vengono comunque ignorati.
 
-**WSJT-X / JTDX / MSHV / NBMODES** (di serie spento, porta 2237): le decodifiche compaiono nel Testo ricevuto, i QSO registrati da WSJT-X entrano da soli nel log («Registrato da …»), con il locatore decodificato se lo scambio non lo contiene; lo stesso QSO arrivato due volte si scarta. Il modo segue WSJT-X solo se la radio è in DATA o se non c'è il CAT; in CW, SSB e FM resta quello della radio. Nei contest senza fonia lo segue anche in SSB. Senza CAT la banda la dice WSJT-X: 28,074 MHz sono i 10 metri, oppure i 144 MHz se nella **Tabella per banda…** c'è quel transverter e il contest è solo VHF. Se il contest non ammette quel modo il QSO non entra nel log: resta in quello di WSJT-X, e un messaggio lo dice. Se la porta è già usata da un altro programma (JTAlert, GridTracker, un altro logger) usa l'**Indirizzo multicast** 224.0.0.1, lo stesso in WSJT-X (Impostazioni › Reporting › UDP Server): così ricevono tutti.
+**WSJT-X / JTDX / MSHV / NBMODES** (di serie spento, porta 2237): le decodifiche compaiono nel Testo ricevuto, i QSO registrati da WSJT-X entrano da soli nel log («Registrato da …»), con il locatore decodificato se lo scambio non lo contiene; lo stesso QSO arrivato due volte si scarta. Il modo segue WSJT-X solo se la radio è in DATA o se non c'è il CAT; in CW, SSB e FM resta quello della radio. Nei contest senza fonia lo segue anche in SSB. Senza CAT la banda la dice WSJT-X: 28,074 MHz sono i 10 metri, oppure i 144 MHz se nella **Tabella per banda…** c'è quel transverter e il contest è solo VHF. Se il contest non ammette quel modo il QSO non entra nel log: resta in quello di WSJT-X, e un messaggio lo dice. Se la porta è già usata da un altro programma (JTAlert, GridTracker, un altro logger) usa l'**Indirizzo multicast** 224.0.0.1, lo stesso in WSJT-X (Impostazioni › Reporting › UDP Server): così ricevono tutti. Contano solo i programmi che girano su questo PC; se il tuo WSJT-X è su un altro computer accendi **Da un altro PC**.
 
 ### Punteggio online
 
@@ -1699,7 +1709,7 @@ Se la cartella manca, quando apri un contest nuovo una striscia gialla in alto l
 
 ### Club Log
 
-Con **Invia i QSO a Club Log** ogni QSO appena registrato va a clublog.org nel contest **DXpedition**; con **Anche nei contest** in tutti i contest. Senza rete i QSO restano in coda e partono quando torna. Servono **E-mail**, **Password** (meglio la «Application Password» di Club Log), **Nominativo del log** (vuoto = quello del contest aperto) e la **Chiave API**, che Club Log dà su richiesta al suo helpdesk.
+Con **Invia i QSO a Club Log** ogni QSO appena registrato va a clublog.org nel contest **DXpedition**; con **Anche nei contest** in tutti i contest. Senza rete i QSO restano in coda e partono quando torna. Se Club Log rifiuta un QSO, la barra in basso dice quale e perché, e gli altri continuano a partire. Servono **E-mail**, **Password** (meglio la «Application Password» di Club Log), **Nominativo del log** (vuoto = quello del contest aperto) e la **Chiave API**, che Club Log dà su richiesta al suo helpdesk.
 
 **File › Invia tutto il log a Club Log** manda tutto il log in un file: per il primo invio o dopo una lunga assenza di rete. In gruppo nell'IAC partono solo i QSO di un nominativo (capitolo 12).
 
@@ -1989,14 +1999,14 @@ Con OK il contest si riapre e i punti si ricalcolano.
 |---|---|
 | Cluster / RBN / skimmer | Cluster (elenco o indirizzo tuo), Indirizzo tuo n. 1 e n. 2, Connetti all'avvio |
 | Band map | ordine, spazi liberi con colore e distanze; Tieni gli spot scritti da persone (30 minuti) e Tieni gli spot automatici (30 minuti), da 5 a 240; distanza del CQ dai 50 MHz in su, da una voce debole (3000 Hz) e da una fortissima (10000 Hz); Frequenza di chiamata (avviso, acceso); Distanza per «Nascondi oltre… km» (800) (capitolo 11) |
-| Altri programmi | Messaggi UDP come N1MM, Destinazione e RadioInfo subito oltre (Hz); WSJT-X / JTDX / MSHV / NBMODES, Porta UDP, Indirizzo multicast |
+| Altri programmi | Messaggi UDP come N1MM, Destinazione e RadioInfo subito oltre (Hz); WSJT-X / JTDX / MSHV / NBMODES, Da un altro PC (spento), Porta UDP, Indirizzo multicast |
 | Punteggio online | Questo contest, Tutti i contest, Ogni (minuti), contestonlinescore.com con Nominativo e Password COSB, contestscope.com, contest.run con Utente e Password, Altri server con Utente e Password, Ultimo invio e Invia ora |
 | Aggiornamento automatico | Cerca da solo le versioni nuove; Versione nuova (scaricala e installala quando chiudo il programma); Questa installazione: tipo, ultimo controllo ed eventuale comando a mano (capitolo 2) |
 | Backup | Cartella di copia; Senza cartella (proponila quando apro un contest nuovo); Log di una versione più nuova (avviso, acceso) |
 | Club Log | Invia i QSO, Anche nei contest, E-mail, Password, Nominativo del log, Chiave API |
 | QRZ.com | Cerca i nominativi, Utente, Password, Invia i QSO al logbook, Anche nei contest, Chiave API del logbook |
 | QLog | Invia i QSO a QLog, Metodo (Database o UDP), File qlog.db e Sfoglia, Copia di sicurezza, Schemi più recenti, Indirizzo UDP di QLog, Prova |
-| Multi-operatore | Collega più postazioni, Questa postazione, Nome, Indirizzo della principale, Porta TCP, Parola segreta, Regole di trasmissione, Trasmettitore; Rete caduta (striscia in alto, accesa); TX VIETATO (riquadro rosso sopra il log, acceso); CQ automatico e QSO degli altri (acceso) |
+| Multi-operatore | Collega più postazioni, Questa postazione, Nome, Indirizzo della principale, Porta TCP, Parola segreta, PC di fiducia, Regole di trasmissione, Trasmettitore; Rete caduta (striscia in alto, accesa); TX VIETATO (riquadro rosso sopra il log, acceso); CQ automatico e QSO degli altri (acceso) |
 
 Il significato è nei capitoli 11, 12 e 13.
 

@@ -38,6 +38,12 @@ firma "$T/k.pem" "$T/S"; bene "firma buona" bash tools/verifica-firma.sh "$T/S" 
 sed 's/$/\r/' "$T/k.pub" > "$T/crlf"; bene "chiave pubblica con fine riga di Windows" bash tools/verifica-firma.sh "$T/S" "$T/S.sig" "$T/crlf"
 sbaglia "chiave di un altro" "non è della chiave pubblica" bash tools/verifica-firma.sh "$T/S" "$T/S.sig" "$T/altra.pub"
 echo rovinata > "$T/rotta"; sbaglia "chiave pubblica rovinata" "non è una chiave pubblica" bash tools/verifica-firma.sh "$T/S" "$T/S.sig" "$T/rotta"
+cp "$T/k.pub" "$T/due.pub"; cp "$T/altra.pub" "$T/due-riserva.pub"
+bene "due chiavi: firmata con quella d'uso" bash tools/verifica-firma.sh "$T/S" "$T/S.sig" "$T/due.pub"
+cp "$T/altra.pub" "$T/due.pub"; cp "$T/k.pub" "$T/due-riserva.pub"
+bene "due chiavi: firmata con quella di riserva" bash tools/verifica-firma.sh "$T/S" "$T/S.sig" "$T/due.pub"; dice "dice quale" "due-riserva.pub"
+printf '\n' > "$T/due-riserva.pub"; sbaglia "riserva vuota: come se non ci fosse" "non è della chiave pubblica" bash tools/verifica-firma.sh "$T/S" "$T/S.sig" "$T/due.pub"
+cp "$T/k.pub" "$T/due.pub"; echo rovinata > "$T/due-riserva.pub"; sbaglia "riserva rovinata: ci si ferma" "due-riserva.pub non è una chiave pubblica" bash tools/verifica-firma.sh "$T/S" "$T/S.sig" "$T/due.pub"
 echo x >> "$T/S"; sbaglia "impronte cambiate dopo la firma" "cambiato dopo la firma" bash tools/verifica-firma.sh "$T/S" "$T/S.sig" "$T/k.pub"
 echo '%%%' > "$T/S.sig"; sbaglia ".sig rovinato" "rovinato" bash tools/verifica-firma.sh "$T/S" "$T/S.sig" "$T/k.pub"
 
@@ -200,6 +206,9 @@ versione 2.1.0 "$T/v" sa; metti v2.1.0 "$T/v"/*; versione 2.2.0 "$T/n" sa; metti
 bene "da una versione che si aggiorna da sola" passa 2.2.0; dice "non parte da una bozza" "passaggio da 2.1.0"; dice "AppImage" "AppImage: log e impostazioni identici"
 git tag v2.2.0; versione 2.2.0 "$T/v" sa meta; metti v2.2.0 "$T/v"/*; versione 2.3.0 "$T/n" sa; sbaglia "resta un file vecchio" "non tutti i file sono della 2.3.0" passa 2.3.0
 git tag v2.3.0; versione 2.3.0 "$T/v" sa profilo; metti v2.3.0 "$T/v"/*; versione 2.4.0 "$T/n" sa; sbaglia "le impostazioni cambiano" "il log o le impostazioni sono cambiati" passa 2.4.0
+
+echo "== pacchetto .deb (postinst)"
+bash "$qui/tools/prove-pubblicazione/prova-postinst.sh" || male=$((male + 1))
 
 echo "== tools/firma"
 if command -v dotnet > /dev/null; then env -u SSL_CERT_FILE bash "$qui/tools/prove-pubblicazione/prova-firma.sh" || male=$((male + 1)); else echo "  --  manca dotnet: tools/prove-pubblicazione/prova-firma.sh non eseguita"; fi

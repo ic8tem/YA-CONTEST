@@ -4,6 +4,7 @@ using System.Net.Http;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Threading;
+using YaContest.Core.Net;
 using YaContest.Core.Update;
 
 namespace YaContest.App;
@@ -62,6 +63,7 @@ public sealed partial class AppServices
     /// </summary>
     void ReportOutcome()
     {
+        ConfirmStarted();
         // la sostituzione della cartella lascia l'esito lì: il programma è partito, quindi la copia vecchia si può togliere
         if (_pending == null && !_downloading && Updater.FinishSwap(AppContext.BaseDirectory) is { } swap)
         {
@@ -86,6 +88,14 @@ public sealed partial class AppServices
         Diagnostics.Trace(LogTopic.All, "Aggiornamento", $"{o}; dettagli in {Path.Combine(Updater.DownloadRoot(), "registro.txt")}");
         _w.Toast($"YA-CONTEST {o.Version.ToString(3)} non si è installato: {o.Reason}. Come fare è in Impostazioni › Rete › Aggiornamento automatico");
     }
+
+    /// <summary>AppImage e app di macOS: questa versione si apre, quindi quella di prima tenuta accanto non serve più (Updater.ReplaceScript).</summary>
+    static void ConfirmStarted() => Updater.ConfirmReplace(Kind switch
+    {
+        InstallKind.AppImage => Updater.AppImageFile(AppContext.BaseDirectory),
+        InstallKind.MacApp => Updater.MacBundle(AppContext.BaseDirectory),
+        _ => null,
+    });
 
     /// <summary>Impostazioni › Rete › Aggiornamento automatico: come si aggiorna questa installazione, ultimo controllo ed eventuale comando a mano.</summary>
     internal static string UpdateSummary(Settings s)
@@ -115,12 +125,14 @@ public sealed partial class AppServices
             await Task.Delay(TimeSpan.FromSeconds(15)).ConfigureAwait(false);
             CleanOldDownloads();
             try { ReportOutcome(); } catch (Exception ex) { Diagnostics.Write("Esito dell'aggiornamento", ex); }
-            while (true)
-            {
-                if (_s.AutoCheckAppUpdates) { try { await CheckAppUpdateAsync(false).ConfigureAwait(false); } catch { } }
-                await Task.Delay(TimeSpan.FromHours(6)).ConfigureAwait(false);
-            }
+            await UpdateLoop.Run(() => _s.AutoCheckAppUpdates, InContestAsync, () => CheckAppUpdateAsync(false), Task.Delay).ConfigureAwait(false);
         });
+    }
+
+    /// <summary>Contest in corso? Nel dubbio sì: il controllo automatico può aspettare.</summary>
+    async Task<bool> InContestAsync()
+    {
+        try { return await Dispatcher.UIThread.InvokeAsync(() => _w.ContestForUpdate()); } catch { return true; }
     }
 
     /// <summary>Via gli aggiornamenti già installati (versione uguale o più vecchia di questa) dalla cartella temporanea.</summary>
@@ -145,7 +157,7 @@ public sealed partial class AppServices
 
     static HttpClient Http(TimeSpan timeout)
     {
-        var http = new HttpClient { Timeout = timeout };
+        var http = Https.Client(timeout);
         http.DefaultRequestHeaders.UserAgent.ParseAdd("YA-CONTEST/" + Version);
         return http;
     }
@@ -177,6 +189,8 @@ public sealed partial class AppServices
         _offered = rel.Tag;
         var kind = Kind;
         bool package = Updater.IsPackage(kind);
+        // file di due versioni: lo scaricamento cancellerebbe la copia vecchia che l'avviso all'avvio dice di rimettere
+        if (!manual && kind == InstallKind.Folder && Updater.Broken(AppContext.BaseDirectory)) return;
         // installazione già rifiutata o non riuscita: non si ripropone a ogni chiusura né a ogni avvio
         if (!manual && ReadOutcome() is { Retry: false } o && o.Version == rel.Version) return;
         if (!manual && _s.AppUpdateAuto && CanDownload(rel, kind))
@@ -201,6 +215,7 @@ public sealed partial class AppServices
             }
             // senza rete non si apre niente: in gara una finestra toglierebbe la tastiera al log
             _offered = "";
+            if (await InContestAsync().ConfigureAwait(false)) return;   // fermato perché è cominciata la gara: si riprende alla fine (UpdateLoop)
             _w.Toast($"YA-CONTEST {rel.Version.ToString(3)} non si è scaricato: riprovo fra 6 ore");
             return;
         }
@@ -225,7 +240,10 @@ public sealed partial class AppServices
             var job = new Updater.FetchJob(rel, kind, Updater.AssetSuffix(kind), Path.Combine(Updater.DownloadRoot(), (back ? BackPrefix : "") + rel.Version.ToString(3)),
                 AppContext.BaseDirectory, Updater.BuiltInKey(), back);
             using var http = Http(TimeSpan.FromMinutes(20));
-            var f = await Task.Run(() => Updater.FetchAsync(job, http, progress)).ConfigureAwait(false);
+            // da solo non scarica in gara, nemmeno se comincia adesso; chiesto a mano sì
+            var stop = new CancellationTokenSource();
+            using var watch = auto ? new Timer(async _ => { if (await InContestAsync().ConfigureAwait(false)) stop.Cancel(); }, null, 20000, 20000) : null;
+            var f = await Task.Run(() => Updater.FetchAsync(job, http, progress, stop.Token)).ConfigureAwait(false);
             Diagnostics.Trace(LogTopic.All, "Aggiornamento", $"{rel.Tag} scaricato: impronta giusta, {(f.Signed ? "firma valida" : "senza firma")}");
             return new(rel, kind, f.Path, f.Sha256, auto);
         }
@@ -246,6 +264,7 @@ public sealed partial class AppServices
     /// </summary>
     public bool RunPendingUpdate(bool restart, string? hold = null)
     {
+        ConfirmStarted();   // chiusa da chi la usa prima dei 15 secondi: partita, non guasta
         var p = _pending;
         if (p == null) return false;
         if (!restart && hold != null)

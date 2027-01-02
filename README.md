@@ -75,9 +75,10 @@ poi `packaging/linux/make-*.sh` e `packaging/macos/make-app.sh`.
 - Stazione remota con IP-TRX-CTRL: protocollo, cifratura (AES-256-GCM, ECDH P-256), abbinamento, Opus e scopio Icom da IP-TRX-CTRL di IC8TEM (AGPL-3.0), riusati dall'autore in YA-CONTEST sotto GPL-3.0; Opus in C# con [Concentus](https://github.com/lostromb/concentus) (BSD-3-Clause, Logan Stromberg, da libopus di Xiph.Org e altri).
 - Scopio Kenwood e Yaesu: manuali dei comandi Kenwood; formati (solo i dati) da [wfview](https://gitlab.com/eliggett/wfview) e [n1mm-scope-bridge](https://github.com/Reid-n0rc/n1mm-scope-bridge) (GPL-3), [Yaesu_ACC_Spectrum](https://github.com/mm5agm/Yaesu_ACC_Spectrum) di MM5AGM (GPL-3), open890 e ts890-n1mm-spectrum di G4IVV (MIT).
 - Paesi: cty.dat di AD1C (country-files.com). Confini delle zone CQ e ITU: HB9HIL/hamradio-zones-geojson (MIT).
+- Nominativi e locatori VHF: `data/db/vhf.csv` e `data/db/MasterVHF.dta` provengono dal database dei contest europei VHF della IARU Regione 1.
 - Interfaccia: Avalonia (MIT); caratteri Inter e Roboto Mono (SIL Open Font License).
 - Ispirazione: QARTest (IK3QAR), N1MM Logger+, CT (K1EA).
 
 ## Licenza
 
-GPL-3.0-or-later: vedi [LICENSE](LICENSE).
+GPL-3.0-or-later: vedi [LICENSE](LICENSE). Le licenze delle parti di altri sono in [packaging/licenze](packaging/licenze), e nella cartella `licenze` del programma.

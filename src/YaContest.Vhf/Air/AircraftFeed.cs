@@ -6,6 +6,7 @@ using System.Globalization;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
+using YaContest.Core.Net;
 
 namespace YaContest.Vhf.Air;
 
@@ -21,7 +22,7 @@ public sealed class AircraftFeed
     public AircraftFeed(VhfSettings s, HttpClient? http = null)
     {
         _s = s;
-        _http = http ?? new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = TimeSpan.FromSeconds(20) };
+        _http = http ?? Https.Client(TimeSpan.FromSeconds(20), redirect: false);
         if (!_http.DefaultRequestHeaders.UserAgent.Any()) _http.DefaultRequestHeaders.UserAgent.ParseAdd("YA-CONTEST-VHF");
     }
 

@@ -188,7 +188,7 @@ public sealed class ScoreUploader : IDisposable
     public ScoreUploader(HttpClient? http = null)
     {
         _ownsHttp = http == null;
-        _http = http ?? new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
+        _http = http ?? Https.Client(TimeSpan.FromSeconds(30));
     }
 
     /// <summary>

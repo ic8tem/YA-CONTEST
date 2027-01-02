@@ -14,11 +14,14 @@
     <None Include="..\..\data\**\*" LinkBase="data" CopyToOutputDirectory="PreserveNewest" />
     <!-- chiave pubblica che firma gli aggiornamenti: finché il file non c'è la firma non si controlla -->
     <EmbeddedResource Include="..\..\packaging\chiave-aggiornamenti.pub" LogicalName="chiave-aggiornamenti.pub" Condition="Exists('..\..\packaging\chiave-aggiornamenti.pub')" />
+    <EmbeddedResource Include="..\..\packaging\chiave-aggiornamenti-riserva.pub" LogicalName="chiave-aggiornamenti-riserva.pub" Condition="Exists('..\..\packaging\chiave-aggiornamenti-riserva.pub')" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="11.2.3" />
     <PackageReference Include="Avalonia.Desktop" Version="11.2.3" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="11.2.3" />
+    <!-- lo usa Avalonia su Linux: la versione che chiede da solo ha una falla (CVE-2026-39959), corretta dalla 0.21.3 -->
+    <PackageReference Include="Tmds.DBus.Protocol" Version="0.21.3" />
     <PackageReference Include="Avalonia.Controls.DataGrid" Version="11.2.3" />
   </ItemGroup>
   <ItemGroup>

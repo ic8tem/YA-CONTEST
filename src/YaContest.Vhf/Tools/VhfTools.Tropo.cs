@@ -7,6 +7,7 @@ using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
+using YaContest.Core.Net;
 using YaContest.Vhf.Air;
 using YaContest.Vhf.Tropo;
 
@@ -39,7 +40,7 @@ public sealed partial class VhfTools
     static HttpClient NewHttp()
     {
         // stesse regole di LIVETROPOVHF: timeout di 40 s e un User-Agent che dice chi chiede
-        var h = new HttpClient { Timeout = TimeSpan.FromSeconds(40) };
+        var h = Https.Client(TimeSpan.FromSeconds(40));
         var v = typeof(VhfTools).Assembly.GetName().Version;
         h.DefaultRequestHeaders.UserAgent.ParseAdd($"YA-CONTEST-VHF/{v?.Major}.{v?.Minor}.{v?.Build} (motore LIVETROPOVHF; +https://github.com/ic8tem/YA-CONTEST)");
         return h;

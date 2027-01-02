@@ -113,10 +113,13 @@ bozza() {
     echo
     echo "Non è ancora pubblica. [Apri la bozza]($url), prova un pacchetto, poi:"
     echo
+    echo "- guarda com'è andato il lavoro «prova-mac»: non ferma niente. Se è rosso, o il Mac di GitHub non si è trovato, decidi tu se pubblicare;"
     if grep -q '[^[:space:]]' packaging/chiave-aggiornamenti.pub 2>/dev/null; then
       echo "1. scarica \`SHA256SUMS.txt\` e firmalo con \`tools/firma\`;"
       echo "2. carica \`SHA256SUMS.txt.sig\` nella bozza;"
       echo "3. premi **Publish release**."
+      grep -q '[^[:space:]]' packaging/chiave-aggiornamenti-riserva.pub 2>/dev/null ||
+        { echo; echo "**Manca la chiave di riserva**: creala prima della 1.0.0 (\`docs/PUBBLICARE.md\`, passo 1). Se perdi quella d'uso, chi ha una versione senza la riserva non riceve più aggiornamenti."; }
     else
       echo "- premi **Publish release** (la chiave per firmare non c'è ancora: vedi \`docs/PUBBLICARE.md\`)."
     fi

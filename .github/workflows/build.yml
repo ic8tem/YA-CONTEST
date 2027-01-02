@@ -189,6 +189,30 @@ jobs:
           URGENTE: ${{ needs.decidi.outputs.urgente }}
         run: bash tools/prove.sh traduzioni
 
+  # Le stesse prove su Windows, dove girano quasi tutti: copioni .cmd, percorsi, lettere accentate, file occupati
+  # Ferma la bozza solo per un difetto del programma, che si ripete; SDK, librerie che non arrivano o tempo scaduto lasciano un avviso (tools/prove.sh windows)
+  test-windows:
+    runs-on: windows-latest
+    needs: [decidi, native-linux-windows]
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false }
+      - run: bash tools/fissa-dotnet.sh
+        shell: bash
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
+        continue-on-error: true
+        with: { dotnet-version: "${{ env.DOTNET8 }}" }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        continue-on-error: true
+        with: { name: yartty-linux-win, path: native/ionotty/out/ }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        continue-on-error: true
+        with: { name: yadenoise-linux-win, path: native/rnnoise/out/ }
+      - name: Prove del programma
+        run: bash tools/prove.sh windows
+        shell: bash
+
   package:
     runs-on: ${{ matrix.os }}
     needs: [native-linux-windows, native-altri, native-mac, test]
@@ -329,7 +353,7 @@ jobs:
   installer-windows:
     runs-on: windows-latest
     needs: package
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: { persist-credentials: false }
@@ -345,6 +369,9 @@ jobs:
           MSYS_NO_PATHCONV=1 "$d/innosetup.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART "/DIR=$(cygpath -w "$d/inno")"
           test -f "$d/inno/ISCC.exe"
           echo "ISCC=$(cygpath -w "$d/inno/ISCC.exe")" >> "$GITHUB_ENV"
+      - name: Setup interrotto, torna la versione di prima
+        run: bash tools/prove.sh setup   # un difetto ferma; se la prova non si può fare, un avviso
+        shell: bash
       - name: Prova dei pacchetti e installer
         shell: pwsh
         run: |
@@ -381,6 +408,20 @@ jobs:
           $exe = (Get-ChildItem stage -Recurse -Filter YA-CONTEST.exe).FullName
           & $exe --prova-pacchetto | Tee-Object -Variable prova
           if ($LASTEXITCODE -ne 0 -or -not ($prova -match '^  s.*Hamlib:')) { throw "il pacchetto win-arm64 non è completo" }
+
+  # Avvio su un Mac vero (Apple Silicon). Informa e basta: nessun lavoro lo aspetta, perché i Mac di GitHub sono pochi e a volte non si trovano.
+  # Se fallisce o non parte, decide l'utente guardando il riepilogo (docs/PUBBLICARE.md, passo 3)
+  prova-mac:
+    runs-on: macos-latest
+    needs: package
+    continue-on-error: true
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with: { name: YA-CONTEST-pacchetti-mac, path: publish }
+      - run: bash tools/prova-mac.sh publish/*-mac-apple-silicon.dmg
 
   # Passaggio vero dalla versione pubblicata prima a questa: se non riesce, niente bozza
   passaggio-windows:
@@ -423,9 +464,9 @@ jobs:
   # Alpine si aspetta ma non si pretende; tutti gli altri devono essere riusciti.
   tabella:
     runs-on: ubuntu-22.04
-    needs: [decidi, test, package, alpine, installer-windows, prova-windows-arm, passaggio-windows, passaggio-linux]
+    needs: [decidi, test, test-windows, package, alpine, installer-windows, prova-windows-arm, passaggio-windows, passaggio-linux]
     if: >-
-      !cancelled() && needs.test.result == 'success' && needs.package.result == 'success' && needs.installer-windows.result == 'success' &&
+      !cancelled() && needs.test.result == 'success' && needs.test-windows.result == 'success' && needs.package.result == 'success' && needs.installer-windows.result == 'success' &&
       needs.prova-windows-arm.result == 'success' && needs.passaggio-windows.result == 'success' && needs.passaggio-linux.result == 'success'
     timeout-minutes: 15
     steps:

@@ -24,6 +24,7 @@ public sealed partial class MainWindow
             Diagnostics.Write("Impostazioni: " + bad, null);
             await new NoticeDialog("Impostazioni non lette", bad).ShowDialog(this);
         }
+        await TellProfileMove();
         if (gone) { if (await AskMissingLog()) StageAtStart(); }
         else if (_s.MissingLog.Length > 0 && File.Exists(_s.MissingLog)) await LogIsBack();
     }

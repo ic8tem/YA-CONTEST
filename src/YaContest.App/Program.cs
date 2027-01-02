@@ -30,6 +30,7 @@ internal static class Program
         if (args.Contains("--statistiche") || args.Contains("--confronta")) return StatsWindow.Cli(args, Console.Out);   // statistiche di una cartella di log, senza finestre
         AppDomain.CurrentDomain.UnhandledException += (_, e) => { if (Interlocked.Exchange(ref _falling, 1) == 0) try { Emergency?.Invoke(); } catch { } Diagnostics.Write("Eccezione non gestita", e.ExceptionObject as Exception); Diagnostics.Detail.Flush(); };
         TaskScheduler.UnobservedTaskException += (_, e) => { Diagnostics.Write("Task", e.Exception); e.SetObserved(); };
+        ProfileStart.Apply();   // profilo ripreso da un altro PC: prima che si legga o si scriva qualsiasi cosa
         Diagnostics.Begin(args);   // --verboso: registro dettagliato dal primo istante
         Render = RenderChoice(args);
         Diagnostics.Trace(LogTopic.Contest, "Avvio", $"disegno: {(Render.Length > 0 ? Render : "automatico")}; cartella {Settings.ConfigDir}");

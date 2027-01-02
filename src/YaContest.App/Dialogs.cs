@@ -873,9 +873,9 @@ public sealed class NetworkDialog : FormDialog
         return q;
     }
     static readonly (string Key, string Label)[] RouteFormats = { ("n1mm", "N1MM (XML)"), ("wsjtx", "WSJT-X ADIF"), ("adif", "ADIF") };
-    readonly CheckBox _bmDesc, _bmGaps, _ssbOn;
+    readonly CheckBox _bmDesc, _bmGaps, _ssbOn, _cqCall;
     readonly TextBox _bmColor;
-    readonly NumericUpDown _bmNarrow, _bmWide, _ssbSec, _bmPeople, _bmAuto;
+    readonly NumericUpDown _bmNarrow, _bmWide, _bmVhfMin, _bmVhfMax, _bmFar, _ssbSec, _bmPeople, _bmAuto;
     readonly CheckBox _updOn, _updAuto;
     readonly CheckBox _auto, _n1mm, _vhfLink, _wsjt, _upload, _upThis, _upCosb, _upRun, _upScope, _clOn, _clAll, _qOn, _qLog, _qAll, _moOn, _moBan, _moDown;
     readonly ComboBox _moRole, _moRules, _moTx;
@@ -903,6 +903,10 @@ public sealed class NetworkDialog : FormDialog
         _bmColor = Row("Colore degli spazi", Tb(s.BandmapGapColor), "#AARRGGBB oppure #RRGGBB, es. #3338B000 (verde trasparente).");
         _bmNarrow = Row("Spazio minimo CW/RTTY/digitali (Hz)", Num(s.BandmapGapNarrowHz, 100, 10000));
         _bmWide = Row("Spazio minimo SSB/AM/FM (Hz)", Num(s.BandmapGapWideHz, 500, 20000));
+        _bmVhfMin = Row("Dai 50 MHz in su, da una voce debole (Hz)", Num(s.CqGapVhfMinHz, 500, 20000), "In fonia la distanza cresce con la forza vista sullo spettro; senza spettro vale questa.");
+        _bmVhfMax = Row("Dai 50 MHz in su, da una voce fortissima (Hz)", Num(s.CqGapVhfMaxHz, 500, 30000), "Uguale a quella sopra = distanza sempre la stessa.");
+        _cqCall = Row("Frequenza di chiamata", new CheckBox { IsChecked = s.CqCallingWarn, Content = "avvisa se il CQ automatico parte lì vicino" }, "Entro 3 kHz da 144,300 (in CW 1 kHz da 144,050) e dalle altre frequenze di chiamata: è solo un avviso.");
+        _bmFar = Row("Distanza per «Nascondi oltre… km»", Num(s.BandmapFarKm, 50, 20000), "Si accende nel menu «Filtri» della band map e vale dai 50 MHz in su; chi non ha un locatore noto resta.");
         _bmPeople = Row("Tieni gli spot scritti da persone (minuti)", Num(s.SpotMinutesPeople, YaContest.Core.Contest.SpotAge.Min, YaContest.Core.Contest.SpotAge.Max), "Cluster e chat. Non c'è un limite di numero: uno spot sparisce solo quando scade.");
         _bmAuto = Row("Tieni gli spot automatici (minuti)", Num(s.SpotMinutesAuto, YaContest.Core.Contest.SpotAge.Min, YaContest.Core.Contest.SpotAge.Max), "RBN e skimmer. Con l'RBN sono centinaia l'ora: se la band map è troppo piena abbassa questo numero.");
         _ssbOn = Row("Voci in SSB", new CheckBox { IsChecked = s.SsbPresenceOn, Content = "segnala «SSB?» dove il panadapter vede una voce" }, "Guarda solo lo spettro, senza ascoltare: serve il panadapter aperto. Un clic sul segno porta la radio su quella frequenza.");
@@ -1050,7 +1054,7 @@ public sealed class NetworkDialog : FormDialog
         _s.ClusterCustom1 = (_cluster.Text ?? "").Trim(); _s.ClusterCustom2 = (_cluster2.Text ?? "").Trim();
         var pick = _clusterCb.SelectedItem as string;
         _s.ClusterHost = pick == Custom1 ? _s.ClusterCustom1 : pick == Custom2 ? _s.ClusterCustom2
-                       : _clusters.FirstOrDefault(c => c.Label == pick)?.Address ?? _s.ClusterHost; _s.ClusterAutoConnect = _auto.IsChecked == true; _s.BandmapDescending = _bmDesc.IsChecked == true; _s.BandmapShowGaps = _bmGaps.IsChecked == true; _s.SsbPresenceOn = _ssbOn.IsChecked == true; _s.SsbPresenceSeconds = (int)(_ssbSec.Value ?? 20); _s.BandmapGapColor = (_bmColor.Text ?? "").Trim(); _s.BandmapGapNarrowHz = (int)(_bmNarrow.Value ?? 500); _s.BandmapGapWideHz = (int)(_bmWide.Value ?? 3500); _s.SpotMinutesPeople = (int)(_bmPeople.Value ?? 30); _s.SpotMinutesAuto = (int)(_bmAuto.Value ?? 30); _s.N1mmUdp = _n1mm.IsChecked == true; _s.VhfLink = _vhfLink.IsChecked == true; _s.QsoRoutes = _routes.Where(r => r.Target.Trim().Length > 0).ToList(); _s.N1mmUdpTarget = _udp.Text ?? ""; _s.N1mmRadioInfoThresholdHz = (int)(_riThr.Value ?? 1000);
+                       : _clusters.FirstOrDefault(c => c.Label == pick)?.Address ?? _s.ClusterHost; _s.ClusterAutoConnect = _auto.IsChecked == true; _s.BandmapDescending = _bmDesc.IsChecked == true; _s.BandmapShowGaps = _bmGaps.IsChecked == true; _s.SsbPresenceOn = _ssbOn.IsChecked == true; _s.SsbPresenceSeconds = (int)(_ssbSec.Value ?? 20); _s.BandmapGapColor = (_bmColor.Text ?? "").Trim(); _s.BandmapGapNarrowHz = (int)(_bmNarrow.Value ?? 500); _s.BandmapGapWideHz = (int)(_bmWide.Value ?? 3500); _s.CqGapVhfMinHz = (int)(_bmVhfMin.Value ?? 3000); _s.CqGapVhfMaxHz = (int)(_bmVhfMax.Value ?? 10000); _s.CqCallingWarn = _cqCall.IsChecked == true; _s.BandmapFarKm = (int)(_bmFar.Value ?? 800); _s.SpotMinutesPeople = (int)(_bmPeople.Value ?? 30); _s.SpotMinutesAuto = (int)(_bmAuto.Value ?? 30); _s.N1mmUdp = _n1mm.IsChecked == true; _s.VhfLink = _vhfLink.IsChecked == true; _s.QsoRoutes = _routes.Where(r => r.Target.Trim().Length > 0).ToList(); _s.N1mmUdpTarget = _udp.Text ?? ""; _s.N1mmRadioInfoThresholdHz = (int)(_riThr.Value ?? 1000);
         _s.WsjtxUdp = _wsjt.IsChecked == true; _s.WsjtxPort = (int)(_wport.Value ?? 2237); _s.WsjtxMulticast = (_wmc.Text ?? "").Trim(); 
         var os = _s.OnlineScore ??= new OnlineScoreSettings();
         os.AllContests = _upload.IsChecked == true; os.Minutes = (int)(_mins.Value ?? 5);
@@ -1537,6 +1541,10 @@ public sealed class HelpDialog : Window
         ("Alt+F3", "spot al cluster"),
         ("Ctrl+Alt+F3", "self-spot (controlla che il regolamento lo ammetta)"),
         ("Alt+T", "comando al cluster"),
+        ("", "AVVISI DEL MODULO VHF (con la striscia gialla aperta, sulla prima riga)"),
+        ("Alt+O", "sked: Vai (QSY, modo, nominativo, rotore); messaggio della chat: prepara la risposta"),
+        ("Alt+P", "sked: aspetta 5 minuti, poi riavvisa"),
+        ("Alt+X", "chiude l'avviso"),
         ("", "LOG E RIQUADRI"),
         ("Ctrl+Home / Ctrl+Fine", "primo / ultimo QSO"),
         ("Clic destro su una riga", "modifica del QSO (OK / Annulla), il punteggio si ricalcola"),

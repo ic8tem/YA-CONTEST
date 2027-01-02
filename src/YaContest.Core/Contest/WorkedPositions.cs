@@ -86,6 +86,13 @@ public sealed class WorkedPositions
         return res;
     }
 
+    /// <summary>Entro questa distanza una voce vista sullo spettro è forse quella della stazione collegata lì.</summary>
+    public const double SameVoiceKHz = 0.5;
+
+    /// <summary>La stazione collegata in fonia più vicina a una voce, "" se non ce n'è: può essere lei o un altro arrivato dopo.</summary>
+    public static string NearVoice(IEnumerable<WorkedPosition> seen, double freqKHz) =>
+        seen.Where(p => ModeGroup(p.Mode) == 1 && Math.Abs(p.FreqKHz - freqKHz) <= SameVoiceKHz + 1e-6).OrderBy(p => Math.Abs(p.FreqKHz - freqKHz)).FirstOrDefault()?.Call ?? "";
+
     /// <summary>In S&amp;P e con una frequenza vera: il bordo esatto della banda è il segnaposto dei log senza frequenza.</summary>
     static bool Usable(Qso q) => !q.IsRun && !q.XQso && q.Call.Length > 0
         && Model.Band.FromKHz(q.FreqKHz) is { } b && b.Name == q.Band && q.FreqKHz > b.LowKHz;

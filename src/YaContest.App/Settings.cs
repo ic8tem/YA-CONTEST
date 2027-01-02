@@ -407,6 +407,16 @@ public sealed class Settings : YaContest.Panadapter.IPanadapterSettings
     public bool BandmapHideFt8 { get; set; } = true;
     /// <summary>«SSB?» sulla band map dove il panadapter vede una voce, senza ascoltarla.</summary>
     public bool SsbPresenceOn { get; set; } = true;
+    /// <summary>Voce entro 500 Hz da una stazione già collegata: in grigio, «forse IK2ABC», e Ctrl+Su/Giù la salta.</summary>
+    public bool SsbWorkedGrey { get; set; } = true;
+    /// <summary>Spazi per il CQ in fonia da 50 MHz in su: distanza dalle voci deboli e da quelle fortissime.</summary>
+    public int CqGapVhfMinHz { get; set; } = 3000;
+    public int CqGapVhfMaxHz { get; set; } = 10000;
+    /// <summary>Avviso se il CQ automatico parte vicino alla frequenza di chiamata (144,300…).</summary>
+    public bool CqCallingWarn { get; set; } = true;
+    /// <summary>«Nascondi oltre N km», da 50 MHz in su.</summary>
+    public bool BandmapHideFar { get; set; }
+    public int BandmapFarKm { get; set; } = 800;
     public bool SelfSpotAlert { get; set; } = true;             // avviso quando spottano questa stazione
     public int SsbPresenceSeconds { get; set; } = 20;          // quanto resta il segno dopo l'ultima voce
     // filtri della band map e delle etichette del panadapter (gli spazi liberi per il CQ contano sempre tutti gli spot)

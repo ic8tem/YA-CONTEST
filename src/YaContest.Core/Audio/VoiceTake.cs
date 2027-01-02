@@ -139,11 +139,13 @@ public static class VoiceStore
 }
 
 /// <summary>Una cosa da registrare: una lettera, una cifra o il messaggio di un tasto.</summary>
-/// <param name="Id">«A», «7», «/» oppure «F1».</param>
+/// <param name="Id">«A», «7», «/», «F1» oppure «SP.F1».</param>
 /// <param name="Say">Che cosa dire.</param>
 public sealed record VoiceItem(string Id, string Title, string Say)
 {
     public bool Letter => Id.Length == 1;
+    /// <summary>Messaggio per S&amp;P, facoltativo.</summary>
+    public bool Sp => Id.StartsWith(Contest.MacroSeries.Sp, StringComparison.Ordinal);
 }
 
 /// <summary>Procedura guidata: una voce alla volta, avanti, indietro, salta, e si riprende da dove si era.</summary>
@@ -163,13 +165,13 @@ public sealed class VoiceGuide
     public int DoneCount => Items.Count(_done);
     public bool IsDone(VoiceItem i) => _done(i);
 
-    /// <param name="label">Etichetta del tasto F1–F12.</param>
+    /// <param name="label">Che cosa dire col tasto («F1», «SP.F1»).</param>
     /// <param name="resume">Voce a cui si era arrivati l'ultima volta; se non c'è, la prima che manca.</param>
-    public VoiceGuide(Func<int, string> label, Func<VoiceItem, bool> done, string resume = "")
+    public VoiceGuide(Func<string, string> label, Func<VoiceItem, bool> done, string resume = "")
     {
         _done = done;
         Items = VoiceLetters.All.Select((c, i) => new VoiceItem(c.ToString(), c == '/' ? "Barra «/»" : i < 26 ? $"Lettera {c}" : $"Cifra {c}", Words[i]))
-            .Concat(Enumerable.Range(1, 12).Select(k => new VoiceItem($"F{k}", $"Messaggio F{k}", label(k)))).ToList();
+            .Concat(new[] { "", Contest.MacroSeries.Sp }.SelectMany(sp => Enumerable.Range(1, 12).Select(k => new VoiceItem($"{sp}F{k}", (sp.Length > 0 ? "Messaggio S&P F" : "Messaggio F") + k, label($"{sp}F{k}"))))).ToList();
         int at = Find(x => x.Id == resume); Index = Math.Max(0, at >= 0 ? at : Find(x => !done(x)));
     }
 

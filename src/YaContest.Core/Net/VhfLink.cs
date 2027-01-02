@@ -3,6 +3,8 @@
 // JSON a righe su TCP 127.0.0.1:12071, solo loopback. Il principale fa da server:
 //   → {"t":"hello","myCall","myLoc","contest","session","bands":[..],"band","freqKHz","qsos":[{"call","loc","band"}]}  appena il modulo si collega
 //   → {"t":"qso","call","loc","band"}   ogni QSO registrato (non i doppi)
+//   → {"t":"qsos","qsos":[..]}           tutte le stazioni collegate, se il log è cambiato in altro modo (correzioni, cancellazioni,
+//                                        QSO delle altre postazioni)
 //   → {"t":"band","band","freqKHz"}      quando cambia la banda
 //   → {"t":"dx","call"}                  nominativo nel campo (la stazione che sto cercando)
 //   → {"t":"contest"} + nuovo hello      quando si apre un altro contest
@@ -19,9 +21,11 @@
 //   → {"t":"moon","on","waiting"}       inseguimento acceso o spento; waiting = la Luna è ancora bassa
 //   ← {"t":"aim","az","count"}           direzione consigliata dal modulo (az -1 = nessuna) e stazioni da collegare lì
 //   ← {"t":"kstfreq","call","loc","freqKHz","text","time"}   frequenza annunciata nella chat ON4KST (per il panadapter);
-//   ← {"t":"sked","call","loc","freqKHz","mode","rotate","longPath"}  clic su uno sked: QSY (frequenza vera), modo,
+//   ← {"t":"sked","call","loc","freqKHz","mode","rotate","longPath","id"}  clic su uno sked: QSY (frequenza vera), modo,
 //                                        nominativo e locatore nel campo, rotore verso il locatore (se chiesto)
-//   ← {"t":"skedalert","call","freqKHz","mode","time","stage"}  sked fra un minuto ("before") o adesso ("at")
+//   ← {"t":"alerts","items":[..]}        avvisi aperti: sked vicini, messaggi a me, chat caduta (vedi VhfAlerts.cs)
+//   → {"t":"alert","id","action","minutes"}  risposta data nel principale: "go" (ci è andato), "wait", "close", "reply"
+//   → {"t":"notice","text"}              perché un comando del modulo non è stato eseguito (si trasmette, QSO non registrato)
 //                                        un principale più vecchio ignora i tipi che non conosce (e viceversa)
 //   panadapter nel modulo (proprietà dell'SDR, stato della radio, etichette, QSY/split, skimmer): vedi VhfLinkPan.cs
 //   rotore e CQ (settori vietati, CQ in corso, giro in pausa, larghezza del fascio): vedi VhfLinkRotor.cs
@@ -50,6 +54,8 @@ public sealed class VhfLinkHello
     [JsonPropertyName("contest")] public string Contest { get; set; } = "";
     /// <summary>Nome del file del log aperto (senza cartella né estensione): gli sked si salvano per sessione.</summary>
     [JsonPropertyName("session")] public string Session { get; set; } = "";
+    /// <summary>È il log di stazione, non un contest: le regole di gara sulla chat non valgono.</summary>
+    [JsonPropertyName("stationLog")] public bool StationLog { get; set; }
     [JsonPropertyName("bands")] public List<string> Bands { get; set; } = new();
     [JsonPropertyName("band")] public string Band { get; set; } = "";
     [JsonPropertyName("freqKHz")] public double FreqKHz { get; set; }
@@ -68,6 +74,8 @@ public sealed class VhfLinkKstSpot
     [JsonPropertyName("text")] public string Text { get; set; } = "";
     /// <summary>Ora UTC del messaggio (ISO 8601).</summary>
     [JsonPropertyName("time")] public DateTime TimeUtc { get; set; }
+    /// <summary>Scritto a me, o da chi ha uno sked con me: nessun filtro di distanza lo nasconde.</summary>
+    [JsonPropertyName("keep")] public bool Keep { get; set; }
 }
 
 public sealed class VhfLinkServer : IDisposable
@@ -120,7 +128,7 @@ public sealed class VhfLinkServer : IDisposable
             {
                 var line = await r.ReadLineAsync().WaitAsync(ct);
                 if (line == null) break;
-                if (line.Length == 0 || line.Length > 4096) continue;
+                if (line.Length == 0 || line.Length > 65536) continue;   // un elenco di avvisi pieno passa i 4096 caratteri
                 try
                 {
                     using var doc = JsonDocument.Parse(line);

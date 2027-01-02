@@ -228,6 +228,16 @@ public class EdiHoursImportTests
         Assert.DoesNotContain(EdiChecker.CheckAll(ec.Write(), mine, ec.CheckOptions()), x => x.Severity == EdiSeverity.Error);
     }
 
+    /// <summary>Un QSO da completare vale 0 ma il collegamento c'è stato: le ore partono da lì, e il conto è lo stesso a ogni ricalcolo.</summary>
+    [Fact] public void OreDaUnQsoDaCompletare()
+    {
+        var e = new ScoringEngine(Def("MARCONIVHF"), new StationInfo { Call = "IK8ABC", Locator = "JN70FQ" }, null) { Hours = CountedHours.For(Def("MARCONIVHF"), "59") };
+        Qso Cw(int id, string call, int h, int m, string loc) => new() { Id = id, Call = call, Band = "2", Mode = Mode.CW, TimeUtc = new DateTime(2027, 11, 6, h, m, 0, DateTimeKind.Utc), SentRst = "599", RcvdRst = "599", RcvdExch = new[] { "599", "001", loc } };
+        var log = new List<Qso> { Cw(1, "IK4ABC", 14, 0, "JN54"), Cw(2, "I2ABC", 19, 59, "JN45AA"), Cw(3, "IK1AAA", 20, 1, "JN44AA") };
+        e.Score(log);
+        Assert.Equal(new[] { false, true, false }, log.Select(q => q.Points > 0)); Assert.Equal(3, e.Late(log).Single().Id);
+    }
+
     // ---------------------------------------------------------------- importazione
 
     static string File2(IReadOnlyList<Qso> log, string id = "TROFEOARIVHF", StationInfo? me = null) => new EdiContest(Eng(Def(id), "01"), me ?? Me, log) { Section = "01" }.Write()["2"];

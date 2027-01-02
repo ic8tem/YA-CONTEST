@@ -20,6 +20,9 @@ public sealed record KstListOptions
 
 public static class KstUserList
 {
+    /// <summary>L'elenco è in fondo (o quasi: una riga e mezza): solo allora un messaggio nuovo lo fa scorrere.</summary>
+    public static bool AtEnd(double offset, double viewport, double extent) => extent - viewport - offset <= 30;
+
     /// <summary>Righe da mostrare; la stazione scelta resta sempre, chi è già nel log va in fondo.</summary>
     public static List<KstUserRow> Apply(IEnumerable<KstUserRow> rows, KstListOptions o, string band, string selected) =>
         rows.Where(r => r.User.Call == selected || !(o.HideWorked && r.Worked || o.HideAway && r.User.Away

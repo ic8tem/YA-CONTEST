@@ -1,6 +1,7 @@
 // YA-CONTEST — GPL-3.0-or-later
 // Presenze in SSB viste dal panadapter: sulla band map compare «SSB?» alla frequenza da leggere sulla radio; un clic (o
-// Ctrl+Su/Giù) ci porta la radio. Il segno non ha nominativo e non si lega alle stazioni collegate: lì può esserci un altro.
+// Ctrl+Su/Giù) ci porta la radio. Il segno non ha nominativo: dove c'è una stazione già collegata diventa grigio, «forse IK2ABC»,
+// e Ctrl+Su/Giù lo salta; il clic ci va lo stesso, perché lì può esserci un altro.
 using YaContest.Core.Contest;
 using YaContest.Core.Diag;
 using YaContest.Core.Model;
@@ -68,7 +69,7 @@ public sealed partial class AppServices
 
     /// <summary>Ingombri SSB fra due frequenze vere, da disegnare sul panadapter.</summary>
     IEnumerable<PanSpot> SsbPanSpots(double loKHz, double hiKHz) =>
-        _ssbMarks.All.Where(m => m.FreqKHz >= loKHz && m.FreqKHz <= hiKHz).Select(m => new PanSpot(SsbItem(m), "", false, "") { WidthKHz = m.WidthKHz });
+        _ssbMarks.All.Where(m => m.FreqKHz >= loKHz && m.FreqKHz <= hiKHz).Select(SsbMarked()).Select(s => new PanSpot(s, s.Maybe.Length > 0 ? MaybeMark + s.Maybe : "", false, "") { WidthKHz = s.WidthKHz });
 
     void OnSsbHeard(SsbHit[] hits)
     {
@@ -100,11 +101,20 @@ public sealed partial class AppServices
         if (gone || _ssbDirty) { _ssbDirty = false; _w.SpotsPanel.Render(_w.CurrentBand); }
     }
 
-    static SpotItem SsbItem(SsbMark m) => new(Math.Round(m.FreqKHz, 1), m.Occupied ? "SSB" : "SSB?", "panadapter", (m.WidthKHz > 0 ? $"{m.WidthKHz:0.0} kHz · " : "") + $"{m.SnrDb:0} dB", m.LastHeard, "PH", SpotItem.Presence);
+    static SpotItem SsbItem(SsbMark m) => new(Math.Round(m.FreqKHz, 1), m.Occupied ? "SSB" : "SSB?", "panadapter", (m.WidthKHz > 0 ? $"{m.WidthKHz:0.0} kHz · " : "") + $"{m.SnrDb:0} dB", m.LastHeard, "PH", SpotItem.Presence) { SnrDb = m.SnrDb, WidthKHz = m.WidthKHz };
+
+    internal const string MaybeMark = YaContest.Panadapter.PanadapterView.MaybeMark;
+
+    /// <summary>Segno con la stazione già collegata lì vicino, se vista da meno di mezz'ora (il log si legge una volta sola).</summary>
+    Func<SsbMark, SpotItem> SsbMarked()
+    {
+        var seen = _s.SsbWorkedGrey && _ssbMarks.All.Any() && WorkedLog() is { } log ? _worked.Current(log, DateTime.UtcNow.AddMinutes(-30)) : new();
+        return m => SsbItem(m) with { Maybe = WorkedPositions.NearVoice(seen, m.FreqKHz) };
+    }
 
     /// <summary>Segni «SSB?» della banda, da aggiungere alla band map dopo i filtri.</summary>
     internal IEnumerable<SpotItem> SsbItems(string? band) =>
-        _ssbMarks.All.Where(m => band == null || Band.FromKHz(m.FreqKHz)?.Name == band).Select(SsbItem);
+        _ssbMarks.All.Where(m => band == null || Band.FromKHz(m.FreqKHz)?.Name == band).Select(SsbMarked());
 
     // ------------------------------------------------------------------ spot FT8/FT4 degli skimmer dei cluster
 

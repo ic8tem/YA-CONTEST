@@ -266,6 +266,43 @@ public class EdiContestTests
         Assert.Equal(50, BandStation.Of(new Dictionary<string, BandStation> { ["70CM"] = new() { PowerW = 50 } }, "70cm")!.PowerW);
     }
 
+    // ---------------------------------------------------------------- QSO a 0 punti
+
+    /// <summary>Dopo la fine, con 4 caratteri o senza locatore: nel file con 0 punti, fuori dai totali, segnalati. Rifare la stazione non è un doppio.</summary>
+    [Fact] public void ZeroPunti_NelFile_FuoriDaiTotali()
+    {
+        var (e0, log) = Make("ROMAGNAVHF", "144F", null, ("2", "IK4ABC", U(2027, 1, 3, 10), "001 JN54AA"), ("2", "I2ABC", U(2027, 1, 3, 10, 5), "002 JN45"), ("2", "I2ABC", U(2027, 1, 3, 10, 9), "003 JN45AA"),
+            ("2", "IK1AAA", U(2027, 1, 3, 11), "004"), ("2", "IZ9XYZ", U(2027, 1, 3, 14, 4), "005 JM68AA"), ("2", "IK4ABC", U(2027, 1, 3, 14, 5), "006 JN54AA"));
+        log[3].RcvdExch = new[] { "59", "004", "" }; log[0].LocUnconfirmed = true;
+        var eng = new ScoringEngine(e0.Def, Me(), null) { End = ContestEnd.For(e0.Def, "") }; eng.Score(log);
+        var e = new EdiContest(eng, Me(), log) { Section = e0.Section, Category = e0.Category };
+        Assert.Equal(new[] { true, false, true, false, false, false }, log.Select(q => q.Points > 0));
+        var text = e.Write()["2"]; var f = EdiFile.Parse(text);
+        Assert.Equal(6, f.Records.Count); Assert.All(new[] { 1, 3, 4, 5 }, i => Assert.Equal("0", f.Records[i].Points));
+        Assert.DoesNotContain(f.Records, r => r.IsDupe);
+        Assert.Equal(("2;1", "2;0;1", (log[0].Points + log[2].Points).ToString()), (f.H("CQSOs"), f.H("CWWLs"), f.H("CQSOP")));
+        Assert.DoesNotContain("IZ9XYZ", f.H("CODXC"));
+        Assert.DoesNotContain("conferm", text, StringComparison.OrdinalIgnoreCase);
+        var c = Check(e, log);
+        Assert.DoesNotContain(c, x => x.Rule is "claimed" or "odx" or "dupe" or "points");
+        Assert.Equal(new long?[] { 2, 4 }, c.Where(x => x.Rule == "wwl").Select(x => x.QsoId)); Assert.Equal(new long?[] { 5, 6 }, c.Where(x => x.Rule == "period").Select(x => x.QsoId));
+        Assert.All(c.Where(x => x.Rule is "wwl" or "period"), x => Assert.Contains("0 punti", x.Message));
+    }
+
+    /// <summary>VHF a settembre e UHF a ottobre nello stesso log: ogni banda ha il suo periodo.</summary>
+    [Fact] public void Iaru_DueEdizioniNelloStessoLog()
+    {
+        var (e, log) = Make("IARUR1VHF", "SO", null, ("2", "IK4ABC", U(2027, 9, 4, 15), "001 JN54AA"), ("2", "I2ABC", U(2027, 9, 4, 16), "002 JN45AA"), ("70cm", "IK4ABC", U(2027, 10, 2, 15), "001 JN54AA"));
+        Assert.Equal((U(2027, 9, 4, 14), U(2027, 10, 2, 14)), (e.PeriodOf("2")!.Value.Start, e.PeriodOf("70cm")!.Value.Start));
+        Assert.DoesNotContain(Check(e, log), x => x.Rule == "period");
+    }
+
+    [Fact] public void RapportoConLetteraACaso_Errore()
+    {
+        var (_, log) = Romagna(); log[0].SentRst = "59X"; var e = With(Romagna().Edi, log);
+        Assert.Contains(Check(e, log), x => x.Rule == "rst" && x.QsoId == 1);
+    }
+
     // ---------------------------------------------------------------- operatori, lettere
 
     [Fact] public void Operatori_SenzaVuoti_E_RigheDi75()

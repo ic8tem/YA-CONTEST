@@ -29,7 +29,8 @@ public class SerialWaitTests
         }
         public void Reserve() => With(null, false);
         public void F2() => With(() => Done.Add($"F2 {Call} {_res}"), false);
-        public void Enter() => With(() => { Done.Add($"log {Call} {_res}"); Call = ""; _res = null; }, true);
+        /// <summary>Con il campo vuoto Invio non registra, come nella finestra: il numero può arrivare fra due pressioni.</summary>
+        public void Enter() { if (Call.Length > 0) With(() => { Done.Add($"log {Call} {_res}"); Call = ""; _res = null; }, true); }
         /// <summary>«TU NOW»: chiude il QSO e prende il numero per chi aspetta.</summary>
         public void TuNow(string next) => With(() => { int? n = null; W.Get(PerBand, () => { Done.Add($"log {Call} {_res} NOW {next} {n}"); Call = next; _res = n; }, true, x => n = x, With, next: true); }, true);
         public void Typed(string call) { Call = call; }
@@ -103,7 +104,7 @@ public class SerialWaitTests
         PeerLink New(string st, int port) => new(new PeerLinkOptions { Station = st, IsMaster = port == 0, Port = port, MasterHost = "127.0.0.1", BindAddress = IPAddress.Loopback });
         var m = New("A", 0); m.Start(); using var c = New("B", m.Port); c.Start(); for (int i = 0; i < 500 && !c.IsConnected; i++) Thread.Sleep(10); Assert.True(c.IsConnected);
         var gate = new TaskCompletionSource<bool>(); bool hold = false; var d = new Desk(async b => { var t = c.RequestSerialAsync(b); if (hold) await gate.Task; return await t; });
-        for (int i = 1; i <= 3; i++) { d.Typed("DL" + i + "ABC"); d.Reserve(); d.Enter(); d.Enter(); Assert.True(d.Run()); }
+        for (int i = 1; i <= 3; i++) { d.Typed("DL" + i + "ABC"); d.Reserve(); d.Enter(); d.Enter(); if (d.Done.Count < i) Assert.True(d.Run()); }
         Assert.Equal("log DL1ABC 1, log DL2ABC 2, log DL3ABC 3", d.ToString());
         m.Dispose(); for (int i = 0; i < 500 && c.IsConnected; i++) Thread.Sleep(10);
         hold = true; d.Typed("DL4ABC"); d.Reserve(); d.Enter(); gate.SetResult(true); Assert.True(d.Run()); Assert.EndsWith(", log DL4ABC 900", d.ToString()); Assert.Equal(1, d.Mute);

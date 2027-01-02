@@ -1,57 +1,25 @@
-# Ramo di sola diagnosi: perché il .dmg non si apre su un Mac. Non prepara e non pubblica niente.
+# Ramo di sola diagnosi: com'è fatto un .dmg di Apple da un'immagine ISO. Non prepara e non pubblica niente.
 name: diagnosi-mac
 on: { push: { branches: ["prova/**"] } }
-permissions: { contents: read, actions: read }
+permissions: { contents: read }
 jobs:
-  dmg:
-    strategy:
-      fail-fast: false
-      matrix: { os: [macos-14, macos-15, macos-latest] }
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 12
+  formato:
+    runs-on: macos-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        with: { name: YA-CONTEST-pacchetti-mac, path: nuovo, run-id: 53318637600, github-token: "${{ github.token }}" }
-      - name: Prove
-        run: |
-          set +e
-          sw_vers; uname -m; mkdir vecchio m; ls -la nuovo
-          curl -sSfL -o vecchio/v095.dmg https://github.com/ic8tem/YA-CONTEST/releases/download/v0.9.5/YA-CONTEST-0.9.5-mac-apple-silicon.dmg
-          nota() { echo "::notice title=${{ matrix.os }} $1::$2"; }
-          for f in nuovo/*-mac-apple-silicon.dmg vecchio/v095.dmg; do
-            n=$(basename "$f"); echo "######## $n"
-            hdiutil imageinfo "$f" 2>&1 | head -60
-            o=$(hdiutil verify "$f" 2>&1 | tail -2 | tr '\n' ' '); nota "$n verify" "$o"
-            for modo in "" "-mountpoint $PWD/m" "-noverify" "-nomount"; do
-              o=$(hdiutil attach "$f" -nobrowse -readonly $modo 2>&1); r=$?
-              nota "$n attach [$modo]" "esito $r: $(echo "$o" | tail -4 | tr '\n\t' '  ')"
-              if [ $r = 0 ]; then mount | tail -2; d=$(echo "$o" | grep -o '/dev/disk[0-9]*' | head -1); diskutil list "$d"; ls -la /Volumes m; hdiutil detach "$d" -force; fi
-            done
-            echo "---- verboso"; hdiutil attach "$f" -nobrowse -readonly -verbose 2>&1 | tail -60
-            d=$(hdiutil info | grep -o '^/dev/disk[0-9]*' | tail -1); [ -z "$d" ] || hdiutil detach "$d" -force
-            hdiutil convert "$f" -format UDTO -o "iso-$n" 2>&1 | tail -3; ls -la iso-*; file iso-*
-          done
-      - name: L'app dallo zip
-        if: always()
-        run: |
-          set +e
-          z=$(ls nuovo/*apple-silicon-app.zip); mkdir a; ditto -x -k "$z" a; app="$PWD/a/YA-CONTEST.app"
-          o=$(codesign --verify --deep --strict "$app" 2>&1); echo "::notice title=${{ matrix.os }} firma::esito $? $o"
-          o=$("$app/Contents/MacOS/YA-CONTEST" --prova-pacchetto 2>&1); r=$?; echo "$o"; echo "::notice title=${{ matrix.os }} librerie::esito $r $(echo "$o" | tail -2 | tr '\n' ' ')"
-          open -n "$app"; r=$?; sleep 25; pgrep -fl "$app/Contents/"; v=$?
-          echo "::notice title=${{ matrix.os }} app::open $r, aperta dopo 25 s: $([ $v = 0 ] && echo si || echo NO)"
-          pkill -f "$app/Contents/"; ls -t ~/Library/Logs/DiagnosticReports 2>/dev/null | head
-      - name: Un .dmg fatto dal Mac, per confronto
-        if: always()
-        run: |
+      - run: |
           set +e
           mkdir c; echo prova > c/uno.txt
-          hdiutil makehybrid -iso -joliet -o x.iso c; hdiutil convert x.iso -format UDZO -o apple-iso.dmg
-          hdiutil create -srcfolder c -fs HFS+ -format UDZO apple-hfs.dmg
-          for f in apple-iso.dmg apple-hfs.dmg; do o=$(hdiutil attach $f -nobrowse -readonly 2>&1); echo "::notice title=${{ matrix.os }} $f::esito $? $(echo "$o" | tail -2 | tr '\n\t' '  ')"; hdiutil imageinfo $f | head -50; python3 - $f <<'P'
-          import plistlib,struct,sys
-          b=open(sys.argv[1],'rb').read(); k=b[-512:]; o,l=struct.unpack('>QQ',k[216:232]); print('koly',k[:64].hex(),k[352:].hex())
-          for x in plistlib.loads(b[o:o+l])['resource-fork'].items():
-              for e in x[1]: print(x[0],{a:(c[:244].hex() if isinstance(c,bytes) else c) for a,c in e.items()})
+          hdiutil makehybrid -iso -joliet -o x.iso c; hdiutil convert x.iso -format UDZO -o a.dmg
+          cat > d.py <<'P'
+          import plistlib,struct,re
+          b=open('a.dmg','rb').read(); k=b[-512:]; o,l=struct.unpack('>QQ',k[216:232])
+          def n(t,m): print('::notice title='+t+'::'+m.replace('%','%25').replace('\n','%0A'))
+          z=lambda h: re.sub(r'(00){8,}',lambda m:'<%d zeri>'%(len(m[0])//2),h)
+          n('koly',f'file {len(b)} '+z(k.hex()))
+          x=b[o:o+l]; r=plistlib.loads(x)
+          n('chiavi',str({a:list(c) if isinstance(c,dict) else type(c).__name__ for a,c in r.items()})+' '+x[:260].decode())
+          for a,v in r['resource-fork'].items():
+              for e in v: n(a,str({p:(z(q.hex())[:1800]+' lung %d'%len(q) if isinstance(q,bytes) else q) for p,q in e.items()}))
           P
-          done
+          python3 d.py

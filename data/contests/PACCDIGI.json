@@ -129,6 +129,7 @@
     "transmitter": "ONE",
     "power": "HIGH",
     "band": "ALL",
+    "overHours": "first",
     "maxOperatingHours": 18,
     "minOffTimeMinutes": 60,
     "notes": "Alta potenza: il limite legale del proprio paese. Al massimo 18 ore su 24 con pause di almeno 1 ora; oltre le 18 ore contano le prime 18. Un solo segnale alla volta; cambi di banda e modo liberi. Classe nel Cabrillo (CATEGORY-MODE): DIGI = solo FT4/FT8, RTTY = solo RTTY, MIX = entrambi."
@@ -141,6 +142,7 @@
     "power": "LOW",
     "band": "ALL",
     "powerMaxW": 100,
+    "overHours": "first",
     "maxOperatingHours": 18,
     "minOffTimeMinutes": 60,
     "notes": "Al massimo 18 ore su 24 con pause di almeno 1 ora; oltre le 18 ore contano le prime 18. Un solo segnale alla volta; cambi di banda e modo liberi. Classe nel Cabrillo (CATEGORY-MODE): DIGI = solo FT4/FT8, RTTY = solo RTTY, MIX = entrambi."
@@ -153,6 +155,7 @@
     "power": "QRP",
     "band": "ALL",
     "powerMaxW": 5,
+    "overHours": "first",
     "maxOperatingHours": 18,
     "minOffTimeMinutes": 60,
     "notes": "Al massimo 18 ore su 24 con pause di almeno 1 ora; oltre le 18 ore contano le prime 18. Un solo segnale alla volta; cambi di banda e modo liberi. Classe nel Cabrillo (CATEGORY-MODE): DIGI = solo FT4/FT8, RTTY = solo RTTY, MIX = entrambi."

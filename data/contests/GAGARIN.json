@@ -286,6 +286,7 @@
     "power": "HIGH",
     "mode": "MIXED",
     "powerMaxW": 1500,
+    "overHours": "first",
     "maxOperatingHours": 12,
     "minOffTimeMinutes": 60,
     "notes": "Contano le prime 12 ore; pause di almeno 60 minuti, da indicare nel log."
@@ -299,6 +300,7 @@
     "power": "HIGH",
     "mode": "CW",
     "powerMaxW": 1500,
+    "overHours": "first",
     "maxOperatingHours": 12,
     "minOffTimeMinutes": 60,
     "notes": "Contano le prime 12 ore; pause di almeno 60 minuti, da indicare nel log."
@@ -312,6 +314,7 @@
     "power": "HIGH",
     "mode": "SSB",
     "powerMaxW": 1500,
+    "overHours": "first",
     "maxOperatingHours": 12,
     "minOffTimeMinutes": 60,
     "notes": "Contano le prime 12 ore; pause di almeno 60 minuti, da indicare nel log."
@@ -325,6 +328,7 @@
     "power": "LOW",
     "mode": "MIXED",
     "powerMaxW": 100,
+    "overHours": "first",
     "maxOperatingHours": 12,
     "minOffTimeMinutes": 60,
     "notes": "Contano le prime 12 ore; pause di almeno 60 minuti, da indicare nel log."
@@ -338,6 +342,7 @@
     "power": "LOW",
     "mode": "CW",
     "powerMaxW": 100,
+    "overHours": "first",
     "maxOperatingHours": 12,
     "minOffTimeMinutes": 60,
     "notes": "Contano le prime 12 ore; pause di almeno 60 minuti, da indicare nel log."
@@ -351,6 +356,7 @@
     "power": "LOW",
     "mode": "SSB",
     "powerMaxW": 100,
+    "overHours": "first",
     "maxOperatingHours": 12,
     "minOffTimeMinutes": 60,
     "notes": "Contano le prime 12 ore; pause di almeno 60 minuti, da indicare nel log."

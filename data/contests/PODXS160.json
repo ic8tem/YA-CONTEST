@@ -69,6 +69,7 @@
   "source": "http://www.podxs070.com/o7o-club-sponsored-contests/160m-great-pumpkin-sprint (regolamento in vigore) + General Contest Rules (\"Contest 2.0\") http://www.podxs070.com/o7o-club-sponsored-contests/general-contest-rules, verificato il 2026-12-20",
   "timing": {
    "durationHours": 24,
+   "overHours": "block",
    "maxOperatingHours": 6
   },
   "categories": [

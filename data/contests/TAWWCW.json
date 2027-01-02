@@ -391,6 +391,7 @@
     "mode": "CW",
     "time": "24-HOURS",
     "powerMaxW": 1500,
+    "overHours": "first",
     "maxOperatingHours": 24,
     "minOffTimeMinutes": 60,
     "notes": "Contano le prime 24 ore di attività; pause di almeno 60 minuti. Nel Cabrillo CATEGORY-TIME: 24-HOURS."
@@ -406,6 +407,7 @@
     "mode": "CW",
     "time": "24-HOURS",
     "powerMaxW": 100,
+    "overHours": "first",
     "maxOperatingHours": 24,
     "minOffTimeMinutes": 60,
     "notes": "Contano le prime 24 ore di attività; pause di almeno 60 minuti. Nel Cabrillo CATEGORY-TIME: 24-HOURS."
@@ -421,6 +423,7 @@
     "mode": "CW",
     "time": "24-HOURS",
     "powerMaxW": 5,
+    "overHours": "first",
     "maxOperatingHours": 24,
     "minOffTimeMinutes": 60,
     "notes": "Contano le prime 24 ore di attività; pause di almeno 60 minuti. Nel Cabrillo CATEGORY-TIME: 24-HOURS."

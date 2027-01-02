@@ -1122,7 +1122,7 @@ public sealed partial class MainWindow : Window
         _odx.Text = vhfDef ? (r.OdxKm > 0 ? $"ODX {r.OdxCall} {r.OdxKm} km" : "") : $"{r.Score:N0}";
         _odx.FontSize = vhfDef ? 20 : 26;
         _scoreStatus.IsVisible = vhfDef;
-        _score.Update(s, Rate(10), Rate(100), (_s.EdiSectionFor(s.Def.Id) + " " + _s.Category).Trim());
+        _score.Update(s, Rate(10), Rate(100), (_s.EdiSectionFor(s.Def.Id) + " " + _s.Category).Trim(), _s.AllowedHoursScore);
         _multWin?.Fill();
         _rateWin?.Fill();
         _map.Update(s, _s.Station.Locator);

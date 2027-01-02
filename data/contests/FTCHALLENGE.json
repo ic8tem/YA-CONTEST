@@ -60,6 +60,7 @@
   "source": "International FT Challenge Rules 2026 (5-6 dicembre 2026), https://www.rttycontesting.com/ft-challenge/rules/, verificato il 2026-12-20",
   "timing": {
    "durationHours": 30,
+   "overHours": "first",
    "maxOperatingHours": 24,
    "minOffTimeMinutes": 30
   },

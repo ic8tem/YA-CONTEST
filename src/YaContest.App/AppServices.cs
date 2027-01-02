@@ -2776,12 +2776,16 @@ public sealed partial class AppServices : IDisposable
         foreach (var (k, v) in r.MultsById) sb.AppendLine($"  {k}: {v}");
         if (YaContest.Core.Contest.OwnCalls.Share(s.Engine, s.Log, _s.Station.Call).Left is { Length: > 0 } left) sb.AppendLine(left);
         if (r.OdxKm > 0) sb.AppendLine($"ODX {r.OdxCall} {r.OdxKm} km");
-        if (_s.CategoryCheck && !s.Def.IsStationLog && CategoryReportFor(s) is { Current.Outside: > 0 } cr)
+        var cr = _s.CategoryCheck && !s.Def.IsStationLog ? CategoryReportFor(s) : null;
+        var hrs = HoursClaim(s, cr);   // superate le ore ammesse: quale punteggio si dichiara si sceglie preparando il Cabrillo
+        string declared = hrs == null ? "Punteggio dichiarato" : "Punteggio con tutti i QSO";
+        if (cr is { Current.Outside: > 0 })
         {
-            sb.AppendLine($"Punteggio dichiarato ({cr.Current.Label}): {cr.Current.Score:N0}   {cr.Current.Qsos} QSO, punti {cr.Current.Points:N0}, moltiplicatori {cr.Current.Mults:0.#}");
+            sb.AppendLine($"{declared} ({cr.Current.Label}): {cr.Current.Score:N0}   {cr.Current.Qsos} QSO, punti {cr.Current.Points:N0}, moltiplicatori {cr.Current.Mults:0.#}");
             sb.AppendLine($"Tutto il log, con i QSO fuori categoria: {r.Score:N0}   ({r.Formula})");
         }
-        else sb.AppendLine($"Punteggio dichiarato: {r.Score:N0}   ({r.Formula})");
+        else sb.AppendLine($"{declared}: {r.Score:N0}   ({r.Formula})");
+        if (hrs is { } hc) sb.AppendLine(hc.Hours.Text(hc.Score));
         if (s.OverlayScore(RulesCategory(s)) is { } ov) sb.AppendLine(ov.Text());
         sb.AppendLine();
         sb.AppendLine($"Creato con YA-CONTEST {Version} — {DateTime.UtcNow:yyyy-MM-dd HH:mm} UTC");

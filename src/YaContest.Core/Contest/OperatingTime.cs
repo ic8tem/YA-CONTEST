@@ -27,6 +27,8 @@ public sealed class TimeLimits
 
     public double DurationHours { get; set; }
     public double? MaxOperatingHours { get; set; }
+    /// <summary>Che cosa dice il regolamento dei QSO oltre le ore ammesse (<see cref="ContestTiming.OverHours"/>); null = non lo dice.</summary>
+    public string? OverHours { get; set; }
     /// <summary>Pausa minima effettiva (dal regolamento o <see cref="DefaultMinOffMinutes"/>).</summary>
     public int MinOffMinutes { get; set; } = DefaultMinOffMinutes;
     /// <summary>Vero se la pausa minima è scritta nel regolamento (falso = valore di serie).</summary>
@@ -70,17 +72,19 @@ public sealed class TimeLimits
     public bool HasBandRules => TenMinuteRule || MaxBandChangesPerHour != null;
 
     /// <param name="round">Tornata di cui si parla; null = quelle della categoria, se hanno tutte lo stesso orario.</param>
-    public static TimeLimits For(ContestDefinition def, string cabrilloCategory, ContestRound? round = null)
+    /// <param name="myTypes">Tipi della mia stazione (<see cref="ScoringEngine.MyTypes"/>): le categorie riservate ad altri non contano. Null = tutte.</param>
+    public static TimeLimits For(ContestDefinition def, string cabrilloCategory, ContestRound? round = null, IReadOnlyCollection<string>? myTypes = null)
     {
         var r = def.Rules;
         var t = r?.Timing;
-        var cat = RulesChecker.MatchCategory(def, cabrilloCategory);
+        var cat = RulesChecker.MatchCategory(def, cabrilloCategory, myTypes);
         // overlay con un limite di ore (Classic: 24 su 48) aggiunto alla categoria: ore e pause sono le sue, il resto della categoria
         var ovl = OverlayScore.DeclaredHourOverlay(def, cabrilloCategory);
         var l = new TimeLimits
         {
             DurationHours = t?.DurationHours ?? 0,
             MaxOperatingHours = (ovl ?? cat)?.MaxOperatingHours ?? t?.MaxOperatingHours,
+            OverHours = (ovl ?? cat)?.OverHours ?? t?.OverHours,
             MaxOffPeriods = ovl != null ? ovl.MaxOffPeriods : cat?.MaxOffPeriods ?? t?.MaxOffPeriods,
             MaxOperatingPeriods = ovl != null ? ovl.MaxOperatingPeriods : cat?.MaxOperatingPeriods ?? t?.MaxOperatingPeriods,
             CalendarMinutes = t?.CalendarMinutes == true,
@@ -473,8 +477,10 @@ public static class OperatingTimeCalc
             else if (periods == mp && rep.Current?.Counted == true)
                 rep.Hints.Add($"Hai già usato i {mp} periodi di attività: se riprendi apri un periodo in più.");
         }
-        if (rep.Current is { Extra: false } cur && act.Count > 0 && !rep.Ended && lim.HasHourLimit)
-            rep.Hints.Add(cur.Counted
+        if (rep.Current is { } cur && act.Count > 0 && !rep.Ended && lim.HasHourLimit)
+            rep.Hints.Add(cur.Extra
+                ? $"Pausa in corso da {TimeReport.Hm(cur.Minutes)}: le {lim.MaxOffPeriods} pause ammesse sono già usate. Se riprendi, questa conta come attività."
+                : cur.Counted
                 ? $"Pausa in corso da {TimeReport.Hm(cur.Minutes)}: è già valida."
                 : $"Pausa in corso da {cur.Minutes} min: vale come pausa solo dopo {minOff} minuti senza QSO, alle {cur.FromUtc.AddMinutes(minOff):HH:mm} UTC (se riprendi prima, conta come attività).");
         if (lim.Consecutive && rep.RemainingMinutes > 0 && !rep.Ended)

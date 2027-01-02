@@ -118,6 +118,7 @@
     "band": "ALL",
     "mode": "RTTY",
     "powerMaxW": 5,
+    "overHours": "first",
     "maxOperatingHours": 24,
     "minOffTimeMinutes": 30,
     "notes": "Un solo segnale alla volta. Spotting non ammesso. Massimo 24 ore su 30; le pause (una o due) di almeno 30 minuti."
@@ -133,6 +134,7 @@
     "band": "ALL",
     "mode": "RTTY",
     "powerMaxW": 100,
+    "overHours": "first",
     "maxOperatingHours": 24,
     "minOffTimeMinutes": 30,
     "notes": "Un solo segnale alla volta. Spotting non ammesso. Massimo 24 ore su 30; le pause (una o due) di almeno 30 minuti."
@@ -148,6 +150,7 @@
     "band": "ALL",
     "mode": "RTTY",
     "powerMaxW": 1500,
+    "overHours": "first",
     "maxOperatingHours": 24,
     "minOffTimeMinutes": 30,
     "notes": "Un solo segnale alla volta. Spotting non ammesso. Massimo 24 ore su 30; le pause (una o due) di almeno 30 minuti."
@@ -163,6 +166,7 @@
     "band": "ALL",
     "mode": "RTTY",
     "powerMaxW": 5,
+    "overHours": "first",
     "maxOperatingHours": 24,
     "minOffTimeMinutes": 30,
     "notes": "Un solo segnale alla volta. Spotting ammesso (fonti nel cerchio della stazione o pubbliche). Massimo 24 ore su 30; le pause (una o due) di almeno 30 minuti."
@@ -178,6 +182,7 @@
     "band": "ALL",
     "mode": "RTTY",
     "powerMaxW": 100,
+    "overHours": "first",
     "maxOperatingHours": 24,
     "minOffTimeMinutes": 30,
     "notes": "Un solo segnale alla volta. Spotting ammesso (fonti nel cerchio della stazione o pubbliche). Massimo 24 ore su 30; le pause (una o due) di almeno 30 minuti."
@@ -193,6 +198,7 @@
     "band": "ALL",
     "mode": "RTTY",
     "powerMaxW": 1500,
+    "overHours": "first",
     "maxOperatingHours": 24,
     "minOffTimeMinutes": 30,
     "notes": "Un solo segnale alla volta. Spotting ammesso (fonti nel cerchio della stazione o pubbliche). Massimo 24 ore su 30; le pause (una o due) di almeno 30 minuti."

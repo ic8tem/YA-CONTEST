@@ -333,6 +333,7 @@
     "power": "HIGH",
     "band": "ALL",
     "mode": "SSB",
+    "overHours": "first",
     "maxOperatingHours": 24,
     "minOffTimeMinutes": 60,
     "notes": "Valgono solo le prime 24 ore di attività; una pausa di 60 minuti o più senza QSO è off-time (CATEGORY-TIME: 24-HOURS)."
@@ -346,6 +347,7 @@
     "band": "ALL",
     "mode": "SSB",
     "powerMaxW": 100,
+    "overHours": "first",
     "maxOperatingHours": 24,
     "minOffTimeMinutes": 60,
     "notes": "Valgono solo le prime 24 ore di attività; una pausa di 60 minuti o più senza QSO è off-time (CATEGORY-TIME: 24-HOURS)."

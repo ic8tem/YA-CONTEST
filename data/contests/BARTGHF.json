@@ -130,6 +130,7 @@
     "power": "HIGH",
     "band": "ALL",
     "mode": "RTTY",
+    "overHours": "first",
     "maxOperatingHours": 6,
     "minOffTimeMinutes": 180,
     "notes": "Valgono le prime 6 ore di attività (pause escluse); i QSO successivi restano nel log a zero punti. Non inviare un checklog separato. Radio singola: dopo un QSO su una banda non si cambia banda per 5 minuti. Tutte le classi sono assistite. Vietate le incursioni nei segmenti solo CW del band plan. Callsign USA fuori dalla propria area: suffisso /n obbligatorio."
